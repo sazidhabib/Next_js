@@ -209,19 +209,62 @@ function parseSidecarContent(rawText, ext) {
 }
 
 /**
+ * Splits a multi-day text file containing "Day 1", "Day 2", etc. headers into individual post sections.
+ * Returns null if fewer than 2 Day headers are found (treat as a single normal post).
+ */
+export function splitDailySections(rawText = "") {
+  const lines = rawText.split(/\r?\n/);
+  const dayHeaderRegex = /^\s*day\s+(\d+)\b[:\-–—.]?\s*(.*)$/i;
+  const sections = [];
+  let current = null;
+
+  for (const line of lines) {
+    const match = line.match(dayHeaderRegex);
+    if (match) {
+      if (current) {
+        current.text = current.lines.join("\n").trim();
+        sections.push(current);
+      }
+      const dayNumber = Number(match[1]);
+      const inlineTitle = (match[2] || "").trim();
+      current = {
+        dayNumber,
+        keySuffix: `day-${dayNumber}`,
+        title: inlineTitle,
+        lines: [],
+      };
+    } else if (current) {
+      current.lines.push(line);
+    }
+  }
+
+  if (current) {
+    current.text = current.lines.join("\n").trim();
+    sections.push(current);
+  }
+
+  const validSections = sections.filter((s) => s.text.length > 0 || s.title.length > 0);
+  if (validSections.length < 2) {
+    return null;
+  }
+
+  return validSections;
+}
+
+/**
  * Picks the next unposted item from a Drive Queue folder.
  * Supports:
- * - "text" mode: picks oldest .txt/.md/.json file
+ * - "text" mode: picks oldest .txt/.md/.json file (or next unposted "Day N" section inside a multi-day file)
  * - "reel" / "image" mode: picks oldest video/image file + optional matching sidecar caption file
  */
-export async function pickNextQueueItem(queueFolderId, mode = "image", alreadyPostedIds = new Set()) {
+export async function pickNextQueueItem(queueFolderId, mode = "image", alreadyPostedKeys = new Set()) {
   const files = await listQueueFiles(queueFolderId);
   if (files.length === 0) return null;
 
   const isTextMode = mode === "text";
 
   const candidates = files.filter((file) => {
-    if (alreadyPostedIds.has(file.id)) return false;
+    if (alreadyPostedKeys.has(file.id)) return false;
     const ext = getExtension(file.name);
     const mime = file.mimeType || "";
 
@@ -237,22 +280,59 @@ export async function pickNextQueueItem(queueFolderId, mode = "image", alreadyPo
 
   if (candidates.length === 0) return null;
 
+  if (isTextMode) {
+    for (const textFile of candidates) {
+      const ext = getExtension(textFile.name);
+      const buf = await downloadFileBuffer(textFile.id);
+      const rawText = buf.toString("utf8");
+
+      if (ext === ".txt" || ext === ".md") {
+        const sections = splitDailySections(rawText);
+        if (sections) {
+          const remaining = sections.filter(
+            (s) => !alreadyPostedKeys.has(`${textFile.id}#${s.keySuffix}`)
+          );
+          if (remaining.length === 0) {
+            continue; // All Day N sections in this file are already posted
+          }
+          const nextSection = remaining[0];
+          return {
+            primaryFile: textFile,
+            sidecarFile: null,
+            mediaBuffer: null,
+            mediaMimeType: null,
+            mediaType: "text",
+            entryKey: `${textFile.id}#${nextSection.keySuffix}`,
+            dayLabel: `Day ${nextSection.dayNumber}`,
+            hasMoreSectionsAfterThis: remaining.length > 1,
+            sidecarData: {
+              title: nextSection.title,
+              text: nextSection.text,
+              hashtags: [],
+            },
+          };
+        }
+      }
+
+      const parsed = parseSidecarContent(rawText, ext);
+      return {
+        primaryFile: textFile,
+        sidecarFile: null,
+        mediaBuffer: null,
+        mediaMimeType: null,
+        mediaType: "text",
+        entryKey: textFile.id,
+        hasMoreSectionsAfterThis: false,
+        sidecarData: parsed,
+      };
+    }
+
+    return null;
+  }
+
   const primaryFile = candidates[0];
   const primaryExt = getExtension(primaryFile.name);
   const primaryBase = getBaseName(primaryFile.name);
-
-  if (isTextMode) {
-    const buf = await downloadFileBuffer(primaryFile.id);
-    const parsed = parseSidecarContent(buf.toString("utf8"), primaryExt);
-    return {
-      primaryFile,
-      sidecarFile: null,
-      mediaBuffer: null,
-      mediaMimeType: null,
-      mediaType: "text",
-      sidecarData: parsed,
-    };
-  }
 
   // Look for matching sidecar (.txt, .md, .json) with the same base name
   const sidecarFile = files.find((f) => {
@@ -278,6 +358,8 @@ export async function pickNextQueueItem(queueFolderId, mode = "image", alreadyPo
     mediaBuffer,
     mediaMimeType: primaryFile.mimeType || (isVideo ? "video/mp4" : "image/jpeg"),
     mediaType: isVideo ? "video" : "image",
+    entryKey: primaryFile.id,
+    hasMoreSectionsAfterThis: false,
     sidecarData,
   };
 }

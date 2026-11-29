@@ -138,24 +138,25 @@ async function handleCronPublish(req) {
       );
     }
 
-    // Collect already-posted Drive file IDs from recent posts to prevent duplicates
+    // Collect already-posted Drive keys/IDs from recent posts to prevent duplicates
     const recentPosts = await Post.findAll({
       attributes: ["id", "platform_customizations"],
       order: [["created_at", "DESC"]],
       limit: 250,
     });
 
-    const alreadyPostedIds = new Set();
+    const alreadyPostedKeys = new Set();
     for (const p of recentPosts) {
-      const fileId = p.platform_customizations?._driveMeta?.driveFileId;
-      if (fileId) alreadyPostedIds.add(fileId);
+      const meta = p.platform_customizations?._driveMeta;
+      const key = meta?.driveEntryKey || meta?.driveFileId;
+      if (key) alreadyPostedKeys.add(key);
     }
 
-    // Pick oldest unposted file from Drive Queue folder
+    // Pick oldest unposted file (or next "Day N" section) from Drive Queue folder
     const queueItem = await pickNextQueueItem(
       slotConfig.queueFolderId,
       slotConfig.mode,
-      alreadyPostedIds
+      alreadyPostedKeys
     );
 
     if (!queueItem) {
@@ -163,7 +164,7 @@ async function handleCronPublish(req) {
         success: true,
         skipped: true,
         slot: slotConfig.name,
-        message: "No unposted files found in Google Drive Queue folder.",
+        message: "No unposted files or Day sections found in Google Drive Queue folder.",
       });
     }
 
@@ -182,6 +183,9 @@ async function handleCronPublish(req) {
         driveFile: {
           id: queueItem.primaryFile.id,
           name: queueItem.primaryFile.name,
+          dayLabel: queueItem.dayLabel || null,
+          entryKey: queueItem.entryKey,
+          hasMoreSectionsAfterThis: Boolean(queueItem.hasMoreSectionsAfterThis),
           mediaType: queueItem.mediaType,
           sidecarFile: queueItem.sidecarFile?.name || null,
         },
@@ -206,6 +210,8 @@ async function handleCronPublish(req) {
         source: "google_drive",
         slot: slotConfig.name,
         driveFileId: queueItem.primaryFile.id,
+        driveEntryKey: queueItem.entryKey || queueItem.primaryFile.id,
+        dayLabel: queueItem.dayLabel || null,
         driveFileName: queueItem.primaryFile.name,
         hashtags: seo.hashtags,
       },
@@ -241,9 +247,10 @@ async function handleCronPublish(req) {
       isReel: slotConfig.isReel,
     });
 
-    // Move files from Queue/ to Posted/ if at least one delivery published
+    // Move files from Queue/ to Posted/ only when no remaining Day sections exist in the file
     let movedToPosted = false;
     if (
+      !queueItem.hasMoreSectionsAfterThis &&
       (dispatchResult.status === "completed" || dispatchResult.status === "partial_failure") &&
       slotConfig.postedFolderId
     ) {
@@ -268,6 +275,7 @@ async function handleCronPublish(req) {
       postId: post.id,
       status: dispatchResult.status,
       driveFile: queueItem.primaryFile.name,
+      dayLabel: queueItem.dayLabel || null,
       movedToPosted,
       deliveries: dispatchResult.deliveries.map((d) => ({
         id: d.id,
