@@ -1228,12 +1228,25 @@
       <div class="pane-head">
         <div>
           <h2>About Section & Tech Stack</h2>
-          <p>Edit narrative cards (Who / How / Where), headlines, bios, and core tech stack skills.</p>
+          <p>Edit narrative cards (Who / How / Where), headlines, bios, core tech stack skills, and their SVG/image logos.</p>
         </div>
       </div>
 
       <div id="aboutList">
         <!-- Injected via JavaScript -->
+      </div>
+
+      <div class="card" style="margin-top:24px;border-left:3px solid var(--blue)">
+        <div class="card-header" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+          <div>
+            <h3>Tech Stack Logos Manager</h3>
+            <p style="font-size:12px;color:var(--muted);margin-top:4px">Manage inline <code>&lt;svg&gt;</code> markup or upload/pick an icon image for each tech stack pill shown in the About section.</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="btnAddStackLogo">+ Add Custom Tech Logo</button>
+        </div>
+        <div id="stackLogosList" style="display:grid;grid-template-columns:repeat(auto-fill, minmax(340px, 1fr));gap:12px;margin-top:12px">
+          <!-- Injected via JavaScript -->
+        </div>
       </div>
     </section>
 
@@ -2014,20 +2027,79 @@
           <label>Narrative Bio Paragraph (Supports HTML &lt;b&gt; bold tags)</label>
           <textarea rows="3" oninput="C.about[${idx}].p = this.value">${a.p || ''}</textarea>
         </div>
+        <div class="form-group full">
+          <label>Highlight Pills / Badges (Comma-separated, e.g. 5+ years, Full-Stack Dev)</label>
+          <input type="text" value="${esc((a.f || []).join(', '))}" placeholder="5+ years, Full-Stack Dev" oninput="C.about[${idx}].f = this.value.split(',').map(s=>s.trim()).filter(Boolean)">
+        </div>
         <div class="form-group">
           <label>Category Title</label>
           <input type="text" value="${a.st || ''}" oninput="C.about[${idx}].st = this.value">
         </div>
         <div class="form-group full">
           <label>Tech Stack Items (Comma-separated)</label>
-          <input type="text" value="${(a.stack || []).join(', ')}" onchange="C.about[${idx}].stack = this.value.split(',').map(s=>s.trim()).filter(Boolean)">
+          <input type="text" value="${esc((a.stack || []).join(', '))}" onchange="C.about[${idx}].stack = this.value.split(',').map(s=>s.trim()).filter(Boolean); renderStackLogos();">
         </div>
       </div>
     `;
         list.appendChild(card);
       });
+      renderStackLogos();
       setupDropzones();
     }
+
+    window._stackLogoKeys = [];
+    function renderStackLogoPreview(val) {
+      const s = String(val || '').trim();
+      if (!s) return '<span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.25)"></span>';
+      if (s.startsWith('<svg')) {
+        return `<div style="width:18px;height:18px;display:flex;align-items:center;justify-content:center">${s}</div>`;
+      }
+      return `<img src="${esc(s)}" alt="" style="width:18px;height:18px;object-fit:contain" onerror="this.style.opacity='0.3'">`;
+    }
+
+    function renderStackLogos() {
+      const container = document.getElementById('stackLogosList');
+      if (!container) return;
+      container.innerHTML = '';
+      if (!C.stackLogos || typeof C.stackLogos !== 'object') C.stackLogos = {};
+
+      // Collect all unique stack names from C.about cards + any keys already in C.stackLogos
+      const keySet = new Set();
+      (C.about || []).forEach(a => (a.stack || []).forEach(s => { if (s) keySet.add(s); }));
+      Object.keys(C.stackLogos).forEach(k => { if (k) keySet.add(k); });
+      window._stackLogoKeys = Array.from(keySet);
+
+      window._stackLogoKeys.forEach((name, idx) => {
+        const val = C.stackLogos[name] || '';
+        const item = document.createElement('div');
+        item.style.cssText = 'background:rgba(255,255,255,.02);border:1px solid var(--border);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px';
+        item.innerHTML = `
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+            <div style="display:flex;align-items:center;gap:8px;min-width:0">
+              <div id="stack-logo-prev-${idx}" style="width:28px;height:28px;border-radius:6px;background:rgba(255,255,255,.05);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden">
+                ${renderStackLogoPreview(val)}
+              </div>
+              <b style="font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(name)}</b>
+            </div>
+            <div style="display:flex;gap:4px;flex-shrink:0">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="openMediaPickerFor('stack-logo-input-${idx}', 'icons', ${idx}, 'logo', 'stackLogo')" title="Pick or upload icon">📁 Pick</button>
+              ${val ? `<button type="button" class="btn btn-secondary btn-sm" onclick="delete C.stackLogos[window._stackLogoKeys[${idx}]]; renderStackLogos();" title="Clear logo">✕</button>` : ''}
+            </div>
+          </div>
+          <input type="text" id="stack-logo-input-${idx}" value="${esc(val)}" placeholder="<svg ...> or /uploads/icons/logo.svg" style="font-size:12px;font-family:monospace" oninput="const k = window._stackLogoKeys[${idx}]; C.stackLogos[k] = this.value; const p = document.getElementById('stack-logo-prev-${idx}'); if(p) p.innerHTML = renderStackLogoPreview(this.value);">
+        `;
+        container.appendChild(item);
+      });
+    }
+
+    document.getElementById('btnAddStackLogo')?.addEventListener('click', () => {
+      const name = prompt('Enter exact Tech Stack name (must match the name in Tech Stack Items, e.g. "GraphQL" or "Python"):');
+      if (!name || !name.trim()) return;
+      const clean = name.trim();
+      if (!C.stackLogos || typeof C.stackLogos !== 'object') C.stackLogos = {};
+      if (!(clean in C.stackLogos)) C.stackLogos[clean] = '';
+      renderStackLogos();
+    });
 
     // TAB 5: Testimonials
     function renderTestimonials() {
@@ -2326,6 +2398,10 @@
         } else if (section === 'testi' && idx !== undefined && C.testimonials?.[idx]) {
           C.testimonials[idx][field] = selectedUrl;
           renderTestimonials();
+        } else if (section === 'stackLogo' && idx !== undefined && window._stackLogoKeys?.[idx]) {
+          C.stackLogos = C.stackLogos || {};
+          C.stackLogos[window._stackLogoKeys[idx]] = selectedUrl;
+          renderStackLogos();
         } else if (idx !== undefined && field && C.work?.[idx]) {
           C.work[idx][field] = selectedUrl;
           renderProjects();

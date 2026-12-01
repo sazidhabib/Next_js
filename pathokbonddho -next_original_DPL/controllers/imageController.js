@@ -1,6 +1,7 @@
 const fs = require("fs");
 const path = require("path");
 const { Photo } = require("../models"); // Adjust path as needed
+const ImageService = require("../services/imageService");
 
 // Get all images from uploads folder and database
 const getAllImages = async (req, res) => {
@@ -148,12 +149,9 @@ const deleteImage = async (req, res) => {
                 await dbPhoto.destroy();
             }
 
-            // Delete from filesystem if requested
+            // Delete from filesystem safely if requested
             if (deleteFromFS) {
-                const filePath = path.join(process.cwd(), 'uploads', filename);
-                if (fs.existsSync(filePath)) {
-                    fs.unlinkSync(filePath);
-                }
+                await ImageService.safeDeleteFile(`uploads/${filename}`, { removeRegistry: false });
             }
 
             res.status(200).json({
@@ -174,16 +172,13 @@ const deleteImage = async (req, res) => {
                 });
             }
 
-            // Delete from filesystem if requested
-            if (deleteFromFS && photo.imageUrl) {
-                const filename = path.basename(photo.imageUrl);
-                const filePath = path.join(process.cwd(), 'uploads', filename);
-                if (fs.existsSync(filePath)) {
-                    fs.unlinkSync(filePath);
-                }
-            }
-
+            const oldUrl = photo.imageUrl;
             await photo.destroy();
+
+            // Delete from filesystem safely if requested (after DB destroy)
+            if (deleteFromFS && oldUrl) {
+                await ImageService.safeDeleteFile(oldUrl, { removeRegistry: false });
+            }
 
             res.status(200).json({
                 success: true,

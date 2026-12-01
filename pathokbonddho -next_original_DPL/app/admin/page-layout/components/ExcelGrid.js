@@ -157,11 +157,13 @@ export const PreviewCellContent = ({ contentType, contentId, contentTitle, autoN
 
 // Grid Cell Component
 const GridCell = ({
-    cell, rowIndex, colIndex, onUpdate, isMerged, isSelected, onCellSelect,
+    cell, rowIndex, colIndex, onUpdate, onClearCell, onUnmergeCell, isMerged, isSelected, onCellSelect,
     rowSpan, colSpan, isMasterCell, onContentSelect, onMouseDown, onMouseEnter,
     availableTags = [], availableDesigns = [], isAutoNewsMode = false, autoNewsItem = null
 }) => {
     const [isEditing, setIsEditing] = useState(false);
+
+    const hasContent = (cell.contentType && cell.contentType !== 'text') || cell.contentId || cell.tag || cell.design;
 
     const cellStyle = {
         minWidth: '120px',
@@ -182,7 +184,11 @@ const GridCell = ({
             onUpdate(rowIndex, colIndex, 'contentTitle', null);
         }
         onUpdate(rowIndex, colIndex, 'contentType', newContentType);
-        if (newContentType !== 'text' && onContentSelect) {
+        if (newContentType === 'most_read') {
+            onUpdate(rowIndex, colIndex, 'contentId', null);
+            onUpdate(rowIndex, colIndex, 'contentTitle', 'সর্বাধিক পঠিত (Last 24h Top 6)');
+            setIsEditing(false);
+        } else if (newContentType !== 'text' && onContentSelect) {
             setTimeout(() => onContentSelect(rowIndex, colIndex, newContentType), 100);
         } else {
             setIsEditing(false);
@@ -203,9 +209,31 @@ const GridCell = ({
                 {String.fromCharCode(65 + colIndex)}{rowIndex + 1}
             </Badge>
 
-            {isSelected && (
-                <div className="position-absolute top-0 end-0 p-1"><Badge bg="success">✓</Badge></div>
-            )}
+            <div className="position-absolute top-0 end-0 p-1 d-flex align-items-center gap-1" onClick={e => e.stopPropagation()}>
+                {isSelected && <Badge bg="success">✓</Badge>}
+                {isMasterCell && onUnmergeCell && !isAutoNewsMode && (
+                    <button
+                        type="button"
+                        className="btn btn-xs btn-outline-warning px-1 py-0"
+                        style={{ fontSize: '0.65rem', lineHeight: 1.2 }}
+                        title="Unmerge cell"
+                        onClick={() => onUnmergeCell(rowIndex, colIndex)}
+                    >
+                        🔓
+                    </button>
+                )}
+                {hasContent && onClearCell && (
+                    <button
+                        type="button"
+                        className="btn btn-xs btn-outline-danger px-1 py-0"
+                        style={{ fontSize: '0.65rem', lineHeight: 1.2 }}
+                        title="Clear cell"
+                        onClick={() => { setIsEditing(false); onClearCell(rowIndex, colIndex); }}
+                    >
+                        ×
+                    </button>
+                )}
+            </div>
 
             <div className="d-flex flex-column h-100 mt-2">
                 {isEditing ? (
@@ -213,6 +241,7 @@ const GridCell = ({
                         <Form.Select size="sm" value={cell.contentType || 'text'} onChange={e => handleContentTypeChange(e.target.value)}>
                             <option value="text">📝 Text</option>
                             <option value="news">📰 News</option>
+                            <option value="most_read">🔥 Most Read (সর্বাধিক পঠিত)</option>
                             <option value="image">🖼️ Image</option>
                             <option value="video">🎥 Video</option>
                             <option value="ad">📢 Ad</option>
@@ -312,6 +341,7 @@ const GridCell = ({
                                 <div className="small fw-bold" style={{ marginBottom: '4px' }}>
                                     {cell.contentType === 'text' && '📝 Text'}
                                     {cell.contentType === 'news' && '📰 News'}
+                                    {cell.contentType === 'most_read' && '🔥 Most Read (সর্বাধিক পঠিত)'}
                                     {cell.contentType === 'image' && '🖼️ Image'}
                                     {cell.contentType === 'video' && '🎥 Video'}
                                     {cell.contentType === 'ad' && '📢 Ad'}
@@ -321,7 +351,12 @@ const GridCell = ({
                                 {cell.tag && <Badge bg="info" className="small" style={{ marginBottom: '4px' }}>Tag: {cell.tag}</Badge>}
                                 {cell.design && <Badge bg="warning" text="dark" className="small" style={{ marginBottom: '4px' }}>Design: {cell.design}</Badge>}
 
-                                {cell.contentType && cell.contentType !== 'text' && (
+                                {cell.contentType === 'most_read' ? (
+                                    <div style={{ marginTop: 'auto' }}>
+                                        <Badge bg="danger" className="small d-block mb-1">Auto Top 6 (24h)</Badge>
+                                        <div className="small text-muted" style={{ fontSize: '0.7rem' }}>সর্বাধিক পঠিত</div>
+                                    </div>
+                                ) : cell.contentType && cell.contentType !== 'text' && (
                                     <div style={{ marginTop: 'auto', overflow: 'hidden', maxHeight: '50px' }}>
                                         {cell.contentId ? (
                                             <>
@@ -376,7 +411,7 @@ const MergeControls = ({ selectedCells, selectedRange, onMerge, onClearSelection
 // Excel Grid Section
 export const ExcelGridSection = ({
     section, sectionIndex, onUpdateSection, onAddRow, onAddColumn, onDeleteRow, onDeleteColumn, onDeleteSection,
-    onUpdateCell, onUpdateCellContent, onMergeCells, availableTags, availableDesigns = [], menus = [],
+    onUpdateCell, onUpdateCellContent, onClearCell, onMergeCells, availableTags, availableDesigns = [], menus = [],
     globalAutoNewsSelection = false, autoNewsData = {}
 }) => {
     const [selectedCells, setSelectedCells] = useState(new Set());
@@ -502,8 +537,8 @@ export const ExcelGridSection = ({
                     />
                 </div>
                 <div className="d-flex gap-2">
-                    <Button variant="outline-primary" size="sm" onClick={() => onAddRow(sectionIndex)} disabled={isAutoNewsMode}>+ Row</Button>
-                    <Button variant="outline-primary" size="sm" onClick={() => onAddColumn(sectionIndex)} disabled={isAutoNewsMode}>+ Col</Button>
+                    <Button variant="outline-primary" size="sm" onClick={() => onAddRow(sectionIndex)}>+ Row</Button>
+                    <Button variant="outline-primary" size="sm" onClick={() => onAddColumn(sectionIndex)}>+ Col</Button>
                     <Button 
                         variant="outline-danger" 
                         size="sm" 
@@ -545,49 +580,90 @@ export const ExcelGridSection = ({
                     <Table bordered className="mb-0" style={{ borderCollapse: 'separate' }}>
                         <thead>
                             <tr>
-                                <th style={{ width: '40px' }} className="bg-light"></th>
+                                <th style={{ width: '48px' }} className="bg-light text-center small text-muted">#</th>
                                 {columns.map((_, ci) => (
                                     <th key={ci} className="text-center bg-light position-relative">
                                         {String.fromCharCode(65 + ci)}
-                                        <Button variant="link" size="sm" className="p-0 position-absolute end-0 text-danger" onClick={() => onDeleteColumn(sectionIndex, ci)} disabled={isAutoNewsMode}>×</Button>
+                                        <Button
+                                            variant="link"
+                                            size="sm"
+                                            className="p-0 px-1 position-absolute end-0 top-50 translate-middle-y text-danger text-decoration-none"
+                                            title={`Delete Column ${String.fromCharCode(65 + ci)}`}
+                                            onClick={() => onDeleteColumn(sectionIndex, ci)}
+                                            disabled={columns.length <= 1}
+                                        >
+                                            ×
+                                        </Button>
                                     </th>
                                 ))}
                             </tr>
                         </thead>
                         <tbody>
-                            {rows.map((row, ri) => (
-                                <tr key={ri}>
-                                    <td className="bg-light text-center fw-bold position-relative">
-                                        {ri + 1}
-                                        <Button variant="link" size="sm" className="p-0 position-absolute bottom-0 text-danger" onClick={() => onDeleteRow(sectionIndex, ri)} disabled={isAutoNewsMode}>×</Button>
-                                    </td>
-                                    {row.columns.map((cell, ci) => {
-                                        const autoNewsKey = `${sectionIndex}-${ri}-${ci}`;
-                                        return (
-                                            <GridCell
-                                                key={`${ri}-${ci}`}
-                                                cell={cell}
-                                                rowIndex={ri}
-                                                colIndex={ci}
-                                                onUpdate={(r, c, f, v) => onUpdateCell(sectionIndex, r, c, f, v)}
-                                                isSelected={selectedCells.has(`${ri}-${ci}`)}
-                                                onCellSelect={handleCellSelect}
-                                                onMouseDown={handleMouseDown}
-                                                onMouseEnter={handleMouseEnter}
-                                                onContentSelect={(r, c, type) => setContentModal({ show: true, contentType: type, rowIndex: r, colIndex: c })}
-                                                isMerged={cell.merged}
-                                                isMasterCell={cell.masterCell}
-                                                rowSpan={cell.rowSpan}
-                                                colSpan={cell.colSpan}
-                                                isAutoNewsMode={isAutoNewsMode}
-                                                autoNewsItem={autoNewsData[autoNewsKey] || null}
-                                                availableTags={availableTags}
-                                                availableDesigns={availableDesigns}
-                                            />
-                                        );
-                                    })}
-                                </tr>
-                            ))}
+                            {(() => {
+                                const occupiedSlots = new Set();
+                                return rows.map((row, ri) => (
+                                    <tr key={ri}>
+                                        <td className="bg-light text-center fw-bold align-middle" style={{ width: '48px', padding: '4px' }}>
+                                            <div className="d-flex flex-column align-items-center justify-content-center gap-1">
+                                                <span>{ri + 1}</span>
+                                                <button
+                                                    type="button"
+                                                    className="btn btn-sm btn-outline-danger py-0 px-1"
+                                                    style={{ fontSize: '0.68rem', lineHeight: 1.2 }}
+                                                    title={`Delete Row ${ri + 1}`}
+                                                    onClick={() => onDeleteRow(sectionIndex, ri)}
+                                                    disabled={rows.length <= 1}
+                                                >
+                                                    <i className="fas fa-trash-alt"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                        {row.columns.map((cell, ci) => {
+                                            const slotKey = `${ri}-${ci}`;
+                                            if (occupiedSlots.has(slotKey)) return null;
+
+                                            const safeRowSpan = Math.min(cell.rowSpan || 1, rows.length - ri);
+                                            const safeColSpan = Math.min(cell.colSpan || 1, columns.length - ci);
+                                            const isMaster = cell.masterCell && (safeRowSpan > 1 || safeColSpan > 1);
+
+                                            if (isMaster) {
+                                                for (let r = ri; r < ri + safeRowSpan; r++) {
+                                                    for (let c = ci; c < ci + safeColSpan; c++) {
+                                                        if (r === ri && c === ci) continue;
+                                                        occupiedSlots.add(`${r}-${c}`);
+                                                    }
+                                                }
+                                            }
+
+                                            const autoNewsKey = `${sectionIndex}-${ri}-${ci}`;
+                                            return (
+                                                <GridCell
+                                                    key={slotKey}
+                                                    cell={cell}
+                                                    rowIndex={ri}
+                                                    colIndex={ci}
+                                                    onUpdate={(r, c, f, v) => onUpdateCell(sectionIndex, r, c, f, v)}
+                                                    onClearCell={(r, c) => onClearCell && onClearCell(sectionIndex, r, c)}
+                                                    onUnmergeCell={(r, c) => onMergeCells(sectionIndex, { action: 'split', row: r, col: c })}
+                                                    isSelected={selectedCells.has(slotKey)}
+                                                    onCellSelect={handleCellSelect}
+                                                    onMouseDown={handleMouseDown}
+                                                    onMouseEnter={handleMouseEnter}
+                                                    onContentSelect={(r, c, type) => setContentModal({ show: true, contentType: type, rowIndex: r, colIndex: c })}
+                                                    isMerged={cell.merged && !isMaster ? false : cell.merged}
+                                                    isMasterCell={isMaster}
+                                                    rowSpan={safeRowSpan}
+                                                    colSpan={safeColSpan}
+                                                    isAutoNewsMode={isAutoNewsMode}
+                                                    autoNewsItem={autoNewsData[autoNewsKey] || null}
+                                                    availableTags={availableTags}
+                                                    availableDesigns={availableDesigns}
+                                                />
+                                            );
+                                        })}
+                                    </tr>
+                                ));
+                            })()}
                         </tbody>
                     </Table>
                 </div>

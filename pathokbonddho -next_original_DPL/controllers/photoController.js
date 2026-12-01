@@ -240,14 +240,15 @@ exports.uploadMultiplePhotos = async (req, res, next) => {
                 }
             }
 
-            // NEW: Register image in centralized registry (ALWAYS)
+            // NEW: Register image in centralized registry (ALWAYS, deduplicated)
             await ImageService.registerImage(
                 filename,
                 filePath,
                 album ? 'photo' : 'other',
                 photoId,
                 file.mimetype,
-                file.size
+                file.size,
+                file.fileHash
             );
 
             registeredImages.push({
@@ -292,25 +293,21 @@ exports.deletePhoto = async (req, res, next) => {
             }
         });
 
-        // Delete image file if requested
-        if (deleteFromFS) {
-            try {
-                if (photo.imageUrl && fs.existsSync(path.join(__dirname, '..', photo.imageUrl))) {
-                    fs.unlinkSync(path.join(__dirname, '..', photo.imageUrl));
-                    console.log('✅ Image file deleted from filesystem');
-                }
-            } catch (err) {
-                console.warn('⚠️ Could not delete image file:', err.message);
-            }
-        }
+        const oldImageUrl = photo.imageUrl;
 
-        // Delete from photo table
+        // Delete from photo table first so reference counting sees it removed
         await Photo.destroy({
             where: { id: id }
         });
 
-        // NEW: Also delete from image registry if it exists
-        if (imageRecord) {
+        // Delete image file safely if requested (only when no other record references it)
+        if (deleteFromFS && oldImageUrl) {
+            try {
+                await ImageService.safeDeleteFile(oldImageUrl);
+            } catch (err) {
+                console.warn('⚠️ Could not delete image file:', err.message);
+            }
+        } else if (imageRecord) {
             await ImageRegistry.destroy({
                 where: { id: imageRecord.id }
             });
@@ -335,18 +332,14 @@ exports.updatePhoto = async (req, res, next) => {
 
         if (!photo) return res.status(404).json({ message: 'Photo not found' });
 
-        // If a new image is uploaded, delete old image and update registry
+        // If a new image is uploaded, update registry and safely delete old image if unreferenced
+        let oldFilePath = null;
         if (req.file && req.file.path) {
             const newFilePath = req.file.path.replace(/\\/g, '/');
             const newFilename = path.basename(newFilePath);
 
-            // Delete old image file
-            try {
-                if (photo.imageUrl && fs.existsSync(path.join(__dirname, '..', photo.imageUrl))) {
-                    fs.unlinkSync(path.join(__dirname, '..', photo.imageUrl));
-                }
-            } catch (err) {
-                console.warn('Could not delete old image:', err.message);
+            if (photo.imageUrl && ImageService.normalizeFilePath(photo.imageUrl) !== newFilePath) {
+                oldFilePath = photo.imageUrl;
             }
 
             // Update photo record
@@ -365,7 +358,8 @@ exports.updatePhoto = async (req, res, next) => {
                     filename: newFilename,
                     filePath: newFilePath,
                     mimeType: req.file.mimetype,
-                    fileSize: req.file.size
+                    fileSize: req.file.size,
+                    fileHash: req.file.fileHash || imageRecord.fileHash
                 });
             } else {
                 // Create new registry entry if doesn't exist
@@ -375,7 +369,8 @@ exports.updatePhoto = async (req, res, next) => {
                     'photo',
                     id,
                     req.file.mimetype,
-                    req.file.size
+                    req.file.size,
+                    req.file.fileHash
                 );
             }
         }
@@ -391,6 +386,14 @@ exports.updatePhoto = async (req, res, next) => {
         }
 
         await photo.save();
+
+        if (oldFilePath) {
+            try {
+                await ImageService.safeDeleteFile(oldFilePath);
+            } catch (err) {
+                console.warn('Could not safely delete old image:', err.message);
+            }
+        }
 
         // Include album info in response
         const updatedPhoto = await Photo.findByPk(id, {
@@ -517,13 +520,10 @@ exports.deleteImageFromRegistry = async (req, res, next) => {
             });
         }
 
-        // Delete image file if requested
+        // Delete image file safely if requested (only when unreferenced)
         if (deleteFromFS) {
             try {
-                if (imageRecord.filePath && fs.existsSync(path.join(__dirname, '..', imageRecord.filePath))) {
-                    fs.unlinkSync(path.join(__dirname, '..', imageRecord.filePath));
-                    console.log('✅ Image file deleted from filesystem');
-                }
+                await ImageService.safeDeleteFile(imageRecord.filePath, { removeRegistry: false });
             } catch (err) {
                 console.warn('⚠️ Could not delete image file:', err.message);
             }

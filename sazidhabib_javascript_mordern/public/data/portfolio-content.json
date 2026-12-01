@@ -439,9 +439,9 @@
         "Full-Stack Engineer",
         "from Dhaka, BD"
       ],
-      "p": "Five years engineering scalable cloud systems and reactive interfaces. Specialized in <b>TypeScript</b>, <b>Node.js</b>, <b>Next.js</b> and <b>distributed backend pipelines</b>.",
+      "p": "Three years engineering scalable cloud systems and reactive interfaces. Specialized in <b>TypeScript</b>, <b>Node.js</b>, <b>Next.js</b> and <b>distributed backend pipelines</b>.",
       "f": [
-        "5+ years",
+        "3+ years",
         "Full-Stack Dev"
       ],
       "st": "FRONTEND CORE",
@@ -771,9 +771,9 @@
   ],
   "testimonials": [
     {
-      "n": "Tanvir Hossain",
-      "r": "Editorial Tech Lead, Ajker Patrika",
-      "img": "1534528741775-53994a69daeb",
+      "n": "Rana Abbus",
+      "r": "Head of Sports, Ajker Patrika",
+      "img": "/uploads/testimonials/ranaabbus-754741.webp",
       "q": "Sazid built our World Cup 2026 Tournament Hub from scratch. The live bracket predictor and real-time match stats handled thousands of concurrent readers with zero lag, and our editorial team could push updates in seconds."
     },
     {
@@ -784,8 +784,8 @@
     },
     {
       "n": "Kamrul Hasan",
-      "r": "Managing Editor, Pathokbonddho News",
-      "img": "1472099645785-5658abf4ff4e",
+      "r": "Managing Editor, Ajker Patrika News",
+      "img": "/uploads/testimonials/kamrulhasan-469493.webp",
       "q": "Pathokbonddho needed a fast, custom CMS that non-technical reporters could use easily. Sazid developed the modular section builder and media pipeline in record time, speeding up our publishing cycle by over 50%."
     },
     {
@@ -924,5 +924,25 @@
         "Audit"
       ]
     }
-  ]
+  ],
+  "stackLogos": {
+    "Next.js 15": "<svg class=\"abx-stack-icon\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm3.7 13.9L9.5 7.8H8v8.4h1.6V10l5.8 7.6c.3-.2.5-.4.8-.7zM14.4 7.8h1.6v5.2l-1.6-2.1V7.8z\"/></svg>",
+    "React 19": "<svg class=\"abx-stack-icon\" viewBox=\"0 0 24 24\" fill=\"none\"><circle cx=\"12\" cy=\"12\" r=\"1.8\" fill=\"#61DAFB\"/><g stroke=\"#61DAFB\" stroke-width=\"1.3\"><ellipse cx=\"12\" cy=\"12\" rx=\"9\" ry=\"3.5\"/><ellipse cx=\"12\" cy=\"12\" rx=\"9\" ry=\"3.5\" transform=\"rotate(60 12 12)\"/><ellipse cx=\"12\" cy=\"12\" rx=\"9\" ry=\"3.5\" transform=\"rotate(120 12 12)\"/></g></svg>",
+    "TypeScript": "<svg class=\"abx-stack-icon\" viewBox=\"0 0 24 24\" fill=\"none\"><rect width=\"24\" height=\"24\" rx=\"4\" fill=\"#3178C6\"/><path d=\"M11 9H6v1.5h1.75V16h1.5V10.5H11V9zm5.5 2.5c-.4-.3-.9-.4-1.5-.4-.7 0-1.1.2-1.1.6 0 .4.4.6 1.2.9 1.2.4 2 1 2 2 0 1.1-.9 1.9-2.4 1.9-1 0-1.8-.3-2.3-.7l.5-1.2c.5.4 1.2.6 1.8.6.6 0 1-.2 1-.6 0-.3-.3-.5-1.1-.8-1.2-.4-2-.9-2-2 0-1.1.8-1.9 2.2-1.9.8 0 1.6.2 2.1.5l-.4 1.1z\" fill=\"#FFF\"/></svg>",
+    "Tailwind CSS": "<svg class=\"abx-stack-icon\" viewBox=\"0 0 24 24\" fill=\"#38BDF8\"><path d=\"M12 6c-3 0-5 1.5-6 4.5 1.2-1.5 2.5-2 4-1.7.9.2 1.5.8 2.2 1.5C13.4 11.5 14.8 13 18 13c3 0 5-1.5 6-4.5-1.2 1.5-2.5 2-4 1.7-.9-.2-1.5-.8-2.2-1.5C16.6 7.5 15.2 6 12 6zm-6 6c-3 0-5 1.5-6 4.5 1.2-1.5 2.5-2 4-1.7.9.2 1.5.8 2.2 1.5C7.4 17.5 8.8 19 12 19c3 0 5-1.5 6-4.5-1.2 1.5-2.5 2-4 1.7-.9-.2-1.5-.8-2.2-1.5C10.6 13.5 9.2 12 6 12z\"/></svg>",
+    "Redux": "<svg class=\"abx-stack-icon\" viewBox=\"0 0 24 24\" fill=\"#764ABC\"><path d=\"M15.7 3.3a2.5 2.5 0 0 0-3.5.7L8.7 10a2.5 2.5 0 0 0 .7 3.5 2.5 2.5 0 0 0 3.5-.7l3.5-6a2.5 2.5 0 0 0-.7-3.5zm-7.4 5.4a2.5 2.5 0 0 0-3.5.7L1.3 15.4a2.5 2.5 0 0 0 .7 3.5 2.5 2.5 0 0 0 3.5-.7l3.5-6a2.5 2.5 0 0 0-.7-3.5zm10.3 3.5a2.5 2.5 0 0 0-3.5.7l-2.4 4.2a2.5 2.5 0 0 0 .7 3.5 2.5 2.5 0 0 0 3.5-.7l2.4-4.2a2.5 2.5 0 0 0-.7-3.5z\"/></svg>",
+    "Canvas 2D": "<svg class=\"abx-stack-icon\" viewBox=\"0 0 24 24\" fill=\"none\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"3.5\" stroke=\"#F59E0B\" stroke-width=\"1.6\"/><circle cx=\"8.5\" cy=\"8.5\" r=\"1.8\" fill=\"#F59E0B\"/><path d=\"M21 16l-5.5-5.5L4 20.5\" stroke=\"#F59E0B\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M13 13.5l3.5 3.5\" stroke=\"#F59E0B\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></svg>",
+    "Node.js": "<svg class=\"abx-stack-icon\" viewBox=\"0 0 24 24\" fill=\"#68A063\"><path d=\"M12 2l9 5.2v10.4L12 22.8 3 17.6V7.2L12 2zm1 4.5v11.5l6-3.5V8.5l-6-2zm-2 0l-6 3.5v6.5l6 3.5V6.5z\"/></svg>",
+    "Express.js": "<svg class=\"abx-stack-icon\" viewBox=\"0 0 24 24\" fill=\"#E5E7EB\"><path d=\"M23 18h-3.4l-3-4.6-3.1 4.6H10l4.8-7.1L10.3 4h3.4l2.8 4.4L19.4 4h3.4l-4.6 6.8L23 18zM3.8 12.8c-.1-.5-.2-1-.2-1.5 0-3.3 2.4-5.8 5.6-5.8 3.2 0 5.6 2.5 5.6 5.8 0 .5-.1 1-.2 1.5H3.8zm0 2.1h10.9c-.7 2.4-2.9 3.8-5.5 3.8-2.6 0-4.8-1.5-5.4-3.8z\"/></svg>",
+    "PostgreSQL": "<svg class=\"abx-stack-icon\" viewBox=\"0 0 24 24\" fill=\"none\"><path d=\"M12 3C7 3 3.5 6.5 3.5 11c0 3.2 1.8 5.8 4.5 7.1V21h3v-2.2c.3.1.7.2 1 .2 5 0 8.5-3.5 8.5-8S17 3 12 3z\" stroke=\"#4169E1\" stroke-width=\"1.6\" fill=\"rgba(65,105,225,0.15)\"/><circle cx=\"10\" cy=\"9.5\" r=\"1.3\" fill=\"#60A5FA\"/><path d=\"M7 14c1.5 1.5 3 2 5 2\" stroke=\"#60A5FA\" stroke-width=\"1.4\" stroke-linecap=\"round\"/></svg>",
+    "MongoDB": "<svg class=\"abx-stack-icon\" viewBox=\"0 0 24 24\" fill=\"#47A248\"><path d=\"M12 2s-6 5.5-6 11.5c0 4.5 3 8 6 9.5 3-1.5 6-5 6-9.5 0-6-6-11.5-6-11.5zm.3 19.3v-5.2c0-.2-.1-.3-.3-.3s-.3.1-.3.3v5.2c-2.5-1.3-4.9-4.2-4.9-8 0-4.6 4.1-8.9 5.2-10 1.1 1.1 5.2 5.4 5.2 10 0 3.8-2.4 6.7-4.9 8z\"/></svg>",
+    "Redis Cache": "<svg class=\"abx-stack-icon\" viewBox=\"0 0 24 24\" fill=\"none\"><path d=\"M12 2l9 4.5-9 4.5-9-4.5L12 2z\" fill=\"#DC382D\"/><path d=\"M3 11l9 4.5 9-4.5\" stroke=\"#DC382D\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M3 16l9 4.5 9-4.5\" stroke=\"#DC382D\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
+    "REST & GraphQL": "<svg class=\"abx-stack-icon\" viewBox=\"0 0 24 24\" fill=\"none\"><path d=\"M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9L12 3z\" stroke=\"#E10098\" stroke-width=\"1.4\"/><circle cx=\"12\" cy=\"3\" r=\"1.8\" fill=\"#E10098\"/><circle cx=\"19.8\" cy=\"7.5\" r=\"1.8\" fill=\"#E10098\"/><circle cx=\"19.8\" cy=\"16.5\" r=\"1.8\" fill=\"#E10098\"/><circle cx=\"12\" cy=\"21\" r=\"1.8\" fill=\"#E10098\"/><circle cx=\"4.2\" cy=\"16.5\" r=\"1.8\" fill=\"#E10098\"/><circle cx=\"4.2\" cy=\"7.5\" r=\"1.8\" fill=\"#E10098\"/><path d=\"M12 3l7.8 13.5M12 3L4.2 16.5M12 21L19.8 7.5M12 21L4.2 7.5\" stroke=\"#E10098\" stroke-width=\"1\"/></svg>",
+    "Docker": "/src/assets/tech/docker.png",
+    "AWS / Vercel": "<svg class=\"abx-stack-icon\" viewBox=\"0 0 24 24\" fill=\"none\"><path d=\"M12 3l9 15H3l9-15z\" fill=\"#FFF\"/><path d=\"M6 21c3.5 1.8 8.5 1.8 12 0\" stroke=\"#FF9900\" stroke-width=\"2.2\" stroke-linecap=\"round\"/></svg>",
+    "Git & CI/CD": "<svg class=\"abx-stack-icon\" viewBox=\"0 0 24 24\" fill=\"#F05032\"><path d=\"M21.6 10.9L13.1 2.4a1.8 1.8 0 00-2.5 0L8.2 4.8l3.2 3.2a2.1 2.1 0 012.7 2.7l3.1 3.1a2.1 2.1 0 11-1.3 1.3l-2.9-2.9v4.2a2.1 2.1 0 11-1.8 0v-4.4a2.1 2.1 0 01-1.1-2.7L7 6.1 2.4 10.7a1.8 1.8 0 000 2.5l8.5 8.5a1.8 1.8 0 002.5 0l8.2-8.3a1.8 1.8 0 000-2.5z\"/></svg>",
+    "Linux / Nginx": "<svg class=\"abx-stack-icon\" viewBox=\"0 0 24 24\" fill=\"none\"><path d=\"M12 2l8.7 5v10L12 22 3.3 17V7L12 2z\" fill=\"#009639\"/><path d=\"M8 7.5v9l8-9v9\" stroke=\"#FFF\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
+    "WebSockets": "<svg class=\"abx-stack-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#00D8FF\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 8h16M16 4l4 4-4 4M20 16H4M8 12l-4 4 4 4\"/></svg>",
+    "Postman": "<svg class=\"abx-stack-icon\" viewBox=\"0 0 24 24\" fill=\"none\"><circle cx=\"12\" cy=\"12\" r=\"10\" fill=\"#FF6C37\"/><path d=\"M6.5 14l11-4.5-4.5 10-1.8-3.7L6.5 14z\" fill=\"#FFF\"/></svg>"
+  }
 }

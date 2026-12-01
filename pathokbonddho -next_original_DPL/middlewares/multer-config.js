@@ -1,12 +1,26 @@
 const multer = require("multer");
 const sharp = require("sharp");
+const crypto = require("crypto");
 const path = require("path");
 const fs = require("fs");
+const ImageRegistry = require("../models/imageRegistry");
 
+// Keep memory usage predictable on shared hosting (cPanel)
+sharp.concurrency(1);
 
-// Helper function to sanitize filenames
+const PROJECT_ROOT = path.resolve(__dirname, "..");
+
+/**
+ * Sanitize original filename into a clean, URL-safe ASCII base name.
+ * Falls back to 'img' when the original name has no ASCII characters (e.g. Bangla).
+ */
 const sanitizeFilename = (filename) => {
-    return filename.replace(/[^a-zA-Z0-9.\-_]/g, '_');
+    const cleaned = String(filename || "")
+        .replace(/[^a-zA-Z0-9\-_]+/g, "-")
+        .replace(/-+/g, "-")
+        .replace(/^[-_]+|[-_]+$/g, "")
+        .slice(0, 60);
+    return cleaned || "img";
 };
 
 // Use memory storage for in-memory file processing
@@ -27,86 +41,117 @@ const upload = multer({
     limits: { fileSize: 5 * 1024 * 1024 }, // 5MB limit (increased for GIFs)
 });
 
+/**
+ * Process a single uploaded file: convert to WebP (except GIF), compute SHA-256,
+ * and deduplicate against both the current request and existing ImageRegistry entries.
+ */
+async function processUploadedFile(file, { subdir, diskUploadDir, relUploadDir, seenInRequest }) {
+    const originalName = path.parse(file.originalname).name;
+    const cleanBase = sanitizeFilename(originalName);
+    const isGif = file.mimetype === "image/gif";
+    const ext = isGif ? "gif" : "webp";
 
-// Middleware to convert uploaded image to WebP - WITH SUBDIRECTORY SUPPORT
+    const outputBuffer = isGif
+        ? file.buffer
+        : await sharp(file.buffer).webp({ quality: 80 }).toBuffer();
+
+    const fileHash = crypto.createHash("sha256").update(outputBuffer).digest("hex");
+    const shortHash = fileHash.slice(0, 12);
+
+    // 1. Check in-request duplicates (e.g., same image uploaded in leadImage + thumbImage + metaImage)
+    if (seenInRequest.has(fileHash)) {
+        const existing = seenInRequest.get(fileHash);
+        file.filename = existing.filename;
+        file.path = existing.relPath;
+        file.originalname = existing.filename;
+        file.size = outputBuffer.length;
+        file.fileHash = fileHash;
+        file.isDuplicate = true;
+        return file;
+    }
+
+    // 2. Check existing ImageRegistry records with the same SHA-256 hash in this target folder
+    try {
+        const existingRecords = await ImageRegistry.findAll({
+            where: { fileHash },
+            order: [["id", "ASC"]],
+        });
+
+        for (const rec of existingRecords) {
+            const normRelPath = String(rec.filePath || "").replace(/\\/g, "/").replace(/^\/+/, "");
+            const inSameDir = subdir
+                ? normRelPath.startsWith(`${relUploadDir}/`)
+                : !normRelPath.includes("/", "uploads/".length);
+            if (!inSameDir) continue;
+
+            const existingDiskPath = path.join(PROJECT_ROOT, normRelPath);
+            if (fs.existsSync(existingDiskPath)) {
+                const existingFilename = path.basename(normRelPath);
+                seenInRequest.set(fileHash, { filename: existingFilename, relPath: normRelPath });
+                file.filename = existingFilename;
+                file.path = normRelPath;
+                file.originalname = existingFilename;
+                file.size = outputBuffer.length;
+                file.fileHash = fileHash;
+                file.isDuplicate = true;
+                return file;
+            }
+        }
+    } catch (lookupErr) {
+        console.warn("Image deduplication lookup skipped:", lookupErr.message);
+    }
+
+    // 3. Deterministic hash-based filename; write only if not already on disk
+    const filename = `${cleanBase}-${shortHash}.${ext}`;
+    const diskOutputPath = path.join(diskUploadDir, filename);
+    const relOutputPath = `${relUploadDir}/${filename}`;
+
+    if (!fs.existsSync(diskOutputPath)) {
+        fs.writeFileSync(diskOutputPath, outputBuffer);
+        file.isDuplicate = false;
+    } else {
+        file.isDuplicate = true;
+    }
+
+    seenInRequest.set(fileHash, { filename, relPath: relOutputPath });
+    file.filename = filename;
+    file.path = relOutputPath;
+    file.originalname = filename;
+    file.size = outputBuffer.length;
+    file.fileHash = fileHash;
+    return file;
+}
+
+// Middleware to convert uploaded image to WebP - WITH SUBDIRECTORY & DEDUPLICATION SUPPORT
 const convertToWebp = (subdir = "") => async (req, res, next) => {
     try {
-        const uploadDir = subdir ? path.join("uploads", subdir) : "uploads";
+        const relUploadDir = subdir ? `uploads/${subdir}` : "uploads";
+        const diskUploadDir = subdir
+            ? path.join(PROJECT_ROOT, "uploads", subdir)
+            : path.join(PROJECT_ROOT, "uploads");
 
-        // Ensure target directory exists
-        if (!fs.existsSync(uploadDir)) {
-            fs.mkdirSync(uploadDir, { recursive: true });
+        if (!fs.existsSync(diskUploadDir)) {
+            fs.mkdirSync(diskUploadDir, { recursive: true });
         }
 
-        // Handle single file uploads
+        const seenInRequest = new Map();
+        const ctx = { subdir, diskUploadDir, relUploadDir, seenInRequest };
+
         if (req.file) {
-            const originalName = path.parse(req.file.originalname).name;
-            const sanitizedOriginalName = sanitizeFilename(originalName);
+            await processUploadedFile(req.file, ctx);
+        } else if (req.files) {
+            const filesToProcess = Array.isArray(req.files)
+                ? req.files
+                : Object.values(req.files).flat();
 
-            // Skip WebP conversion for GIF files to preserve animation
-            if (req.file.mimetype === 'image/gif') {
-                const filename = `${sanitizedOriginalName}-${Date.now()}.gif`;
-                const outputPath = path.join(uploadDir, filename);
-                fs.writeFileSync(outputPath, req.file.buffer);
-                req.file.filename = filename;
-                req.file.path = outputPath;
-                req.file.originalname = filename;
-            } else {
-                const filename = `${sanitizedOriginalName}-${Date.now()}.webp`;
-                const outputPath = path.join(uploadDir, filename);
-
-                // Convert buffer to webp using sharp
-                await sharp(req.file.buffer)
-                    .webp({ quality: 80 })
-                    .toFile(outputPath);
-
-                // Attach file info for controller use
-                req.file.filename = filename;
-                req.file.path = outputPath;
-                req.file.originalname = filename;
-            }
-        }
-
-        // Handle multiple file uploads
-        else if (req.files) {
             const processedFiles = [];
-            const filesToProcess = Array.isArray(req.files) ? req.files : 
-                                 Object.values(req.files).flat();
-
             for (const file of filesToProcess) {
-                const originalName = path.parse(file.originalname).name;
-                const sanitizedOriginalName = sanitizeFilename(originalName);
-
-                if (file.mimetype === 'image/gif') {
-                    const filename = `${sanitizedOriginalName}-${Date.now()}-${Math.random().toString(36).substr(2, 4)}.gif`;
-                    const outputPath = path.join(uploadDir, filename);
-                    fs.writeFileSync(outputPath, file.buffer);
-                    file.filename = filename;
-                    file.path = outputPath;
-                    file.originalname = filename;
-                    processedFiles.push(file);
-                } else {
-                    const filename = `${sanitizedOriginalName}-${Date.now()}-${Math.random().toString(36).substr(2, 4)}.webp`;
-                    const outputPath = path.join(uploadDir, filename);
-
-                    // Convert buffer to webp using sharp
-                    await sharp(file.buffer)
-                        .webp({ quality: 80 })
-                        .toFile(outputPath);
-
-                    // Attach file info for controller use
-                    file.filename = filename;
-                    file.path = outputPath;
-                    file.originalname = filename;
-
-                    processedFiles.push(file);
-                }
+                processedFiles.push(await processUploadedFile(file, ctx));
             }
 
-            // Restore structure for upload.fields() if applicable
             if (!Array.isArray(req.files)) {
                 const groupedFiles = {};
-                processedFiles.forEach(file => {
+                processedFiles.forEach((file) => {
                     const fieldName = file.fieldname;
                     if (!groupedFiles[fieldName]) groupedFiles[fieldName] = [];
                     groupedFiles[fieldName].push(file);
@@ -124,4 +169,4 @@ const convertToWebp = (subdir = "") => async (req, res, next) => {
     }
 };
 
-module.exports = { upload, convertToWebp };
+module.exports = { upload, convertToWebp, sanitizeFilename };

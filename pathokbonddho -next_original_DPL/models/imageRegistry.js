@@ -28,6 +28,10 @@ const ImageRegistry = sequelize.define("ImageRegistry", {
     },
     fileSize: {
         type: DataTypes.INTEGER
+    },
+    fileHash: {
+        type: DataTypes.STRING(64),
+        allowNull: true
     }
 }, {
     tableName: 'image_registry',

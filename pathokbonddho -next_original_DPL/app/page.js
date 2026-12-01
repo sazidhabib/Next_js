@@ -77,23 +77,33 @@ async function getPageData(slug = 'home') {
 
       const categoryName = matchPage?.name;
 
+      const mostReadWidgetCells = [];
+
       for (const section of layout.PageSections) {
+        const secName = (section.name || '').trim();
+        const isMostReadSection = secName === 'সর্বাধিক পঠিত' || secName.toLowerCase() === 'most_read';
         const rows = [...(section.rows || section.Rows || [])].sort((a, b) => (a.rowOrder || 0) - (b.rowOrder || 0));
         for (const row of rows) {
           const columns = [...(row.columns || row.Columns || [])].sort((a, b) => (a.colOrder || 0) - (b.colOrder || 0));
           for (const cell of columns) {
             if (cell.merged && !cell.masterCell) continue;
 
-            if (cell.contentType === 'news') {
+            if (cell.contentType === 'most_read') {
+              mostReadWidgetCells.push(cell);
+            } else if (cell.contentType === 'news') {
               const isAuto = layout.autoNewsSelection || section.autoNewsSelection;
 
               if (isAuto) {
                 let effectiveTag = cell.tag || slug;
-                // If the tag is the category name (e.g. "সাহিত্য") or matches the slug (e.g. "literature"),
-                // or if it's a generic "col-X" tag, we canonicalize it to the slug so they are fetched together.
-                const isJunkTag = effectiveTag && effectiveTag.startsWith('col-');
-                if (isJunkTag || effectiveTag === categoryName || (effectiveTag && effectiveTag.toLowerCase() === slug.toLowerCase())) {
-                  effectiveTag = `_cat_${slug}`;
+                if (isMostReadSection || effectiveTag === 'most_read' || effectiveTag === 'সর্বাধিক পঠিত') {
+                  effectiveTag = '_most_read_';
+                } else {
+                  // If the tag is the category name (e.g. "সাহিত্য") or matches the slug (e.g. "literature"),
+                  // or if it's a generic "col-X" tag, we canonicalize it to the slug so they are fetched together.
+                  const isJunkTag = effectiveTag && effectiveTag.startsWith('col-');
+                  if (isJunkTag || effectiveTag === categoryName || (effectiveTag && effectiveTag.toLowerCase() === slug.toLowerCase())) {
+                    effectiveTag = `_cat_${slug}`;
+                  }
                 }
                 if (!dynamicTagsMap[effectiveTag]) dynamicTagsMap[effectiveTag] = [];
                 dynamicTagsMap[effectiveTag].push(cell);
@@ -144,13 +154,29 @@ async function getPageData(slug = 'home') {
         }
       }
 
+      // Pre-fetch Most Read list for any 'most_read' widget cells
+      if (mostReadWidgetCells.length > 0) {
+        fetchPromises.push((async () => {
+          try {
+            const mRes = await fetchWithTimeout(`${API_URL}/news?status=published&sort=views&hours=24&limit=6`, { next: { revalidate: 60 } });
+            if (mRes.ok) {
+              const mData = await mRes.json();
+              const items = mData.news || mData.rows || [];
+              mostReadWidgetCells.forEach(c => { c.resolvedContent = items; });
+            }
+          } catch (e) { /* Silently skip */ }
+        })());
+      }
+
       // Handle dynamic tag fetches natively across the entire layout
       for (let [tag, cells] of Object.entries(dynamicTagsMap)) {
         const count = cells.length;
         const fetchDynamicTag = async () => {
           try {
             let url;
-            if (tag.startsWith('_cat_')) {
+            if (tag === '_most_read_') {
+              url = `${API_URL}/news?status=published&sort=views&hours=24&limit=${count}`;
+            } else if (tag.startsWith('_cat_')) {
               const actualSlug = tag.replace('_cat_', '');
               url = `${API_URL}/news?categories=${encodeURIComponent(actualSlug)}&limit=${count}`;
             } else {
@@ -165,7 +191,7 @@ async function getPageData(slug = 'home') {
             }
 
             // Fallback by category if tag is empty
-            if (fetchedItems.length === 0 && !tag.startsWith('_cat_')) {
+            if (fetchedItems.length === 0 && !tag.startsWith('_cat_') && tag !== '_most_read_') {
               const cRes = await fetchWithTimeout(`${API_URL}/news?categories=${encodeURIComponent(tag)}&limit=${count}`, { next: { revalidate: 60 } });
               if (cRes.ok) {
                 const cData = await cRes.json();

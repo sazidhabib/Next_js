@@ -6,6 +6,7 @@ const checkPermission = require('../middlewares/permission-middleware');
 
 router.get('/', authMiddleware, imageRegistryController.getAllImages);
 router.get('/search', authMiddleware, imageRegistryController.searchImages);
+router.post('/dedupe-cleanup', authMiddleware, imageRegistryController.dedupeCleanup);
 router.get('/:id', authMiddleware, imageRegistryController.getImage);
 router.delete('/:id', authMiddleware, checkPermission('gallery', 'delete'), imageRegistryController.deleteImage);
 

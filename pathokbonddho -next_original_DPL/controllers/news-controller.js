@@ -141,11 +141,10 @@ const createNews = async (req, res) => {
         let thumbImage = req.files?.thumbImage ? `uploads/post_image/${req.files.thumbImage[0].filename}` : req.body.thumbImagePath;
         const metaImage = req.files?.metaImage ? `uploads/post_image/${req.files.metaImage[0].filename}` : req.body.metaImagePath;
 
-        // Remove duplicate 'uploads/' prefix if present in body path
-        const leadImagePath = leadImage ? leadImage : null;
-        // If no thumb image provided, fall back to lead image
-        const thumbImagePath = thumbImage ? thumbImage : (leadImagePath || null);
-        const metaImagePath = metaImage ? metaImage : null;
+        const leadImagePath = leadImage ? ImageService.normalizeFilePath(leadImage) : null;
+        // If no thumb image or meta image provided, fall back to lead image
+        const thumbImagePath = thumbImage ? ImageService.normalizeFilePath(thumbImage) : (leadImagePath || null);
+        const metaImagePath = metaImage ? ImageService.normalizeFilePath(metaImage) : (leadImagePath || null);
 
         console.log('Image paths:', {
             leadImagePath,
@@ -240,30 +239,28 @@ const createNews = async (req, res) => {
             }
         }
 
-        // REGISTER IMAGES IN CENTRALIZED REGISTRY
+        // REGISTER ONLY NEWLY UPLOADED FILES IN CENTRALIZED REGISTRY
         try {
-            if (leadImagePath) {
+            const uploadedFields = [
+                req.files?.leadImage?.[0],
+                req.files?.thumbImage?.[0],
+                req.files?.metaImage?.[0]
+            ].filter(Boolean);
+
+            const registeredPaths = new Set();
+            for (const uploadedFile of uploadedFields) {
+                const relPath = `uploads/post_image/${uploadedFile.filename}`;
+                if (registeredPaths.has(relPath)) continue;
+                registeredPaths.add(relPath);
+
                 await ImageService.registerImage(
-                    leadImage,
-                    leadImagePath,
+                    uploadedFile.filename,
+                    relPath,
                     'news',
-                    newNews.id
-                );
-            }
-            if (thumbImagePath) {
-                await ImageService.registerImage(
-                    thumbImage,
-                    thumbImagePath,
-                    'news',
-                    newNews.id
-                );
-            }
-            if (metaImagePath) {
-                await ImageService.registerImage(
-                    metaImage,
-                    metaImagePath,
-                    'news',
-                    newNews.id
+                    newNews.id,
+                    uploadedFile.mimetype,
+                    uploadedFile.size,
+                    uploadedFile.fileHash
                 );
             }
             console.log(`✅ Registered news images for news ID: ${newNews.id}`);
@@ -319,15 +316,23 @@ const getAllNews = async (req, res) => {
         const {
             page = 1,
             limit = 10,
+            offset: queryOffset,
             search = '',
             status,
             categories,
             tag,
             author,
-            excludeIds
+            excludeIds,
+            sort,
+            hours,
+            days
         } = req.query;
 
-        const offset = (page - 1) * limit;
+        const parsedLimit = parseInt(limit, 10) || 10;
+        const parsedPage = parseInt(page, 10) || 1;
+        const offset = queryOffset !== undefined && queryOffset !== '' && !isNaN(parseInt(queryOffset, 10))
+            ? parseInt(queryOffset, 10)
+            : (parsedPage - 1) * parsedLimit;
 
         let whereClause = {};
 
@@ -345,6 +350,7 @@ const getAllNews = async (req, res) => {
         // Search functionality
         if (search) {
             whereClause = {
+                ...whereClause,
                 [Op.or]: [
                     { newsHeadline: { [Op.like]: `%${search}%` } },
                     { alternativeHeadline: { [Op.like]: `%${search}%` } },
@@ -361,52 +367,86 @@ const getAllNews = async (req, res) => {
             whereClause.status = 'published';
         }
 
+        // Optional time window filter (e.g., hours=24 or days=7)
+        const parsedHours = hours ? parseFloat(hours) : (days ? parseFloat(days) * 24 : null);
+        const baseWhereClause = { ...whereClause };
+        if (parsedHours && !isNaN(parsedHours) && parsedHours > 0) {
+            whereClause.createdAt = {
+                [Op.gte]: new Date(Date.now() - parsedHours * 60 * 60 * 1000)
+            };
+        }
+
+        const isMostReadSort = sort === 'views' || sort === 'popular';
+        const orderClause = isMostReadSort
+            ? [["views", "DESC"], ["createdAt", "DESC"]]
+            : [["createdAt", "DESC"]];
+
         console.log('Where clause:', whereClause);
 
+        const includeRelations = [
+            {
+                model: Tag,
+                through: { attributes: [] },
+                attributes: ['id', 'name', 'slug'],
+                as: 'Tags',
+                ...(tag && {
+                    where: {
+                        [Op.or]: [
+                            { name: tag },
+                            { slug: tag }
+                        ]
+                    }
+                })
+            },
+            {
+                model: Menu,
+                through: { attributes: [] },
+                attributes: ['id', 'name', 'path'],
+                as: 'Categories',
+                ...(categories && {
+                    where: {
+                        [Op.or]: [
+                            { name: { [Op.in]: categories.split(',') } },
+                            { path: { [Op.in]: categories.split(',') } }
+                        ]
+                    }
+                })
+            },
+            {
+                model: Author,
+                attributes: ['id', 'name'],
+                as: 'Author'
+            }
+        ];
 
         // Get news WITH associations
-        const { count, rows } = await News.findAndCountAll({
+        let { count, rows } = await News.findAndCountAll({
             where: whereClause,
-            include: [
-                {
-                    model: Tag,
-                    through: { attributes: [] },
-                    attributes: ['id', 'name', 'slug'],
-                    as: 'Tags',
-                    ...(tag && {
-                        where: {
-                            [Op.or]: [
-                                { name: tag },
-                                { slug: tag }
-                            ]
-                        }
-                    })
-                },
-                {
-                    model: Menu,
-                    through: { attributes: [] },
-                    attributes: ['id', 'name', 'path'],
-                    as: 'Categories',
-                    ...(categories && {
-                        where: {
-                            [Op.or]: [
-                                { name: { [Op.in]: categories.split(',') } },
-                                { path: { [Op.in]: categories.split(',') } }
-                            ]
-                        }
-                    })
-                },
-                {
-                    model: Author,
-                    attributes: ['id', 'name'],
-                    as: 'Author'
-                }
-            ],
-            order: [["createdAt", "DESC"]],
-            limit: parseInt(limit),
-            offset: parseInt(offset),
+            include: includeRelations,
+            order: orderClause,
+            limit: parsedLimit,
+            offset: offset,
             distinct: true
         });
+
+        // If sorting by views with a time window (e.g. 24h) and fewer than limit results exist,
+        // fill remaining slots with all-time most read so the widget is never sparse/empty.
+        if (isMostReadSort && parsedHours && offset === 0 && rows.length < parsedLimit) {
+            const existingIds = rows.map(r => r.id);
+            const fallbackWhere = { ...baseWhereClause };
+            if (existingIds.length > 0) {
+                fallbackWhere.id = fallbackWhere.id?.[Op.notIn]
+                    ? { [Op.notIn]: [...fallbackWhere.id[Op.notIn], ...existingIds] }
+                    : { [Op.notIn]: existingIds };
+            }
+            const fallbackResult = await News.findAll({
+                where: fallbackWhere,
+                include: includeRelations,
+                order: orderClause,
+                limit: parsedLimit - rows.length,
+            });
+            rows = [...rows, ...fallbackResult];
+        }
 
         console.log(`Found ${count} news with associations`);
 
@@ -668,92 +708,46 @@ const updateNews = async (req, res) => {
             slug
         };
 
+        const oldImagePaths = new Set();
+        const newlyUploadedFiles = [];
+
         // Handle lead image
         if (req.files?.leadImage) {
-            // Delete old lead image
-            if (existingNews.leadImage) {
-                const oldImagePath = path.join(__dirname, "..", existingNews.leadImage);
-                if (fs.existsSync(oldImagePath)) {
-                    fs.unlinkSync(oldImagePath);
-                }
-                // Remove from image registry
-                await ImageRegistry.destroy({
-                    where: {
-                        sourceType: 'news',
-                        sourceId: req.params.id,
-                        filePath: existingNews.leadImage
-                    }
-                });
+            const f = req.files.leadImage[0];
+            const newPath = `uploads/post_image/${f.filename}`;
+            if (existingNews.leadImage && ImageService.normalizeFilePath(existingNews.leadImage) !== newPath) {
+                oldImagePaths.add(existingNews.leadImage);
             }
-            updateData.leadImage = `uploads/post_image/${req.files.leadImage[0].filename}`;
-
-            // Register new image
-            await ImageService.registerImage(
-                req.files.leadImage[0].filename,
-                updateData.leadImage,
-                'news',
-                req.params.id
-            );
+            updateData.leadImage = newPath;
+            newlyUploadedFiles.push(f);
         } else if (req.body.leadImagePath) {
-            updateData.leadImage = req.body.leadImagePath;
+            updateData.leadImage = ImageService.normalizeFilePath(req.body.leadImagePath);
         }
 
         // Handle thumb image
         if (req.files?.thumbImage) {
-            if (existingNews.thumbImage) {
-                const oldImagePath = path.join(__dirname, "..", existingNews.thumbImage);
-                if (fs.existsSync(oldImagePath)) {
-                    fs.unlinkSync(oldImagePath);
-                }
-                // Remove from image registry
-                await ImageRegistry.destroy({
-                    where: {
-                        sourceType: 'news',
-                        sourceId: req.params.id,
-                        filePath: existingNews.thumbImage
-                    }
-                });
+            const f = req.files.thumbImage[0];
+            const newPath = `uploads/post_image/${f.filename}`;
+            if (existingNews.thumbImage && ImageService.normalizeFilePath(existingNews.thumbImage) !== newPath) {
+                oldImagePaths.add(existingNews.thumbImage);
             }
-            updateData.thumbImage = `uploads/post_image/${req.files.thumbImage[0].filename}`;
-
-            // Register new image
-            await ImageService.registerImage(
-                req.files.thumbImage[0].filename,
-                updateData.thumbImage,
-                'news',
-                req.params.id
-            );
+            updateData.thumbImage = newPath;
+            newlyUploadedFiles.push(f);
         } else if (req.body.thumbImagePath) {
-            updateData.thumbImage = req.body.thumbImagePath;
+            updateData.thumbImage = ImageService.normalizeFilePath(req.body.thumbImagePath);
         }
 
         // Handle meta image
         if (req.files?.metaImage) {
-            if (existingNews.metaImage) {
-                const oldImagePath = path.join(__dirname, "..", existingNews.metaImage);
-                if (fs.existsSync(oldImagePath)) {
-                    fs.unlinkSync(oldImagePath);
-                }
-                // Remove from image registry
-                await ImageRegistry.destroy({
-                    where: {
-                        sourceType: 'news',
-                        sourceId: req.params.id,
-                        filePath: existingNews.metaImage
-                    }
-                });
+            const f = req.files.metaImage[0];
+            const newPath = `uploads/post_image/${f.filename}`;
+            if (existingNews.metaImage && ImageService.normalizeFilePath(existingNews.metaImage) !== newPath) {
+                oldImagePaths.add(existingNews.metaImage);
             }
-            updateData.metaImage = `uploads/post_image/${req.files.metaImage[0].filename}`;
-
-            // Register new image
-            await ImageService.registerImage(
-                req.files.metaImage[0].filename,
-                updateData.metaImage,
-                'news',
-                req.params.id
-            );
+            updateData.metaImage = newPath;
+            newlyUploadedFiles.push(f);
         } else if (req.body.metaImagePath) {
-            updateData.metaImage = req.body.metaImagePath;
+            updateData.metaImage = ImageService.normalizeFilePath(req.body.metaImagePath);
         }
 
         // If no thumbImage is set but leadImage is, use leadImage as thumbImage
@@ -763,7 +757,30 @@ const updateNews = async (req, res) => {
             updateData.thumbImage = updateData.leadImage;
         }
 
+        // If no metaImage is set but leadImage is, use leadImage as metaImage
+        if (!updateData.metaImage && !existingNews.metaImage && updateData.leadImage) {
+            updateData.metaImage = updateData.leadImage;
+        } else if (!updateData.metaImage && existingNews.metaImage && updateData.leadImage && existingNews.metaImage === existingNews.leadImage) {
+            updateData.metaImage = updateData.leadImage;
+        }
+
         const updatedNews = await existingNews.update(updateData);
+
+        // Register newly uploaded files (deduplicated) and safely clean up unreferenced old files
+        for (const uploadedFile of newlyUploadedFiles) {
+            await ImageService.registerImage(
+                uploadedFile.filename,
+                `uploads/post_image/${uploadedFile.filename}`,
+                'news',
+                req.params.id,
+                uploadedFile.mimetype,
+                uploadedFile.size,
+                uploadedFile.fileHash
+            );
+        }
+        for (const oldPath of oldImagePaths) {
+            await ImageService.safeDeleteFile(oldPath);
+        }
 
         // Update associations
         if (tagIds !== undefined) {
@@ -845,30 +862,23 @@ const deleteNews = async (req, res) => {
             return res.status(404).json({ message: "News Post Not Found" });
         }
 
-        // Delete associated images
-        const imageFields = ['leadImage', 'thumbImage', 'metaImage'];
-        for (const field of imageFields) {
-            if (news[field]) {
-                const imagePath = path.join(__dirname, "..", news[field]);
-                if (fs.existsSync(imagePath)) {
-                    fs.unlinkSync(imagePath);
-                }
-            }
-        }
+        const imagePaths = new Set(
+            ['leadImage', 'thumbImage', 'metaImage']
+                .map(field => news[field])
+                .filter(Boolean)
+        );
 
-        // Delete from image registry
-        await ImageRegistry.destroy({
-            where: {
-                sourceType: 'news',
-                sourceId: req.params.id
-            }
-        });
-
-        // Delete associations
+        // Delete associations & news record first so reference counting sees it removed
         await NewsTag.destroy({ where: { newsId: req.params.id } });
         await NewsCategory.destroy({ where: { newsId: req.params.id } });
-
+        await NewsGalleryItem.destroy({ where: { newsId: req.params.id } });
         await news.destroy();
+
+        // Safely delete unreferenced image files and registry rows
+        for (const imgPath of imagePaths) {
+            await ImageService.safeDeleteFile(imgPath);
+        }
+
         res.status(200).json({ message: "News Post Deleted Successfully" });
     } catch (error) {
         console.error("Delete News Error:", error);
@@ -892,25 +902,21 @@ const bulkDeleteNews = async (req, res) => {
             where: { id: newsIds }
         });
 
-        // Delete images and associations for all news posts
+        const imagePaths = new Set();
         for (const news of newsPosts) {
-            const imageFields = ['leadImage', 'thumbImage', 'metaImage'];
-            for (const field of imageFields) {
-                if (news[field]) {
-                    const imagePath = path.join(__dirname, "..", news[field]);
-                    if (fs.existsSync(imagePath)) {
-                        fs.unlinkSync(imagePath);
-                    }
-                }
+            for (const field of ['leadImage', 'thumbImage', 'metaImage']) {
+                if (news[field]) imagePaths.add(news[field]);
             }
-
-            await NewsTag.destroy({ where: { newsId: news.id } });
-            await NewsCategory.destroy({ where: { newsId: news.id } });
         }
 
-        await News.destroy({
-            where: { id: newsIds }
-        });
+        await NewsTag.destroy({ where: { newsId: newsIds } });
+        await NewsCategory.destroy({ where: { newsId: newsIds } });
+        await NewsGalleryItem.destroy({ where: { newsId: newsIds } });
+        await News.destroy({ where: { id: newsIds } });
+
+        for (const imgPath of imagePaths) {
+            await ImageService.safeDeleteFile(imgPath);
+        }
 
         res.status(200).json({
             message: `${newsIds.length} news post(s) deleted successfully`

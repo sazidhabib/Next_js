@@ -53,7 +53,7 @@ const PageLayoutClient = ({ initialPages, initialTags, initialMenus, initialDesi
             const res = await api.get(`/layout/${id}`);
             const data = res.data;
             if (data.PageSections) {
-                data.PageSections = data.PageSections.map(s => ({
+                data.PageSections = data.PageSections.map(s => normalizeSectionGrid({
                     ...s,
                     rows: (s.Rows || s.rows || []).map(r => ({
                         ...r,
@@ -81,9 +81,6 @@ const PageLayoutClient = ({ initialPages, initialTags, initialMenus, initialDesi
                                 return null;
                             })()
                         }))
-
-
-
                     }))
                 }));
             }
@@ -163,12 +160,18 @@ const PageLayoutClient = ({ initialPages, initialTags, initialMenus, initialDesi
             const isSectionAutoActive = isGlobalAutoActive || section.autoNewsSelection;
             if (!isSectionAutoActive) return;
 
+            const secName = (section.name || '').trim();
+            const isMostReadSection = secName === 'সর্বাধিক পঠিত' || secName.toLowerCase() === 'most_read';
+
             (section.rows || section.Rows || []).forEach((row, rIdx) => {
                 (row.columns || row.Columns || []).forEach((col, cIdx) => {
                     if (col.merged && !col.masterCell) return;
-                    if (col.tag && col.contentType === 'news') {
-                        tagCounts[col.tag] = (tagCounts[col.tag] || 0) + 1;
-                        cellMap.push({ sIdx, rIdx, cIdx, tag: col.tag });
+                    if (col.contentType === 'news' && (isMostReadSection || col.tag)) {
+                        const effectiveTag = (isMostReadSection || col.tag === 'most_read' || col.tag === 'সর্বাধিক পঠিত')
+                            ? '_most_read_'
+                            : col.tag;
+                        tagCounts[effectiveTag] = (tagCounts[effectiveTag] || 0) + 1;
+                        cellMap.push({ sIdx, rIdx, cIdx, tag: effectiveTag });
                     }
                 });
             });
@@ -183,6 +186,11 @@ const PageLayoutClient = ({ initialPages, initialTags, initialMenus, initialDesi
         try {
             await Promise.all(Object.keys(tagCounts).map(async (tag) => {
                 const count = tagCounts[tag];
+                if (tag === '_most_read_') {
+                    const res = await api.get(`/news?status=published&sort=views&hours=24&limit=${count}`);
+                    fetchedNewsByTag[tag] = res.data.news || res.data.rows || res.data.data || [];
+                    return;
+                }
                 let res = await api.get(`/news?tag=${tag}&limit=${count}`);
                 let news = res.data.news || res.data.rows || res.data.data || [];
                 if (news.length === 0) {
@@ -293,6 +301,264 @@ const PageLayoutClient = ({ initialPages, initialTags, initialMenus, initialDesi
             console.error("Save error:", err);
             toast.error("Save failed: " + (err.response?.data?.error || err.message));
         }
+    };
+
+    // Normalize a section's grid: pad uneven rows, clamp rowSpan/colSpan within bounds, and rebuild merge flags
+    const normalizeSectionGrid = (section) => {
+        const rows = section.rows || [];
+        if (rows.length === 0) return section;
+
+        const maxCols = Math.max(1, ...rows.map(r => (r.columns || []).length));
+        const defaultWidth = Math.max(1, Math.floor(12 / maxCols));
+
+        rows.forEach((row, rIdx) => {
+            row.rowOrder = rIdx + 1;
+            if (!row.columns) row.columns = [];
+            while (row.columns.length < maxCols) {
+                row.columns.push({
+                    colOrder: row.columns.length + 1,
+                    contentType: 'text',
+                    width: defaultWidth,
+                    merged: false,
+                    masterCell: false,
+                    rowSpan: 1,
+                    colSpan: 1
+                });
+            }
+            row.columns.forEach((col, cIdx) => {
+                col.colOrder = cIdx + 1;
+            });
+        });
+
+        // Capture active master spans before resetting slave flags
+        const masters = [];
+        rows.forEach((row, rIdx) => {
+            row.columns.forEach((col, cIdx) => {
+                const rs = col.rowSpan || 1;
+                const cs = col.colSpan || 1;
+                if (col.masterCell && (rs > 1 || cs > 1)) {
+                    masters.push({
+                        rIdx,
+                        cIdx,
+                        rowSpan: Math.min(rs, rows.length - rIdx),
+                        colSpan: Math.min(cs, maxCols - cIdx)
+                    });
+                }
+                col.merged = false;
+                col.masterCell = false;
+                col.rowSpan = 1;
+                col.colSpan = 1;
+                delete col.masterCellKey;
+                delete col.mergedCells;
+            });
+        });
+
+        const occupied = new Set();
+        masters.forEach(({ rIdx, cIdx, rowSpan, colSpan }) => {
+            if (occupied.has(`${rIdx}-${cIdx}`)) return;
+            if (rowSpan <= 1 && colSpan <= 1) return;
+
+            const master = rows[rIdx].columns[cIdx];
+            const slaves = [];
+            for (let r = rIdx; r < rIdx + rowSpan; r++) {
+                for (let c = cIdx; c < cIdx + colSpan; c++) {
+                    if (r === rIdx && c === cIdx) continue;
+                    const key = `${r}-${c}`;
+                    if (!occupied.has(key)) {
+                        occupied.add(key);
+                        const slave = rows[r].columns[c];
+                        slave.merged = true;
+                        slave.masterCell = false;
+                        slave.masterCellKey = `${rIdx}-${cIdx}`;
+                        slaves.push({ row: r, col: c });
+                    }
+                }
+            }
+            if (slaves.length > 0) {
+                occupied.add(`${rIdx}-${cIdx}`);
+                master.merged = true;
+                master.masterCell = true;
+                master.rowSpan = rowSpan;
+                master.colSpan = colSpan;
+                master.mergedCells = slaves;
+            }
+        });
+
+        return section;
+    };
+
+    const clearGridCell = (sIdx, rIdx, cIdx) => {
+        setEditPage(prev => {
+            const newData = JSON.parse(JSON.stringify(prev));
+            const cell = newData.PageSections?.[sIdx]?.rows?.[rIdx]?.columns?.[cIdx];
+            if (!cell) return prev;
+            cell.contentType = 'text';
+            cell.contentId = null;
+            cell.contentTitle = null;
+            cell.tag = '';
+            cell.design = '';
+            return newData;
+        });
+        const cellLabel = `${String.fromCharCode(65 + cIdx)}${rIdx + 1}`;
+        toast.info(`Cell ${cellLabel} cleared`);
+    };
+
+    const addRowToSection = (si) => {
+        setEditPage(prev => {
+            const newData = JSON.parse(JSON.stringify(prev));
+            const section = normalizeSectionGrid(newData.PageSections[si]);
+            const cols = Math.max(1, ...(section.rows || []).map(r => (r.columns || []).length), 3);
+            const width = Math.max(1, Math.floor(12 / cols));
+            section.rows.push({
+                rowOrder: section.rows.length + 1,
+                columns: Array.from({ length: cols }, (_, i) => ({
+                    colOrder: i + 1,
+                    contentType: 'text',
+                    width,
+                    merged: false,
+                    masterCell: false,
+                    rowSpan: 1,
+                    colSpan: 1
+                }))
+            });
+            normalizeSectionGrid(section);
+            return newData;
+        });
+    };
+
+    const addColumnToSection = (si) => {
+        setEditPage(prev => {
+            const newData = JSON.parse(JSON.stringify(prev));
+            const section = normalizeSectionGrid(newData.PageSections[si]);
+            const newCount = (section.rows[0]?.columns?.length || 0) + 1;
+            const width = Math.max(1, Math.floor(12 / newCount));
+            section.rows.forEach(r => {
+                r.columns.push({
+                    colOrder: r.columns.length + 1,
+                    contentType: 'text',
+                    width,
+                    merged: false,
+                    masterCell: false,
+                    rowSpan: 1,
+                    colSpan: 1
+                });
+            });
+            normalizeSectionGrid(section);
+            return newData;
+        });
+    };
+
+    const deleteRowFromSection = (si, ri) => {
+        const section = editPage?.PageSections?.[si];
+        if (!section || !section.rows) return;
+        if (section.rows.length <= 1) {
+            toast.warning("Cannot delete the last remaining row.");
+            return;
+        }
+
+        const targetRow = section.rows[ri];
+        const hasContentOrMerge = (targetRow?.columns || []).some(
+            c => (c.contentType && c.contentType !== 'text') || c.contentId || c.tag || c.design || c.merged
+        );
+        if (hasContentOrMerge && !window.confirm(`Row ${ri + 1} contains content or merged cells. Delete Row ${ri + 1}?`)) {
+            return;
+        }
+
+        setEditPage(prev => {
+            const newData = JSON.parse(JSON.stringify(prev));
+            const sec = normalizeSectionGrid(newData.PageSections[si]);
+            const rows = sec.rows;
+
+            // Adjust vertical merges before removing row ri
+            for (let r = 0; r < rows.length; r++) {
+                for (let c = 0; c < rows[r].columns.length; c++) {
+                    const cell = rows[r].columns[c];
+                    if (!cell.masterCell) continue;
+                    const rs = cell.rowSpan || 1;
+                    const cs = cell.colSpan || 1;
+
+                    if (r < ri && r + rs - 1 >= ri) {
+                        // Master above spans across deleted row -> shrink rowSpan
+                        cell.rowSpan = Math.max(1, rs - 1);
+                    } else if (r === ri && rs > 1 && rows[ri + 1]) {
+                        // Master is in the deleted row -> promote cell below to keep content & remaining span
+                        const below = rows[ri + 1].columns[c];
+                        if (below) {
+                            below.contentType = cell.contentType;
+                            below.contentId = cell.contentId;
+                            below.contentTitle = cell.contentTitle;
+                            below.tag = cell.tag;
+                            below.design = cell.design;
+                            if (rs - 1 > 1 || cs > 1) {
+                                below.masterCell = true;
+                                below.merged = true;
+                                below.rowSpan = Math.max(1, rs - 1);
+                                below.colSpan = cs;
+                            }
+                        }
+                    }
+                }
+            }
+
+            rows.splice(ri, 1);
+            normalizeSectionGrid(sec);
+            return newData;
+        });
+    };
+
+    const deleteColumnFromSection = (si, ci) => {
+        const section = editPage?.PageSections?.[si];
+        const colCount = section?.rows?.[0]?.columns?.length || 0;
+        if (!section || colCount <= 1) {
+            toast.warning("Cannot delete the last remaining column.");
+            return;
+        }
+
+        const colLetter = String.fromCharCode(65 + ci);
+        const hasContentOrMerge = section.rows.some(r => {
+            const c = r.columns?.[ci];
+            return c && ((c.contentType && c.contentType !== 'text') || c.contentId || c.tag || c.design || c.merged);
+        });
+        if (hasContentOrMerge && !window.confirm(`Column ${colLetter} contains content or merged cells. Delete Column ${colLetter}?`)) {
+            return;
+        }
+
+        setEditPage(prev => {
+            const newData = JSON.parse(JSON.stringify(prev));
+            const sec = normalizeSectionGrid(newData.PageSections[si]);
+            const rows = sec.rows;
+
+            // Adjust horizontal merges before removing column ci
+            for (let r = 0; r < rows.length; r++) {
+                for (let c = 0; c < rows[r].columns.length; c++) {
+                    const cell = rows[r].columns[c];
+                    if (!cell.masterCell) continue;
+                    const rs = cell.rowSpan || 1;
+                    const cs = cell.colSpan || 1;
+
+                    if (c < ci && c + cs - 1 >= ci) {
+                        cell.colSpan = Math.max(1, cs - 1);
+                    } else if (c === ci && cs > 1 && rows[r].columns[ci + 1]) {
+                        const right = rows[r].columns[ci + 1];
+                        right.contentType = cell.contentType;
+                        right.contentId = cell.contentId;
+                        right.contentTitle = cell.contentTitle;
+                        right.tag = cell.tag;
+                        right.design = cell.design;
+                        if (rs > 1 || cs - 1 > 1) {
+                            right.masterCell = true;
+                            right.merged = true;
+                            right.rowSpan = rs;
+                            right.colSpan = Math.max(1, cs - 1);
+                        }
+                    }
+                }
+                rows[r].columns.splice(ci, 1);
+            }
+
+            normalizeSectionGrid(sec);
+            return newData;
+        });
     };
 
     const updateGridCell = (sIdx, rIdx, cIdx, field, value) => {
@@ -429,15 +695,17 @@ const PageLayoutClient = ({ initialPages, initialTags, initialMenus, initialDesi
                                                                                     <div className="d-flex justify-content-between align-items-center mb-2">
                                                                                         <Badge bg={
                                                                                             column.contentType === 'news' ? 'primary' :
+                                                                                                column.contentType === 'most_read' ? 'danger' :
                                                                                                 column.contentType === 'image' ? 'success' :
                                                                                                     column.contentType === 'video' ? 'danger' :
                                                                                                         column.contentType === 'ad' ? 'warning' : 'secondary'
                                                                                         } className="text-uppercase" style={{ fontSize: '0.65rem' }}>
                                                                                             {column.contentType === 'news' && '📰 '}
+                                                                                            {column.contentType === 'most_read' && '🔥 '}
                                                                                             {column.contentType === 'image' && '🖼️ '}
                                                                                             {column.contentType === 'video' && '🎥 '}
                                                                                             {column.contentType === 'ad' && '📢 '}
-                                                                                            {column.contentType || 'text'}
+                                                                                            {column.contentType === 'most_read' ? 'Most Read (সর্বাধিক পঠিত)' : (column.contentType || 'text')}
                                                                                         </Badge>
                                                                                         <div>
                                                                                             {column.tag && <Badge bg="info" className="me-1" style={{ fontSize: '0.6rem' }}>{column.tag}</Badge>}
@@ -565,10 +833,11 @@ const PageLayoutClient = ({ initialPages, initialTags, initialMenus, initialDesi
                                     fetchAutoNewsForPage(newEditPage);
                                 }
                             }}
-                            onAddRow={idx => { const ss = [...editPage.PageSections]; const cols = ss[idx].rows[0]?.columns?.length || 3; ss[idx].rows.push({rowOrder: ss[idx].rows.length+1, columns: Array.from({length: cols}, (_, i) => ({colOrder: i+1, contentType: 'text', width: Math.floor(12/cols)}))}); setEditPage({...editPage, PageSections: ss}); }}
-                            onAddColumn={idx => { const ss = [...editPage.PageSections]; ss[idx].rows.forEach(r => r.columns.push({colOrder: r.columns.length+1, contentType: 'text', width: Math.floor(12/(r.columns.length+1))})); setEditPage({...editPage, PageSections: ss}); }}
-                            onDeleteRow={(si, ri) => { const ss = [...editPage.PageSections]; ss[si].rows.splice(ri, 1); setEditPage({...editPage, PageSections: ss}); }}
-                            onDeleteColumn={(si, ci) => { const ss = [...editPage.PageSections]; ss[si].rows.forEach(r => r.columns.splice(ci, 1)); setEditPage({...editPage, PageSections: ss}); }}
+                            onAddRow={addRowToSection}
+                            onAddColumn={addColumnToSection}
+                            onDeleteRow={deleteRowFromSection}
+                            onDeleteColumn={deleteColumnFromSection}
+                            onClearCell={clearGridCell}
                             onDeleteSection={(si) => {
                                 if (window.confirm('Are you sure you want to delete this ENTIRE section? This cannot be undone.')) {
                                     const ss = [...editPage.PageSections];

@@ -4,6 +4,7 @@ import NewsWidget from './widgets/NewsWidget';
 import ImageWidget from './widgets/ImageWidget';
 import VideoWidget from './widgets/VideoWidget';
 import AdWidget from './widgets/AdWidget';
+import MostReadWidget from './widgets/MostReadWidget';
 
 const GridCell = ({ cell, isPriority }) => {
     const { contentType } = cell;
@@ -23,6 +24,8 @@ const GridCell = ({ cell, isPriority }) => {
             case 'ads':
             case 'ad':
                 return <AdWidget cell={cell} isPriority={isPriority} />;
+            case 'most_read':
+                return <MostReadWidget cell={cell} />;
             default:
                 return null;
         }

@@ -187,6 +187,39 @@ const setupExpress = () => {
                 }
             } catch (e) { /* table might not exist yet, ignore */ }
 
+            // Auto-migration: add fileHash column and indexes to image_registry if missing
+            try {
+                const [cols] = await sequelize.query("SHOW COLUMNS FROM image_registry LIKE 'fileHash'");
+                if (cols.length === 0) {
+                    await sequelize.query("ALTER TABLE image_registry ADD COLUMN fileHash VARCHAR(64) NULL DEFAULT NULL");
+                    console.log("✅ Added column: image_registry.fileHash");
+                }
+                const [hashIdx] = await sequelize.query("SHOW INDEX FROM image_registry WHERE Key_name = 'idx_image_registry_fileHash'");
+                if (hashIdx.length === 0) {
+                    await sequelize.query("ALTER TABLE image_registry ADD INDEX idx_image_registry_fileHash (fileHash)");
+                    console.log("✅ Added index: idx_image_registry_fileHash");
+                }
+                const [pathIdx] = await sequelize.query("SHOW INDEX FROM image_registry WHERE Key_name = 'idx_image_registry_filePath'");
+                if (pathIdx.length === 0) {
+                    await sequelize.query("ALTER TABLE image_registry ADD INDEX idx_image_registry_filePath (filePath)");
+                    console.log("✅ Added index: idx_image_registry_filePath");
+                }
+            } catch (e) { /* table might not exist yet, ignore */ }
+
+            // Auto-migration: ensure news.views column and composite index for Most Read queries
+            try {
+                const [viewsCols] = await sequelize.query("SHOW COLUMNS FROM news LIKE 'views'");
+                if (viewsCols.length === 0) {
+                    await sequelize.query("ALTER TABLE news ADD COLUMN views INT NOT NULL DEFAULT 0");
+                    console.log("✅ Added column: news.views");
+                }
+                const [viewsIdx] = await sequelize.query("SHOW INDEX FROM news WHERE Key_name = 'idx_news_status_views_created'");
+                if (viewsIdx.length === 0) {
+                    await sequelize.query("ALTER TABLE news ADD INDEX idx_news_status_views_created (status, views, createdAt)");
+                    console.log("✅ Added index: idx_news_status_views_created");
+                }
+            } catch (e) { /* table might not exist yet, ignore */ }
+
             // Auto-migration: create photocard_statistics table if it doesn't exist
             try {
                 await sequelize.query(`

@@ -6,7 +6,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { formatBengaliDate } from '@/app/lib/dateUtils';
 
-const LoadMoreNews = ({ slug, excludeIds }) => {
+const LoadMoreNews = ({ slug, excludeIds, isLatest = false, title = "আরও খবর" }) => {
     const [news, setNews] = useState([]);
     const [page, setPage] = useState(1);
     const [loading, setLoading] = useState(false);
@@ -25,40 +25,54 @@ const LoadMoreNews = ({ slug, excludeIds }) => {
     };
 
     useEffect(() => {
-        // Reset state when slug or excludeIds change
+        // Reset state when slug, isLatest, or excludeIds change
         setNews([]);
         setPage(1);
         setHasMore(true);
-        fetchNews(1, true);
-    }, [slug, JSON.stringify(excludeIds)]);
+        fetchNews(1, true, 0);
+    }, [slug, isLatest, JSON.stringify(excludeIds)]);
 
-    const fetchNews = async (pageNum, isInitial = false) => {
+    const fetchNews = async (pageNum, isInitial = false, customOffset = null) => {
         if (!hasMore && !isInitial) return;
 
         try {
             setLoading(true);
             const excludeIdsParam = excludeIds && excludeIds.length > 0 ? excludeIds.join(',') : '';
+            const requestLimit = isLatest ? (isInitial ? 16 : 8) : 10;
+            const requestOffset = isLatest ? (customOffset !== null ? customOffset : news.length) : undefined;
 
-            const response = await api.get('/news', {
-                params: {
-                    categories: slug,
-                    limit: 10,
-                    page: pageNum,
-                    status: 'published',
-                    excludeIds: excludeIdsParam
-                }
-            });
+            const params = {
+                limit: requestLimit,
+                page: pageNum,
+                status: 'published',
+                ...(requestOffset !== undefined ? { offset: requestOffset } : {}),
+                ...(excludeIdsParam ? { excludeIds: excludeIdsParam } : {})
+            };
+            if (!isLatest && slug) {
+                params.categories = slug;
+            }
+
+            const response = await api.get('/news', { params });
 
             const newNews = response.data.news || response.data.rows || [];
-            const { totalPages, currentPage } = response.data;
+            const { totalPages, currentPage, totalCount } = response.data;
 
             if (isInitial) {
                 setNews(newNews);
             } else {
-                setNews(prev => [...prev, ...newNews]);
+                setNews(prev => {
+                    const existingIds = new Set(prev.map(item => item.id || item._id));
+                    const uniqueNew = newNews.filter(item => !existingIds.has(item.id || item._id));
+                    return [...prev, ...uniqueNew];
+                });
             }
 
-            if (newNews.length === 0 || currentPage >= totalPages) {
+            if (isLatest) {
+                const loadedCount = (requestOffset || 0) + newNews.length;
+                if (newNews.length < requestLimit || (typeof totalCount === 'number' && loadedCount >= totalCount)) {
+                    setHasMore(false);
+                }
+            } else if (newNews.length === 0 || currentPage >= totalPages) {
                 setHasMore(false);
             }
         } catch (error) {
@@ -71,7 +85,7 @@ const LoadMoreNews = ({ slug, excludeIds }) => {
     const handleLoadMore = () => {
         const nextPage = page + 1;
         setPage(nextPage);
-        fetchNews(nextPage);
+        fetchNews(nextPage, false, news.length);
     };
 
     const getImageUrl = (newsItem) => {
@@ -101,24 +115,24 @@ const LoadMoreNews = ({ slug, excludeIds }) => {
         return name;
     };
 
-    if (news.length === 0 && !loading) return null;
+    if (news.length === 0 && !loading && !isLatest) return null;
 
     return (
-        <section className="py-4 bg-white mt-4 border-top custom-font">
+        <section className={`py-4 bg-white ${isLatest ? '' : 'mt-4 border-top'} custom-font`}>
             <Container>
                 <div className="section-header mb-4">
                     <div className="section-title-with-lines">
-                        <h2 className="title-text font-bangla">আরও খবর</h2>
+                        <h2 className="title-text font-bangla">{title}</h2>
                     </div>
                 </div>
 
-                <div className="row g-4">
+                <div className={isLatest ? "row g-3" : "row g-4"}>
                     {news.map((item, index) => {
                         const imageUrl = getImageUrl(item);
                         const newsLink = `/news/${item._id || item.id}`;
 
                         return (
-                            <div key={item.id || index} className="col-lg-6 col-6 mb-3">
+                            <div key={item.id || index} className={isLatest ? "col-12" : "col-lg-6 col-6 mb-3"}>
                                 {/* Desktop Layout */}
                                 <div className="d-none d-md-block news-design-title-image-side h-100 p-3 border bg-white hover-shadow transition position-relative group" style={{ transition: 'all 0.3s ease' }}>
                                     <Link href={newsLink} className="text-decoration-none text-dark stretched-link">

@@ -467,6 +467,7 @@ const NewsEdit = () => {
                                             <ImagePreview imageType="thumbImage" />
                                         </>
                                     )}
+                                    <small className="text-muted d-block mt-1">Leave blank to automatically use Lead Image</small>
                                 </Form.Group>
                                 <Form.Group className="mb-3">
                                     <Form.Label>Image Caption</Form.Label>
@@ -484,6 +485,7 @@ const NewsEdit = () => {
                                         <Form.Control type="file" name="metaImage" accept="image/*" onChange={handleFileChange} />
                                         <Button variant="outline-secondary" onClick={() => openImageModal('metaImage')}>Choose</Button>
                                     </div>
+                                    <small className="text-muted d-block">Leave blank to automatically use Lead Image</small>
                                     <ImagePreview imageType="metaImage" />
                                 </Form.Group>
                                 <Form.Group className="mb-3">

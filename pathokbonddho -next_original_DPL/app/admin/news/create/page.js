@@ -21,7 +21,6 @@ const NewsCreate = () => {
     const canEdit = user?.role === 'superadmin' || !!user?.permissions?.news?.edit;
 
     const [loading, setLoading] = useState(false);
-    const [uploading, setUploading] = useState(false);
     const [leadPosition, setLeadPosition] = useState('none');
     const [showThumbSection, setShowThumbSection] = useState(false);
     const [authors, setAuthors] = useState([]);
@@ -212,42 +211,6 @@ const NewsCreate = () => {
         setPhotoToFormat(null);
         setEditingElement(null);
         closeImageModal();
-    };
-
-    const handleUploadImage = async () => {
-        if (!uploadFile) { toast.error('Please select a file to upload'); return; }
-        setUploading(true);
-        try {
-            const fd = new FormData();
-            fd.append('images', uploadFile);
-            if (uploadAlbumId) fd.append('albumId', uploadAlbumId);
-            await api.post('/upload', fd);
-            toast.success('Image uploaded successfully!');
-            setUploadFile(null);
-            setUploadAlbumId('');
-            await fetchAllPhotos();
-        } catch (err) {
-            console.error('Upload error:', err);
-            toast.error(err.response?.data?.message || 'Failed to upload image');
-        } finally { setUploading(false); }
-    };
-
-    const handleAlbumChange = (e) => {
-        const value = e.target.value;
-        setSelectedAlbum(value);
-        if (value === 'all') setFilteredPhotos(photos);
-        else if (['article', 'blog', 'news', 'photo', 'other'].includes(value)) setFilteredPhotos(photos.filter(p => p.source?.toLowerCase() === value.toLowerCase()));
-        else setFilteredPhotos(photos.filter(p => p.albumId === parseInt(value) || p.albumId?.toString() === value));
-    };
-
-    const getSourceBadgeClass = (source) => {
-        const classes = { 'article': 'bg-info', 'blog': 'bg-success', 'news': 'bg-warning', 'photo': 'bg-primary', 'other': 'bg-secondary' };
-        return classes[source] || 'bg-secondary';
-    };
-
-    const getSourceLabel = (source) => {
-        const labels = { 'article': 'Article', 'blog': 'Blog', 'news': 'News', 'photo': 'Gallery', 'other': 'Other' };
-        return labels[source] || source;
     };
 
     const handleSubmit = async (e) => {
@@ -454,6 +417,7 @@ const NewsCreate = () => {
                                             <ImagePreview imageType="thumbImage" />
                                         </>
                                     )}
+                                    <small className="text-muted d-block mt-1">Leave blank to automatically use Lead Image</small>
                                 </Form.Group>
                                 <Form.Group className="mb-3">
                                     <Form.Label>Image Caption</Form.Label>
@@ -471,6 +435,7 @@ const NewsCreate = () => {
                                         <Form.Control type="file" name="metaImage" accept="image/*" onChange={handleFileChange} />
                                         <Button variant="outline-secondary" onClick={() => openImageModal('metaImage')}>Choose</Button>
                                     </div>
+                                    <small className="text-muted d-block">Leave blank to automatically use Lead Image</small>
                                     <ImagePreview imageType="metaImage" />
                                 </Form.Group>
                                 <Form.Group className="mb-3">

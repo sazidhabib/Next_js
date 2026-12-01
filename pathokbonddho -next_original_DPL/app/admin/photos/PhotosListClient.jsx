@@ -33,6 +33,7 @@ const PhotosListClient = ({ initialImages, initialAlbums, initialTotalPages, ini
 
     const [formData, setFormData] = useState({ albumId: '', status: 'active', caption: '', images: null });
     const [previews, setPreviews] = useState([]);
+    const [uploading, setUploading] = useState(false);
 
     const swrKey = isAdmin ? `/all/images?page=${page}&limit=20&sourceType=${sourceFilter}` : null;
     
@@ -85,6 +86,8 @@ const PhotosListClient = ({ initialImages, initialAlbums, initialTotalPages, ini
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        if (uploading) return;
+        setUploading(true);
         const data = new FormData();
         data.append('albumId', formData.albumId);
         data.append('status', formData.status);
@@ -105,6 +108,8 @@ const PhotosListClient = ({ initialImages, initialAlbums, initialTotalPages, ini
             refreshData();
         } catch (err) {
             toast.error(err.response?.data?.message || "Operation failed");
+        } finally {
+            setUploading(false);
         }
     };
 
@@ -634,9 +639,9 @@ const PhotosListClient = ({ initialImages, initialAlbums, initialTotalPages, ini
                         </Form.Group>
                     </Modal.Body>
                     <Modal.Footer>
-                        <Button variant="secondary" onClick={() => setShowModal(false)}>Cancel</Button>
-                        <Button type="submit" variant="primary">
-                            {editPhoto ? 'Save Changes' : 'Upload'}
+                        <Button variant="secondary" onClick={() => setShowModal(false)} disabled={uploading}>Cancel</Button>
+                        <Button type="submit" variant="primary" disabled={uploading}>
+                            {uploading ? 'Uploading...' : (editPhoto ? 'Save Changes' : 'Upload')}
                         </Button>
                     </Modal.Footer>
                 </Form>
