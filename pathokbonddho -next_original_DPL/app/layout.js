@@ -1,13 +1,12 @@
 import './globals.css';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import '@fortawesome/fontawesome-free/css/all.min.css';
-import 'react-toastify/dist/ReactToastify.css';
 import 'animate.css/animate.min.css';
 import { AuthProvider } from './providers/AuthProvider';
 import { MenuProvider } from './providers/MenuProvider';
 import { SettingsProvider } from './providers/SettingsProvider';
 import { ThemeProvider } from './providers/ThemeProvider';
-import { ToastContainer } from 'react-toastify';
+import { Toaster } from 'sonner';
 import PopupAd from './components/PopupAd';
 import Script from 'next/script';
 
@@ -102,7 +101,7 @@ export default function RootLayout({ children }) {
               <SettingsProvider>
                 {children}
                 <PopupAd />
-                <ToastContainer position="top-right" autoClose={3000} />
+                <Toaster position="top-right" richColors closeButton duration={3000} />
               </SettingsProvider>
             </MenuProvider>
           </AuthProvider>

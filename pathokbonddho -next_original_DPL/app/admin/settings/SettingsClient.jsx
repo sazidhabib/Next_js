@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { Card, Form, Button, Row, Col, Tabs, Tab, Spinner, Alert } from 'react-bootstrap';
-import { toast } from 'react-toastify';
+import { toast } from 'sonner';
 import api from "@/app/lib/api";
 import { useSettings } from '@/app/providers/SettingsProvider';
 

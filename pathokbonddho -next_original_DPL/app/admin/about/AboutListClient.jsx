@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { Button, Spinner, Image, Form, Card, Row, Col, Tabs, Tab, InputGroup } from "react-bootstrap";
-import { toast } from "react-toastify";
+import { toast } from 'sonner';
 import api, { STATIC_URL } from "@/app/lib/api";
 
 const IMG_URL = STATIC_URL;

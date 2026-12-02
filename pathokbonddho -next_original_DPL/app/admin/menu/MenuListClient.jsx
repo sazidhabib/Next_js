@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { Button, Table, Spinner, Badge, Dropdown, Form, Modal, Row, Col, Accordion, Card } from "react-bootstrap";
-import { toast } from "react-toastify";
+import { toast } from 'sonner';
 import { useForm } from "react-hook-form";
 import api from "@/app/lib/api";
 import { useAuth } from "@/app/providers/AuthProvider";

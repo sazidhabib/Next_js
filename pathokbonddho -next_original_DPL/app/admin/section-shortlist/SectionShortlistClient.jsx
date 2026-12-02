@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { Container, Row, Col, Card, Button, Form, Badge, Spinner, Modal, Table, Tabs, Tab, InputGroup, Alert } from 'react-bootstrap';
 import Link from 'next/link';
-import { toast } from 'react-toastify';
+import { toast } from 'sonner';
 import api from '@/app/lib/api';
 
 // Normalize layout data from backend (handling capitalized Rows/Columns and variations)

@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Modal, Button, Form, Row, Col, Card, Badge, Spinner, InputGroup } from 'react-bootstrap';
-import { toast } from 'react-toastify';
+import { toast } from 'sonner';
 import api, { STATIC_URL, sanitizeImageUrl } from '@/app/lib/api';
 
 const getImageUrl = (url) => sanitizeImageUrl(url) || url;

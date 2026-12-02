@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { Card, Table, Row, Col, Spinner, Button, Badge, Form, Modal } from 'react-bootstrap';
 import useSWR, { mutate } from 'swr';
 import { fetcher } from "@/app/lib/swr-config";
-import { toast } from 'react-toastify';
+import { toast } from 'sonner';
 import api, { STATIC_URL } from '@/app/lib/api';
 import { useAuth } from "@/app/providers/AuthProvider";
 

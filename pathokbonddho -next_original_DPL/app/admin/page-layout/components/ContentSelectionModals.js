@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { Modal, Form, Button, Card, Spinner, InputGroup, Image, Badge } from 'react-bootstrap';
 import api, { STATIC_URL } from "@/app/lib/api";
-import { toast } from 'react-toastify';
+import { toast } from 'sonner';
 
 const UPLOADS_BASE_URL = STATIC_URL || 'http://localhost:5000';
 

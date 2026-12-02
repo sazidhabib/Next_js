@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { Button, Table, Spinner, Badge, Form, Card, Row, Col } from 'react-bootstrap';
-import { toast } from 'react-toastify';
+import { toast } from 'sonner';
 import api, { STATIC_URL } from "@/app/lib/api";
 import NextImage from 'next/image';
 import useSWR, { mutate } from 'swr';

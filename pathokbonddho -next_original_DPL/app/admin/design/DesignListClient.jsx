@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { Container, Row, Col, Card, Button, Table, Form, Modal, Badge, InputGroup, Spinner } from 'react-bootstrap';
-import { toast } from 'react-toastify';
+import { toast } from 'sonner';
 import api from "@/app/lib/api";
 
 const DesignListClient = ({ initialDesigns, isAdmin }) => {

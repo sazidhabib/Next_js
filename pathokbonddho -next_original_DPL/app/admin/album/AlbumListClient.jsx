@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { Table, Form, Button, Card, Spinner, Pagination, Modal, Badge } from 'react-bootstrap';
-import { toast } from 'react-toastify';
+import { toast } from 'sonner';
 import api from "@/app/lib/api";
 import { useAuth } from "@/app/providers/AuthProvider";
 import useSWR from 'swr';

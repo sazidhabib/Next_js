@@ -4,7 +4,7 @@ import { useState, useEffect, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { useAuth } from '../providers/AuthProvider';
-import { toast } from 'react-toastify';
+import { toast } from 'sonner';
 import api from '../lib/api';
 
 function LoginContent() {

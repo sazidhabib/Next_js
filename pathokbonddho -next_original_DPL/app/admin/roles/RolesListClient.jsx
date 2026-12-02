@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { Table, Button, Modal, Form, Card } from 'react-bootstrap';
-import { toast } from 'react-toastify';
+import { toast } from 'sonner';
 import api from "@/app/lib/api";
 import useSWR, { mutate } from 'swr';
 import { fetcher } from "@/app/lib/swr-config";

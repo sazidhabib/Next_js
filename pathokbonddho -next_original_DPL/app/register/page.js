@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useAuth } from '../providers/AuthProvider';
-import { toast } from 'react-toastify';
+import { toast } from 'sonner';
 import api from '../lib/api';
 
 export default function RegisterPage() {

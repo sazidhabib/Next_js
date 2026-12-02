@@ -211,6 +211,17 @@ const GridCell = ({
 
             <div className="position-absolute top-0 end-0 p-1 d-flex align-items-center gap-1" onClick={e => e.stopPropagation()}>
                 {isSelected && <Badge bg="success">✓</Badge>}
+                {!isAutoNewsMode && !isEditing && (
+                    <button
+                        type="button"
+                        className="btn btn-xs btn-outline-secondary px-1 py-0"
+                        style={{ fontSize: '0.65rem', lineHeight: 1.2 }}
+                        title="Edit cell"
+                        onClick={() => setIsEditing(true)}
+                    >
+                        ✏️
+                    </button>
+                )}
                 {isMasterCell && onUnmergeCell && !isAutoNewsMode && (
                     <button
                         type="button"
@@ -389,7 +400,7 @@ const MergeControls = ({ selectedCells, selectedRange, onMerge, onClearSelection
     const cellCount = selectedCells.size;
     return (
         <Card className="mb-3 bg-light border-primary">
-            <Card.Body className="py-2 d-flex justify-content-between align-items-center">
+            <Card.Body className="py-2 d-flex flex-wrap justify-content-between align-items-center gap-2">
                 <div>
                     <Badge bg="primary" className="me-2">{cellCount} {cellCount === 1 ? 'Cell' : 'Cells'} Selected</Badge>
                     {selectedRange && (
@@ -398,9 +409,9 @@ const MergeControls = ({ selectedCells, selectedRange, onMerge, onClearSelection
                         </small>
                     )}
                 </div>
-                <div>
-                    {cellCount > 1 && <Button variant="success" size="sm" className="me-2" onClick={() => onMerge('merge')} disabled={disabled}>🔗 Merge {cellCount} Cells</Button>}
-                    <Button variant="warning" size="sm" className="me-2" onClick={() => onMerge('split')} disabled={disabled}>🔓 Split</Button>
+                <div className="d-flex flex-wrap gap-2">
+                    {cellCount > 1 && <Button variant="success" size="sm" onClick={() => onMerge('merge')} disabled={disabled}>🔗 Merge {cellCount} Cells</Button>}
+                    <Button variant="warning" size="sm" onClick={() => onMerge('split')} disabled={disabled}>🔓 Split</Button>
                     <Button variant="outline-secondary" size="sm" onClick={onClearSelection}>Clear</Button>
                 </div>
             </Card.Body>
@@ -410,7 +421,7 @@ const MergeControls = ({ selectedCells, selectedRange, onMerge, onClearSelection
 
 // Excel Grid Section
 export const ExcelGridSection = ({
-    section, sectionIndex, onUpdateSection, onAddRow, onAddColumn, onDeleteRow, onDeleteColumn, onDeleteSection,
+    section, sectionIndex, totalSections = 1, onMoveSection, onUpdateSection, onAddRow, onAddColumn, onDeleteRow, onDeleteColumn, onDeleteSection,
     onUpdateCell, onUpdateCellContent, onClearCell, onMergeCells, availableTags, availableDesigns = [], menus = [],
     globalAutoNewsSelection = false, autoNewsData = {}
 }) => {
@@ -450,6 +461,9 @@ export const ExcelGridSection = ({
                 else newSet.add(cellKey);
                 return newSet;
             });
+            if (!selectionStart) {
+                setSelectionStart({ r: rowIndex, c: colIndex });
+            }
         } else {
             setSelectedCells(new Set([cellKey]));
             setSelectionStart({ r: rowIndex, c: colIndex });
@@ -472,6 +486,9 @@ export const ExcelGridSection = ({
     };
 
     const handleMouseDown = (r, c, e) => {
+        if (e.button !== 0) return;
+        // Let onClick handle Ctrl/Cmd+Click multi-select and Shift+Click range select
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
         setIsSelecting(true);
         const key = `${r}-${c}`;
         setSelectedCells(new Set([key]));
@@ -524,10 +541,10 @@ export const ExcelGridSection = ({
     };
 
     return (
-        <Card className="mb-4 shadow-sm">
-            <Card.Header className="d-flex justify-content-between align-items-center bg-white py-2">
-                <div className="d-flex align-items-center flex-grow-1">
-                    <h6 className="mb-0 me-3">{section.name || `Section ${sectionIndex + 1}`}</h6>
+        <Card className="mb-4 shadow-sm" style={{ maxWidth: '100%', overflow: 'hidden' }}>
+            <Card.Header className="d-flex flex-wrap justify-content-between align-items-center bg-white py-2 gap-2">
+                <div className="d-flex flex-wrap align-items-center gap-2 flex-grow-1">
+                    <h6 className="mb-0 me-2">{section.name || `Section ${sectionIndex + 1}`}</h6>
                     <Form.Check 
                         type="switch" 
                         id={`auto-news-switch-${sectionIndex}`}
@@ -536,7 +553,29 @@ export const ExcelGridSection = ({
                         onChange={e => onUpdateSection(sectionIndex, 'autoNewsSelection', e.target.checked)} 
                     />
                 </div>
-                <div className="d-flex gap-2">
+                <div className="d-flex flex-wrap gap-2">
+                    {onMoveSection && totalSections > 1 && (
+                        <div className="btn-group btn-group-sm" role="group" aria-label="Reorder section">
+                            <Button
+                                variant="outline-secondary"
+                                size="sm"
+                                title="Move Section Up"
+                                onClick={() => onMoveSection(sectionIndex, -1)}
+                                disabled={sectionIndex === 0}
+                            >
+                                ↑
+                            </Button>
+                            <Button
+                                variant="outline-secondary"
+                                size="sm"
+                                title="Move Section Down"
+                                onClick={() => onMoveSection(sectionIndex, 1)}
+                                disabled={sectionIndex >= totalSections - 1}
+                            >
+                                ↓
+                            </Button>
+                        </div>
+                    )}
                     <Button variant="outline-primary" size="sm" onClick={() => onAddRow(sectionIndex)}>+ Row</Button>
                     <Button variant="outline-primary" size="sm" onClick={() => onAddColumn(sectionIndex)}>+ Col</Button>
                     <Button 
@@ -576,7 +615,7 @@ export const ExcelGridSection = ({
                 </Form.Group>
 
                 <MergeControls selectedCells={selectedCells} selectedRange={getSelectedRange()} onMerge={handleMerge} onClearSelection={() => setSelectedCells(new Set())} disabled={isAutoNewsMode} />
-                <div className="table-responsive">
+                <div className="table-responsive" style={{ overflowX: 'auto', WebkitOverflowScrolling: 'touch', maxWidth: '100%' }}>
                     <Table bordered className="mb-0" style={{ borderCollapse: 'separate' }}>
                         <thead>
                             <tr>

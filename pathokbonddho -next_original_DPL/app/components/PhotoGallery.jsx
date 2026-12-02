@@ -5,7 +5,7 @@ import {
     Container, Row, Col, Card, ListGroup, Spinner,
     Button, Pagination
 } from 'react-bootstrap';
-import { toast } from 'react-toastify';
+import { toast } from 'sonner';
 import { LazyLoadImage } from 'react-lazy-load-image-component';
 import 'react-lazy-load-image-component/src/effects/blur.css';
 import PhotoModal from './PhotoModal';
