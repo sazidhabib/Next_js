@@ -10,21 +10,71 @@ function cleanTopicFromFilename(filename = "") {
     .trim();
 }
 
+const STOP_WORDS = new Set([
+  "a", "an", "the", "and", "or", "but", "to", "of", "in", "on", "at", "by", "for",
+  "with", "from", "into", "is", "are", "was", "were", "be", "this", "that", "it",
+  "as", "your", "my", "our", "part", "ep", "episode", "vol", "video", "img", "image",
+]);
+
+function buildTopicHashtags(topicText = "", contentMode = "image") {
+  const words = topicText
+    .replace(/[^a-zA-Z0-9\s]/g, " ")
+    .split(/\s+/)
+    .map((w) => w.trim())
+    .filter((w) => w.length >= 3 && !STOP_WORDS.has(w.toLowerCase()) && !/^\d+$/.test(w));
+
+  const tags = [];
+  const seen = new Set();
+
+  const addTag = (raw) => {
+    const clean = raw.replace(/[^a-zA-Z0-9]/g, "");
+    if (!clean || clean.length < 3) return;
+    const key = clean.toLowerCase();
+    if (seen.has(key)) return;
+    seen.add(key);
+    tags.push(`#${clean}`);
+  };
+
+  // Combine adjacent meaningful words into strong 2-word hashtags + single keywords
+  for (let i = 0; i < words.length && tags.length < 4; i++) {
+    const cap1 = words[i].charAt(0).toUpperCase() + words[i].slice(1);
+    if (i + 1 < words.length) {
+      const cap2 = words[i + 1].charAt(0).toUpperCase() + words[i + 1].slice(1);
+      addTag(`${cap1}${cap2}`);
+    }
+    addTag(cap1);
+  }
+
+  // Add mode-appropriate discovery tags
+  const modeTags =
+    contentMode === "reel"
+      ? ["#Reels", "#ShortVideo", "#TrendingReels"]
+      : contentMode === "text"
+      ? ["#DailyThoughts", "#Insights"]
+      : ["#VisualStory", "#DailyPost"];
+
+  for (const mt of modeTags) {
+    if (tags.length >= 6) break;
+    addTag(mt.slice(1));
+  }
+
+  return tags.length > 0 ? tags : ["#DailyPost", "#Trending"];
+}
+
 function buildDeterministicSeo({ filename, sidecarData, contentMode }) {
   const rawTopic = sidecarData?.topic || sidecarData?.title || cleanTopicFromFilename(filename) || "Daily Insights & Updates";
   const baseBody = sidecarData?.text?.trim() || "";
 
   const cleanTitle = sidecarData?.title || rawTopic.replace(/\b\w/g, (c) => c.toUpperCase()).slice(0, 95);
-  const defaultTags = ["#Automation", "#Productivity", "#DigitalGrowth", "#TechTips", "#ContentCreator"];
   const hashtags = sidecarData?.hashtags?.length
     ? sidecarData.hashtags.map((t) => (t.startsWith("#") ? t : `#${t}`))
-    : defaultTags;
+    : buildTopicHashtags(`${rawTopic} ${baseBody.slice(0, 120)}`, contentMode);
 
   const hashtagLine = hashtags.join(" ");
 
   const description = baseBody
     ? `${cleanTitle}\n\n${baseBody}\n\n${hashtagLine}`
-    : `${cleanTitle}\n\nDiscover practical insights and actionable takeaways around ${rawTopic}. Save this post and share your thoughts below!\n\n${hashtagLine}`;
+    : `${cleanTitle}\n\n${hashtagLine}`;
 
   return {
     title: cleanTitle,
@@ -33,19 +83,19 @@ function buildDeterministicSeo({ filename, sidecarData, contentMode }) {
     platformCustomizations: {
       linkedin: {
         isCustomized: true,
-        text: `${cleanTitle}\n\n${baseBody || `Key perspective on ${rawTopic} — built for consistency and measurable results.`}\n\nWhat's your take on this?\n\n${hashtags.slice(0, 4).join(" ")}`,
+        text: `${cleanTitle}\n\n${baseBody || `Sharing today's update: ${rawTopic}.`}\n\n${hashtags.slice(0, 4).join(" ")}`,
       },
       facebook: {
         isCustomized: true,
-        text: `${cleanTitle}\n\n${baseBody || `Sharing today's ${contentMode === "reel" ? "reel" : "update"} on ${rawTopic}! Let us know what you think in the comments.`}\n\n${hashtags.slice(0, 6).join(" ")}`,
+        text: `${cleanTitle}\n\n${baseBody || `Watch & share your thoughts on ${rawTopic}!`}\n\n${hashtags.slice(0, 6).join(" ")}`,
       },
       youtube: {
         isCustomized: true,
-        text: `${baseBody || `Watch this quick breakdown on ${rawTopic}.`}\n\n${hashtagLine}`,
+        text: `${baseBody || cleanTitle}\n\n${hashtagLine}`,
       },
       instagram: {
         isCustomized: true,
-        text: `${cleanTitle}\n\n${baseBody || `Daily highlight: ${rawTopic}`}\n\n.\n${hashtags.join(" ")}`,
+        text: `${cleanTitle}\n\n${baseBody || rawTopic}\n\n.\n${hashtags.join(" ")}`,
       },
     },
   };
@@ -132,7 +182,11 @@ REQUIREMENTS:
         }),
       });
 
-      if (!res.ok) continue;
+      if (!res.ok) {
+        const errBody = await res.text().catch(() => "");
+        console.warn(`SEO generator HTTP ${res.status} for ${candidateModel}: ${errBody.slice(0, 200)}`);
+        continue;
+      }
 
       const json = await res.json();
       const rawContent = json.choices?.[0]?.message?.content?.trim() || "";

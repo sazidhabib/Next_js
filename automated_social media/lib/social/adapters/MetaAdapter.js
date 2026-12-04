@@ -9,13 +9,10 @@ export default class MetaAdapter extends BaseSocialAdapter {
   }
 
   getAuthUrl(state, redirectUri) {
-    const scopes = [
-      "pages_show_list",
-      "pages_read_engagement",
-      "pages_manage_posts",
-      "instagram_basic",
-      "instagram_content_publish",
-    ].join(",");
+    const scopes =
+      this.subProvider === "instagram"
+        ? ["pages_show_list", "instagram_basic", "instagram_content_publish"].join(",")
+        : ["pages_show_list", "pages_read_engagement", "pages_manage_posts"].join(",");
 
     return `https://www.facebook.com/v19.0/dialog/oauth?client_id=${this.appId}&redirect_uri=${encodeURIComponent(
       redirectUri
