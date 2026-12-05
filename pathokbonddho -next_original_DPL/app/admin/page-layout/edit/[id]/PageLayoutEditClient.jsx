@@ -111,7 +111,7 @@ const PageLayoutEditClient = ({ pageId, initialLayout, initialTags, initialMenus
                 rowOrder: section.rows.length + 1,
                 columns: Array.from({ length: cols }, (_, i) => ({
                     colOrder: i + 1,
-                    contentType: 'text',
+                    contentType: 'news',
                     width,
                     merged: false,
                     masterCell: false,
@@ -133,7 +133,7 @@ const PageLayoutEditClient = ({ pageId, initialLayout, initialTags, initialMenus
             section.rows.forEach(r => {
                 r.columns.push({
                     colOrder: r.columns.length + 1,
-                    contentType: 'text',
+                    contentType: 'news',
                     width,
                     merged: false,
                     masterCell: false,
@@ -387,6 +387,15 @@ const PageLayoutEditClient = ({ pageId, initialLayout, initialTags, initialMenus
                             const ss = JSON.parse(JSON.stringify(editPage.PageSections));
                             if (typeof f === 'object') {
                                 Object.keys(f).forEach(k => { ss[idx][k] = f[k]; });
+                                if (f.name === 'সর্বাধিক পঠিত') {
+                                    ss[idx].rows?.forEach(row => {
+                                        row.columns?.forEach(col => {
+                                            if (!col.contentType || col.contentType === 'text') {
+                                                col.contentType = 'news';
+                                            }
+                                        });
+                                    });
+                                }
                             } else {
                                 ss[idx][f] = v;
                             }

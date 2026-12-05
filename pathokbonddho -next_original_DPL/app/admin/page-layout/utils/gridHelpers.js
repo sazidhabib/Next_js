@@ -5,7 +5,7 @@ export const createNewSection = (rows = 3, columns = 3) => {
         for (let j = 0; j < columns; j++) {
             row.columns.push({
                 colOrder: j + 1,
-                contentType: 'text',
+                contentType: 'news',
                 tag: '',
                 width: Math.floor(12 / columns),
                 merged: false,
@@ -32,7 +32,7 @@ export const normalizeSectionGrid = (section) => {
         while (row.columns.length < maxCols) {
             row.columns.push({
                 colOrder: row.columns.length + 1,
-                contentType: 'text',
+                contentType: 'news',
                 width: defaultWidth,
                 merged: false,
                 masterCell: false,
@@ -207,6 +207,8 @@ export const buildSavePayload = (editPage, autoNewsData = {}) => {
         autoNewsSelection: saveData.autoNewsSelection || false,
         PageSections: (saveData.PageSections || []).map((section, sIdx) => {
             const isAutoActive = saveData.autoNewsSelection || section.autoNewsSelection;
+            const secName = (section.name || '').trim();
+            const isMostReadSection = secName === 'সর্বাধিক পঠিত' || secName.toLowerCase() === 'most_read';
             return {
                 name: section.name || null,
                 menuSlug: section.menuSlug || null,
@@ -223,7 +225,7 @@ export const buildSavePayload = (editPage, autoNewsData = {}) => {
                         if (col.merged && !col.masterCell) {
                             contentId = null;
                             contentTitle = null;
-                        } else if (isAutoActive && autoItem && col.tag && contentType === 'news') {
+                        } else if (isAutoActive && autoItem && (col.tag || isMostReadSection) && contentType === 'news') {
                             contentId = null;
                             contentTitle = null;
                         }

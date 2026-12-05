@@ -6,7 +6,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { formatBengaliDate } from '@/app/lib/dateUtils';
 
-const LoadMoreNews = ({ slug, excludeIds, isLatest = false, title = "আরও খবর" }) => {
+const LoadMoreNews = ({ slug, tag = null, excludeIds, isLatest = false, title = "আরও খবর", noContainer = false }) => {
     const [news, setNews] = useState([]);
     const [page, setPage] = useState(1);
     const [loading, setLoading] = useState(false);
@@ -25,12 +25,12 @@ const LoadMoreNews = ({ slug, excludeIds, isLatest = false, title = "আরও �
     };
 
     useEffect(() => {
-        // Reset state when slug, isLatest, or excludeIds change
+        // Reset state when slug, tag, isLatest, or excludeIds change
         setNews([]);
         setPage(1);
         setHasMore(true);
         fetchNews(1, true, 0);
-    }, [slug, isLatest, JSON.stringify(excludeIds)]);
+    }, [slug, tag, isLatest, JSON.stringify(excludeIds)]);
 
     const fetchNews = async (pageNum, isInitial = false, customOffset = null) => {
         if (!hasMore && !isInitial) return;
@@ -48,7 +48,9 @@ const LoadMoreNews = ({ slug, excludeIds, isLatest = false, title = "আরও �
                 ...(requestOffset !== undefined ? { offset: requestOffset } : {}),
                 ...(excludeIdsParam ? { excludeIds: excludeIdsParam } : {})
             };
-            if (!isLatest && slug) {
+            if (tag) {
+                params.tag = tag;
+            } else if (!isLatest && slug) {
                 params.categories = slug;
             }
 
@@ -115,16 +117,24 @@ const LoadMoreNews = ({ slug, excludeIds, isLatest = false, title = "আরও �
         return name;
     };
 
-    if (news.length === 0 && !loading && !isLatest) return null;
+    if (news.length === 0 && !loading && !isLatest && !tag) return null;
+
+    const Wrapper = noContainer ? React.Fragment : Container;
 
     return (
-        <section className={`py-4 bg-white ${isLatest ? '' : 'mt-4 border-top'} custom-font`}>
-            <Container>
+        <section className={`${noContainer ? 'bg-white' : `py-4 bg-white ${isLatest || tag ? '' : 'mt-4 border-top'}`} custom-font`}>
+            <Wrapper>
                 <div className="section-header mb-4">
                     <div className="section-title-with-lines">
                         <h2 className="title-text font-bangla">{title}</h2>
                     </div>
                 </div>
+
+                {!loading && news.length === 0 && (
+                    <div className="text-center py-5 text-muted font-bangla">
+                        কোনো সংবাদ পাওয়া যায়নি।
+                    </div>
+                )}
 
                 <div className={isLatest ? "row g-3" : "row g-4"}>
                     {news.map((item, index) => {
@@ -232,7 +242,7 @@ const LoadMoreNews = ({ slug, excludeIds, isLatest = false, title = "আরও �
                         </Button>
                     </div>
                 )}
-            </Container>
+            </Wrapper>
         </section>
     );
 };

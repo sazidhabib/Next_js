@@ -92,18 +92,18 @@ async function getPageData(slug = 'home') {
               mostReadWidgetCells.push(cell);
             } else if (cell.contentType === 'news') {
               const isAuto = layout.autoNewsSelection || section.autoNewsSelection;
+              const isMostReadCellTag = cell.tag === 'most_read' || cell.tag === 'সর্বাধিক পঠিত';
 
-              if (isAuto) {
+              if ((isMostReadSection && !cell.contentId) || (isMostReadCellTag && !cell.contentId)) {
+                if (!dynamicTagsMap['_most_read_']) dynamicTagsMap['_most_read_'] = [];
+                dynamicTagsMap['_most_read_'].push(cell);
+              } else if (isAuto) {
                 let effectiveTag = cell.tag || slug;
-                if (isMostReadSection || effectiveTag === 'most_read' || effectiveTag === 'সর্বাধিক পঠিত') {
-                  effectiveTag = '_most_read_';
-                } else {
-                  // If the tag is the category name (e.g. "সাহিত্য") or matches the slug (e.g. "literature"),
-                  // or if it's a generic "col-X" tag, we canonicalize it to the slug so they are fetched together.
-                  const isJunkTag = effectiveTag && effectiveTag.startsWith('col-');
-                  if (isJunkTag || effectiveTag === categoryName || (effectiveTag && effectiveTag.toLowerCase() === slug.toLowerCase())) {
-                    effectiveTag = `_cat_${slug}`;
-                  }
+                // If the tag is the category name (e.g. "সাহিত্য") or matches the slug (e.g. "literature"),
+                // or if it's a generic "col-X" tag, we canonicalize it to the slug so they are fetched together.
+                const isJunkTag = effectiveTag && effectiveTag.startsWith('col-');
+                if (isJunkTag || effectiveTag === categoryName || (effectiveTag && effectiveTag.toLowerCase() === slug.toLowerCase())) {
+                  effectiveTag = `_cat_${slug}`;
                 }
                 if (!dynamicTagsMap[effectiveTag]) dynamicTagsMap[effectiveTag] = [];
                 dynamicTagsMap[effectiveTag].push(cell);

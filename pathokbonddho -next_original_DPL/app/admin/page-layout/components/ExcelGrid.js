@@ -267,6 +267,7 @@ const GridCell = ({
                             className="mt-1"
                         >
                             <option value="">No Tag</option>
+                            <option value="most_read">🔥 Most Read (সর্বাধিক পঠিত)</option>
                             {availableTags.map(tag => (
                                 <option key={tag.id} value={tag.name}>{tag.name}</option>
                             ))}
@@ -597,7 +598,9 @@ export const ExcelGridSection = ({
                         value={section.name || ''}
                         onChange={(e) => {
                             const val = e.target.value;
-                            if (val) {
+                            if (val === 'সর্বাধিক পঠিত') {
+                                onUpdateSection(sectionIndex, { name: 'সর্বাধিক পঠিত', menuSlug: '', autoNewsSelection: true });
+                            } else if (val) {
                                 const selectedMenu = menus.find(m => m.name === val);
                                 onUpdateSection(sectionIndex, { name: val, menuSlug: selectedMenu?.path || selectedMenu?.slug || '' });
                             } else {
@@ -606,6 +609,9 @@ export const ExcelGridSection = ({
                         }}
                     >
                         <option value="">No menu selection</option>
+                        {!menus.some(m => m.name === 'সর্বাধিক পঠিত') && (
+                            <option value="সর্বাধিক পঠিত">🔥 সর্বাধিক পঠিত (Most Read - Auto 24h)</option>
+                        )}
                         {menus.map((menu) => (
                             <option key={menu.id} value={menu.name}>
                                 {menu.name}

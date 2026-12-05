@@ -2,7 +2,7 @@ import ScrollToSection from '../components/ScrollToSection';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import PageRenderer from '../components/PageRenderer';
-import LoadMoreNews from '../components/LoadMoreNews';
+import LatestNewsLayout from '../components/LatestNewsLayout';
 
 const LATEST_SLUGS = new Set(['latest', 'sorboshesh', 'latest-news', 'all-news', 'সর্বশেষ']);
 const isLatestRouteSlug = (slug) => {
@@ -64,16 +64,16 @@ async function getPageData(slug) {
               mostReadWidgetCells.push(cell);
             } else if (cell.contentType === 'news') {
               const isAuto = layout.autoNewsSelection || section.autoNewsSelection;
-              
-              if (isAuto) {
+              const isMostReadCellTag = cell.tag === 'most_read' || cell.tag === 'সর্বাধিক পঠিত';
+
+              if ((isMostReadSection && !cell.contentId) || (isMostReadCellTag && !cell.contentId)) {
+                if (!dynamicTagsMap['_most_read_']) dynamicTagsMap['_most_read_'] = [];
+                dynamicTagsMap['_most_read_'].push(cell);
+              } else if (isAuto) {
                 let effectiveTag = cell.tag || slug;
-                if (isMostReadSection || effectiveTag === 'most_read' || effectiveTag === 'সর্বাধিক পঠিত') {
-                  effectiveTag = '_most_read_';
-                } else {
-                  const isJunkTag = effectiveTag.startsWith('col-');
-                  if (isJunkTag || effectiveTag === categoryName || (effectiveTag && effectiveTag.toLowerCase() === slug.toLowerCase())) {
-                      effectiveTag = `_cat_${slug}`;
-                  }
+                const isJunkTag = effectiveTag.startsWith('col-');
+                if (isJunkTag || effectiveTag === categoryName || (effectiveTag && effectiveTag.toLowerCase() === slug.toLowerCase())) {
+                    effectiveTag = `_cat_${slug}`;
                 }
 
                 if (!dynamicTagsMap[effectiveTag]) dynamicTagsMap[effectiveTag] = [];
@@ -243,7 +243,7 @@ export default async function DynamicCategoryRoute({ params }) {
                 <ScrollToSection />
                 <Header />
                 <main className="main-content">
-                    <LoadMoreNews isLatest={true} title="সর্বশেষ" />
+                    <LatestNewsLayout />
                 </main>
                 <Footer />
             </>

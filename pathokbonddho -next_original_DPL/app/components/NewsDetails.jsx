@@ -5,6 +5,7 @@ import api, { STATIC_URL, sanitizeImageUrl } from '@/app/lib/api';
 import { Container, Row, Col, Spinner, Alert, Badge } from 'react-bootstrap';
 import Image from 'next/image';
 import { formatBengaliDate } from '@/app/lib/dateUtils';
+import MostReadWidget from './widgets/MostReadWidget';
 const NewsDetails = ({ id, initialData, initialAds }) => {
     const [news, setNews] = useState(initialData || null);
     const [loading, setLoading] = useState(!initialData);
@@ -701,9 +702,14 @@ const NewsDetails = ({ id, initialData, initialAds }) => {
                             <div className="d-flex align-items-center flex-wrap gap-2 mt-5 pt-4 border-top">
                                 <h6 className="fw-bold mb-0 font-bangla text-muted me-2">ট্যাগ:</h6>
                                 {news.Tags.map(tag => (
-                                    <span key={tag.id || tag._id} className="badge bg-light text-dark border px-3 py-2 custom-font font-bangla">
+                                    <Link
+                                        key={tag.id || tag._id || tag.name}
+                                        href={`/tag/${encodeURIComponent(tag.slug || tag.name)}`}
+                                        className="badge bg-light text-dark border px-3 py-2 custom-font font-bangla text-decoration-none hover-shadow transition"
+                                        style={{ cursor: 'pointer' }}
+                                    >
                                         #{tag.name}
-                                    </span>
+                                    </Link>
                                 ))}
                             </div>
                         )}
@@ -793,6 +799,10 @@ const NewsDetails = ({ id, initialData, initialAds }) => {
                                         </div>
                                     );
                                 })}
+                            </div>
+
+                            <div className="mt-4">
+                                <MostReadWidget limit={6} />
                             </div>
                         </div>
                     </Col>

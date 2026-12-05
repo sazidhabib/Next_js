@@ -69,6 +69,7 @@ const GridSection = ({ section }) => {
     // Check if this is a "ছবি" (photo) section – exempt from the new mobile layout
     const sectionName = (section.name || '').trim();
     const isPhotoSection = sectionName === 'ছবি' || sectionName.toLowerCase() === 'photo';
+    const isMostReadSection = sectionName === 'সর্বাধিক পঠিত' || sectionName.toLowerCase() === 'most_read';
 
     gridCells.forEach(({ col, key, rowIndex, colIndex }) => {
         // Skip empty/text-only cells
@@ -279,7 +280,7 @@ const GridSection = ({ section }) => {
                                     position: 'relative'
                                 }}
                             >
-                                <GridCell cell={col} isPriority={rowIndex === 0} />
+                                <GridCell cell={col} isPriority={rowIndex === 0} hideDate={isMostReadSection} />
 
                                 {/* Vertical Separator Line */}
                                 {!isLastCol && (

@@ -6,7 +6,7 @@ import VideoWidget from './widgets/VideoWidget';
 import AdWidget from './widgets/AdWidget';
 import MostReadWidget from './widgets/MostReadWidget';
 
-const GridCell = ({ cell, isPriority }) => {
+const GridCell = ({ cell, isPriority, hideDate = false }) => {
     const { contentType } = cell;
 
     if (!contentType || contentType === 'text') {
@@ -16,7 +16,7 @@ const GridCell = ({ cell, isPriority }) => {
     const renderContent = () => {
         switch (contentType) {
             case 'news':
-                return <NewsWidget cell={cell} isPriority={isPriority} />;
+                return <NewsWidget cell={cell} isPriority={isPriority} hideDate={hideDate} />;
             case 'image':
                 return <ImageWidget cell={cell} isPriority={isPriority} />;
             case 'video':

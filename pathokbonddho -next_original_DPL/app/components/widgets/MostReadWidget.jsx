@@ -4,7 +4,6 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Spinner } from 'react-bootstrap';
 import api, { sanitizeImageUrl } from '@/app/lib/api';
-import { formatBengaliDate } from '@/app/lib/dateUtils';
 
 const BENGALI_DIGITS = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
 const toBengaliNumber = (num) => String(num).split('').map(d => BENGALI_DIGITS[d] ?? d).join('');
@@ -75,12 +74,16 @@ const MostReadWidget = ({ cell, limit = 6 }) => {
                 </h5>
             </div>
 
-            <div className="d-flex flex-column gap-3">
+            <div className="related-news-list d-flex flex-column gap-2">
                 {items.map((item, idx) => {
                     const imgUrl = getImageUrl(item);
                     const href = `/news/${item._id || item.id}`;
                     return (
-                        <div key={item.id || idx} className={`d-flex align-items-start gap-2 position-relative ${idx < items.length - 1 ? 'pb-3 border-bottom' : ''}`}>
+                        <div
+                            key={item.id || idx}
+                            className={`d-flex align-items-start gap-2 position-relative hover-shadow hover-bg-light p-2 transition ${idx < items.length - 1 ? 'border-bottom' : ''}`}
+                            style={{ transition: 'all 0.25s ease' }}
+                        >
                             <span
                                 className="fw-bold font-bangla flex-shrink-0 d-inline-flex align-items-center justify-content-center rounded-circle"
                                 style={{
@@ -98,7 +101,7 @@ const MostReadWidget = ({ cell, limit = 6 }) => {
                             <div className="flex-grow-1 min-w-0">
                                 <Link href={href} className="text-decoration-none text-dark stretched-link">
                                     <h6
-                                        className="fw-bold mb-1 font-bangla hover-danger"
+                                        className="fw-bold mb-0 font-bangla hover-danger"
                                         style={{
                                             fontSize: '0.95rem',
                                             lineHeight: '1.45',
@@ -111,9 +114,6 @@ const MostReadWidget = ({ cell, limit = 6 }) => {
                                         {item.alternativeHeadline || item.newsHeadline}
                                     </h6>
                                 </Link>
-                                <div className="small text-muted font-bangla" style={{ fontSize: '0.75rem' }}>
-                                    {formatBengaliDate(item.createdAt)}
-                                </div>
                             </div>
 
                             {imgUrl && (
@@ -122,7 +122,7 @@ const MostReadWidget = ({ cell, limit = 6 }) => {
                                         src={imgUrl}
                                         alt={item.newsHeadline || 'News'}
                                         fill
-                                        className="object-fit-cover"
+                                        className="object-fit-cover hover-zoom transition"
                                         sizes="80px"
                                         quality={75}
                                     />

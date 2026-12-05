@@ -6,7 +6,8 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { formatBengaliDate } from '@/app/lib/dateUtils';
 
-const NewsWidget = ({ cell, isPriority }) => {
+const NewsWidget = ({ cell, isPriority, hideDate = false }) => {
+    const showDate = !hideDate && cell?.tag !== 'most_read' && cell?.tag !== 'সর্বাধিক পঠিত';
     const [news, setNews] = useState(cell.resolvedContent || null);
     const [loading, setLoading] = useState(!cell.resolvedContent);
     const STATIC_BASE = STATIC_URL;
@@ -56,7 +57,10 @@ const NewsWidget = ({ cell, isPriority }) => {
                         setNews(null);
                     }
                 } else if (cell.tag) {
-                    const response = await api.get('/news', { params: { tag: cell.tag, limit: 1 } });
+                    const isMostReadTag = cell.tag === 'most_read' || cell.tag === 'সর্বাধিক পঠিত';
+                    const response = isMostReadTag
+                        ? await api.get('/news', { params: { status: 'published', sort: 'views', hours: 24, limit: 1 } })
+                        : await api.get('/news', { params: { tag: cell.tag, limit: 1 } });
                     const newsItems = response.data.news || response.data.rows || [];
                     if (newsItems.length > 0 && newsItems[0].status === 'published') {
                         setNews(newsItems[0]);
@@ -91,6 +95,7 @@ const NewsWidget = ({ cell, isPriority }) => {
     };
 
     const formatDate = (dateStr) => {
+        if (!showDate) return null;
         return formatBengaliDate(dateStr);
     };
 
