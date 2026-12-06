@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getAdapter } from "@/lib/social/registry";
+import { getAppUrl } from "@/lib/security/appUrl";
 import crypto from "crypto";
 
 export async function GET(req, { params }) {
@@ -8,7 +9,7 @@ export async function GET(req, { params }) {
     const adapter = getAdapter(provider);
 
     const state = crypto.randomBytes(16).toString("hex");
-    const appUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
+    const appUrl = getAppUrl(req);
     const redirectUri = `${appUrl}/api/auth/${provider}/callback`;
 
     const authUrl = adapter.getAuthUrl(state, redirectUri);
