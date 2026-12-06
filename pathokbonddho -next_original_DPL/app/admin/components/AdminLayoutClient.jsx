@@ -207,10 +207,10 @@ export default function AdminLayoutClient({ children, user: initialUser }) {
                             </>
                         )}
 
-                        {(hasViewPermission('news') || hasViewPermission('gallery') || hasViewPermission('tags') || hasViewPermission('authors') || hasViewPermission('heroSection') || hasViewPermission('ads') || hasViewPermission('videos') || hasViewPermission('articles') || hasViewPermission('sections') || hasViewPermission('blog') || hasViewPermission('songs')) && (
+                        {(hasViewPermission('news') || hasViewPermission('gallery') || hasViewPermission('tags') || hasViewPermission('authors') || hasViewPermission('heroSection') || hasViewPermission('ads')) && (
                             <>
                                 <div className="sidebar-category-header">Content Management</div>
-                                
+
                                 {/* News Sections (collapsible) */}
                                 {hasViewPermission('news') && (
                                     <li className="nav-item">
@@ -222,9 +222,9 @@ export default function AdminLayoutClient({ children, user: initialUser }) {
                                             <span className="d-flex align-items-center">
                                                 <i className="fas fa-newspaper me-2"></i> News Articles
                                             </span>
-                                            <i 
-                                                className="fas fa-chevron-right" 
-                                                style={{ 
+                                            <i
+                                                className="fas fa-chevron-right"
+                                                style={{
                                                     fontSize: '0.75rem',
                                                     transition: 'transform 0.2s ease',
                                                     transform: isNewsOpen ? 'rotate(90deg)' : 'rotate(0deg)',
@@ -256,13 +256,11 @@ export default function AdminLayoutClient({ children, user: initialUser }) {
                                                         </Link>
                                                     </li>
                                                 )}
-                                                {hasViewPermission('videos') && (
-                                                    <li className="nav-item">
-                                                        <Link href="/admin/video-news/create" className={`sidebar-link py-2 ${isActiveRoute('/admin/video-news/create') ? 'sidebar-link-active' : ''}`}>
-                                                            <i className="fas fa-video me-2" style={{ fontSize: '0.7rem' }}></i> Video News
-                                                        </Link>
-                                                    </li>
-                                                )}
+                                                <li className="nav-item">
+                                                    <Link href="/admin/video-news/create" className={`sidebar-link py-2 ${isActiveRoute('/admin/video-news/create') ? 'sidebar-link-active' : ''}`}>
+                                                        <i className="fas fa-video me-2" style={{ fontSize: '0.7rem' }}></i> Video News
+                                                    </Link>
+                                                </li>
                                             </ul>
                                         </div>
                                     </li>
@@ -279,9 +277,9 @@ export default function AdminLayoutClient({ children, user: initialUser }) {
                                             <span className="d-flex align-items-center">
                                                 <i className="fas fa-images me-2"></i> Galleries
                                             </span>
-                                            <i 
-                                                className="fas fa-chevron-right" 
-                                                style={{ 
+                                            <i
+                                                className="fas fa-chevron-right"
+                                                style={{
                                                     fontSize: '0.75rem',
                                                     transition: 'transform 0.2s ease',
                                                     transform: isGalleryOpen ? 'rotate(90deg)' : 'rotate(0deg)',

@@ -6,8 +6,6 @@ import Page from './page.js';
 import PageSection from './pageSection.js';
 import Row from './row.js';
 import Column from './column.js';
-import Article from './article-model.js';
-import Blog from './blog-model.js';
 import Tag from './tag-model.js';
 import Menu from './menu-model.js';
 import Author from './author-model.js';
@@ -19,10 +17,6 @@ import ImageRegistry from './imageRegistry.js';
 import Ad from './ad-model.js';
 import PhotocardStatistic from './photocard-statistic-model.js';
 import Design from './design-model.js';
-import Song from './song.js';
-import Videos from './videos.js';
-import HeroSection from './heroSections.js';
-import Section from './sections.js';
 
 const sequelize = getSequelizeInstance();
 
@@ -135,24 +129,6 @@ NewsGalleryItem.belongsTo(News, {
     foreignKey: 'newsId'
 });
 
-ImageRegistry.belongsTo(Article, {
-    foreignKey: 'sourceId',
-    constraints: false,
-    as: 'article',
-    scope: {
-        sourceType: 'article'
-    }
-});
-
-ImageRegistry.belongsTo(Blog, {
-    foreignKey: 'sourceId',
-    constraints: false,
-    as: 'blog',
-    scope: {
-        sourceType: 'blog'
-    }
-});
-
 ImageRegistry.belongsTo(Photo, {
     foreignKey: 'sourceId',
     constraints: false,
@@ -171,8 +147,6 @@ export {
     PageSection,
     Row,
     Column,
-    Article,
-    Blog,
     Tag,
     Menu,
     Author,
@@ -183,9 +157,5 @@ export {
     ImageRegistry,
     Ad,
     Design,
-    Song,
-    Videos,
-    HeroSection,
-    Section,
     PhotocardStatistic,
 };

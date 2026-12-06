@@ -6,6 +6,7 @@ const NewsCategory = require("../models/news-category-model");
 const Tag = require("../models/tag-model");
 const Menu = require("../models/menu-model");
 const Author = require("../models/author-model");
+const User = require("../models/user-model");
 const ImageService = require('../services/imageService');
 const ImageRegistry = require('../models/imageRegistry');
 const NewsGalleryItem = require('../models/news-gallery-item');
@@ -170,7 +171,11 @@ const createNews = async (req, res) => {
             metaImage: metaImagePath,
             status: status || 'draft',
             newsType: newsType || 'standard',
-            slug
+            slug,
+            createdBy: req.user?.id || null,
+            createdByName: req.user?.username || null,
+            updatedBy: req.user?.id || null,
+            updatedByName: req.user?.username || null
         });
 
         console.log('=== NEWS CREATION DEBUG ===');
@@ -319,11 +324,14 @@ const getAllNews = async (req, res) => {
             offset: queryOffset,
             search = '',
             status,
+            newsType,
             categories,
             tag,
             author,
             excludeIds,
             sort,
+            sortBy,
+            sortOrder,
             hours,
             days
         } = req.query;
@@ -367,6 +375,11 @@ const getAllNews = async (req, res) => {
             whereClause.status = 'published';
         }
 
+        // Filter by newsType
+        if (newsType && ['standard', 'photo', 'video'].includes(newsType)) {
+            whereClause.newsType = newsType;
+        }
+
         // Optional time window filter (e.g., hours=24 or days=7)
         const parsedHours = hours ? parseFloat(hours) : (days ? parseFloat(days) * 24 : null);
         const baseWhereClause = { ...whereClause };
@@ -377,9 +390,13 @@ const getAllNews = async (req, res) => {
         }
 
         const isMostReadSort = sort === 'views' || sort === 'popular';
+        const allowedSortFields = ['newsHeadline', 'updatedAt', 'createdAt', 'newsType', 'status'];
+        const normalizedSortDir = sortOrder && sortOrder.toUpperCase() === 'ASC' ? 'ASC' : 'DESC';
         const orderClause = isMostReadSort
             ? [["views", "DESC"], ["createdAt", "DESC"]]
-            : [["createdAt", "DESC"]];
+            : (sortBy && allowedSortFields.includes(sortBy)
+                ? [[sortBy, normalizedSortDir], ["id", "DESC"]]
+                : [["createdAt", "DESC"]]);
 
         console.log('Where clause:', whereClause);
 
@@ -416,6 +433,18 @@ const getAllNews = async (req, res) => {
                 model: Author,
                 attributes: ['id', 'name'],
                 as: 'Author'
+            },
+            {
+                model: User,
+                attributes: ['id', 'username'],
+                as: 'creator',
+                required: false
+            },
+            {
+                model: User,
+                attributes: ['id', 'username'],
+                as: 'updater',
+                required: false
             }
         ];
 
@@ -762,6 +791,11 @@ const updateNews = async (req, res) => {
             updateData.metaImage = updateData.leadImage;
         } else if (!updateData.metaImage && existingNews.metaImage && updateData.leadImage && existingNews.metaImage === existingNews.leadImage) {
             updateData.metaImage = updateData.leadImage;
+        }
+
+        if (req.user) {
+            updateData.updatedBy = req.user.id || null;
+            updateData.updatedByName = req.user.username || null;
         }
 
         const updatedNews = await existingNews.update(updateData);

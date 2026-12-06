@@ -84,6 +84,32 @@ const News = sequelize.define("News", {
         type: DataTypes.INTEGER,
         defaultValue: 0,
     },
+    createdBy: {
+        type: DataTypes.INTEGER,
+        allowNull: true,
+        references: {
+            model: 'users',
+            key: 'id'
+        },
+        onDelete: 'SET NULL'
+    },
+    createdByName: {
+        type: DataTypes.STRING,
+        allowNull: true,
+    },
+    updatedBy: {
+        type: DataTypes.INTEGER,
+        allowNull: true,
+        references: {
+            model: 'users',
+            key: 'id'
+        },
+        onDelete: 'SET NULL'
+    },
+    updatedByName: {
+        type: DataTypes.STRING,
+        allowNull: true,
+    },
 }, {
     tableName: 'news',
     timestamps: true,

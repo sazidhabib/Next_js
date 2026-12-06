@@ -386,6 +386,25 @@ const setupExpress = () => {
                 console.error("❌ Error setting up roles database schema:", e);
             }
 
+            // Auto-migration for news createdBy / updatedBy tracking columns
+            try {
+                const newsColsToEnsure = [
+                    { name: 'createdBy', def: 'INT NULL' },
+                    { name: 'createdByName', def: 'VARCHAR(255) NULL' },
+                    { name: 'updatedBy', def: 'INT NULL' },
+                    { name: 'updatedByName', def: 'VARCHAR(255) NULL' }
+                ];
+                for (const col of newsColsToEnsure) {
+                    const [existingCol] = await sequelize.query(`SHOW COLUMNS FROM news LIKE '${col.name}'`);
+                    if (existingCol.length === 0) {
+                        await sequelize.query(`ALTER TABLE news ADD COLUMN ${col.name} ${col.def}`);
+                        console.log(`✅ Added ${col.name} column to news table`);
+                    }
+                }
+            } catch (e) {
+                console.error("❌ Error setting up news creator/updater columns:", e);
+            }
+
             const { Page, PageSection, Row, Column } = require("./models");
 
             // Safe sync logic

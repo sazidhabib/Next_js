@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { Table, Form, Button, Card, Spinner, Pagination, Badge, Row, Col, InputGroup } from 'react-bootstrap';
+import { Table, Form, Button, Card, Spinner, Pagination, Row, Col, InputGroup, Dropdown } from 'react-bootstrap';
 import { toast } from 'sonner';
 import Link from 'next/link';
 import api from "@/app/lib/api";
@@ -9,7 +9,23 @@ import { useAuth } from "@/app/providers/AuthProvider";
 import useSWR from 'swr';
 import { fetcher } from "@/app/lib/swr-config";
 
-const NewsListClient = ({ initialNews, initialTotalPages, isAdmin }) => {
+const formatRelativeTime = (dateValue) => {
+    if (!dateValue) return '—';
+    const date = new Date(dateValue);
+    if (isNaN(date.getTime())) return '—';
+
+    const diffSeconds = Math.floor((Date.now() - date.getTime()) / 1000);
+    if (diffSeconds < 60) return 'Just now';
+    const diffMinutes = Math.floor(diffSeconds / 60);
+    if (diffMinutes < 60) return `${diffMinutes} min ago`;
+    const diffHours = Math.floor(diffMinutes / 60);
+    if (diffHours < 24) return `${diffHours} ${diffHours === 1 ? 'hour' : 'hours'} ago`;
+    const diffDays = Math.floor(diffHours / 24);
+    if (diffDays < 30) return `${diffDays} ${diffDays === 1 ? 'day' : 'days'} ago`;
+    return date.toLocaleDateString();
+};
+
+const NewsListClient = ({ initialNews, initialTotalPages, initialTotalCount = 0, isAdmin }) => {
     const { user } = useAuth();
     const { data: meData } = useSWR(isAdmin ? '/auth/me' : null, fetcher, { revalidateOnFocus: false });
     const activeUser = meData?.user || user;
@@ -19,10 +35,14 @@ const NewsListClient = ({ initialNews, initialTotalPages, isAdmin }) => {
     const [news, setNews] = useState(initialNews || []);
     const [loading, setLoading] = useState(false);
     const [page, setPage] = useState(1);
+    const [limit, setLimit] = useState(50);
     const [totalPages, setTotalPages] = useState(initialTotalPages || 1);
+    const [totalCount, setTotalCount] = useState(initialTotalCount || (initialNews?.length || 0));
     const [search, setSearch] = useState('');
     const [type, setType] = useState('');
     const [status, setStatus] = useState('all');
+    const [sortBy, setSortBy] = useState('updatedAt');
+    const [sortOrder, setSortOrder] = useState('DESC');
     const [bulkAction, setBulkAction] = useState('');
     const [selected, setSelected] = useState([]);
 
@@ -31,9 +51,11 @@ const NewsListClient = ({ initialNews, initialTotalPages, isAdmin }) => {
         try {
             const params = {
                 page,
-                limit: 20,
+                limit,
                 search,
                 status,
+                sortBy,
+                sortOrder,
                 ...(type && { newsType: type })
             };
             const res = await api.get('/news', { params });
@@ -41,13 +63,14 @@ const NewsListClient = ({ initialNews, initialTotalPages, isAdmin }) => {
             const items = data.news || data.rows || data.data || (Array.isArray(data) ? data : []);
             setNews(items);
 
-            // Calculate totalPages correctly - if API returns count, convert to pages
-            let pages = data.totalPages || 1;
-            if (pages > 1000) {
-                // Likely API returned total count instead of pages
-                const total = data.total || data.count || pages;
-                pages = Math.ceil(total / 20);
-                console.warn(`Recalculated pages from ${data.totalPages} to ${pages}`);
+            const resolvedTotal = typeof data.totalCount === 'number'
+                ? data.totalCount
+                : (typeof data.total === 'number' ? data.total : items.length);
+            setTotalCount(resolvedTotal);
+
+            let pages = data.totalPages || Math.ceil(resolvedTotal / limit) || 1;
+            if (pages > 1000 && typeof data.totalCount === 'number') {
+                pages = Math.ceil(data.totalCount / limit);
             }
             setTotalPages(Math.max(1, pages));
         } catch (err) {
@@ -58,7 +81,6 @@ const NewsListClient = ({ initialNews, initialTotalPages, isAdmin }) => {
         }
     };
 
-    // Handle updates when filters change (skip initial mount as we have initialNews)
     const isFirstRun = React.useRef(true);
     useEffect(() => {
         if (isFirstRun.current) {
@@ -66,7 +88,26 @@ const NewsListClient = ({ initialNews, initialTotalPages, isAdmin }) => {
             return;
         }
         if (isAdmin) fetchNews();
-    }, [page, search, status, type, isAdmin]);
+    }, [page, limit, search, status, type, sortBy, sortOrder, isAdmin]);
+
+    const handleSort = (column) => {
+        if (sortBy === column) {
+            setSortOrder(prev => (prev === 'DESC' ? 'ASC' : 'DESC'));
+        } else {
+            setSortBy(column);
+            setSortOrder(column === 'updatedAt' ? 'DESC' : 'ASC');
+        }
+        setPage(1);
+    };
+
+    const renderSortIcon = (column) => {
+        if (sortBy !== column) {
+            return <i className="fas fa-sort ms-1 text-muted opacity-50" style={{ fontSize: '0.7rem' }}></i>;
+        }
+        return sortOrder === 'ASC'
+            ? <i className="fas fa-arrow-up ms-1 text-success" style={{ fontSize: '0.7rem' }}></i>
+            : <i className="fas fa-arrow-down ms-1 text-success" style={{ fontSize: '0.7rem' }}></i>;
+    };
 
     const handleBulk = async () => {
         if (!bulkAction || selected.length === 0) return;
@@ -86,7 +127,9 @@ const NewsListClient = ({ initialNews, initialTotalPages, isAdmin }) => {
             setSelected([]);
             setBulkAction('');
             fetchNews();
-        } catch (err) { toast.error("Bulk action failed"); }
+        } catch (err) {
+            toast.error("Bulk action failed");
+        }
     };
 
     const handleDelete = async (id) => {
@@ -99,38 +142,116 @@ const NewsListClient = ({ initialNews, initialTotalPages, isAdmin }) => {
             await api.delete(`/news/${id}`);
             toast.success("Deleted");
             fetchNews();
-        } catch (err) { toast.error("Delete failed"); }
+        } catch (err) {
+            toast.error("Delete failed");
+        }
     };
 
-    const getStatusBadge = (n) => {
-        const s = n.status;
-        const map = { published: 'success', draft: 'warning', scheduled: 'info' };
-        if (s === 'scheduled' && n.newsSchedule) {
-            return <Badge bg="info" title={`Scheduled for: ${new Date(n.newsSchedule).toLocaleString()}`}>scheduled</Badge>;
-        }
-        return <Badge bg={map[s] || 'secondary'}>{s}</Badge>;
+    const getEditPath = (n) => {
+        if (n.newsType === 'photo') return `/admin/photo-news/edit/${n.id}`;
+        if (n.newsType === 'video') return `/admin/video-news/edit/${n.id}`;
+        return `/admin/news/edit/${n.id}`;
+    };
+
+    const renderTypePill = (newsType) => {
+        const typeConfig = {
+            standard: { label: 'News story', dotColor: '#64748b' },
+            video: { label: 'Video story', dotColor: '#ef4444' },
+            photo: { label: 'Photo story', dotColor: '#3b82f6' }
+        };
+        const cfg = typeConfig[newsType] || typeConfig.standard;
+        return (
+            <span
+                className="d-inline-flex align-items-center gap-2 px-2 py-1 rounded-pill border bg-light text-secondary"
+                style={{ fontSize: '0.75rem', whiteSpace: 'nowrap' }}
+            >
+                <span style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: cfg.dotColor, display: 'inline-block' }}></span>
+                {cfg.label}
+            </span>
+        );
+    };
+
+    const renderStatusIndicator = (n) => {
+        const statusMap = {
+            published: { label: 'LIVE', color: '#10b981' },
+            draft: { label: 'DRAFT', color: '#f59e0b' },
+            scheduled: { label: 'SCHEDULED', color: '#0ea5e9' }
+        };
+        const cfg = statusMap[n.status] || { label: (n.status || 'UNKNOWN').toUpperCase(), color: '#6b7280' };
+        const tooltip = n.status === 'scheduled' && n.newsSchedule
+            ? `Scheduled for: ${new Date(n.newsSchedule).toLocaleString()}`
+            : undefined;
+
+        return (
+            <span
+                className="d-inline-flex align-items-center gap-2 fw-semibold"
+                style={{ fontSize: '0.75rem', color: cfg.color, whiteSpace: 'nowrap' }}
+                title={tooltip}
+            >
+                <span style={{ width: 7, height: 7, borderRadius: '50%', backgroundColor: cfg.color, display: 'inline-block' }}></span>
+                {cfg.label}
+            </span>
+        );
     };
 
     if (!isAdmin) return <div className="p-4 text-center"><h4>Access Denied</h4></div>;
 
+    const startItem = totalCount === 0 ? 0 : (page - 1) * limit + 1;
+    const endItem = Math.min(page * limit, totalCount);
+
     return (
         <div className="container-fluid mt-4">
-            <div className="d-flex justify-content-between align-items-center mb-4">
-                <h4>News Management</h4>
-                {canEdit && <Link href="/admin/news/create" className="btn btn-primary">+ Create News</Link>}
+            <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <div className="d-flex align-items-center gap-2 text-muted" style={{ fontSize: '0.875rem' }}>
+                    <span style={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: '#10b981', display: 'inline-block' }}></span>
+                    <span>
+                        Showing <strong className="text-dark">{startItem}–{endItem}</strong> of <strong className="text-dark">{totalCount.toLocaleString()}</strong>
+                    </span>
+                </div>
+
+                <div className="d-flex align-items-center gap-3">
+                    <div className="d-flex align-items-center gap-2">
+                        <span className="text-muted small">Per page</span>
+                        <Form.Select
+                            size="sm"
+                            style={{ width: '80px' }}
+                            value={limit}
+                            onChange={e => { setLimit(Number(e.target.value)); setPage(1); }}
+                        >
+                            <option value={20}>20</option>
+                            <option value={50}>50</option>
+                            <option value={100}>100</option>
+                        </Form.Select>
+                    </div>
+                    {canEdit && <Link href="/admin/news/create" className="btn btn-primary btn-sm">+ Create News</Link>}
+                </div>
             </div>
 
             <Row className="mb-3 g-2">
-                <Col md={4}><Form.Control placeholder="Search news..." value={search} onChange={e => { setSearch(e.target.value); setPage(1); }} /></Col>
+                <Col md={4}>
+                    <Form.Control
+                        placeholder="Search news..."
+                        value={search}
+                        onChange={e => { setSearch(e.target.value); setPage(1); }}
+                    />
+                </Col>
                 <Col md={2}>
                     <Form.Select value={status} onChange={e => { setStatus(e.target.value); setPage(1); }}>
                         <option value="all">All Status</option>
-                        <option value="published">Published</option>
+                        <option value="published">Published (LIVE)</option>
                         <option value="draft">Draft</option>
                         <option value="scheduled">Scheduled</option>
                     </Form.Select>
                 </Col>
-                <Col md={6}>
+                <Col md={2}>
+                    <Form.Select value={type} onChange={e => { setType(e.target.value); setPage(1); }}>
+                        <option value="">All Types</option>
+                        <option value="standard">News story</option>
+                        <option value="photo">Photo story</option>
+                        <option value="video">Video story</option>
+                    </Form.Select>
+                </Col>
+                <Col md={4}>
                     <InputGroup>
                         <Form.Select value={bulkAction} onChange={e => setBulkAction(e.target.value)}>
                             <option value="">Bulk Actions</option>
@@ -141,39 +262,145 @@ const NewsListClient = ({ initialNews, initialTotalPages, isAdmin }) => {
                 </Col>
             </Row>
 
-            <Card className="shadow-sm">
+            <Card className="shadow-sm border-0">
                 <Card.Body className="p-0">
-                    <Table responsive hover className="mb-0">
-                        <thead className="table-dark">
-                            <tr>
-                                <th style={{ width: '40px' }}><Form.Check checked={selected.length === news.length && news.length > 0} onChange={e => setSelected(e.target.checked ? news.map(n => n.id) : [])} /></th>
-                                <th>Headline</th><th>Type</th><th>Author</th><th>Status</th><th>Created</th><th className="text-center">Actions</th>
+                    <Table responsive hover className="mb-0 align-middle">
+                        <thead className="bg-light border-bottom" style={{ fontSize: '0.75rem', letterSpacing: '0.04em' }}>
+                            <tr className="text-muted text-uppercase">
+                                <th style={{ width: '40px' }} className="ps-3">
+                                    <Form.Check
+                                        checked={selected.length === news.length && news.length > 0}
+                                        onChange={e => setSelected(e.target.checked ? news.map(n => n.id) : [])}
+                                    />
+                                </th>
+                                <th
+                                    style={{ cursor: 'pointer', minWidth: '280px' }}
+                                    onClick={() => handleSort('newsHeadline')}
+                                >
+                                    <span>TITLE</span>
+                                    {renderSortIcon('newsHeadline')}
+                                    <span className="ms-2 fw-normal text-lowercase text-muted" style={{ fontSize: '0.72rem' }}>
+                                        {startItem}–{endItem} of {totalCount.toLocaleString()}
+                                    </span>
+                                </th>
+                                <th style={{ width: '95px' }}>VIEW</th>
+                                <th
+                                    style={{ cursor: 'pointer', whiteSpace: 'nowrap' }}
+                                    className={sortBy === 'updatedAt' ? 'text-success' : ''}
+                                    onClick={() => handleSort('updatedAt')}
+                                >
+                                    UPDATED{renderSortIcon('updatedAt')}
+                                </th>
+                                <th style={{ whiteSpace: 'nowrap' }}>CREATED BY</th>
+                                <th style={{ whiteSpace: 'nowrap' }}>UPDATED BY</th>
+                                <th
+                                    style={{ cursor: 'pointer', whiteSpace: 'nowrap' }}
+                                    onClick={() => handleSort('newsType')}
+                                >
+                                    TYPE{renderSortIcon('newsType')}
+                                </th>
+                                <th
+                                    style={{ cursor: 'pointer', whiteSpace: 'nowrap' }}
+                                    className="pe-3"
+                                    onClick={() => handleSort('status')}
+                                >
+                                    STATUS{renderSortIcon('status')}
+                                </th>
                             </tr>
                         </thead>
                         <tbody>
-                            {loading ? <tr><td colSpan="7" className="text-center py-5"><Spinner animation="border" /></td></tr> :
-                                news.map(n => (
-                                    <tr key={n.id}>
-                                        <td><Form.Check checked={selected.includes(n.id)} onChange={e => setSelected(e.target.checked ? [...selected, n.id] : selected.filter(id => id !== n.id))} /></td>
-                                        <td><div className="fw-bold">{n.newsHeadline}</div><small className="text-muted">{n.newsHeadlineBangla}</small></td>
-                                        <td><Badge bg={n.newsType === 'photo' ? 'primary' : n.newsType === 'video' ? 'danger' : 'secondary'}>{n.newsType || 'standard'}</Badge></td>
-                                        <td>{n.Author?.name || n.author?.name || 'N/A'}</td>
-                                        <td>{getStatusBadge(n)}</td>
-                                        <td>{new Date(n.createdAt).toLocaleDateString()}</td>
-                                        <td className="text-center">
-                                            <div className="btn-group">
-                                                {canEdit && (
-                                                    <Link href={n.newsType === 'photo' ? `/admin/photo-news/edit/${n.id}` : n.newsType === 'video' ? `/admin/video-news/edit/${n.id}` : `/admin/news/edit/${n.id}`} className="btn btn-sm btn-outline-primary">Edit</Link>
-                                                )}
-                                                {canDelete && (
-                                                    <Button variant="outline-danger" size="sm" onClick={() => handleDelete(n.id)}>Del</Button>
-                                                )}
-                                                <Link href={`/news/${n.slug}`} target="_blank" className="btn btn-sm btn-outline-info">View</Link>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                ))}
-                            {!loading && news.length === 0 && <tr><td colSpan="7" className="text-center py-4 text-muted">No news found</td></tr>}
+                            {loading ? (
+                                <tr><td colSpan="8" className="text-center py-5"><Spinner animation="border" /></td></tr>
+                            ) : (
+                                news.map(n => {
+                                    const createdByDisplay = n.creator?.username || n.createdByName || '—';
+                                    const updatedByDisplay = n.updater?.username || n.updatedByName || '—';
+                                    const viewHref = `/news/${n.slug || n.id}`;
+
+                                    return (
+                                        <tr key={n.id}>
+                                            <td className="ps-3">
+                                                <Form.Check
+                                                    checked={selected.includes(n.id)}
+                                                    onChange={e => setSelected(e.target.checked ? [...selected, n.id] : selected.filter(id => id !== n.id))}
+                                                />
+                                            </td>
+                                            <td>
+                                                <div className="d-flex justify-content-between align-items-center gap-2">
+                                                    <div>
+                                                        {canEdit ? (
+                                                            <Link href={getEditPath(n)} className="text-decoration-none text-dark fw-semibold font-bangla hover-danger">
+                                                                {n.newsHeadline}
+                                                            </Link>
+                                                        ) : (
+                                                            <span className="fw-semibold text-dark font-bangla">{n.newsHeadline}</span>
+                                                        )}
+                                                    </div>
+
+                                                    {(canEdit || canDelete) && (
+                                                        <Dropdown align="end">
+                                                            <Dropdown.Toggle
+                                                                variant="link"
+                                                                size="sm"
+                                                                className="text-muted text-decoration-none p-1 border-0 shadow-none"
+                                                                bsPrefix="p-0"
+                                                                aria-label="Article actions"
+                                                            >
+                                                                <i className="fas fa-ellipsis-h"></i>
+                                                            </Dropdown.Toggle>
+                                                            <Dropdown.Menu>
+                                                                {canEdit && (
+                                                                    <Dropdown.Item as={Link} href={getEditPath(n)}>
+                                                                        <i className="fas fa-edit me-2 text-primary"></i>Edit
+                                                                    </Dropdown.Item>
+                                                                )}
+                                                                <Dropdown.Item as={Link} href={viewHref} target="_blank">
+                                                                    <i className="fas fa-external-link-alt me-2 text-info"></i>View Live
+                                                                </Dropdown.Item>
+                                                                {canDelete && (
+                                                                    <>
+                                                                        <Dropdown.Divider />
+                                                                        <Dropdown.Item className="text-danger" onClick={() => handleDelete(n.id)}>
+                                                                            <i className="fas fa-trash me-2"></i>Delete
+                                                                        </Dropdown.Item>
+                                                                    </>
+                                                                )}
+                                                            </Dropdown.Menu>
+                                                        </Dropdown>
+                                                    )}
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <Link
+                                                    href={viewHref}
+                                                    target="_blank"
+                                                    className="btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-1"
+                                                    style={{ fontSize: '0.78rem', whiteSpace: 'nowrap' }}
+                                                >
+                                                    <i className="fas fa-external-link-alt" style={{ fontSize: '0.7rem' }}></i>
+                                                    <span>View</span>
+                                                </Link>
+                                            </td>
+                                            <td
+                                                className="text-teal-700 small"
+                                                style={{ whiteSpace: 'nowrap' }}
+                                                title={n.updatedAt ? new Date(n.updatedAt).toLocaleString() : undefined}
+                                            >
+                                                <span style={{ borderBottom: '1px dotted currentColor' }}>
+                                                    {formatRelativeTime(n.updatedAt || n.createdAt)}
+                                                </span>
+                                            </td>
+                                            <td className="small text-secondary" style={{ whiteSpace: 'nowrap' }}>{createdByDisplay}</td>
+                                            <td className="small text-secondary" style={{ whiteSpace: 'nowrap' }}>{updatedByDisplay}</td>
+                                            <td>{renderTypePill(n.newsType)}</td>
+                                            <td className="pe-3">{renderStatusIndicator(n)}</td>
+                                        </tr>
+                                    );
+                                })
+                            )}
+                            {!loading && news.length === 0 && (
+                                <tr><td colSpan="8" className="text-center py-4 text-muted">No news found</td></tr>
+                            )}
                         </tbody>
                     </Table>
                 </Card.Body>
@@ -185,14 +412,12 @@ const NewsListClient = ({ initialNews, initialTotalPages, isAdmin }) => {
                         <Pagination.Prev disabled={page === 1} onClick={() => setPage(page - 1)} />
                     </Pagination>
 
-                    {/* Page info */}
                     <div style={{ minWidth: '150px', textAlign: 'center' }}>
                         <small className="text-muted">
                             Page <strong>{page}</strong> of <strong>{totalPages}</strong>
                         </small>
                     </div>
 
-                    {/* Jump to page input */}
                     <InputGroup style={{ maxWidth: '120px' }}>
                         <Form.Control
                             placeholder="Go to..."

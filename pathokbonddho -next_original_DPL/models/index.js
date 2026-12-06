@@ -144,6 +144,18 @@ NewsGalleryItem.belongsTo(News, {
     foreignKey: 'newsId'
 });
 
+// News ↔ User (Creator / Updater)
+News.belongsTo(User, {
+    foreignKey: 'createdBy',
+    as: 'creator',
+    onDelete: 'SET NULL'
+});
+News.belongsTo(User, {
+    foreignKey: 'updatedBy',
+    as: 'updater',
+    onDelete: 'SET NULL'
+});
+
 // Add after other associations
 ImageRegistry.belongsTo(Photo, {
     foreignKey: 'sourceId',
@@ -177,4 +189,4 @@ module.exports = {
     About,
     PhotocardStatistic,
     PhotocardImage,
-};
+};

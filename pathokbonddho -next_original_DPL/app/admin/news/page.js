@@ -5,21 +5,22 @@ import NewsListClient from './NewsListClient';
 async function getInitialNews(token) {
     const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
     try {
-        const res = await fetch(`${API_URL}/news?page=1&limit=20&status=all`, {
+        const res = await fetch(`${API_URL}/news?page=1&limit=50&status=all&sortBy=updatedAt&sortOrder=DESC`, {
             headers: {
                 'Authorization': `Bearer ${token}`
             },
             next: { revalidate: 0 } // Don't cache admin lists or keep them very fresh
         });
-        if (!res.ok) return { news: [], totalPages: 1 };
+        if (!res.ok) return { news: [], totalPages: 1, totalCount: 0 };
         const data = await res.json();
         return {
             news: data.news || data.rows || data.data || (Array.isArray(data) ? data : []),
-            totalPages: data.totalPages || 1
+            totalPages: data.totalPages || 1,
+            totalCount: data.totalCount || 0
         };
     } catch (err) {
         console.error("Fetch news error (server):", err);
-        return { news: [], totalPages: 1 };
+        return { news: [], totalPages: 1, totalCount: 0 };
     }
 }
 
@@ -40,12 +41,13 @@ export default async function NewsDashboardPage() {
         }
     }
 
-    const { news, totalPages } = isAdmin ? await getInitialNews(token) : { news: [], totalPages: 1 };
+    const { news, totalPages, totalCount } = isAdmin ? await getInitialNews(token) : { news: [], totalPages: 1, totalCount: 0 };
 
     return (
         <NewsListClient
             initialNews={news}
             initialTotalPages={totalPages}
+            initialTotalCount={totalCount}
             isAdmin={isAdmin}
         />
     );
