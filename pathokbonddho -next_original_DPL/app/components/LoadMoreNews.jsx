@@ -185,40 +185,72 @@ const LoadMoreNews = ({ slug, tag = null, excludeIds, isLatest = false, title = 
                                     </div>
                                 </div>
 
-                                {/* Mobile Layout: Image Top */}
-                                <div className="d-flex d-md-none flex-column h-100 p-2 border bg-white hover-shadow transition position-relative group" style={{ transition: 'all 0.3s ease' }}>
-                                    {getImageUrl(item) && (
-                                        <div className="mb-2 w-100 position-relative" style={{ aspectRatio: '16/9' }}>
-                                            <div className="d-block w-100 h-100 overflow-hidden">
+                                {/* Mobile Layout */}
+                                {isLatest ? (
+                                    <div className="d-flex d-md-none align-items-start gap-3 pb-3 border-bottom position-relative group">
+                                        {imageUrl && (
+                                            <div className="position-relative flex-shrink-0 overflow-hidden" style={{ width: '130px', aspectRatio: '16/9' }}>
                                                 <Image
-                                                    src={getImageUrl(item)}
+                                                    src={imageUrl}
                                                     alt={item.newsHeadline}
                                                     fill
-                                                    className="object-fit-cover hover-zoom transition"
-                                                    sizes="(max-width: 768px) 50vw, 33vw"
+                                                    className="object-fit-cover"
+                                                    sizes="130px"
                                                     quality={90}
                                                 />
+                                                {item.newsType === 'video' && (
+                                                    <div className="position-absolute top-50 start-50 translate-middle d-flex align-items-center justify-content-center rounded-circle" style={{ width: '32px', height: '32px', backgroundColor: 'rgba(0,0,0,0.6)', color: '#fff' }}>
+                                                        <i className="fas fa-play" style={{ fontSize: '0.75rem', marginLeft: '2px' }}></i>
+                                                    </div>
+                                                )}
                                             </div>
-                                            {item.Categories && item.Categories[0] && (
-                                                <Badge bg="danger" className="position-absolute top-0 start-0 m-2" style={{ zIndex: 2 }}>
-                                                    {renderCategoryBadgeContent(item.Categories[0])}
-                                                </Badge>
-                                            )}
+                                        )}
+                                        <div className="flex-grow-1 min-w-0">
+                                            <Link href={newsLink} className="text-decoration-none text-dark stretched-link">
+                                                <h6 className="fw-bold mb-1 code-font-bangla hover-danger" style={{ lineHeight: '1.35', fontSize: '1rem' }}>
+                                                    {item.alternativeHeadline || item.newsHeadline}
+                                                </h6>
+                                            </Link>
+                                            <div className="small text-muted position-relative" style={{ fontSize: '0.78rem', zIndex: 2, pointerEvents: 'none' }}>
+                                                {formatDate(item.createdAt)}
+                                            </div>
                                         </div>
-                                    )}
-                                    <Link href={newsLink} className="text-decoration-none text-dark flex-grow-1 stretched-link">
-                                        <h6 className="fw-bold mb-2 code-font-bangla hover-danger" style={{ lineHeight: '1.4', display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
-                                            {item.alternativeHeadline || item.newsHeadline}
-                                        </h6>
-                                    </Link>
-                                    {item.shortDescription && (
-                                        <p className="small text-muted mb-2 font-bangla line-clamp-2 position-relative" style={{ zIndex: 2, pointerEvents: 'none' }}>{stripHtml(item.shortDescription)}</p>
-                                    )}
-                                    <div className="small text-muted mt-2 position-relative" style={{ fontSize: '0.75rem', zIndex: 2, pointerEvents: 'none' }}>
-                                        <i className="bi bi-clock me-1"></i>
-                                        {formatDate(item.createdAt)}
                                     </div>
-                                </div>
+                                ) : (
+                                    <div className="d-flex d-md-none flex-column h-100 p-2 border bg-white hover-shadow transition position-relative group" style={{ transition: 'all 0.3s ease' }}>
+                                        {getImageUrl(item) && (
+                                            <div className="mb-2 w-100 position-relative" style={{ aspectRatio: '16/9' }}>
+                                                <div className="d-block w-100 h-100 overflow-hidden">
+                                                    <Image
+                                                        src={getImageUrl(item)}
+                                                        alt={item.newsHeadline}
+                                                        fill
+                                                        className="object-fit-cover hover-zoom transition"
+                                                        sizes="(max-width: 768px) 50vw, 33vw"
+                                                        quality={90}
+                                                    />
+                                                </div>
+                                                {item.Categories && item.Categories[0] && (
+                                                    <Badge bg="danger" className="position-absolute top-0 start-0 m-2" style={{ zIndex: 2 }}>
+                                                        {renderCategoryBadgeContent(item.Categories[0])}
+                                                    </Badge>
+                                                )}
+                                            </div>
+                                        )}
+                                        <Link href={newsLink} className="text-decoration-none text-dark flex-grow-1 stretched-link">
+                                            <h6 className="fw-bold mb-2 code-font-bangla hover-danger" style={{ lineHeight: '1.4', display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
+                                                {item.alternativeHeadline || item.newsHeadline}
+                                            </h6>
+                                        </Link>
+                                        {item.shortDescription && (
+                                            <p className="small text-muted mb-2 font-bangla line-clamp-2 position-relative" style={{ zIndex: 2, pointerEvents: 'none' }}>{stripHtml(item.shortDescription)}</p>
+                                        )}
+                                        <div className="small text-muted mt-2 position-relative" style={{ fontSize: '0.75rem', zIndex: 2, pointerEvents: 'none' }}>
+                                            <i className="bi bi-clock me-1"></i>
+                                            {formatDate(item.createdAt)}
+                                        </div>
+                                    </div>
+                                )}
                             </div>
                         );
                     })}

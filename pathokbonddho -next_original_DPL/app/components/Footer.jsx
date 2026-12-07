@@ -120,7 +120,7 @@ const Footer = () => {
                 {/* Bottom Bar */}
                 <div className="row align-items-center pb-2">
                     <div className="col-md-6 text-center text-md-start mb-3 mb-md-0">
-                        <small className="text-light opacity-75">
+                        <small className="text-light opacity-75" suppressHydrationWarning>
                             &copy; {new Date().getFullYear()} {settings?.siteNameBn || 'পাঠকবন্ধু'}. সকল অধিকার সংরক্ষিত।
                         </small>
                     </div>

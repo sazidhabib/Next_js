@@ -10,6 +10,7 @@ import WYSIWYGEditor from '@/app/admin/components/WYSIWYGEditor';
 import ImageFormatModal from '@/app/admin/components/ImageFormatModal';
 import HomepageLeadPositionSelector from '@/app/admin/components/HomepageLeadPositionSelector';
 import MediaPickerModal from '@/app/admin/components/MediaPickerModal';
+import PublishPanel from '@/app/admin/components/PublishPanel';
 import { assignContentToHomepageSection1 } from '@/app/lib/homepageSection1Sync';
 
 
@@ -213,14 +214,20 @@ const NewsCreate = () => {
         closeImageModal();
     };
 
-    const handleSubmit = async (e) => {
-        e.preventDefault();
+    const handleSubmit = async (e, overrideStatus = null) => {
+        if (e) e.preventDefault();
+        if (!e && !document.getElementById('news-form')?.reportValidity()) return;
+        const effectiveStatus = overrideStatus || formData.status;
+        if (overrideStatus) {
+            setFormData(prev => ({ ...prev, status: overrideStatus }));
+        }
         setLoading(true);
         try {
             const submitData = new FormData();
             Object.keys(formData).forEach(key => {
-                if (!['tagIds', 'categoryIds', 'authorName', 'tagNames'].includes(key)) submitData.append(key, formData[key]);
+                if (!['tagIds', 'categoryIds', 'authorName', 'tagNames', 'status'].includes(key)) submitData.append(key, formData[key]);
             });
+            submitData.append('status', effectiveStatus);
             submitData.append('tagIds', JSON.stringify(formData.tagIds));
             submitData.append('categoryIds', JSON.stringify(formData.categoryIds.map(id => parseInt(id))));
             Object.keys(files).forEach(k => { if (files[k]) submitData.append(k, files[k]); });
@@ -266,11 +273,16 @@ const NewsCreate = () => {
         return <div className="p-4 text-center"><h4>Access Denied: You do not have permission to create news.</h4></div>;
     }
 
+    const missingFields = [
+        ...(!formData.newsHeadline?.trim() ? ['Headline'] : []),
+        ...(formData.categoryIds.length === 0 ? ['Category'] : []),
+        ...(!files.leadImage && !selectedImages.leadImage ? ['Lead Image'] : [])
+    ];
+
     return (
-        <Container fluid className="py-4">
-            <div className="d-flex justify-content-between mb-3">
-                <h4>Create News Post</h4>
-                <Button type="submit" form="news-form" disabled={loading}>{loading ? 'Creating...' : 'Create News'}</Button>
+        <Container fluid className="py-4 pb-5 pb-md-4">
+            <div className="d-flex justify-content-between align-items-center mb-3">
+                <h4 className="mb-0">Create News Post</h4>
             </div>
 
             <Form id="news-form" onSubmit={handleSubmit}>
@@ -344,6 +356,17 @@ const NewsCreate = () => {
                     </Col>
 
                     <Col md={4}>
+                        <PublishPanel
+                            status={formData.status}
+                            newsSchedule={formData.newsSchedule}
+                            onStatusChange={(nextStatus) => setFormData(prev => ({ ...prev, status: nextStatus }))}
+                            onScheduleChange={(nextSchedule) => setFormData(prev => ({ ...prev, newsSchedule: nextSchedule }))}
+                            onSaveDraft={() => handleSubmit(null, 'draft')}
+                            loading={loading}
+                            formId="news-form"
+                            missingFields={missingFields}
+                        />
+
                         <HomepageLeadPositionSelector
                             value={leadPosition}
                             onChange={setLeadPosition}
@@ -352,7 +375,7 @@ const NewsCreate = () => {
 
                         <Card className="mb-3">
                             <Card.Body>
-                                <h5 className="border-bottom pb-2 mb-3">Author & Status</h5>
+                                <h5 className="border-bottom pb-2 mb-3">Author</h5>
                                 <Form.Group className="mb-3">
                                     <Form.Label>Author *</Form.Label>
                                     <div className="position-relative">
@@ -365,18 +388,6 @@ const NewsCreate = () => {
                                     </div>
                                     {formData.authorName && <small className="text-success">Selected: {formData.authorName}</small>}
                                 </Form.Group>
-                                <Form.Group className="mb-3">
-                                    <Form.Label>Status</Form.Label>
-                                    <Form.Select name="status" value={formData.status} onChange={handleInputChange}>
-                                        <option value="draft">Draft</option><option value="published">Published</option><option value="scheduled">Scheduled</option>
-                                    </Form.Select>
-                                </Form.Group>
-                                {formData.status === 'scheduled' && (
-                                    <Form.Group className="mb-3">
-                                        <Form.Label>Schedule Date & Time</Form.Label>
-                                        <Form.Control type="datetime-local" name="newsSchedule" value={formData.newsSchedule} onChange={handleInputChange} />
-                                    </Form.Group>
-                                )}
                             </Card.Body>
                         </Card>
 

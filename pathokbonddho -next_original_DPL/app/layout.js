@@ -9,6 +9,8 @@ import { ThemeProvider } from './providers/ThemeProvider';
 import { Toaster } from 'sonner';
 import PopupAd from './components/PopupAd';
 import Script from 'next/script';
+import fs from 'fs';
+import path from 'path';
 
 export const dynamic = 'force-dynamic';
 
@@ -50,7 +52,14 @@ export async function generateMetadata() {
 
   let faviconUrl = undefined;
   if (isValidPath) {
-    faviconUrl = faviconPath.startsWith('http') ? faviconPath : `${baseUrl}${faviconPath}`;
+    let localExists = true;
+    const normalizedPath = faviconPath.replace(/^\/+/, '');
+    if (normalizedPath.startsWith('uploads/')) {
+      localExists = fs.existsSync(path.join(process.cwd(), normalizedPath));
+    }
+    if (localExists) {
+      faviconUrl = faviconPath.startsWith('http') ? faviconPath : `${baseUrl}${faviconPath}`;
+    }
   }
 
   return {

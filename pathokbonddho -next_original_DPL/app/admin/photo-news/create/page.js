@@ -11,6 +11,7 @@ import WYSIWYGEditor from '@/app/admin/components/WYSIWYGEditor';
 import ImageFormatModal from '@/app/admin/components/ImageFormatModal';
 import HomepageLeadPositionSelector from '@/app/admin/components/HomepageLeadPositionSelector';
 import MediaPickerModal from '@/app/admin/components/MediaPickerModal';
+import PublishPanel from '@/app/admin/components/PublishPanel';
 import { assignContentToHomepageSection1 } from '@/app/lib/homepageSection1Sync';
 
 
@@ -247,8 +248,13 @@ const PhotoNewsCreate = () => {
         closeImageModal();
     };
 
-    const handleSubmit = async (e) => {
-        e.preventDefault();
+    const handleSubmit = async (e, overrideStatus = null) => {
+        if (e) e.preventDefault();
+        if (!e && !document.getElementById('photo-news-form')?.reportValidity()) return;
+        const effectiveStatus = overrideStatus || formData.status;
+        if (overrideStatus) {
+            setFormData(prev => ({ ...prev, status: overrideStatus }));
+        }
         
         if (galleryItems.length === 0 && !files.thumbImage && !selectedImages.thumbImage) {
             toast.error("An image (Thumbnail or Gallery Photo) is required.");
@@ -265,8 +271,9 @@ const PhotoNewsCreate = () => {
         try {
             const submitData = new FormData();
             Object.keys(formData).forEach(key => {
-                if (!['tagIds', 'categoryIds', 'authorName', 'tagNames'].includes(key)) submitData.append(key, formData[key]);
+                if (!['tagIds', 'categoryIds', 'authorName', 'tagNames', 'status'].includes(key)) submitData.append(key, formData[key]);
             });
+            submitData.append('status', effectiveStatus);
             submitData.append('tagIds', JSON.stringify(formData.tagIds));
             submitData.append('categoryIds', JSON.stringify(formData.categoryIds.map(id => parseInt(id))));
             submitData.append('newsType', 'photo');
@@ -308,11 +315,15 @@ const PhotoNewsCreate = () => {
         return null;
     };
 
+    const missingFields = [
+        ...(!formData.newsHeadline?.trim() ? ['Headline'] : []),
+        ...(formData.categoryIds.length === 0 ? ['Category'] : [])
+    ];
+
     return (
-        <Container fluid className="py-4">
-            <div className="d-flex justify-content-between mb-3">
-                <h4>Create Photo News</h4>
-                <Button type="submit" form="photo-news-form" disabled={loading}>{loading ? 'Creating...' : 'Create Photo News'}</Button>
+        <Container fluid className="py-4 pb-5 pb-md-4">
+            <div className="d-flex justify-content-between align-items-center mb-3">
+                <h4 className="mb-0">Create Photo News</h4>
             </div>
 
             <Form id="photo-news-form" onSubmit={handleSubmit}>
@@ -442,6 +453,17 @@ const PhotoNewsCreate = () => {
                     </Col>
 
                     <Col md={4}>
+                        <PublishPanel
+                            status={formData.status}
+                            newsSchedule={formData.newsSchedule}
+                            onStatusChange={(nextStatus) => setFormData(prev => ({ ...prev, status: nextStatus }))}
+                            onScheduleChange={(nextSchedule) => setFormData(prev => ({ ...prev, newsSchedule: nextSchedule }))}
+                            onSaveDraft={() => handleSubmit(null, 'draft')}
+                            loading={loading}
+                            formId="photo-news-form"
+                            missingFields={missingFields}
+                        />
+
                         <HomepageLeadPositionSelector
                             value={leadPosition}
                             onChange={setLeadPosition}
@@ -450,7 +472,7 @@ const PhotoNewsCreate = () => {
 
                         <Card className="mb-3">
                             <Card.Body>
-                                <h5 className="border-bottom pb-2 mb-3">Author & Status</h5>
+                                <h5 className="border-bottom pb-2 mb-3">Author</h5>
                                 <Form.Group className="mb-3"><Form.Label>Author *</Form.Label>
                                     <div className="position-relative">
                                         <Form.Control required value={authorSearch} placeholder="Search author..." onChange={e => { setAuthorSearch(e.target.value); setShowAuthorDropdown(true); }} onFocus={() => setShowAuthorDropdown(true)} onBlur={() => setTimeout(() => setShowAuthorDropdown(false), 200)} />
@@ -462,8 +484,6 @@ const PhotoNewsCreate = () => {
                                     </div>
                                     {formData.authorName && <small className="text-success">Selected: {formData.authorName}</small>}
                                 </Form.Group>
-                                <Form.Group className="mb-3"><Form.Label>Status</Form.Label><Form.Select name="status" value={formData.status} onChange={handleInputChange}><option value="draft">Draft</option><option value="published">Published</option><option value="scheduled">Scheduled</option></Form.Select></Form.Group>
-                                {formData.status === 'scheduled' && <Form.Group className="mb-3"><Form.Label>Schedule Date & Time</Form.Label><Form.Control type="datetime-local" name="newsSchedule" value={formData.newsSchedule} onChange={handleInputChange} /></Form.Group>}
                             </Card.Body>
                         </Card>
 

@@ -705,10 +705,10 @@ const NewsDetails = ({ id, initialData, initialAds }) => {
                                     <Link
                                         key={tag.id || tag._id || tag.name}
                                         href={`/tag/${encodeURIComponent(tag.slug || tag.name)}`}
-                                        className="badge bg-light text-dark border px-3 py-2 custom-font font-bangla text-decoration-none hover-shadow transition"
+                                        className="badge news-tag-badge px-3 py-2 custom-font font-bangla text-decoration-none"
                                         style={{ cursor: 'pointer' }}
                                     >
-                                        #{tag.name}
+                                        {tag.name}
                                     </Link>
                                 ))}
                             </div>

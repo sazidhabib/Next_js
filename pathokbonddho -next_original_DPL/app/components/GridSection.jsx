@@ -65,6 +65,7 @@ const GridSection = ({ section }) => {
     const mergedCells = [];
     const ads = [];
     const newsCells = [];
+    const mostReadCells = [];
 
     // Check if this is a "ছবি" (photo) section – exempt from the new mobile layout
     const sectionName = (section.name || '').trim();
@@ -77,6 +78,11 @@ const GridSection = ({ section }) => {
 
         if (col.contentType === 'ad' || col.contentType === 'ads') {
             ads.push({ col, key });
+            return;
+        }
+
+        if (col.contentType === 'most_read') {
+            mostReadCells.push({ col, key, rowIndex, colIndex });
             return;
         }
 
@@ -93,6 +99,7 @@ const GridSection = ({ section }) => {
     // Sort by grid position
     newsCells.sort((a, b) => a.rowIndex - b.rowIndex || a.colIndex - b.colIndex);
     mergedCells.sort((a, b) => a.rowIndex - b.rowIndex || a.colIndex - b.colIndex);
+    mostReadCells.sort((a, b) => a.rowIndex - b.rowIndex || a.colIndex - b.colIndex);
 
     // If no merged cells, the first news item is the "lead"
     let leadNews = null;
@@ -140,6 +147,13 @@ const GridSection = ({ section }) => {
             contentBuffer.push({ col, key });
         });
         flushContentBuffer();
+
+        if (mostReadCells.length > 0) {
+            mobileRows.push({
+                type: 'most-read',
+                cells: mostReadCells
+            });
+        }
     } else {
         // New layout for all non-photo sections
         // First/unnamed section ("Section 1") gets 4 image-top items (2 rows of 2)
@@ -148,6 +162,17 @@ const GridSection = ({ section }) => {
         const IMAGE_TOP_LIMIT = isFirstSection ? 4 : 2;
         let imageTopCount = 0;
         let imageTopBuffer = [];
+        let mostReadInserted = false;
+
+        const insertMostReadIfPending = () => {
+            if (mostReadCells.length > 0 && !mostReadInserted) {
+                mobileRows.push({
+                    type: 'most-read',
+                    cells: mostReadCells
+                });
+                mostReadInserted = true;
+            }
+        };
 
         newsCells.forEach(({ col, key }) => {
             // Always preserve text-inside-image design
@@ -179,6 +204,10 @@ const GridSection = ({ section }) => {
                     });
                     imageTopBuffer = [];
                 }
+
+                if (imageTopCount === IMAGE_TOP_LIMIT) {
+                    insertMostReadIfPending();
+                }
             } else {
                 // Remaining news: title-image-left design, 1 per row
                 // Flush any leftover image-top buffer first
@@ -189,6 +218,7 @@ const GridSection = ({ section }) => {
                     });
                     imageTopBuffer = [];
                 }
+                insertMostReadIfPending();
                 mobileRows.push({
                     type: 'title-image-left',
                     cells: [{ col, key }]
@@ -203,6 +233,7 @@ const GridSection = ({ section }) => {
                 cells: [...imageTopBuffer]
             });
         }
+        insertMostReadIfPending();
     }
 
 
@@ -344,8 +375,19 @@ const GridSection = ({ section }) => {
                         </div>
                     ))}
 
-                    {/* 3. Remaining cells: first 4 as image-top (2 per row), rest as title-image-left */}
+                    {/* 3. Remaining cells: first 4 as image-top (2 per row), full-width most_read, rest as title-image-left */}
                     {mobileRows.map((row, rowIdx) => {
+                        if (row.type === 'most-read') {
+                            return (
+                                <div key={`mobile-row-${rowIdx}`} className="mb-3 w-100">
+                                    {row.cells.map(({ col, key }) => (
+                                        <div key={`mobile-mr-${key}`} className="mb-3">
+                                            <GridCell cell={{ ...col, rowSpan: 1, colSpan: 1 }} isPriority={false} />
+                                        </div>
+                                    ))}
+                                </div>
+                            );
+                        }
                         if (row.type === 'photo-single') {
                             return (
                                 <div key={`mobile-row-${rowIdx}`} className="mb-3">

@@ -10,6 +10,7 @@ import { useAuth } from "@/app/providers/AuthProvider";
 import WYSIWYGEditor from '../../../components/WYSIWYGEditor';
 import HomepageLeadPositionSelector from '@/app/admin/components/HomepageLeadPositionSelector';
 import MediaPickerModal from '@/app/admin/components/MediaPickerModal';
+import PublishPanel from '@/app/admin/components/PublishPanel';
 import { assignContentToHomepageSection1 } from '@/app/lib/homepageSection1Sync';
 
 
@@ -134,8 +135,13 @@ const PhotoNewsEdit = () => {
         return root;
     };
 
-    const handleAction = async (e) => {
-        e.preventDefault();
+    const handleAction = async (e, overrideStatus = null) => {
+        if (e) e.preventDefault();
+        if (!e && !document.getElementById('photo-news-edit-form')?.reportValidity()) return;
+        const effectiveStatus = overrideStatus || formData.status;
+        if (overrideStatus) {
+            setFormData(prev => ({ ...prev, status: overrideStatus }));
+        }
         
         if (galleryItems.length === 0 && !currentImages.thumbImage && !files.thumbImage && !selectedImages.thumbImage) {
             toast.error("An image (Thumbnail or Gallery Photo) is required.");
@@ -152,10 +158,11 @@ const PhotoNewsEdit = () => {
         try {
             const submitData = new FormData();
             Object.keys(formData).forEach(key => {
-                if (!['tagIds', 'categoryIds', 'authorName', 'tagNames'].includes(key)) {
+                if (!['tagIds', 'categoryIds', 'authorName', 'tagNames', 'status'].includes(key)) {
                     submitData.append(key, formData[key]);
                 }
             });
+            submitData.append('status', effectiveStatus);
             submitData.append('tagIds', JSON.stringify(formData.tagIds));
             submitData.append('categoryIds', JSON.stringify(formData.categoryIds.map(id => parseInt(id))));
             submitData.append('newsType', 'photo');
@@ -251,12 +258,16 @@ const PhotoNewsEdit = () => {
     if (fetching) return <div className="p-4 text-center"><Spinner animation="border" /></div>;
     if (!isAdmin) return <div className="p-4 text-center"><h4>Access Denied</h4></div>;
 
+    const missingFields = [
+        ...(!formData.newsHeadline?.trim() ? ['Headline'] : []),
+        ...(formData.categoryIds.length === 0 ? ['Category'] : [])
+    ];
+
     return (
-        <Container fluid className="py-4">
-            <Form onSubmit={handleAction}>
-                <div className="d-flex justify-content-between mb-3">
-                    <h4>Edit Photo News</h4>
-                    <Button type="submit" disabled={loading}>{loading ? 'Saving...' : 'Update Photo News'}</Button>
+        <Container fluid className="py-4 pb-5 pb-md-4">
+            <Form id="photo-news-edit-form" onSubmit={handleAction}>
+                <div className="d-flex justify-content-between align-items-center mb-3">
+                    <h4 className="mb-0">Edit Photo News</h4>
                 </div>
 
                 <Row>
@@ -356,6 +367,18 @@ const PhotoNewsEdit = () => {
                         </Card.Body></Card>
                     </Col>
                     <Col md={4}>
+                        <PublishPanel
+                            status={formData.status}
+                            newsSchedule={formData.newsSchedule}
+                            onStatusChange={(nextStatus) => setFormData(prev => ({ ...prev, status: nextStatus }))}
+                            onScheduleChange={(nextSchedule) => setFormData(prev => ({ ...prev, newsSchedule: nextSchedule }))}
+                            onSaveDraft={() => handleAction(null, 'draft')}
+                            loading={loading}
+                            isEdit={true}
+                            formId="photo-news-edit-form"
+                            missingFields={missingFields}
+                        />
+
                         <HomepageLeadPositionSelector
                             value={leadPosition}
                             onChange={setLeadPosition}
@@ -395,7 +418,6 @@ const PhotoNewsEdit = () => {
                                     </>
                                 )}
                             </Form.Group>
-                            <Form.Group className="mb-3"><Form.Label>Status</Form.Label><Form.Select value={formData.status} onChange={e => setFormData({...formData, status: e.target.value})}><option value="draft">Draft</option><option value="published">Published</option></Form.Select></Form.Group>
                             <Form.Group className="mb-3"><Form.Label>Categories</Form.Label><Form.Select multiple value={formData.categoryIds} onChange={e => setFormData({...formData, categoryIds: Array.from(e.target.selectedOptions, o => o.value)})} style={{height: '150px'}}>{categories.map(c => <option key={c.id} value={c.id}>-- {c.name}</option>)}</Form.Select></Form.Group>
                         </Card.Body></Card>
                     </Col>

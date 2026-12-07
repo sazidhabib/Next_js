@@ -33,8 +33,8 @@ export async function generateMetadata({ params }) {
     const displayName = await resolveTagName(decodedSlug);
 
     return {
-        title: `#${displayName} - পাঠকবন্ধু`,
-        description: `#${displayName} ট্যাগের সকল সংবাদ`,
+        title: `${displayName} - পাঠকবন্ধু`,
+        description: `${displayName} ট্যাগের সকল সংবাদ`,
     };
 }
 
@@ -48,7 +48,7 @@ export default async function TagNewsPage({ params }) {
             <ScrollToSection />
             <Header />
             <main className="main-content min-vh-100 bg-white">
-                <LoadMoreNews tag={decodedSlug} title={`#${displayName}`} />
+                <LoadMoreNews tag={decodedSlug} title={displayName} />
             </main>
             <Footer />
         </>
