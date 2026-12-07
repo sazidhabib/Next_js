@@ -24,9 +24,10 @@ export async function initDB() {
 
   try {
     await sequelize.authenticate();
-    // In dev mode, alter table schemas if needed
     if (process.env.NODE_ENV !== "production") {
       await sequelize.sync({ alter: true });
+    } else {
+      await sequelize.sync();
     }
     isInitialized = true;
     console.log("MySQL database connected and Sequelize models synchronized.");

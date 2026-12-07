@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getAdapter } from "@/lib/social/registry";
 import { initDB, SocialAccount, User } from "@/lib/db";
+import { getAppUrl } from "@/lib/security/appUrl";
 
 export async function GET(req, { params }) {
   const { provider } = await params;
@@ -10,7 +11,7 @@ export async function GET(req, { params }) {
   const error = searchParams.get("error");
   const errorDescription = searchParams.get("error_description");
 
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
+  const appUrl = getAppUrl(req);
 
   if (error) {
     return NextResponse.redirect(`${appUrl}?error=${encodeURIComponent(errorDescription || error)}`);
