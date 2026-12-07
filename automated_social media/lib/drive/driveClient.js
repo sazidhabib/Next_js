@@ -119,9 +119,10 @@ function getBaseName(filename = "") {
 }
 
 /**
- * Lists files inside a Google Drive folder sorted oldest-first.
+ * Lists files inside a Google Drive folder sorted in natural filename order
+ * (e.g., Part 1, Part 2, ..., Part 10), falling back to oldest createdTime on ties.
  */
-export async function listQueueFiles(folderId, pageSize = 50) {
+export async function listQueueFiles(folderId, pageSize = 200) {
   if (!folderId) {
     throw new Error("Google Drive folder ID is not configured.");
   }
@@ -147,7 +148,16 @@ export async function listQueueFiles(folderId, pageSize = 50) {
   }
 
   const data = await res.json();
-  return data.files || [];
+  const files = data.files || [];
+
+  return files.sort((a, b) => {
+    const nameCompare = (a.name || "").localeCompare(b.name || "", undefined, {
+      numeric: true,
+      sensitivity: "base",
+    });
+    if (nameCompare !== 0) return nameCompare;
+    return new Date(a.createdTime || 0).getTime() - new Date(b.createdTime || 0).getTime();
+  });
 }
 
 /**
