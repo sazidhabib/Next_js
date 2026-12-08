@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Step Progress Bar Generator — Sazid Habib</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../01_brand/tokens.css" />
+  <script src="../../01_brand/tokens.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      padding: 28px;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+    .top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    h1 { font-size: 22px; font-weight: 800; letter-spacing: -0.03em; }
+    .back { font-family: var(--font-mono); font-size: 12px; color: var(--text-secondary); text-decoration: none; }
+    .back:hover { color: var(--accent-highlight); }
+
+    .layout { display: grid; grid-template-columns: 320px 1fr; gap: 20px; align-items: start; }
+    @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } }
+
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    label { display: flex; flex-direction: column; gap: 6px; font-family: var(--font-mono); font-size: 11px; color: var(--text-secondary); }
+    input, select {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-default);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      outline: none;
+    }
+    input:focus, select:focus { border-color: var(--accent-primary); }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .btn {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-default);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all 180ms var(--ease-out);
+    }
+    .btn:hover { border-color: var(--border-strong); }
+    .btn-primary { background: var(--accent-primary); border-color: rgba(255,255,255,0.14); color: #fff; }
+    .btn-primary:hover { background: var(--accent-primary-hover); box-shadow: 0 0 20px var(--accent-primary-glow); }
+
+    .preview-box {
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      background-image:
+        linear-gradient(45deg, #16161a 25%, transparent 25%),
+        linear-gradient(-45deg, #16161a 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #16161a 75%),
+        linear-gradient(-45deg, transparent 75%, #16161a 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+      background-color: #0e0e11;
+    }
+    .preview-box.bg-win { background: linear-gradient(135deg, #dce8f9 0%, #f3f6fc 100%); }
+    .preview-box.bg-green { background: #00b140; }
+    canvas { max-width: 100%; height: auto; border-radius: 10px; }
+    .hint { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <a class="back" href="../../01_brand/style-guide.html">← Back to Brand Style Guide</a>
+        <h1>1. Step Progress Bar &amp; Chapter Pill Generator</h1>
+      </div>
+      <span class="hint">Exports crisp transparent PNG for DaVinci Resolve</span>
+    </div>
+
+    <div class="layout">
+      <div class="panel">
+        <div class="row-2">
+          <label>Current Step
+            <input type="number" id="curStep" min="1" max="12" value="2" />
+          </label>
+          <label>Total Steps
+            <input type="number" id="totSteps" min="2" max="12" value="5" />
+          </label>
+        </div>
+        <label>Chapter Title
+          <input type="text" id="stepTitle" value="Configure Environment PATH" />
+        </label>
+        <label>Brand Handle (from tokens.json)
+          <input type="text" id="brandHandle" />
+        </label>
+        <label>Preview Backdrop
+          <select id="bgMode">
+            <option value="checker">Transparent Checkerboard</option>
+            <option value="win">Simulated Windows 11 Light UI</option>
+            <option value="green">Chroma Green (#00B140)</option>
+          </select>
+        </label>
+        <button class="btn btn-primary" id="btnExport">Download Transparent PNG</button>
+        <button class="btn" id="btnNext">Step +1 (Quick Batch)</button>
+      </div>
+
+      <div class="preview-box" id="previewBox">
+        <canvas id="outCanvas" width="960" height="220"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const T = window.BRAND_TOKENS;
+    const curEl = document.getElementById('curStep');
+    const totEl = document.getElementById('totSteps');
+    const titleEl = document.getElementById('stepTitle');
+    const handleEl = document.getElementById('brandHandle');
+    const bgEl = document.getElementById('bgMode');
+    const previewBox = document.getElementById('previewBox');
+    const canvas = document.getElementById('outCanvas');
+    const ctx = canvas.getContext('2d');
+
+    handleEl.value = T.brand.handle;
+
+    function roundRect(c, x, y, w, h, r) {
+      c.beginPath();
+      c.moveTo(x + r, y);
+      c.arcTo(x + w, y, x + w, y + h, r);
+      c.arcTo(x + w, y + h, x, y + h, r);
+      c.arcTo(x, y + h, x, y, r);
+      c.arcTo(x, y, x + w, y, r);
+      c.closePath();
+    }
+
+    function draw() {
+      const total = Math.max(2, Math.min(12, parseInt(totEl.value || '5', 10)));
+      const current = Math.max(1, Math.min(total, parseInt(curEl.value || '1', 10)));
+      const title = titleEl.value || 'Step Title';
+      const handle = handleEl.value || '';
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      const pad = 28;
+      const w = canvas.width - pad * 2;
+      const h = 152;
+      const x = pad;
+      const y = 32;
+
+      // Subtle shadow
+      ctx.save();
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.48)';
+      ctx.shadowBlur = 28;
+      ctx.shadowOffsetY = 12;
+      roundRect(ctx, x, y, w, h, 24);
+      ctx.fillStyle = 'rgba(17, 17, 20, 0.92)';
+      ctx.fill();
+      ctx.restore();
+
+      // 1px Crisp Border
+      roundRect(ctx, x, y, w, h, 24);
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Counter Pill
+      const counterStr = `${String(current).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+      ctx.font = '700 26px "JetBrains Mono", Consolas, monospace';
+      const cMetrics = ctx.measureText(counterStr);
+      const pillW = cMetrics.width + 32;
+      const pillH = 44;
+      const pillX = x + 28;
+      const pillY = y + 26;
+
+      roundRect(ctx, pillX, pillY, pillW, pillH, 10);
+      ctx.fillStyle = 'rgba(59, 130, 246, 0.18)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(59, 130, 246, 0.45)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      ctx.fillStyle = T.colors.accent.highlight;
+      ctx.textBaseline = 'middle';
+      ctx.fillText(counterStr, pillX + 16, pillY + pillH / 2 + 1);
+
+      // Step Title
+      ctx.font = '700 32px "Geist", Inter, Segoe UI, sans-serif';
+      ctx.fillStyle = T.colors.text.primary;
+      ctx.fillText(title, pillX + pillW + 20, pillY + pillH / 2 + 1);
+
+      // Handle on right
+      if (handle) {
+        ctx.font = '500 22px "JetBrains Mono", Consolas, monospace';
+        ctx.fillStyle = T.colors.text.muted;
+        const hw = ctx.measureText(handle).width;
+        ctx.fillText(handle, x + w - 28 - hw, pillY + pillH / 2 + 1);
+      }
+
+      // Segmented Progress Track
+      const trackX = x + 28;
+      const trackY = y + 102;
+      const trackW = w - 56;
+      const gap = 12;
+      const segW = (trackW - gap * (total - 1)) / total;
+      const segH = 12;
+
+      for (let i = 0; i < total; i++) {
+        const sx = trackX + i * (segW + gap);
+        roundRect(ctx, sx, trackY, segW, segH, 6);
+        if (i + 1 < current) {
+          ctx.fillStyle = T.colors.accent.primary;
+          ctx.fill();
+        } else if (i + 1 === current) {
+          ctx.save();
+          const grad = ctx.createLinearGradient(sx, trackY, sx + segW, trackY);
+          grad.addColorStop(0, T.colors.accent.primary);
+          grad.addColorStop(1, T.colors.accent.highlight);
+          ctx.shadowColor = T.colors.accent.primaryGlow;
+          ctx.shadowBlur = 16;
+          ctx.fillStyle = grad;
+          ctx.fill();
+          ctx.restore();
+        } else {
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.12)';
+          ctx.fill();
+        }
+      }
+    }
+
+    [curEl, totEl, titleEl, handleEl].forEach(el => el.addEventListener('input', draw));
+    bgEl.addEventListener('change', () => {
+      previewBox.className = 'preview-box' + (bgEl.value === 'win' ? ' bg-win' : bgEl.value === 'green' ? ' bg-green' : '');
+    });
+    document.getElementById('btnNext').addEventListener('click', () => {
+      const tot = parseInt(totEl.value || '5', 10);
+      const next = (parseInt(curEl.value || '1', 10) % tot) + 1;
+      curEl.value = next;
+      draw();
+    });
+    document.getElementById('btnExport').addEventListener('click', () => {
+      const slug = (titleEl.value || 'step').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+      const a = document.createElement('a');
+      a.download = `step-${String(curEl.value).padStart(2, '0')}-of-${String(totEl.value).padStart(2, '0')}_${slug}.png`;
+      a.href = canvas.toDataURL('image/png');
+      a.click();
+    });
+
+    document.fonts.ready.then(draw);
+    draw();
+  </script>
+</body>
+</html>

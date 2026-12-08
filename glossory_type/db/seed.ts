@@ -188,7 +188,7 @@ async function seedCatalog(): Promise<void> {
     parentId: beautyId,
     sortOrder: 1,
   });
-  await upsertCategory({
+  const makeupId = await upsertCategory({
     slug: "makeup",
     name: "Makeup",
     description: "Everyday lip tints, foundations, and skin-first makeup.",
@@ -285,18 +285,42 @@ async function seedCatalog(): Promise<void> {
       .onConflictDoNothing();
   }
 
-  // Sample Product 1: GlowVeda Vitamin C Radiance Serum
-  const [serum] = await db
-    .insert(products)
-    .values({
+  interface DemoProductSeed {
+    slug: string;
+    name: string;
+    brandId: string;
+    primaryCategoryId: string;
+    shortSummary: string;
+    mediaJson: Array<{ key: string; url: string; alt: string }>;
+    richSectionsJson: Array<{ key: string; title: string; body: string }>;
+    variants: Array<{
+      sku: string;
+      pricePaisa: number;
+      compareAtPaisa: number | null;
+      optionValuesJson: Record<string, string>;
+      stockQty: number;
+      lowStockThreshold: number;
+      batchNumber: string;
+      expiryDate: string;
+    }>;
+    attributes: Array<{ attributeId: string; value: string }>;
+  }
+
+  const demoProducts: DemoProductSeed[] = [
+    {
       slug: "glowveda-vitamin-c-radiance-serum",
       name: "GlowVeda Vitamin C 15% Radiance Serum",
       brandId: glowVedaId,
       primaryCategoryId: skincareId,
-      status: "ACTIVE",
       shortSummary:
         "Brightening daily serum with 15% Vitamin C, Niacinamide, and Hyaluronic Acid.",
-      mediaJson: [],
+      mediaJson: [
+        {
+          key: "demo/vitamin-c-serum.jpg",
+          url: "/demo/vitamin-c-serum.jpg",
+          alt: "GlowVeda Vitamin C 15% Radiance Serum bottle",
+        },
+      ],
       richSectionsJson: [
         {
           key: "ingredients",
@@ -314,69 +338,48 @@ async function seedCatalog(): Promise<void> {
           body: "For external use only. Perform a 24-hour patch test before first use.",
         },
       ],
-    })
-    .onConflictDoUpdate({
-      target: products.slug,
-      set: {
-        name: "GlowVeda Vitamin C 15% Radiance Serum",
-        status: "ACTIVE",
-      },
-    })
-    .returning({ id: products.id });
-
-  await db
-    .insert(productVariants)
-    .values([
-      {
-        productId: serum.id,
-        sku: "GV-VITC-30ML",
-        pricePaisa: 115000,
-        compareAtPaisa: 135000,
-        optionValuesJson: { volume_ml: "30 ml" },
-        stockQty: 40,
-        reservedQty: 0,
-        lowStockThreshold: 5,
-        batchNumber: "GV2608A",
-        expiryDate: "2028-08-31",
-        isActive: true,
-      },
-      {
-        productId: serum.id,
-        sku: "GV-VITC-50ML",
-        pricePaisa: 165000,
-        compareAtPaisa: 190000,
-        optionValuesJson: { volume_ml: "50 ml" },
-        stockQty: 25,
-        reservedQty: 0,
-        lowStockThreshold: 5,
-        batchNumber: "GV2608B",
-        expiryDate: "2028-08-31",
-        isActive: true,
-      },
-    ])
-    .onConflictDoNothing();
-
-  await db
-    .insert(productAttributeValues)
-    .values([
-      { productId: serum.id, attributeId: skinTypeAttrId, value: "All Skin Types" },
-      { productId: serum.id, attributeId: skinTypeAttrId, value: "Combination" },
-      { productId: serum.id, attributeId: parabenFreeAttrId, value: "true" },
-    ])
-    .onConflictDoNothing();
-
-  // Sample Product 2: PureVital Women's Daily Multivitamin
-  const [multivitamin] = await db
-    .insert(products)
-    .values({
+      variants: [
+        {
+          sku: "GV-VITC-30ML",
+          pricePaisa: 115000,
+          compareAtPaisa: 135000,
+          optionValuesJson: { volume_ml: "30 ml" },
+          stockQty: 40,
+          lowStockThreshold: 5,
+          batchNumber: "GV2608A",
+          expiryDate: "2028-08-31",
+        },
+        {
+          sku: "GV-VITC-50ML",
+          pricePaisa: 165000,
+          compareAtPaisa: 190000,
+          optionValuesJson: { volume_ml: "50 ml" },
+          stockQty: 25,
+          lowStockThreshold: 5,
+          batchNumber: "GV2608B",
+          expiryDate: "2028-08-31",
+        },
+      ],
+      attributes: [
+        { attributeId: skinTypeAttrId, value: "All Skin Types" },
+        { attributeId: skinTypeAttrId, value: "Combination" },
+        { attributeId: parabenFreeAttrId, value: "true" },
+      ],
+    },
+    {
       slug: "purevital-womens-daily-multivitamin",
       name: "PureVital Women's Complete Daily Multivitamin",
       brandId: pureVitalId,
       primaryCategoryId: multivitaminsId,
-      status: "ACTIVE",
       shortSummary:
         "24 essential vitamins and minerals with Biotin, Iron, Folate, and Vitamin D3.",
-      mediaJson: [],
+      mediaJson: [
+        {
+          key: "demo/womens-multivitamin.jpg",
+          url: "/demo/womens-multivitamin.jpg",
+          alt: "PureVital Women's Complete Daily Multivitamin bottle",
+        },
+      ],
       richSectionsJson: [
         {
           key: "supplement_facts",
@@ -394,57 +397,297 @@ async function seedCatalog(): Promise<void> {
           body: "Dietary supplement. Not intended to diagnose, treat, cure, or prevent any disease.",
         },
       ],
-    })
-    .onConflictDoUpdate({
-      target: products.slug,
-      set: {
-        name: "PureVital Women's Complete Daily Multivitamin",
+      variants: [
+        {
+          sku: "PV-WOMV-30",
+          pricePaisa: 95000,
+          compareAtPaisa: 110000,
+          optionValuesJson: { pack_count: "30 Capsules" },
+          stockQty: 50,
+          lowStockThreshold: 8,
+          batchNumber: "PV2610A",
+          expiryDate: "2028-10-31",
+        },
+        {
+          sku: "PV-WOMV-60",
+          pricePaisa: 175000,
+          compareAtPaisa: 205000,
+          optionValuesJson: { pack_count: "60 Capsules" },
+          stockQty: 30,
+          lowStockThreshold: 8,
+          batchNumber: "PV2610B",
+          expiryDate: "2028-10-31",
+        },
+      ],
+      attributes: [
+        { attributeId: formAttrId, value: "Capsules" },
+        { attributeId: targetBenefitAttrId, value: "Hair & Nails" },
+        { attributeId: targetBenefitAttrId, value: "Daily Energy" },
+        { attributeId: targetBenefitAttrId, value: "Immunity" },
+      ],
+    },
+    {
+      slug: "glowveda-velvet-lip-cheek-tint",
+      name: "GlowVeda Velvet Lip & Cheek Tint",
+      brandId: glowVedaId,
+      primaryCategoryId: makeupId,
+      shortSummary:
+        "Weightless, buildable matte-velvet pigment infused with Shea Butter and Vitamin E.",
+      mediaJson: [
+        {
+          key: "demo/velvet-lip-tint.jpg",
+          url: "/demo/velvet-lip-tint.jpg",
+          alt: "GlowVeda Velvet Lip & Cheek Tint",
+        },
+      ],
+      richSectionsJson: [
+        {
+          key: "ingredients",
+          title: "Key Ingredients",
+          body: "Dimethicone, Butyrospermum Parkii (Shea) Butter, Tocopherol (Vitamin E), Jojoba Esters, Iron Oxides.",
+        },
+        {
+          key: "how_to_use",
+          title: "How to Use",
+          body: "Dab onto lips or cheeks with the plush applicator and blend gently with fingertips.",
+        },
+      ],
+      variants: [
+        {
+          sku: "GV-LIPT-ROSE",
+          pricePaisa: 68000,
+          compareAtPaisa: 79000,
+          optionValuesJson: { shade: "Rose Nude" },
+          stockQty: 35,
+          lowStockThreshold: 5,
+          batchNumber: "GV2611R",
+          expiryDate: "2028-11-30",
+        },
+        {
+          sku: "GV-LIPT-BERRY",
+          pricePaisa: 68000,
+          compareAtPaisa: 79000,
+          optionValuesJson: { shade: "Berry Flush" },
+          stockQty: 28,
+          lowStockThreshold: 5,
+          batchNumber: "GV2611B",
+          expiryDate: "2028-11-30",
+        },
+        {
+          sku: "GV-LIPT-CORAL",
+          pricePaisa: 68000,
+          compareAtPaisa: 79000,
+          optionValuesJson: { shade: "Coral Glow" },
+          stockQty: 22,
+          lowStockThreshold: 5,
+          batchNumber: "GV2611C",
+          expiryDate: "2028-11-30",
+        },
+      ],
+      attributes: [
+        { attributeId: skinTypeAttrId, value: "All Skin Types" },
+        { attributeId: parabenFreeAttrId, value: "true" },
+      ],
+    },
+    {
+      slug: "glowveda-ceramide-barrier-moisturizer",
+      name: "GlowVeda Ceramide Barrier Repair Moisturizer",
+      brandId: glowVedaId,
+      primaryCategoryId: skincareId,
+      shortSummary:
+        "Rich yet non-greasy 5-ceramide cream formulated to calm redness and lock in 24-hour hydration.",
+      mediaJson: [
+        {
+          key: "demo/ceramide-moisturizer.jpg",
+          url: "/demo/ceramide-moisturizer.jpg",
+          alt: "GlowVeda Ceramide Barrier Repair Moisturizer jar",
+        },
+      ],
+      richSectionsJson: [
+        {
+          key: "ingredients",
+          title: "Key Ingredients",
+          body: "Ceramide NP, Ceramide AP, Ceramide EOP, Centella Asiatica Extract, Squalane, Glycerin, Panthenol.",
+        },
+        {
+          key: "how_to_use",
+          title: "How to Use",
+          body: "Massage a pearl-sized amount onto damp face and neck morning and night after serum.",
+        },
+      ],
+      variants: [
+        {
+          sku: "GV-CERA-50ML",
+          pricePaisa: 129000,
+          compareAtPaisa: 145000,
+          optionValuesJson: { volume_ml: "50 ml" },
+          stockQty: 32,
+          lowStockThreshold: 5,
+          batchNumber: "GV2609M",
+          expiryDate: "2028-09-30",
+        },
+      ],
+      attributes: [
+        { attributeId: skinTypeAttrId, value: "Dry" },
+        { attributeId: skinTypeAttrId, value: "Sensitive" },
+        { attributeId: parabenFreeAttrId, value: "true" },
+      ],
+    },
+    {
+      slug: "glowveda-daily-sunscreen-spf50",
+      name: "GlowVeda Invisible Daily Sunscreen SPF 50+ PA++++",
+      brandId: glowVedaId,
+      primaryCategoryId: skincareId,
+      shortSummary:
+        "Zero-white-cast broad-spectrum gel-lotion tailored for humid Bangladesh weather.",
+      mediaJson: [
+        {
+          key: "demo/daily-sunscreen.jpg",
+          url: "/demo/daily-sunscreen.jpg",
+          alt: "GlowVeda Invisible Daily Sunscreen SPF 50+ tube",
+        },
+      ],
+      richSectionsJson: [
+        {
+          key: "ingredients",
+          title: "Key Ingredients",
+          body: "Tinosorb S, Uvinul A Plus, Niacinamide, Aloe Barbadensis Leaf Juice, Tocopherol.",
+        },
+        {
+          key: "how_to_use",
+          title: "How to Use",
+          body: "Apply generously across face and neck 15 minutes before sun exposure. Reapply every 2–3 hours outdoors.",
+        },
+      ],
+      variants: [
+        {
+          sku: "GV-SUN-50ML",
+          pricePaisa: 98000,
+          compareAtPaisa: null,
+          optionValuesJson: { volume_ml: "50 ml" },
+          stockQty: 45,
+          lowStockThreshold: 6,
+          batchNumber: "GV2612S",
+          expiryDate: "2028-12-31",
+        },
+      ],
+      attributes: [
+        { attributeId: skinTypeAttrId, value: "Oily" },
+        { attributeId: skinTypeAttrId, value: "Combination" },
+        { attributeId: skinTypeAttrId, value: "All Skin Types" },
+        { attributeId: parabenFreeAttrId, value: "true" },
+      ],
+    },
+    {
+      slug: "purevital-biotin-collagen-hair-gummies",
+      name: "PureVital Biotin & Collagen Hair & Skin Gummies",
+      brandId: pureVitalId,
+      primaryCategoryId: multivitaminsId,
+      shortSummary:
+        "Mixed-berry pectin gummies with 5,000 mcg Biotin, Marine Collagen Peptides, and Vitamin E.",
+      mediaJson: [
+        {
+          key: "demo/biotin-gummies.jpg",
+          url: "/demo/biotin-gummies.jpg",
+          alt: "PureVital Biotin & Collagen Hair & Skin Gummies jar",
+        },
+      ],
+      richSectionsJson: [
+        {
+          key: "supplement_facts",
+          title: "Supplement Facts",
+          body: "Per 2 gummies: Biotin 5,000 mcg, Hydrolyzed Collagen 150 mg, Vitamin C 45 mg, Vitamin E 15 mg, Zinc 5 mg.",
+        },
+        {
+          key: "dosage",
+          title: "Dosage & Usage",
+          body: "Chew 2 gummies daily after a meal. Do not exceed the recommended serving.",
+        },
+        {
+          key: "disclaimer",
+          title: "Wellness Disclaimer",
+          body: "Dietary supplement. Not intended to diagnose, treat, cure, or prevent any disease.",
+        },
+      ],
+      variants: [
+        {
+          sku: "PV-BIOT-60",
+          pricePaisa: 125000,
+          compareAtPaisa: 140000,
+          optionValuesJson: { pack_count: "60 Capsules" },
+          stockQty: 38,
+          lowStockThreshold: 6,
+          batchNumber: "PV2611G",
+          expiryDate: "2028-11-30",
+        },
+      ],
+      attributes: [
+        { attributeId: formAttrId, value: "Gummies" },
+        { attributeId: targetBenefitAttrId, value: "Hair & Nails" },
+        { attributeId: targetBenefitAttrId, value: "Skin Radiance" },
+      ],
+    },
+  ];
+
+  for (const item of demoProducts) {
+    const [prod] = await db
+      .insert(products)
+      .values({
+        slug: item.slug,
+        name: item.name,
+        brandId: item.brandId,
+        primaryCategoryId: item.primaryCategoryId,
         status: "ACTIVE",
-      },
-    })
-    .returning({ id: products.id });
+        shortSummary: item.shortSummary,
+        mediaJson: item.mediaJson,
+        richSectionsJson: item.richSectionsJson,
+      })
+      .onConflictDoUpdate({
+        target: products.slug,
+        set: {
+          name: item.name,
+          brandId: item.brandId,
+          primaryCategoryId: item.primaryCategoryId,
+          status: "ACTIVE",
+          shortSummary: item.shortSummary,
+          mediaJson: item.mediaJson,
+          richSectionsJson: item.richSectionsJson,
+        },
+      })
+      .returning({ id: products.id });
 
-  await db
-    .insert(productVariants)
-    .values([
-      {
-        productId: multivitamin.id,
-        sku: "PV-WOMV-30",
-        pricePaisa: 95000,
-        compareAtPaisa: 110000,
-        optionValuesJson: { pack_count: "30 Capsules" },
-        stockQty: 50,
-        reservedQty: 0,
-        lowStockThreshold: 8,
-        batchNumber: "PV2610A",
-        expiryDate: "2028-10-31",
-        isActive: true,
-      },
-      {
-        productId: multivitamin.id,
-        sku: "PV-WOMV-60",
-        pricePaisa: 175000,
-        compareAtPaisa: 205000,
-        optionValuesJson: { pack_count: "60 Capsules" },
-        stockQty: 30,
-        reservedQty: 0,
-        lowStockThreshold: 8,
-        batchNumber: "PV2610B",
-        expiryDate: "2028-10-31",
-        isActive: true,
-      },
-    ])
-    .onConflictDoNothing();
+    await db
+      .insert(productVariants)
+      .values(
+        item.variants.map((v) => ({
+          productId: prod.id,
+          sku: v.sku,
+          pricePaisa: v.pricePaisa,
+          compareAtPaisa: v.compareAtPaisa,
+          optionValuesJson: v.optionValuesJson,
+          stockQty: v.stockQty,
+          reservedQty: 0,
+          lowStockThreshold: v.lowStockThreshold,
+          batchNumber: v.batchNumber,
+          expiryDate: v.expiryDate,
+          isActive: true,
+        }))
+      )
+      .onConflictDoNothing();
 
-  await db
-    .insert(productAttributeValues)
-    .values([
-      { productId: multivitamin.id, attributeId: formAttrId, value: "Capsules" },
-      { productId: multivitamin.id, attributeId: targetBenefitAttrId, value: "Hair & Nails" },
-      { productId: multivitamin.id, attributeId: targetBenefitAttrId, value: "Daily Energy" },
-      { productId: multivitamin.id, attributeId: targetBenefitAttrId, value: "Immunity" },
-    ])
-    .onConflictDoNothing();
+    if (item.attributes.length > 0) {
+      await db
+        .insert(productAttributeValues)
+        .values(
+          item.attributes.map((a) => ({
+            productId: prod.id,
+            attributeId: a.attributeId,
+            value: a.value,
+          }))
+        )
+        .onConflictDoNothing();
+    }
+  }
 }
 
 async function main(): Promise<void> {

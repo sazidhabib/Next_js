@@ -17,68 +17,81 @@ export default async function StorefrontHomePage() {
 
   return (
     <div>
-      {/* Committed Hero Section */}
+      {/* Committed Split Hero Section */}
       <section className="bg-[#7c2d4a] text-white">
-        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
-          <div className="max-w-2xl">
-            <h1 className="font-display text-3xl font-semibold leading-tight tracking-[-0.02em] sm:text-5xl text-balance">
-              Authentic beauty and daily wellness, delivered across Bangladesh.
-            </h1>
-            <p className="mt-4 max-w-[60ch] text-sm leading-relaxed text-rose-100 sm:text-base text-pretty">
-              Explore batch-verified skincare, everyday makeup, and women&apos;s multivitamins — curated with ingredient clarity and Cash on Delivery nationwide.
-            </p>
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
+            <div className="lg:col-span-7">
+              <h1 className="font-display text-3xl font-semibold leading-tight tracking-[-0.02em] sm:text-5xl text-balance">
+                Authentic beauty and daily wellness, delivered across Bangladesh.
+              </h1>
+              <p className="mt-4 max-w-[60ch] text-sm leading-relaxed text-rose-100 sm:text-base text-pretty">
+                Explore batch-verified skincare, everyday makeup, and women&apos;s multivitamins — curated with ingredient clarity and Cash on Delivery nationwide.
+              </p>
 
-            <div className="mt-7 flex flex-wrap gap-3">
-              {topCategories.slice(0, 2).map((cat, idx) => (
-                <Link
-                  key={cat.id}
-                  href={cat.href}
-                  className={
-                    idx === 0
-                      ? "inline-flex items-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-[#7c2d4a] hover:bg-rose-50 transition-colors"
-                      : "inline-flex items-center gap-2 rounded-lg border border-rose-300/60 bg-transparent px-5 py-2.5 text-sm font-medium text-white hover:bg-white/10 transition-colors"
-                  }
+              <div className="mt-7 flex flex-wrap gap-3">
+                {topCategories.slice(0, 2).map((cat, idx) => (
+                  <Link
+                    key={cat.id}
+                    href={cat.href}
+                    className={
+                      idx === 0
+                        ? "inline-flex items-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-[#7c2d4a] hover:bg-rose-50 transition-colors"
+                        : "inline-flex items-center gap-2 rounded-lg border border-rose-300/60 bg-transparent px-5 py-2.5 text-sm font-medium text-white hover:bg-white/10 transition-colors"
+                    }
+                  >
+                    Shop {cat.name}
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                ))}
+                {topCategories.length === 0 ? (
+                  <Link
+                    href="/search"
+                    className="inline-flex items-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-[#7c2d4a] hover:bg-rose-50 transition-colors"
+                  >
+                    Browse Catalog
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                ) : null}
+              </div>
+
+              <form
+                action="/search"
+                method="GET"
+                className="mt-7 flex max-w-md items-center gap-2"
+              >
+                <label htmlFor="hero-search" className="sr-only">
+                  Search catalog
+                </label>
+                <div className="relative flex-1">
+                  <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-zinc-500" />
+                  <input
+                    id="hero-search"
+                    name="q"
+                    type="search"
+                    placeholder="Search Vitamin C serum, biotin, skincare..."
+                    className="w-full rounded-lg bg-white py-2 pl-9 pr-3 text-sm text-zinc-900 placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-rose-200"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  className="rounded-lg bg-zinc-900 px-4 py-2 text-sm font-medium text-white hover:bg-zinc-800 transition-colors cursor-pointer"
                 >
-                  Shop {cat.name}
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-              ))}
-              {topCategories.length === 0 ? (
-                <Link
-                  href="/search"
-                  className="inline-flex items-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-[#7c2d4a] hover:bg-rose-50 transition-colors"
-                >
-                  Browse Catalog
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-              ) : null}
+                  Search
+                </button>
+              </form>
             </div>
 
-            <form
-              action="/search"
-              method="GET"
-              className="mt-7 flex max-w-md items-center gap-2"
-            >
-              <label htmlFor="hero-search" className="sr-only">
-                Search catalog
-              </label>
-              <div className="relative flex-1">
-                <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-zinc-500" />
-                <input
-                  id="hero-search"
-                  name="q"
-                  type="search"
-                  placeholder="Search Vitamin C serum, biotin, skincare..."
-                  className="w-full rounded-lg bg-white py-2 pl-9 pr-3 text-sm text-zinc-900 placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-rose-200"
+            <div className="lg:col-span-5">
+              <div className="overflow-hidden rounded-xl border border-rose-300/30 bg-rose-950/20">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/demo/hero-collection.jpg"
+                  alt="Curated collection of Glossory skincare serums, lip tint, and women's multivitamins"
+                  className="aspect-[5/4] w-full object-cover"
                 />
               </div>
-              <button
-                type="submit"
-                className="rounded-lg bg-zinc-900 px-4 py-2 text-sm font-medium text-white hover:bg-zinc-800 transition-colors cursor-pointer"
-              >
-                Search
-              </button>
-            </form>
+            </div>
           </div>
         </div>
       </section>

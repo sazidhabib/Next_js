@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terminal Command &amp; Path Card Generator — Sazid Habib</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../01_brand/tokens.css" />
+  <script src="../../01_brand/tokens.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg-canvas); color: var(--text-primary); font-family: var(--font-sans); min-height: 100vh; padding: 28px; }
+    .wrap { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+    .top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    h1 { font-size: 22px; font-weight: 800; letter-spacing: -0.03em; }
+    .back { font-family: var(--font-mono); font-size: 12px; color: var(--text-secondary); text-decoration: none; }
+    .back:hover { color: var(--accent-highlight); }
+
+    .layout { display: grid; grid-template-columns: 340px 1fr; gap: 20px; align-items: start; }
+    @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } }
+
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    label { display: flex; flex-direction: column; gap: 6px; font-family: var(--font-mono); font-size: 11px; color: var(--text-secondary); }
+    input, select, textarea {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-default);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent-primary); }
+
+    .btn {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-default);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--accent-primary); border-color: rgba(255,255,255,0.14); color: #fff; }
+    .btn-primary:hover { background: var(--accent-primary-hover); box-shadow: 0 0 20px var(--accent-primary-glow); }
+
+    .preview-box {
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      min-height: 360px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-image:
+        linear-gradient(45deg, #16161a 25%, transparent 25%),
+        linear-gradient(-45deg, #16161a 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #16161a 75%),
+        linear-gradient(-45deg, transparent 75%, #16161a 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+      background-color: #0e0e11;
+    }
+    .preview-box.bg-win { background: linear-gradient(135deg, #dce8f9 0%, #f3f6fc 100%); }
+    canvas { max-width: 100%; height: auto; }
+    .hint { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <a class="back" href="../../01_brand/style-guide.html">← Back to Brand Style Guide</a>
+        <h1>2. Terminal Command &amp; File Path Card Generator</h1>
+      </div>
+      <span class="hint">JetBrains Mono · Glass Obsidian · Transparent PNG</span>
+    </div>
+
+    <div class="layout">
+      <div class="panel">
+        <label>Card Mode / Accent
+          <select id="cardMode">
+            <option value="cmd">PowerShell Command (Cyan)</option>
+            <option value="path">Windows File Path (Electric Cobalt)</option>
+            <option value="ok">Verified Output (Emerald ✓)</option>
+            <option value="warn">PATH / Restart Reminder (Amber ⚠)</option>
+          </select>
+        </label>
+        <label>Header Label
+          <input type="text" id="headerLabel" value="PowerShell · Verify Install" />
+        </label>
+        <label>Prompt Badge
+          <input type="text" id="promptStr" value="$" />
+        </label>
+        <label>Command or Windows Path
+          <input type="text" id="codeText" value="mvn -version" />
+        </label>
+        <label>Preview Backdrop
+          <select id="bgMode">
+            <option value="checker">Transparent Checkerboard</option>
+            <option value="win">Simulated Windows 11 Light UI</option>
+          </select>
+        </label>
+        <button class="btn btn-primary" id="btnExport">Download Transparent PNG</button>
+      </div>
+
+      <div class="preview-box" id="previewBox">
+        <canvas id="outCanvas" width="1080" height="240"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const T = window.BRAND_TOKENS;
+    const modeEl = document.getElementById('cardMode');
+    const headerEl = document.getElementById('headerLabel');
+    const promptEl = document.getElementById('promptStr');
+    const codeEl = document.getElementById('codeText');
+    const bgEl = document.getElementById('bgMode');
+    const previewBox = document.getElementById('previewBox');
+    const canvas = document.getElementById('outCanvas');
+    const ctx = canvas.getContext('2d');
+
+    const presets = {
+      cmd:  { header: 'PowerShell · Verify Install', prompt: '$',    code: 'mvn -version', color: T.colors.accent.highlight, border: 'rgba(34, 211, 238, 0.35)' },
+      path: { header: 'Windows 11 · Environment PATH', prompt: 'PATH', code: 'C:\\Program Files\\PostgreSQL\\17\\bin', color: T.colors.accent.primary, border: 'rgba(59, 130, 246, 0.45)' },
+      ok:   { header: 'Verified · Exit Code 0', prompt: '✓', code: 'psql (PostgreSQL) 17.2 ready', color: T.colors.semantic.success, border: 'rgba(16, 185, 129, 0.45)' },
+      warn: { header: 'Note · Restart Terminal', prompt: '!', code: 'Reopen PowerShell to apply new PATH', color: T.colors.semantic.warning, border: 'rgba(245, 158, 11, 0.45)' }
+    };
+
+    function roundRect(c, x, y, w, h, r) {
+      c.beginPath();
+      c.moveTo(x + r, y);
+      c.arcTo(x + w, y, x + w, y + h, r);
+      c.arcTo(x + w, y + h, x, y + h, r);
+      c.arcTo(x, y + h, x, y, r);
+      c.arcTo(x, y, x + w, y, r);
+      c.closePath();
+    }
+
+    function draw() {
+      const m = presets[modeEl.value];
+      const header = headerEl.value || m.header;
+      const prompt = promptEl.value || m.prompt;
+      const code = codeEl.value || '';
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      const x = 32, y = 28, w = canvas.width - 64, h = 176;
+
+      // Shadow + Body
+      ctx.save();
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.52)';
+      ctx.shadowBlur = 30;
+      ctx.shadowOffsetY = 14;
+      roundRect(ctx, x, y, w, h, 22);
+      ctx.fillStyle = 'rgba(17, 17, 20, 0.94)';
+      ctx.fill();
+      ctx.restore();
+
+      // Header bar strip
+      ctx.save();
+      roundRect(ctx, x, y, w, h, 22);
+      ctx.clip();
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.035)';
+      ctx.fillRect(x, y, w, 58);
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(x, y + 58);
+      ctx.lineTo(x + w, y + 58);
+      ctx.stroke();
+      ctx.restore();
+
+      // Outer accent border
+      roundRect(ctx, x, y, w, h, 22);
+      ctx.strokeStyle = m.border;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Window dots
+      for (let i = 0; i < 3; i++) {
+        ctx.beginPath();
+        ctx.arc(x + 28 + i * 20, y + 29, 6, 0, Math.PI * 2);
+        ctx.fillStyle = i === 0 ? m.color : 'rgba(255, 255, 255, 0.18)';
+        ctx.fill();
+      }
+
+      // Header label
+      ctx.font = '600 22px "JetBrains Mono", Consolas, monospace';
+      ctx.fillStyle = T.colors.text.secondary;
+      ctx.textBaseline = 'middle';
+      ctx.fillText(header, x + 98, y + 30);
+
+      // Right brand tag
+      const tag = T.brand.name;
+      ctx.font = '700 18px "JetBrains Mono", Consolas, monospace';
+      ctx.fillStyle = T.colors.text.muted;
+      ctx.fillText(tag, x + w - 28 - ctx.measureText(tag).width, y + 30);
+
+      // Prompt pill
+      ctx.font = '700 28px "JetBrains Mono", Consolas, monospace';
+      const pW = ctx.measureText(prompt).width + 28;
+      const pX = x + 28;
+      const pY = y + 90;
+      roundRect(ctx, pX, pY, pW, 52, 10);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.06)';
+      ctx.fill();
+      ctx.fillStyle = m.color;
+      ctx.fillText(prompt, pX + 14, pY + 27);
+
+      // Code text (auto shrink if very long path)
+      let fontSize = 34;
+      ctx.font = `600 ${fontSize}px "JetBrains Mono", Consolas, monospace`;
+      const maxCodeW = w - (pW + 84);
+      while (ctx.measureText(code).width > maxCodeW && fontSize > 20) {
+        fontSize -= 2;
+        ctx.font = `600 ${fontSize}px "JetBrains Mono", Consolas, monospace`;
+      }
+      ctx.fillStyle = modeEl.value === 'ok' ? T.colors.semantic.success : T.colors.text.primary;
+      ctx.fillText(code, pX + pW + 20, pY + 27);
+    }
+
+    modeEl.addEventListener('change', () => {
+      const m = presets[modeEl.value];
+      headerEl.value = m.header;
+      promptEl.value = m.prompt;
+      codeEl.value = m.code;
+      draw();
+    });
+    [headerEl, promptEl, codeEl].forEach(el => el.addEventListener('input', draw));
+    bgEl.addEventListener('change', () => {
+      previewBox.className = 'preview-box' + (bgEl.value === 'win' ? ' bg-win' : '');
+    });
+    document.getElementById('btnExport').addEventListener('click', () => {
+      const a = document.createElement('a');
+      a.download = `terminal-${modeEl.value}.png`;
+      a.href = canvas.toDataURL('image/png');
+      a.click();
+    });
+
+    document.fonts.ready.then(draw);
+    draw();
+  </script>
+</body>
+</html>

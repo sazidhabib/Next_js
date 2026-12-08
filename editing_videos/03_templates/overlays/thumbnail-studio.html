@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1280×720 Thumbnail Studio — Sazid Habib</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../01_brand/tokens.css" />
+  <script src="../../01_brand/tokens.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg-canvas); color: var(--text-primary); font-family: var(--font-sans); min-height: 100vh; padding: 28px; }
+    .wrap { max-width: 1260px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+    .top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    h1 { font-size: 22px; font-weight: 800; letter-spacing: -0.03em; }
+    .back { font-family: var(--font-mono); font-size: 12px; color: var(--text-secondary); text-decoration: none; }
+    .back:hover { color: var(--accent-highlight); }
+
+    .layout { display: grid; grid-template-columns: 340px 1fr; gap: 22px; align-items: start; }
+    @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+    label { display: flex; flex-direction: column; gap: 5px; font-family: var(--font-mono); font-size: 11px; color: var(--text-secondary); }
+    input[type="text"], select {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-default);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      outline: none;
+    }
+    input:focus, select:focus { border-color: var(--accent-primary); }
+    input[type="file"] { font-family: var(--font-mono); font-size: 11px; color: var(--text-secondary); }
+
+    .btn {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-default);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--accent-primary); border-color: rgba(255,255,255,0.14); color: #fff; }
+    .btn-primary:hover { background: var(--accent-primary-hover); box-shadow: 0 0 22px var(--accent-primary-glow); }
+
+    .canvas-stage {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    canvas {
+      width: 100%;
+      height: auto;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      display: block;
+    }
+    .preset-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chip {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-default);
+      background: var(--bg-canvas);
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+    .chip:hover { color: var(--text-primary); border-color: var(--accent-primary); }
+    .hint { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <a class="back" href="../../01_brand/style-guide.html">← Back to Brand Style Guide</a>
+        <h1>4. YouTube Thumbnail Studio (Exact 1280×720)</h1>
+      </div>
+      <span class="hint">1-click full-resolution PNG export</span>
+    </div>
+
+    <div class="layout">
+      <div class="panel">
+        <div class="preset-row">
+          <button class="chip" data-preset="pg">PostgreSQL</button>
+          <button class="chip" data-preset="mvn">Maven</button>
+          <button class="chip" data-preset="php">PHP 8.6</button>
+          <button class="chip" data-preset="as">Android Studio</button>
+          <button class="chip" data-preset="fix">Windows Fix</button>
+        </div>
+        <label>Top Badge (Year / OS)
+          <input type="text" id="badgeText" value="2026 · WINDOWS 11" />
+        </label>
+        <label>Headline Line 1 (White)
+          <input type="text" id="line1" value="INSTALL" />
+        </label>
+        <label>Headline Line 2 (Cyan Accent)
+          <input type="text" id="line2" value="POSTGRESQL 17" />
+        </label>
+        <label>Bottom Verification Pill
+          <input type="text" id="subPill" value="pgAdmin 4 + PATH Verified ✓" />
+        </label>
+        <label>Right-Side Monogram / Version Tag
+          <input type="text" id="toolTag" value="PG 17" />
+        </label>
+        <label>Optional Tool Logo PNG/SVG (overrides monogram)
+          <input type="file" id="logoUpload" accept="image/*" />
+        </label>
+        <button class="btn btn-primary" id="btnExport">Download 1280×720 PNG</button>
+      </div>
+
+      <div class="canvas-stage">
+        <canvas id="thumbCanvas" width="1280" height="720"></canvas>
+        <span class="hint">Tip: Keep headlines to 2–3 words max so they remain instantly legible on mobile YouTube search results.</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const T = window.BRAND_TOKENS;
+    const badgeEl = document.getElementById('badgeText');
+    const line1El = document.getElementById('line1');
+    const line2El = document.getElementById('line2');
+    const subPillEl = document.getElementById('subPill');
+    const toolTagEl = document.getElementById('toolTag');
+    const uploadEl = document.getElementById('logoUpload');
+    const canvas = document.getElementById('thumbCanvas');
+    const ctx = canvas.getContext('2d');
+
+    let customImg = null;
+
+    const presets = {
+      pg:  { badge: `${T.brand.yearBadge} · WINDOWS 11`, l1: 'INSTALL', l2: 'POSTGRESQL 17', sub: 'pgAdmin 4 + PATH Verified ✓', tag: 'PG 17' },
+      mvn: { badge: `${T.brand.yearBadge} · WINDOWS 11`, l1: 'INSTALL', l2: 'APACHE MAVEN',  sub: 'JDK + MAVEN_HOME Verified ✓', tag: 'MVN' },
+      php: { badge: `${T.brand.yearBadge} · WINDOWS 11`, l1: 'INSTALL', l2: 'PHP 8.6',       sub: 'PATH + Sample Script Verified ✓', tag: 'PHP 8' },
+      as:  { badge: `${T.brand.yearBadge} · WINDOWS 11`, l1: 'INSTALL', l2: 'ANDROID STUDIO', sub: 'SDK + Emulator AVD Setup ✓', tag: 'AVD' },
+      fix: { badge: `${T.brand.yearBadge} · QUICK FIX`,  l1: 'FIX',     l2: 'UNARC.DLL ERROR', sub: '100% Working on Windows 11 ✓', tag: 'FIX' }
+    };
+
+    function roundRect(c, x, y, w, h, r) {
+      c.beginPath();
+      c.moveTo(x + r, y);
+      c.arcTo(x + w, y, x + w, y + h, r);
+      c.arcTo(x + w, y + h, x, y + h, r);
+      c.arcTo(x, y + h, x, y, r);
+      c.arcTo(x, y, x + w, y, r);
+      c.closePath();
+    }
+
+    function draw() {
+      const W = 1280, H = 720;
+      ctx.clearRect(0, 0, W, H);
+
+      // 1. Deep Obsidian Base
+      ctx.fillStyle = T.colors.surfaces.canvas;
+      ctx.fillRect(0, 0, W, H);
+
+      // 2. Electric Cobalt + Cyan Radial Glows
+      const g1 = ctx.createRadialGradient(990, 310, 20, 990, 310, 490);
+      g1.addColorStop(0, 'rgba(59, 130, 246, 0.42)');
+      g1.addColorStop(0.55, 'rgba(59, 130, 246, 0.12)');
+      g1.addColorStop(1, 'rgba(9, 9, 11, 0)');
+      ctx.fillStyle = g1;
+      ctx.fillRect(0, 0, W, H);
+
+      const g2 = ctx.createRadialGradient(220, 620, 10, 220, 620, 420);
+      g2.addColorStop(0, 'rgba(34, 211, 238, 0.18)');
+      g2.addColorStop(1, 'rgba(9, 9, 11, 0)');
+      ctx.fillStyle = g2;
+      ctx.fillRect(0, 0, W, H);
+
+      // 3. Precision Technical Grid
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.045)';
+      ctx.lineWidth = 1;
+      for (let x = 0; x <= W; x += 48) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+      }
+      for (let y = 0; y <= H; y += 48) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+      }
+
+      // 4. Outer subtle accent frame line
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(24, 24, W - 48, H - 48);
+
+      // 5. Top-Left Year / OS Badge
+      const badge = badgeEl.value.trim();
+      ctx.font = '700 26px "JetBrains Mono", Consolas, monospace';
+      const bw = ctx.measureText(badge).width + 44;
+      roundRect(ctx, 68, 66, bw, 54, 999);
+      const pillGrad = ctx.createLinearGradient(68, 66, 68 + bw, 66);
+      pillGrad.addColorStop(0, T.colors.accent.primary);
+      pillGrad.addColorStop(1, '#2563EB');
+      ctx.fillStyle = pillGrad;
+      ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(badge, 90, 94);
+
+      // 6. Top-Right Brand Wordmark
+      ctx.font = '800 28px "Geist", Inter, Segoe UI, sans-serif';
+      ctx.fillStyle = 'rgba(250, 250, 250, 0.72)';
+      const bName = T.brand.name;
+      ctx.fillText(bName, W - 68 - ctx.measureText(bName).width, 94);
+
+      // 7. Hero Headline (Left column)
+      const l1 = line1El.value.toUpperCase();
+      const l2 = line2El.value.toUpperCase();
+
+      ctx.font = '800 112px "Geist", Inter, Segoe UI, sans-serif';
+      ctx.fillStyle = T.colors.text.primary;
+      ctx.textBaseline = 'alphabetic';
+      ctx.fillText(l1, 68, 345);
+
+      // Auto-fit Line 2 if wide
+      let l2Size = 104;
+      ctx.font = `800 ${l2Size}px "Geist", Inter, Segoe UI, sans-serif`;
+      while (ctx.measureText(l2).width > 740 && l2Size > 62) {
+        l2Size -= 4;
+        ctx.font = `800 ${l2Size}px "Geist", Inter, Segoe UI, sans-serif`;
+      }
+      const textGrad = ctx.createLinearGradient(68, 380, 740, 470);
+      textGrad.addColorStop(0, T.colors.accent.highlight);
+      textGrad.addColorStop(1, '#60A5FA');
+      ctx.fillStyle = textGrad;
+      ctx.fillText(l2, 68, 462);
+
+      // 8. Bottom Verification Chip
+      const sub = subPillEl.value.trim();
+      if (sub) {
+        ctx.font = '600 28px "JetBrains Mono", Consolas, monospace';
+        const sw = ctx.measureText(sub).width + 48;
+        roundRect(ctx, 68, 540, sw, 64, 14);
+        ctx.fillStyle = 'rgba(17, 17, 20, 0.90)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(16, 185, 129, 0.45)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.fillStyle = T.colors.text.primary;
+        ctx.textBaseline = 'middle';
+        ctx.fillText(sub, 92, 573);
+      }
+
+      // 9. Right-Side Glass Tool Card
+      const cardW = 320, cardH = 320;
+      const cardX = W - cardW - 72;
+      const cardY = 204;
+
+      ctx.save();
+      ctx.shadowColor = 'rgba(59, 130, 246, 0.32)';
+      ctx.shadowBlur = 44;
+      roundRect(ctx, cardX, cardY, cardW, cardH, 36);
+      ctx.fillStyle = 'rgba(17, 17, 20, 0.88)';
+      ctx.fill();
+      ctx.restore();
+
+      roundRect(ctx, cardX, cardY, cardW, cardH, 36);
+      ctx.strokeStyle = 'rgba(59, 130, 246, 0.55)';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      if (customImg) {
+        const maxDim = 210;
+        const scale = Math.min(maxDim / customImg.width, maxDim / customImg.height);
+        const dw = customImg.width * scale;
+        const dh = customImg.height * scale;
+        ctx.drawImage(customImg, cardX + (cardW - dw) / 2, cardY + (cardH - dh) / 2, dw, dh);
+      } else {
+        const tag = toolTagEl.value.trim() || 'DEV';
+        ctx.font = '800 84px "JetBrains Mono", Consolas, monospace';
+        ctx.fillStyle = T.colors.text.primary;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(tag, cardX + cardW / 2, cardY + cardH / 2 + 4);
+        ctx.textAlign = 'left';
+      }
+    }
+
+    document.querySelectorAll('[data-preset]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const p = presets[btn.dataset.preset];
+        badgeEl.value = p.badge;
+        line1El.value = p.l1;
+        line2El.value = p.l2;
+        subPillEl.value = p.sub;
+        toolTagEl.value = p.tag;
+        customImg = null;
+        uploadEl.value = '';
+        draw();
+      });
+    });
+
+    [badgeEl, line1El, line2El, subPillEl, toolTagEl].forEach(el => el.addEventListener('input', draw));
+
+    uploadEl.addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => { customImg = img; draw(); };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('btnExport').addEventListener('click', () => {
+      const slug = (line2El.value || 'thumbnail').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+      const a = document.createElement('a');
+      a.download = `thumb-1280x720_${slug}.png`;
+      a.href = canvas.toDataURL('image/png');
+      a.click();
+    });
+
+    document.fonts.ready.then(draw);
+    draw();
+  </script>
+</body>
+</html>

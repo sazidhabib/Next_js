@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UI Callouts &amp; Keycaps Generator — Sazid Habib</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../01_brand/tokens.css" />
+  <script src="../../01_brand/tokens.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg-canvas); color: var(--text-primary); font-family: var(--font-sans); min-height: 100vh; padding: 28px; }
+    .wrap { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+    .top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    h1 { font-size: 22px; font-weight: 800; letter-spacing: -0.03em; }
+    .back { font-family: var(--font-mono); font-size: 12px; color: var(--text-secondary); text-decoration: none; }
+    .back:hover { color: var(--accent-highlight); }
+
+    .layout { display: grid; grid-template-columns: 330px 1fr; gap: 20px; align-items: start; }
+    @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } }
+
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    label { display: flex; flex-direction: column; gap: 6px; font-family: var(--font-mono); font-size: 11px; color: var(--text-secondary); }
+    input, select {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-default);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      outline: none;
+    }
+    input:focus, select:focus { border-color: var(--accent-primary); }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .btn {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-default);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--accent-primary); border-color: rgba(255,255,255,0.14); color: #fff; }
+    .btn-primary:hover { background: var(--accent-primary-hover); box-shadow: 0 0 20px var(--accent-primary-glow); }
+
+    .preview-box {
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      min-height: 380px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-image:
+        linear-gradient(45deg, #16161a 25%, transparent 25%),
+        linear-gradient(-45deg, #16161a 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #16161a 75%),
+        linear-gradient(-45deg, transparent 75%, #16161a 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+      background-color: #0e0e11;
+    }
+    .preview-box.bg-win { background: linear-gradient(135deg, #dce8f9 0%, #f3f6fc 100%); }
+    canvas { max-width: 100%; height: auto; }
+    .hint { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <a class="back" href="../../01_brand/style-guide.html">← Back to Brand Style Guide</a>
+        <h1>3. UI Callouts, Focus Boxes &amp; Keycap Badges</h1>
+      </div>
+      <span class="hint">Highlight Windows checkboxes, buttons &amp; shortcuts</span>
+    </div>
+
+    <div class="layout">
+      <div class="panel">
+        <label>Asset Type
+          <select id="assetType">
+            <option value="keycap">Keycap Shortcut Badge (e.g. Win + R)</option>
+            <option value="focus">Glowing Electric Cobalt Focus Box</option>
+          </select>
+        </label>
+
+        <div id="keycapFields" style="display:flex; flex-direction:column; gap:12px;">
+          <label>Keys (comma-separated)
+            <input type="text" id="keysInput" value="Win, R" />
+          </label>
+          <label>Action Caption (optional)
+            <input type="text" id="keysLabel" value="Open Run Dialog" />
+          </label>
+        </div>
+
+        <div id="focusFields" style="display:none; flex-direction:column; gap:12px;">
+          <label>Callout Tag Pill
+            <input type="text" id="focusTag" value="CHECK THIS BOX" />
+          </label>
+          <div class="row-2">
+            <label>Box Width (px)
+              <input type="number" id="boxW" value="460" min="140" max="760" />
+            </label>
+            <label>Box Height (px)
+              <input type="number" id="boxH" value="130" min="60" max="280" />
+            </label>
+          </div>
+          <label>Accent Color
+            <select id="focusColor">
+              <option value="primary">Electric Cobalt (#3B82F6)</option>
+              <option value="highlight">Cyan (#22D3EE)</option>
+              <option value="warning">Amber Warning (#F59E0B)</option>
+              <option value="success">Emerald Verified (#10B981)</option>
+            </select>
+          </label>
+        </div>
+
+        <label>Preview Backdrop
+          <select id="bgMode">
+            <option value="checker">Transparent Checkerboard</option>
+            <option value="win">Simulated Windows 11 Light UI</option>
+          </select>
+        </label>
+
+        <button class="btn btn-primary" id="btnExport">Download Transparent PNG</button>
+      </div>
+
+      <div class="preview-box" id="previewBox">
+        <canvas id="outCanvas" width="880" height="340"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const T = window.BRAND_TOKENS;
+    const typeEl = document.getElementById('assetType');
+    const keycapFields = document.getElementById('keycapFields');
+    const focusFields = document.getElementById('focusFields');
+    const keysInput = document.getElementById('keysInput');
+    const keysLabel = document.getElementById('keysLabel');
+    const focusTag = document.getElementById('focusTag');
+    const boxWEl = document.getElementById('boxW');
+    const boxHEl = document.getElementById('boxH');
+    const focusColorEl = document.getElementById('focusColor');
+    const bgEl = document.getElementById('bgMode');
+    const previewBox = document.getElementById('previewBox');
+    const canvas = document.getElementById('outCanvas');
+    const ctx = canvas.getContext('2d');
+
+    function roundRect(c, x, y, w, h, r) {
+      c.beginPath();
+      c.moveTo(x + r, y);
+      c.arcTo(x + w, y, x + w, y + h, r);
+      c.arcTo(x + w, y + h, x, y + h, r);
+      c.arcTo(x, y + h, x, y, r);
+      c.arcTo(x, y, x + w, y, r);
+      c.closePath();
+    }
+
+    function drawKeycaps() {
+      const keys = keysInput.value.split(',').map(k => k.trim()).filter(Boolean);
+      const caption = keysLabel.value.trim();
+
+      ctx.font = '700 38px "JetBrains Mono", Consolas, monospace';
+      const capWidths = keys.map(k => Math.max(76, ctx.measureText(k).width + 44));
+      const plusW = 42;
+      const totalKeysW = capWidths.reduce((a, b) => a + b, 0) + Math.max(0, keys.length - 1) * plusW;
+
+      ctx.font = '600 28px "Geist", Inter, Segoe UI, sans-serif';
+      const capLabelW = caption ? ctx.measureText(caption).width + 36 : 0;
+
+      const pillW = Math.min(canvas.width - 60, totalKeysW + capLabelW + 64);
+      const pillH = 124;
+      const x = (canvas.width - pillW) / 2;
+      const y = (canvas.height - pillH) / 2;
+
+      // Glass container
+      ctx.save();
+      ctx.shadowColor = 'rgba(0,0,0,0.48)';
+      ctx.shadowBlur = 28;
+      ctx.shadowOffsetY = 12;
+      roundRect(ctx, x, y, pillW, pillH, 24);
+      ctx.fillStyle = 'rgba(17, 17, 20, 0.92)';
+      ctx.fill();
+      ctx.restore();
+
+      roundRect(ctx, x, y, pillW, pillH, 24);
+      ctx.strokeStyle = 'rgba(255,255,255,0.16)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      let cursorX = x + 32;
+      const keyY = y + 26;
+      const keyH = 72;
+
+      keys.forEach((k, idx) => {
+        const kw = capWidths[idx];
+        // Tactile keycap bottom lip
+        roundRect(ctx, cursorX, keyY + 5, kw, keyH, 14);
+        ctx.fillStyle = '#09090B';
+        ctx.fill();
+
+        // Keycap top surface
+        const grad = ctx.createLinearGradient(cursorX, keyY, cursorX, keyY + keyH);
+        grad.addColorStop(0, '#2C2C32');
+        grad.addColorStop(1, '#18181C');
+        roundRect(ctx, cursorX, keyY, kw, keyH - 4, 14);
+        ctx.fillStyle = grad;
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ctx.font = '700 36px "JetBrains Mono", Consolas, monospace';
+        ctx.fillStyle = T.colors.text.primary;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(k, cursorX + kw / 2, keyY + (keyH - 4) / 2 + 1);
+        ctx.textAlign = 'left';
+
+        cursorX += kw;
+        if (idx < keys.length - 1) {
+          ctx.font = '700 28px "JetBrains Mono", Consolas, monospace';
+          ctx.fillStyle = T.colors.accent.highlight;
+          ctx.textAlign = 'center';
+          ctx.fillText('+', cursorX + plusW / 2, keyY + keyH / 2);
+          ctx.textAlign = 'left';
+          cursorX += plusW;
+        }
+      });
+
+      if (caption) {
+        ctx.font = '600 28px "Geist", Inter, Segoe UI, sans-serif';
+        ctx.fillStyle = T.colors.text.secondary;
+        ctx.textBaseline = 'middle';
+        ctx.fillText(caption, cursorX + 28, y + pillH / 2 + 1);
+      }
+    }
+
+    function drawFocusBox() {
+      const colorMap = {
+        primary: T.colors.accent.primary,
+        highlight: T.colors.accent.highlight,
+        warning: T.colors.semantic.warning,
+        success: T.colors.semantic.success
+      };
+      const col = colorMap[focusColorEl.value];
+      const bw = Math.max(140, Math.min(760, parseInt(boxWEl.value || '460', 10)));
+      const bh = Math.max(60, Math.min(260, parseInt(boxHEl.value || '130', 10)));
+      const x = (canvas.width - bw) / 2;
+      const y = (canvas.height - bh) / 2 + 12;
+
+      // Subtle translucent tint inside box
+      roundRect(ctx, x, y, bw, bh, 16);
+      ctx.fillStyle = col + '1A';
+      ctx.fill();
+
+      // Glowing border
+      ctx.save();
+      ctx.shadowColor = col;
+      ctx.shadowBlur = 24;
+      roundRect(ctx, x, y, bw, bh, 16);
+      ctx.strokeStyle = col;
+      ctx.lineWidth = 5;
+      ctx.stroke();
+      ctx.restore();
+
+      // Tag pill on top-right
+      const tag = focusTag.value.trim();
+      if (tag) {
+        ctx.font = '700 22px "JetBrains Mono", Consolas, monospace';
+        const tw = ctx.measureText(tag).width + 32;
+        const th = 40;
+        const tx = x + bw - tw + 12;
+        const ty = y - 22;
+
+        ctx.save();
+        ctx.shadowColor = 'rgba(0,0,0,0.45)';
+        ctx.shadowBlur = 14;
+        roundRect(ctx, tx, ty, tw, th, 999);
+        ctx.fillStyle = col;
+        ctx.fill();
+        ctx.restore();
+
+        ctx.fillStyle = focusColorEl.value === 'highlight' || focusColorEl.value === 'warning' ? '#09090B' : '#FFFFFF';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(tag, tx + 16, ty + th / 2 + 1);
+      }
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (typeEl.value === 'keycap') {
+        keycapFields.style.display = 'flex';
+        focusFields.style.display = 'none';
+        drawKeycaps();
+      } else {
+        keycapFields.style.display = 'none';
+        focusFields.style.display = 'flex';
+        drawFocusBox();
+      }
+    }
+
+    [typeEl, keysInput, keysLabel, focusTag, boxWEl, boxHEl, focusColorEl].forEach(el => el.addEventListener('input', draw));
+    bgEl.addEventListener('change', () => {
+      previewBox.className = 'preview-box' + (bgEl.value === 'win' ? ' bg-win' : '');
+    });
+    document.getElementById('btnExport').addEventListener('click', () => {
+      const a = document.createElement('a');
+      a.download = typeEl.value === 'keycap' ? 'keycap-shortcut.png' : 'focus-box-callout.png';
+      a.href = canvas.toDataURL('image/png');
+      a.click();
+    });
+
+    document.fonts.ready.then(draw);
+    draw();
+  </script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+# Heavy video & raw screen recordings
+*.mp4
+*.mkv
+*.mov
+*.avi
+*.wmv
+*.flv
+*.webm
+*.m4v
+*.ts
+
+# Heavy uncompressed audio & music stems
+*.wav
+*.flac
+*.aiff
+*.mp3
+*.m4a
+*.ogg
+
+# DaVinci Resolve project backups & caches
+*.drp
+*.drb
+CacheClip/
+.gallery/
+
+# HyperFrames render & media caches
+.hyperframes/
+.media/
+renders/
+out/
+node_modules/
+
+# Large reference footage & episode media/exports (keep NOTES.md & folder structure)
+00_references/*
+!00_references/.gitkeep
+04_projects/*/02_footage/**
+04_projects/*/03_audio/**
+04_projects/*/05_exports/**
+
+# OS & Editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.tmp

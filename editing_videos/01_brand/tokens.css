@@ -1,0 +1,52 @@
+/* AUTO-GENERATED from 01_brand/tokens.json — run .\scripts\sync-tokens.ps1 after editing tokens.json */
+:root {
+  /* Surfaces */
+  --bg-canvas: #09090B;
+  --bg-surface: #111114;
+  --bg-elevated: #18181B;
+  --bg-glass: rgba(17, 17, 20, 0.86);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-default: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.20);
+
+  /* Text */
+  --text-primary: #FAFAFA;
+  --text-secondary: #A1A1AA;
+  --text-muted: #71717A;
+  --text-inverse: #09090B;
+
+  /* Accent */
+  --accent-primary: #3B82F6;
+  --accent-primary-hover: #2563EB;
+  --accent-primary-soft: rgba(59, 130, 246, 0.16);
+  --accent-primary-glow: rgba(59, 130, 246, 0.38);
+  --accent-highlight: #22D3EE;
+  --accent-highlight-soft: rgba(34, 211, 238, 0.14);
+  --accent-highlight-glow: rgba(34, 211, 238, 0.32);
+
+  /* Semantic */
+  --status-success: #10B981;
+  --status-success-soft: rgba(16, 185, 129, 0.16);
+  --status-warning: #F59E0B;
+  --status-warning-soft: rgba(245, 158, 11, 0.16);
+  --status-error: #F43F5E;
+  --status-error-soft: rgba(244, 63, 94, 0.16);
+
+  /* Typography */
+  --font-sans: 'Geist', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+
+  /* Radii */
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --dur-micro: 180ms;
+  --dur-standard: 220ms;
+  --dur-emphasis: 240ms;
+}
