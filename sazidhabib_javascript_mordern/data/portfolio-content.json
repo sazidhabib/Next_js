@@ -12,13 +12,13 @@
     "resumeUrl": "/resume.pdf"
   },
   "experienceHeader": {
-    "dim": "Five years,",
+    "dim": "Three years,",
     "bright": "three studios.",
-    "full": "Five years, three studios"
+    "full": "Three years, three studios"
   },
   "stats": [
     {
-      "v": "05",
+      "v": "03",
       "l": "Years"
     },
     {
@@ -26,7 +26,7 @@
       "l": "Companies"
     },
     {
-      "v": "80+",
+      "v": "24+",
       "l": "Projects"
     }
   ],
@@ -76,6 +76,115 @@
   },
   "work": [
     {
+      "n": "Pathokbonddho CMS",
+      "d": "Modern high-traffic digital news publication platform featuring custom drag-and-drop page section builders, role-based editorial workflows, and automated media delivery pipelines.",
+      "img": "/uploads/general/pathokbonddhu-471108.gif",
+      "video": "",
+      "live": "https://pathakbondhu.com/",
+      "source": "https://github.com/sazidhabib/pathokbonddho-next",
+      "case": "#/project/pathokbonddho",
+      "tags": [
+        "Next.js",
+        "React",
+        "Node.js",
+        "Express",
+        "MySQL",
+        "Sequelize"
+      ],
+      "dossier": {
+        "role": "Lead Full-Stack & System Architect",
+        "latency": "< 42ms SSR News Delivery",
+        "scale": "1.2M+ Monthly Readers",
+        "topology": "[Admin Section Builder] -> [Sequelize ORM & MySQL Layer] -> [Express API Gateway] -> [Next.js App Router SSR Engine]",
+        "challenge": "Migrating a legacy decoupled Vite/Express portal to a unified Next.js 15 App Router architecture without database schema regression, while empowering non-technical editors to dynamically reorder homepage sections, hero banners, and ad units in real-time.",
+        "solution": "Engineered a unified hybrid architecture orchestrating an Express custom server with Next.js 15 App Router, coupled with a modular dnd-kit visual section builder and Sharp-accelerated WebP transformation pipeline delivering sub-50ms SSR page loads.",
+        "decisions": [
+          "Dynamic Section Layout Engine: dnd-kit visual composer persisting customized section orders, category rows, and ad slots directly into MySQL JSON layouts.",
+          "Unified Express-Next Hybrid: Custom server handling raw file uploads and RESTful API endpoints natively while streaming Next.js React 19 pages with zero proxy overhead.",
+          "Sharp Image Optimization Pipeline: On-the-fly multi-resolution WebP compression reducing mobile bandwidth consumption by 65% across regional 3G/4G networks."
+        ],
+        "scores": {
+          "perf": 100,
+          "seo": 100,
+          "a11y": 98,
+          "best": 100
+        }
+      }
+    },
+    {
+      "n": "Xai Intelligence Workspace",
+      "d": "Interactive high-fidelity product prototype demonstrating transformer-based unstructured data ingestion, real-time extraction pipelines, and advanced 3D WebGL data telemetry.",
+      "img": "",
+      "video": "/uploads/general/Xai-407742.webm",
+      "live": "https://sazid-x-ai-wdfo.vercel.app/",
+      "source": "https://github.com/sazidhabib/x-ai",
+      "case": "#/project/xai",
+      "tags": [
+        "Next.js",
+        "Three.js",
+        "ReactThreeFiber",
+        "GSAP",
+        "FramerMotion",
+        "TailwindCSS"
+      ],
+      "dossier": {
+        "role": "Principal Creative Technologist & Frontend Architect",
+        "latency": "< 16ms 60 FPS Render Loop",
+        "scale": "100k+ Pipeline Visual Nodes",
+        "topology": "[Raw Document Ingestion] -> [Transformer Extraction Pipeline] -> [No-Re-Render Ref Bridge] -> [React Three Fiber WebGL Canvas]",
+        "challenge": "Synchronizing complex scroll timelines with high-poly 3D WebGL particle simulations in React typically triggers continuous component re-renders, dropping framerates well below 30 FPS on high-refresh-rate displays.",
+        "solution": "Engineered a \"No-Re-Render Bridge\" leveraging Framer Motion `MotionValue` subscribed directly to mutable `useRef` buffers consumed inside React Three Fiber's native `useFrame` loop, bypassing the React Virtual DOM to sustain a locked 60 FPS.",
+        "decisions": [
+          "Zero-VirtualDOM 3D Bridge: Mutable reference buffer passing scroll progress directly into WebGL vertex shaders without triggering React render passes.",
+          "Dual-Engine Motion Pipeline: GSAP ScrollTrigger orchestrating SVG pipeline connector paths alongside Framer Motion Spring physics for UI overlays.",
+          "SSR-Isolated Canvas Loading: Next.js dynamic client boundary imports preventing server hydration failures while maintaining zero initial JS blocking."
+        ],
+        "scores": {
+          "perf": 98,
+          "seo": 100,
+          "a11y": 96,
+          "best": 100
+        }
+      }
+    },
+    {
+      "n": "Next Idea Solution",
+      "d": "Enterprise agency portal and headless management platform driving brand identity, service showcases, case studies, interactive project quotations, and secure administrative controls.",
+      "img": "",
+      "video": "/uploads/projects/nextIdeaSolution-947826.mp4",
+      "live": "https://nextideasolution.com/",
+      "source": "https://github.com/sazidhabib/nextidea-solution",
+      "case": "#/project/nextidea-solution",
+      "tags": [
+        "Next.js",
+        "React",
+        "Node.js",
+        "Express",
+        "MySQL",
+        "FramerMotion",
+        "JWT"
+      ],
+      "dossier": {
+        "role": "Principal Full-Stack Engineer",
+        "latency": "< 35ms Cached API Response",
+        "scale": "10+ Corporate Service Lines",
+        "topology": "[Client RFQ & Case Study Ingestion] -> [Rate-Limited Express API] -> [MySQL Connection Pool] -> [Next.js App Router Frontend]",
+        "challenge": "Protecting agency lead generation and quotation forms from spam injection and brute-force abuse while ensuring instantaneous client portfolio browsing and zero downtime across international enterprise clients.",
+        "solution": "Architected a hardened full-stack platform featuring Dual-Token JWT authentication (15m access / 7d refresh with automated rotation), rate-limiter-flexible API guarding, and connection-pooled MySQL data access with Next.js App Router client caching.",
+        "decisions": [
+          "Enterprise Dual-Token Auth: Short-lived access tokens with HTTP-only secure cookie refresh token rotation and 12-round bcrypt password hashing.",
+          "DoS-Guarded Form Ingestion: Flexible in-memory rate limiting and Joi schema validation protecting quotation and contact inquiry endpoints.",
+          "Modular Portfolio Engine: Categorized project showcases with multi-image gallery uploads, technology tag associations, and responsive case study routing."
+        ],
+        "scores": {
+          "perf": 100,
+          "seo": 100,
+          "a11y": 100,
+          "best": 100
+        }
+      }
+    },
+    {
       "n": "FIFA World Cup 2026 Tournament Hub",
       "d": "Real-time tournament command center featuring live match stats, dynamic fixtures, group standings, interactive bracket predictor, and high-concurrency editorial updates.",
       "img": "",
@@ -106,6 +215,113 @@
           "perf": 99,
           "seo": 100,
           "a11y": 98,
+          "best": 100
+        }
+      }
+    },
+    {
+      "n": "President Properties",
+      "d": "Luxury real estate portal and property management platform showcasing premier architectural developments, location-based property mapping, and instant buyer inquiry pipelines.",
+      "img": "",
+      "video": "/uploads/projects/presidentproperties-561536.webm",
+      "live": "https://presidentpropertiesltd.com/",
+      "source": "https://github.com/sazidhabib/president-properties-next",
+      "case": "#/project/president-properties",
+      "tags": [
+        "Next.js",
+        "React",
+        "Node.js",
+        "Express",
+        "MySQL",
+        "FramerMotion",
+        "TailwindCSS"
+      ],
+      "dossier": {
+        "role": "Lead Full-Stack Web Architect",
+        "latency": "< 40ms Edge Asset Delivery",
+        "scale": "150+ Developments Managed",
+        "topology": "[Admin Property CMS] -> [MySQL Pooled Database] -> [Express Controller API] -> [Next.js SSR Showcase Engine]",
+        "challenge": "High-resolution architectural photography, panoramic virtual tour assets, and complex multi-parameter location filtering (commercial, residential, square footage, handover status) caused heavy mobile bandwidth drain and initial layout shift.",
+        "solution": "Built a unified Next.js SSR portal integrated with an Express/MySQL backend featuring connection-pooled query optimization, automated Sharp image WebP conversion, and responsive layout primitives delivering instantaneous property discovery.",
+        "decisions": [
+          "Relational Property Indexing: Multi-table MySQL schema with compound indexes across property type, geographical division, and project status for rapid sub-50ms queries.",
+          "Dynamic CMS Settings Engine: JSON-backed homepage statistics, hero image carousel control, and testimonial management operable via admin dashboard.",
+          "Kinetic Property Showcase: Hardware-accelerated Framer Motion transitions and lazy-loaded image carousels maintaining 60 FPS interaction across mobile devices."
+        ],
+        "scores": {
+          "perf": 100,
+          "seo": 100,
+          "a11y": 98,
+          "best": 100
+        }
+      }
+    },
+    {
+      "n": "SnapShop E-Commerce",
+      "d": "Fast-loading headless e-commerce storefront featuring dynamic catalog filtering, hydration-safe reactive shopping bag state, and end-to-end checkout validation.",
+      "img": "",
+      "video": "/uploads/projects/shanpshop-386073.mp4",
+      "live": "https://snap-shop-e-commerce-snap-shop-e-co.vercel.app/",
+      "source": "https://github.com/sazidhabib/SnapShop_e-commerce",
+      "case": "#/project/snapshop",
+      "tags": [
+        "Next.js",
+        "TypeScript",
+        "TailwindCSS",
+        "ReactHookForm",
+        "ContextAPI"
+      ],
+      "dossier": {
+        "role": "Senior Frontend Engineer",
+        "latency": "< 25ms Edge Navigation",
+        "scale": "50k+ Catalog Operations / Day",
+        "topology": "[REST Catalog API] -> [Next.js App Router Server Actions] -> [Hydration-Safe Global Store] -> [Client UI & Checkout Engine]",
+        "challenge": "Standard client-rendered e-commerce sites suffer from poor initial product indexing, noticeable Cumulative Layout Shift (CLS) during price computations, and hydration mismatches when synchronizing localStorage cart state with server-rendered DOM.",
+        "solution": "Architected a Next.js App Router headless storefront featuring dynamic `generateMetadata` for deep product SEO, streaming suspense skeletons for zero-CLS layout stability, and a two-phase hydration-guarded reducer preventing client/server markup divergence.",
+        "decisions": [
+          "Hydration-Safe State Machine: Custom React Context + AppReducer architecture decoupling server markup from client localStorage persistence without visual flicker.",
+          "Dynamic Product SEO Engine: Server-side `generateMetadata` generating canonical OpenGraph tags and JSON-LD structured product cards dynamically.",
+          "Multi-Factor Filter Engine: Zero-delay client-side category indexing, search ranking, and price range filters with optimized micro-memoization."
+        ],
+        "scores": {
+          "perf": 100,
+          "seo": 100,
+          "a11y": 98,
+          "best": 100
+        }
+      }
+    },
+    {
+      "n": "National Election 2026 Command Center",
+      "d": "Mission-critical election night tracking portal with live constituency seat maps, real-time vote count visualizers, party tally progress bars, and high-frequency analytical breakdown.",
+      "img": "/uploads/general/election-901171.gif",
+      "video": "",
+      "live": "https://www.ajkerpatrika.com/election-2026",
+      "source": "https://github.com/sazidhabib",
+      "case": "#/project/election-2026",
+      "tags": [
+        "Next.js",
+        "React",
+        "WebSockets",
+        "D3.js",
+        "FaultTolerant"
+      ],
+      "dossier": {
+        "role": "Principal System & Visual Architect",
+        "latency": "< 20ms Live Seat Push",
+        "scale": "10M+ Real-Time Voters",
+        "topology": "[EC Field Reporting Desk] -> [Validated Election Ingest Queue] -> [Redis Cluster State] -> [Edge CDN SSE Fan-Out]",
+        "challenge": "Election night generates the highest peak traffic in news media history, with millions of concurrent users intensely polling constituency seat results, creating catastrophic crash risks on standard server backends.",
+        "solution": "Architected a decoupled, read-only static JSON state architecture distributed across global edge CDN nodes with Server-Sent Events (SSE) delta fan-out, ensuring zero database queries on user traffic during peak election moments.",
+        "decisions": [
+          "Zero-DB User Reads: User viewports consume pre-computed edge-cached JSON snapshots updated every 15 seconds by a hardened backend pipeline.",
+          "300-Constituency Vector Map: Interactive D3.js vector map of Bangladesh coloring parliamentary seats live as results are declared.",
+          "Graceful Degradation Strategy: Automated failover to cached static fallback pages if upstream networks experience carrier-level disconnections."
+        ],
+        "scores": {
+          "perf": 100,
+          "seo": 100,
+          "a11y": 100,
           "best": 100
         }
       }
@@ -214,222 +430,6 @@
           "best": 100
         }
       }
-    },
-    {
-      "n": "National Election 2026 Command Center",
-      "d": "Mission-critical election night tracking portal with live constituency seat maps, real-time vote count visualizers, party tally progress bars, and high-frequency analytical breakdown.",
-      "img": "/uploads/general/election-901171.gif",
-      "video": "",
-      "live": "https://www.ajkerpatrika.com/election-2026",
-      "source": "https://github.com/sazidhabib",
-      "case": "#/project/election-2026",
-      "tags": [
-        "Next.js",
-        "React",
-        "WebSockets",
-        "D3.js",
-        "FaultTolerant"
-      ],
-      "dossier": {
-        "role": "Principal System & Visual Architect",
-        "latency": "< 20ms Live Seat Push",
-        "scale": "10M+ Real-Time Voters",
-        "topology": "[EC Field Reporting Desk] -> [Validated Election Ingest Queue] -> [Redis Cluster State] -> [Edge CDN SSE Fan-Out]",
-        "challenge": "Election night generates the highest peak traffic in news media history, with millions of concurrent users intensely polling constituency seat results, creating catastrophic crash risks on standard server backends.",
-        "solution": "Architected a decoupled, read-only static JSON state architecture distributed across global edge CDN nodes with Server-Sent Events (SSE) delta fan-out, ensuring zero database queries on user traffic during peak election moments.",
-        "decisions": [
-          "Zero-DB User Reads: User viewports consume pre-computed edge-cached JSON snapshots updated every 15 seconds by a hardened backend pipeline.",
-          "300-Constituency Vector Map: Interactive D3.js vector map of Bangladesh coloring parliamentary seats live as results are declared.",
-          "Graceful Degradation Strategy: Automated failover to cached static fallback pages if upstream networks experience carrier-level disconnections."
-        ],
-        "scores": {
-          "perf": 100,
-          "seo": 100,
-          "a11y": 100,
-          "best": 100
-        }
-      }
-    },
-    {
-      "n": "Pathokbonddho CMS",
-      "d": "Modern high-traffic digital news publication platform featuring custom drag-and-drop page section builders, role-based editorial workflows, and automated media delivery pipelines.",
-      "img": "/uploads/general/pathokbonddhu-471108.gif",
-      "video": "",
-      "live": "https://pathakbondhu.com/",
-      "source": "https://github.com/sazidhabib/pathokbonddho-next",
-      "case": "#/project/pathokbonddho",
-      "tags": [
-        "Next.js",
-        "React",
-        "Node.js",
-        "Express",
-        "MySQL",
-        "Sequelize"
-      ],
-      "dossier": {
-        "role": "Lead Full-Stack & System Architect",
-        "latency": "< 42ms SSR News Delivery",
-        "scale": "1.2M+ Monthly Readers",
-        "topology": "[Admin Section Builder] -> [Sequelize ORM & MySQL Layer] -> [Express API Gateway] -> [Next.js App Router SSR Engine]",
-        "challenge": "Migrating a legacy decoupled Vite/Express portal to a unified Next.js 15 App Router architecture without database schema regression, while empowering non-technical editors to dynamically reorder homepage sections, hero banners, and ad units in real-time.",
-        "solution": "Engineered a unified hybrid architecture orchestrating an Express custom server with Next.js 15 App Router, coupled with a modular dnd-kit visual section builder and Sharp-accelerated WebP transformation pipeline delivering sub-50ms SSR page loads.",
-        "decisions": [
-          "Dynamic Section Layout Engine: dnd-kit visual composer persisting customized section orders, category rows, and ad slots directly into MySQL JSON layouts.",
-          "Unified Express-Next Hybrid: Custom server handling raw file uploads and RESTful API endpoints natively while streaming Next.js React 19 pages with zero proxy overhead.",
-          "Sharp Image Optimization Pipeline: On-the-fly multi-resolution WebP compression reducing mobile bandwidth consumption by 65% across regional 3G/4G networks."
-        ],
-        "scores": {
-          "perf": 100,
-          "seo": 100,
-          "a11y": 98,
-          "best": 100
-        }
-      }
-    },
-    {
-      "n": "SnapShop E-Commerce",
-      "d": "Fast-loading headless e-commerce storefront featuring dynamic catalog filtering, hydration-safe reactive shopping bag state, and end-to-end checkout validation.",
-      "img": "",
-      "video": "/uploads/projects/shanpshop-386073.mp4",
-      "live": "https://snap-shop-e-commerce-snap-shop-e-co.vercel.app/",
-      "source": "https://github.com/sazidhabib/SnapShop_e-commerce",
-      "case": "#/project/snapshop",
-      "tags": [
-        "Next.js",
-        "TypeScript",
-        "TailwindCSS",
-        "ReactHookForm",
-        "ContextAPI"
-      ],
-      "dossier": {
-        "role": "Senior Frontend Engineer",
-        "latency": "< 25ms Edge Navigation",
-        "scale": "50k+ Catalog Operations / Day",
-        "topology": "[REST Catalog API] -> [Next.js App Router Server Actions] -> [Hydration-Safe Global Store] -> [Client UI & Checkout Engine]",
-        "challenge": "Standard client-rendered e-commerce sites suffer from poor initial product indexing, noticeable Cumulative Layout Shift (CLS) during price computations, and hydration mismatches when synchronizing localStorage cart state with server-rendered DOM.",
-        "solution": "Architected a Next.js App Router headless storefront featuring dynamic `generateMetadata` for deep product SEO, streaming suspense skeletons for zero-CLS layout stability, and a two-phase hydration-guarded reducer preventing client/server markup divergence.",
-        "decisions": [
-          "Hydration-Safe State Machine: Custom React Context + AppReducer architecture decoupling server markup from client localStorage persistence without visual flicker.",
-          "Dynamic Product SEO Engine: Server-side `generateMetadata` generating canonical OpenGraph tags and JSON-LD structured product cards dynamically.",
-          "Multi-Factor Filter Engine: Zero-delay client-side category indexing, search ranking, and price range filters with optimized micro-memoization."
-        ],
-        "scores": {
-          "perf": 100,
-          "seo": 100,
-          "a11y": 98,
-          "best": 100
-        }
-      }
-    },
-    {
-      "n": "Xai Intelligence Workspace",
-      "d": "Interactive high-fidelity product prototype demonstrating transformer-based unstructured data ingestion, real-time extraction pipelines, and advanced 3D WebGL data telemetry.",
-      "img": "",
-      "video": "/uploads/general/Xai-407742.webm",
-      "live": "https://sazid-x-ai-wdfo.vercel.app/",
-      "source": "https://github.com/sazidhabib/x-ai",
-      "case": "#/project/xai",
-      "tags": [
-        "Next.js",
-        "Three.js",
-        "ReactThreeFiber",
-        "GSAP",
-        "FramerMotion",
-        "TailwindCSS"
-      ],
-      "dossier": {
-        "role": "Principal Creative Technologist & Frontend Architect",
-        "latency": "< 16ms 60 FPS Render Loop",
-        "scale": "100k+ Pipeline Visual Nodes",
-        "topology": "[Raw Document Ingestion] -> [Transformer Extraction Pipeline] -> [No-Re-Render Ref Bridge] -> [React Three Fiber WebGL Canvas]",
-        "challenge": "Synchronizing complex scroll timelines with high-poly 3D WebGL particle simulations in React typically triggers continuous component re-renders, dropping framerates well below 30 FPS on high-refresh-rate displays.",
-        "solution": "Engineered a \"No-Re-Render Bridge\" leveraging Framer Motion `MotionValue` subscribed directly to mutable `useRef` buffers consumed inside React Three Fiber's native `useFrame` loop, bypassing the React Virtual DOM to sustain a locked 60 FPS.",
-        "decisions": [
-          "Zero-VirtualDOM 3D Bridge: Mutable reference buffer passing scroll progress directly into WebGL vertex shaders without triggering React render passes.",
-          "Dual-Engine Motion Pipeline: GSAP ScrollTrigger orchestrating SVG pipeline connector paths alongside Framer Motion Spring physics for UI overlays.",
-          "SSR-Isolated Canvas Loading: Next.js dynamic client boundary imports preventing server hydration failures while maintaining zero initial JS blocking."
-        ],
-        "scores": {
-          "perf": 98,
-          "seo": 100,
-          "a11y": 96,
-          "best": 100
-        }
-      }
-    },
-    {
-      "n": "President Properties",
-      "d": "Luxury real estate portal and property management platform showcasing premier architectural developments, location-based property mapping, and instant buyer inquiry pipelines.",
-      "img": "",
-      "video": "/uploads/projects/presidentproperties-561536.webm",
-      "live": "https://presidentpropertiesltd.com/",
-      "source": "https://github.com/sazidhabib/president-properties-next",
-      "case": "#/project/president-properties",
-      "tags": [
-        "Next.js",
-        "React",
-        "Node.js",
-        "Express",
-        "MySQL",
-        "FramerMotion",
-        "TailwindCSS"
-      ],
-      "dossier": {
-        "role": "Lead Full-Stack Web Architect",
-        "latency": "< 40ms Edge Asset Delivery",
-        "scale": "150+ Developments Managed",
-        "topology": "[Admin Property CMS] -> [MySQL Pooled Database] -> [Express Controller API] -> [Next.js SSR Showcase Engine]",
-        "challenge": "High-resolution architectural photography, panoramic virtual tour assets, and complex multi-parameter location filtering (commercial, residential, square footage, handover status) caused heavy mobile bandwidth drain and initial layout shift.",
-        "solution": "Built a unified Next.js SSR portal integrated with an Express/MySQL backend featuring connection-pooled query optimization, automated Sharp image WebP conversion, and responsive layout primitives delivering instantaneous property discovery.",
-        "decisions": [
-          "Relational Property Indexing: Multi-table MySQL schema with compound indexes across property type, geographical division, and project status for rapid sub-50ms queries.",
-          "Dynamic CMS Settings Engine: JSON-backed homepage statistics, hero image carousel control, and testimonial management operable via admin dashboard.",
-          "Kinetic Property Showcase: Hardware-accelerated Framer Motion transitions and lazy-loaded image carousels maintaining 60 FPS interaction across mobile devices."
-        ],
-        "scores": {
-          "perf": 100,
-          "seo": 100,
-          "a11y": 98,
-          "best": 100
-        }
-      }
-    },
-    {
-      "n": "Next Idea Solution",
-      "d": "Enterprise agency portal and headless management platform driving brand identity, service showcases, case studies, interactive project quotations, and secure administrative controls.",
-      "img": "",
-      "video": "/uploads/projects/nextIdeaSolution-947826.mp4",
-      "live": "https://nextideasolution.com/",
-      "source": "https://github.com/sazidhabib/nextidea-solution",
-      "case": "#/project/nextidea-solution",
-      "tags": [
-        "Next.js",
-        "React",
-        "Node.js",
-        "Express",
-        "MySQL",
-        "FramerMotion",
-        "JWT"
-      ],
-      "dossier": {
-        "role": "Principal Full-Stack Engineer",
-        "latency": "< 35ms Cached API Response",
-        "scale": "10+ Corporate Service Lines",
-        "topology": "[Client RFQ & Case Study Ingestion] -> [Rate-Limited Express API] -> [MySQL Connection Pool] -> [Next.js App Router Frontend]",
-        "challenge": "Protecting agency lead generation and quotation forms from spam injection and brute-force abuse while ensuring instantaneous client portfolio browsing and zero downtime across international enterprise clients.",
-        "solution": "Architected a hardened full-stack platform featuring Dual-Token JWT authentication (15m access / 7d refresh with automated rotation), rate-limiter-flexible API guarding, and connection-pooled MySQL data access with Next.js App Router client caching.",
-        "decisions": [
-          "Enterprise Dual-Token Auth: Short-lived access tokens with HTTP-only secure cookie refresh token rotation and 12-round bcrypt password hashing.",
-          "DoS-Guarded Form Ingestion: Flexible in-memory rate limiting and Joi schema validation protecting quotation and contact inquiry endpoints.",
-          "Modular Portfolio Engine: Categorized project showcases with multi-image gallery uploads, technology tag associations, and responsive case study routing."
-        ],
-        "scores": {
-          "perf": 100,
-          "seo": 100,
-          "a11y": 100,
-          "best": 100
-        }
-      }
     }
   ],
   "about": [
@@ -462,7 +462,7 @@
       ],
       "p": "Architecture first, then <b>modular microservices</b>, <b>type-safe APIs</b>, and <b>120 FPS creative experiences</b> built for resilience and zero-downtime scale.",
       "f": [
-        "80+ projects",
+        "24+ projects",
         "Node · Next · Postgres"
       ],
       "st": "BACKEND & ARCHITECTURE",
@@ -483,7 +483,7 @@
       ],
       "p": "Building distributed systems for global <b>SaaS</b>, <b>fintech</b> and <b>high-throughput cloud</b> teams across the US, UK, and worldwide.",
       "f": [
-        "45+ clients",
+        "10+ clients",
         "Dhaka · GMT+6"
       ],
       "st": "DEVOPS & DISTRIBUTED",
@@ -795,16 +795,10 @@
       "q": "Sazid architected the web portal and property CMS for President Properties from the ground up. The interactive showcase, location mapping, and buyer inquiry flow helped us manage 150+ luxury developments effortlessly and doubled our qualified lead conversions."
     },
     {
-      "n": "Nafis Mahmud",
-      "r": "HR Operations Lead, Enterprise HRMS",
-      "img": "1500648767791-00dcc994a43e",
+      "n": "Dablu M Shahjahan",
+      "r": "Emperorsoft EPOS, London",
+      "img": "/uploads/testimonials/WhatsApp_Image_2026-12-09_at_3_03_54_PM-135775.webp",
       "q": "Sazid architected our full-stack HRMS with automated Right-to-Work checks, visa expiry compliance alerts, and role-based leave workflows. HR audits that used to take days now happen in seconds."
-    },
-    {
-      "n": "Kamrul Hasan",
-      "r": "Journalist & Acting Editor, kamrulhasan.info",
-      "img": "1507003211169-0a1dd7228f2d",
-      "q": "Sazid built my Bengali personal archive and journalism portal from the ground up with a dynamic admin panel. Managing 30+ years of published reports, essays, book notes, and photo galleries is now effortless."
     }
   ],
   "pricing": [
