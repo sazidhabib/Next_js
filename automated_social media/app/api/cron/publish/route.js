@@ -14,6 +14,14 @@ function parseProviders(raw, fallback) {
     .filter(Boolean);
 }
 
+function parseIdList(raw, fallback = []) {
+  if (!raw) return fallback;
+  return raw
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
 function getSlotConfig(slotName) {
   const slots = {
     "1000_text": {
@@ -21,27 +29,44 @@ function getSlotConfig(slotName) {
       label: "10:00 AM Daily Text Post",
       mode: "text",
       isReel: false,
+      useRawCaption: false,
       queueFolderId: process.env.DRIVE_SLOT_1000_QUEUE_ID,
       postedFolderId: process.env.DRIVE_SLOT_1000_POSTED_ID,
       providers: parseProviders(process.env.DRIVE_SLOT_1000_PROVIDERS, ["linkedin", "facebook"]),
+      accountIds: parseIdList(process.env.DRIVE_SLOT_1000_ACCOUNT_IDS),
     },
     "1530_reels": {
       name: "1530_reels",
       label: "3:30 PM Daily Reel / Short",
       mode: "reel",
       isReel: true,
+      useRawCaption: false,
       queueFolderId: process.env.DRIVE_SLOT_1530_QUEUE_ID,
       postedFolderId: process.env.DRIVE_SLOT_1530_POSTED_ID,
       providers: parseProviders(process.env.DRIVE_SLOT_1530_PROVIDERS, ["facebook", "youtube"]),
+      accountIds: parseIdList(process.env.DRIVE_SLOT_1530_ACCOUNT_IDS),
     },
     "1900_images": {
       name: "1900_images",
       label: "7:00 PM Daily Image + SEO Post",
       mode: "image",
       isReel: false,
+      useRawCaption: false,
       queueFolderId: process.env.DRIVE_SLOT_1900_QUEUE_ID,
       postedFolderId: process.env.DRIVE_SLOT_1900_POSTED_ID,
       providers: parseProviders(process.env.DRIVE_SLOT_1900_PROVIDERS, ["facebook", "linkedin"]),
+      accountIds: parseIdList(process.env.DRIVE_SLOT_1900_ACCOUNT_IDS),
+    },
+    vom_photocards: {
+      name: "vom_photocards",
+      label: "Voice of Memories Daily Photocard",
+      mode: "image",
+      isReel: false,
+      useRawCaption: true,
+      queueFolderId: process.env.DRIVE_SLOT_VOM_QUEUE_ID,
+      postedFolderId: process.env.DRIVE_SLOT_VOM_POSTED_ID,
+      providers: parseProviders(process.env.DRIVE_SLOT_VOM_PROVIDERS, ["facebook"]),
+      accountIds: parseIdList(process.env.DRIVE_SLOT_VOM_ACCOUNT_IDS),
     },
   };
 
@@ -82,13 +107,14 @@ async function handleCronPublish(req) {
   const slotParam = searchParams.get("slot") || "1000_text";
   const dryRun = searchParams.get("dryRun") === "true";
   const providersOverride = searchParams.get("providers");
+  const accountIdsOverride = searchParams.get("accountIds");
 
   const slotConfig = getSlotConfig(slotParam);
   if (!slotConfig) {
     return NextResponse.json(
       {
         success: false,
-        error: `Unknown slot '${slotParam}'. Valid slots: 1000_text, 1530_reels, 1900_images`,
+        error: `Unknown slot '${slotParam}'. Valid slots: 1000_text, 1530_reels, 1900_images, vom_photocards`,
       },
       { status: 400 }
     );
@@ -107,6 +133,9 @@ async function handleCronPublish(req) {
   const targetProviders = providersOverride
     ? parseProviders(providersOverride, slotConfig.providers)
     : slotConfig.providers;
+  const targetAccountIds = accountIdsOverride
+    ? parseIdList(accountIdsOverride, slotConfig.accountIds)
+    : slotConfig.accountIds || [];
 
   try {
     const dbStatus = await initDB();
@@ -120,19 +149,29 @@ async function handleCronPublish(req) {
       );
     }
 
-    // Load active connected social accounts matching this slot's providers
+    // Load active connected social accounts matching this slot's providers (and optional specific page/account IDs)
+    const accountWhere = {
+      is_active: true,
+      provider: { [Op.in]: targetProviders },
+    };
+    if (targetAccountIds.length > 0) {
+      accountWhere[Op.or] = [
+        { id: { [Op.in]: targetAccountIds } },
+        { account_id: { [Op.in]: targetAccountIds } },
+      ];
+    }
+
     const targetAccounts = await SocialAccount.findAll({
-      where: {
-        is_active: true,
-        provider: { [Op.in]: targetProviders },
-      },
+      where: accountWhere,
     });
 
     if (targetAccounts.length === 0) {
       return NextResponse.json(
         {
           success: false,
-          error: `No active connected accounts found for providers: ${targetProviders.join(", ")}`,
+          error: `No active connected accounts found for providers: ${targetProviders.join(", ")}${
+            targetAccountIds.length ? ` (accountIds: ${targetAccountIds.join(", ")})` : ""
+          }`,
         },
         { status: 400 }
       );
@@ -168,12 +207,27 @@ async function handleCronPublish(req) {
       });
     }
 
-    // Generate SEO-friendly title, description, hashtags & per-platform copy
-    const seo = await generateSeoPostCopy({
-      filename: queueItem.primaryFile.name,
-      sidecarData: queueItem.sidecarData,
-      contentMode: slotConfig.mode,
-    });
+    // Use verbatim caption from captions.md / sidecar when useRawCaption is enabled; otherwise run AI SEO generator
+    let seo;
+    if (slotConfig.useRawCaption && queueItem.sidecarData?.text) {
+      const rawText = queueItem.sidecarData.text;
+      const rawTitle = queueItem.sidecarData.title || queueItem.primaryFile.name.replace(/\.[^.]+$/, "");
+      const rawTags = queueItem.sidecarData.hashtags || [];
+      seo = {
+        title: rawTitle,
+        description: rawText,
+        hashtags: rawTags,
+        platformCustomizations: Object.fromEntries(
+          targetProviders.map((p) => [p, { isCustomized: true, text: rawText }])
+        ),
+      };
+    } else {
+      seo = await generateSeoPostCopy({
+        filename: queueItem.primaryFile.name,
+        sidecarData: queueItem.sidecarData,
+        contentMode: slotConfig.mode,
+      });
+    }
 
     if (dryRun) {
       return NextResponse.json({
@@ -188,11 +242,14 @@ async function handleCronPublish(req) {
           hasMoreSectionsAfterThis: Boolean(queueItem.hasMoreSectionsAfterThis),
           mediaType: queueItem.mediaType,
           sidecarFile: queueItem.sidecarFile?.name || null,
+          batchCaptionFile: queueItem.batchCaptionFile?.name || null,
+          remainingInQueue: queueItem.remainingCandidateCount ?? null,
         },
         targetAccounts: targetAccounts.map((a) => ({
           id: a.id,
           provider: a.provider,
           accountName: a.account_name,
+          accountId: a.account_id,
         })),
         generatedSeo: seo,
       });
@@ -249,6 +306,7 @@ async function handleCronPublish(req) {
 
     // Move files from Queue/ to Posted/ only when no remaining Day sections exist in the file
     let movedToPosted = false;
+    let movedBatchCaptionFile = false;
     if (
       !queueItem.hasMoreSectionsAfterThis &&
       (dispatchResult.status === "completed" || dispatchResult.status === "partial_failure") &&
@@ -266,6 +324,15 @@ async function handleCronPublish(req) {
           slotConfig.postedFolderId
         );
       }
+      // Keep shared captions.md in Queue/ until the final card in the batch is posted
+      if (queueItem.batchCaptionFile && queueItem.remainingCandidateCount === 0) {
+        await moveFileToPosted(
+          queueItem.batchCaptionFile.id,
+          slotConfig.queueFolderId,
+          slotConfig.postedFolderId
+        );
+        movedBatchCaptionFile = true;
+      }
       movedToPosted = true;
     }
 
@@ -277,6 +344,8 @@ async function handleCronPublish(req) {
       driveFile: queueItem.primaryFile.name,
       dayLabel: queueItem.dayLabel || null,
       movedToPosted,
+      movedBatchCaptionFile,
+      remainingInQueue: queueItem.remainingCandidateCount ?? null,
       deliveries: dispatchResult.deliveries.map((d) => ({
         id: d.id,
         provider: d.provider,

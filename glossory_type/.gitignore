@@ -53,3 +53,6 @@ next-env.d.ts
 
 # local dev media uploads
 /public/uploads/
+
+# graphify generated knowledge graph
+/graphify-out/

@@ -262,10 +262,58 @@ export function splitDailySections(rawText = "") {
 }
 
 /**
+ * Extracts a specific card's title, verbatim caption, and hashtags from a shared
+ * batch captions.md file (e.g. "## Card 01: ...\n- **File:** `01_...png`\n...### Ready-to-Paste ...").
+ */
+export function parseBatchCaptionsMarkdown(rawMarkdown, targetFilename) {
+  if (!rawMarkdown || !targetFilename) return null;
+
+  const normalized = rawMarkdown.replace(/\r\n/g, "\n");
+  const sections = normalized.split(/(?=^##\s+)/m);
+  const targetLower = targetFilename.trim().toLowerCase();
+
+  for (const section of sections) {
+    if (!section.startsWith("##")) continue;
+
+    // Match `- **File:** `filename.png`` or `- File: filename.png`
+    const fileMatch = section.match(/^\s*[-*]\s*\*?\*?File\s*:\*?\*?\s*`?([^`\n]+)`?/im);
+    if (!fileMatch) continue;
+
+    const listedFile = fileMatch[1].trim().toLowerCase();
+    if (listedFile !== targetLower) continue;
+
+    // Extract title from "## Card 01: <Title>" or "## <Title>"
+    const headingLine = section.split("\n")[0] || "";
+    const title = headingLine
+      .replace(/^##\s*/i, "")
+      .replace(/^Card\s+\d+\s*:\s*/i, "")
+      .trim();
+
+    // Extract body after "### Ready-to-Paste..." (or any "### ..." subheading)
+    const subheadingMatch = section.match(/^###\s+[^\n]*\n([\s\S]*)$/m);
+    let captionBlock = subheadingMatch ? subheadingMatch[1] : "";
+
+    // Trim trailing horizontal rule ("---") if present
+    captionBlock = captionBlock.replace(/\n---\s*$/, "").trim();
+
+    if (!captionBlock) continue;
+
+    const hashtags = captionBlock.match(/#[A-Za-z0-9_]+/g) || [];
+    return {
+      title,
+      text: captionBlock,
+      hashtags,
+    };
+  }
+
+  return null;
+}
+
+/**
  * Picks the next unposted item from a Drive Queue folder.
  * Supports:
  * - "text" mode: picks oldest .txt/.md/.json file (or next unposted "Day N" section inside a multi-day file)
- * - "reel" / "image" mode: picks oldest video/image file + optional matching sidecar caption file
+ * - "reel" / "image" mode: picks next video/image file + optional matching sidecar or shared captions.md
  */
 export async function pickNextQueueItem(queueFolderId, mode = "image", alreadyPostedKeys = new Set()) {
   const files = await listQueueFiles(queueFolderId);
@@ -343,8 +391,9 @@ export async function pickNextQueueItem(queueFolderId, mode = "image", alreadyPo
   const primaryFile = candidates[0];
   const primaryExt = getExtension(primaryFile.name);
   const primaryBase = getBaseName(primaryFile.name);
+  const remainingCandidateCount = candidates.length - 1;
 
-  // Look for matching sidecar (.txt, .md, .json) with the same base name
+  // 1. Look for matching per-file sidecar (.txt, .md, .json) with the same base name
   const sidecarFile = files.find((f) => {
     if (f.id === primaryFile.id) return false;
     const ext = getExtension(f.name);
@@ -352,9 +401,25 @@ export async function pickNextQueueItem(queueFolderId, mode = "image", alreadyPo
   });
 
   let sidecarData = { title: "", text: "", hashtags: [] };
+  let batchCaptionFile = null;
+
   if (sidecarFile) {
     const sidecarBuf = await downloadFileBuffer(sidecarFile.id);
     sidecarData = parseSidecarContent(sidecarBuf.toString("utf8"), getExtension(sidecarFile.name));
+  } else {
+    // 2. Fallback: look for a shared batch captions markdown file (e.g. captions.md, captions_2026-12-15.md)
+    const batchFiles = files.filter(
+      (f) => f.id !== primaryFile.id && /^captions.*\.md$/i.test(f.name)
+    );
+    for (const bf of batchFiles) {
+      const batchBuf = await downloadFileBuffer(bf.id);
+      const parsedBatch = parseBatchCaptionsMarkdown(batchBuf.toString("utf8"), primaryFile.name);
+      if (parsedBatch) {
+        sidecarData = parsedBatch;
+        batchCaptionFile = bf;
+        break;
+      }
+    }
   }
 
   const mediaBuffer = await downloadFileBuffer(primaryFile.id);
@@ -365,6 +430,8 @@ export async function pickNextQueueItem(queueFolderId, mode = "image", alreadyPo
   return {
     primaryFile,
     sidecarFile: sidecarFile || null,
+    batchCaptionFile,
+    remainingCandidateCount,
     mediaBuffer,
     mediaMimeType: primaryFile.mimeType || (isVideo ? "video/mp4" : "image/jpeg"),
     mediaType: isVideo ? "video" : "image",

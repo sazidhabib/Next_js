@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-16",
+  "cards": [
+    {
+      "type": "photo",
+      "category": "WORLD NEWS",
+      "headline": "Russia and Ukraine Launch Massive Prisoner Exchange in Belarus",
+      "subline": "An initial 500 prisoners were exchanged in Gomel as U.S. envoys observed the first phase of a multi-stage swap.",
+      "source": "The Straits Times / AP",
+      "image_path": "D:/Github/new_auto/2026-12-16/_raw/card01.jpg",
+      "image_position": "center center",
+      "schedule_slot": "9:00 AM Dhaka / 03:00 UTC [Asia-Pacific Morning]",
+      "make_video": true,
+      "video_schedule_slot": "2:00 PM Dhaka / 08:00 UTC [UK & Europe Morning Commute]",
+      "narration": "Russia and Ukraine have launched one of the largest prisoner exchanges of the war, swapping an initial five hundred captives in Belarus under a broader plan covering about three thousand four hundred prisoners. U.S. envoys attended to observe the talks, even as missile strikes continued on Kyiv. Reported by The Straits Times. Follow Voice of Memories for daily global updates.",
+      "reel_caption": "Russia and Ukraine begin one of the largest POW swaps of the conflict in Belarus, targeting ~3,400 captives.\n\nSource: The Straits Times | Voice of Memories #VoiceOfMemories #WorldNews #GlobalAffairs",
+      "caption": "Russia and Ukraine have begun one of the largest prisoner-of-war exchanges since the conflict started, completing an initial 500-captive swap in Gomel, Belarus, under a multi-stage framework aimed at releasing roughly 3,400 prisoners.\n\nU.S. envoys Jared Kushner and Steve Witkoff traveled to Belarus to observe the exchange, while Ukrainian President Volodymyr Zelenskyy told Reuters he would step aside and skip future elections if Russia agrees to end the war with security guarantees. Still, fighting persisted as a ballistic missile strike on Kyiv killed seven people.\n\nObservers are watching closely to see whether this phased humanitarian breakthrough can create momentum toward broader ceasefire negotiations in the weeks ahead.\n\nSource: The Straits Times / AP\nVoice of Memories | #VoiceOfMemories #WorldNews #GlobalAffairs"
+    },
+    {
+      "type": "photo",
+      "category": "GLOBAL MARKETS",
+      "headline": "Wall Street Slides as Dow Erases 2026 Gains Amid Sticky Inflation",
+      "subline": "Hotter-than-expected U.S. producer prices pushed Treasury yields higher and dampened hopes for near-term Fed rate cuts.",
+      "source": "The Economic Times / Nasdaq",
+      "image_path": "D:/Github/new_auto/2026-12-16/_raw/card02.jpg",
+      "image_position": "center center",
+      "schedule_slot": "11:30 AM Dhaka / 05:30 UTC [Asia Lunch / Middle East Morning]",
+      "make_video": true,
+      "video_schedule_slot": "9:30 PM Dhaka / 15:30 UTC [Peak Global Overlap: US Morning + Europe Afternoon + Asia Night]",
+      "narration": "Wall Street suffered sharp losses as the Dow Jones dropped roughly seven hundred eighty points, erasing its twenty twenty-six gains. November core producer prices rose point four percent, double forecasts, keeping Treasury yields near four point eight four percent and cooling hopes for Federal Reserve rate cuts. Reported by Economic Times and Nasdaq. Follow Voice of Memories for daily global updates.",
+      "reel_caption": "Dow plunges ~780 points and erases 2026 gains after hotter-than-expected U.S. core PPI inflation rattles rate-cut hopes.\n\nSource: The Economic Times / Nasdaq | Voice of Memories #VoiceOfMemories #GlobalMarkets #WallStreet",
+      "caption": "Wall Street suffered steep back-to-back losses on December 15 as the Dow Jones Industrial Average tumbled roughly 780 points, or 1.61%, to close at 47,719.03 and erase its gains for 2026.\n\nThe selloff followed a hotter-than-expected November core Producer Price Index report showing a 0.4% monthly rise, double the 0.2% consensus forecast and lifting annualized core producer inflation near 4.9%. The S&P 500 dropped 1.30% and the Nasdaq fell 0.86% as 10-year Treasury yields held near 4.84%.\n\nWith JPMorgan and Jefferies trimming 2027 S&P 500 targets, investors across Asia and Europe are bracing for key European Central Bank and Bank of England policy decisions next.\n\nSource: The Economic Times / Nasdaq\nVoice of Memories | #VoiceOfMemories #GlobalMarkets #TradingNews"
+    },
+    {
+      "type": "quote",
+      "category": "WORLD NEWS",
+      "quote": "If the price is me, I'm ready yesterday. He can stop the war. They can give security guarantees. I will go out and will say that I will never go to elections.",
+      "speaker": "Volodymyr Zelenskyy",
+      "speaker_title": "President of Ukraine",
+      "image_path": "D:/Github/new_auto/2026-12-16/_raw/card03.jpg",
+      "subline": "Speaking to Reuters after the G20 Miami summit, Zelenskyy signaled he would step aside to secure a lasting peace deal.",
+      "source": "Reuters / bdnews24",
+      "schedule_slot": "4:30 PM Dhaka / 10:30 UTC [UK & Europe Midday]",
+      "caption": "Ukrainian President Volodymyr Zelenskyy told Reuters he is ready to step aside and skip future elections if Russia agrees to end the war and Ukraine receives firm security guarantees.\n\nHis remarks came in response to renewed diplomatic pressure following the G20 summit in Miami, where U.S. President Donald Trump claimed Vladimir Putin wants a settlement while questioning Kyiv's willingness to make a deal. Meanwhile, Russia and Ukraine began a major multi-stage prisoner exchange in Belarus.\n\nZelenskyy's statement puts the spotlight squarely on whether Moscow is prepared to accept verifiable security guarantees as the price of a lasting ceasefire.\n\nSource: Reuters / bdnews24\nVoice of Memories | #VoiceOfMemories #WorldNews #Ukraine"
+    },
+    {
+      "type": "photo",
+      "category": "GLOBAL MARKETS",
+      "headline": "Oracle Surges on 146% Cloud Boom While Nvidia Hits Annual Lows",
+      "subline": "Diverging AI fortunes split tech stocks as cloud demand lifted Oracle and China export curbs weighed on Nvidia.",
+      "source": "XTB / The News International",
+      "image_path": "D:/Github/new_auto/2026-12-16/_raw/card04.jpg",
+      "image_position": "center center",
+      "schedule_slot": "7:00 PM Dhaka / 13:00 UTC [US Pre-Market / Europe Lunch]",
+      "caption": "Major technology stocks split sharply in global trading as strong enterprise cloud growth propelled Oracle higher while renewed export pressure pulled Nvidia to annual lows.\n\nOracle shares surged nearly 9.9% to $108.32 after reporting a 38% jump in fiscal second-quarter revenue to $22.1 billion, powered by a 146% surge in cloud infrastructure sales and major contracts with Alphabet and Meta. By contrast, Nvidia slipped 3.6% to $119.22 after informing Chinese clients it was halting deliveries of several AI chip models amid tighter export scrutiny.\n\nElsewhere in risk assets, Bitcoin tumbled below $44,000 while Brent crude drifted near $84 as markets balanced heavy AI capital spending against higher-for-longer rates.\n\nSource: XTB / The News International\nVoice of Memories | #VoiceOfMemories #GlobalMarkets #TechStocks"
+    },
+    {
+      "type": "photo",
+      "category": "INTERNATIONAL SPORTS",
+      "headline": "Harry Kane Crowned 2026 BBC Sports Personality of the Year",
+      "subline": "The England captain adds BBC's top honor to a landmark year featuring the Ballon d'Or and a Bundesliga title.",
+      "source": "SuperSport",
+      "image_path": "D:/Github/new_auto/2026-12-16/_raw/card05.jpg",
+      "image_position": "center top",
+      "schedule_slot": "12:00 AM Dhaka / 18:00 UTC [US Lunch / Europe Evening Sports]",
+      "caption": "England captain and Bayern Munich striker Harry Kane has been crowned the 2026 BBC Sports Personality of the Year, capping off the most decorated season of his career.\n\nThe prestigious British honor follows a remarkable calendar year in which Kane captured the Ballon d'Or, lifted the Bundesliga title with Bayern Munich, and became England's all-time most-capped men's player. His consistency for both club and country helped define European football throughout 2026.\n\nMeanwhile, global football honors continued elsewhere as Inter Miami's Lionel Messi won his third MLS MVP award and Temwa Chawinga claimed BBC Women's Footballer of the Year.\n\nSource: SuperSport\nVoice of Memories | #VoiceOfMemories #SportsNews #HarryKane"
+    },
+    {
+      "type": "photo",
+      "category": "INTERNATIONAL SPORTS",
+      "headline": "IOC Flags Four Olympic Sports for Exit Risk as Cricket Vies for Spot",
+      "subline": "Golf, hockey, equestrian, and modern pentathlon face scrutiny ahead of 2032 while cricket pushes for inclusion.",
+      "source": "The Guardian",
+      "image_path": "D:/Github/new_auto/2026-12-16/_raw/card06.jpg",
+      "image_position": "center center",
+      "schedule_slot": "3:00 AM Dhaka / 21:00 UTC [US Afternoon / Global Wrap]",
+      "caption": "The International Olympic Committee has placed four long-standing sports under review ahead of the 2032 Brisbane Games, opening the door for major program changes.\n\nAccording to IOC findings reported by The Guardian, golf, field hockey, equestrian, and modern pentathlon were judged to fall slightly short on Olympic criteria and could face exclusion. At the same time, candidate disciplines including cricket, baseball-softball, and futsal are actively competing for a place on the Brisbane roster.\n\nThe potential inclusion of cricket could dramatically expand Olympic viewership across South Asia, Australia, and the UK, setting up high-stakes lobbying before final host-city sports decisions are locked in.\n\nSource: The Guardian\nVoice of Memories | #VoiceOfMemories #OlympicGames #Cricket"
+    }
+  ]
+}

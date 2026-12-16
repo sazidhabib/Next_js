@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-15",
+  "cards": [
+    {
+      "type": "photo",
+      "category": "WORLD NEWS",
+      "headline": "UN Member States Push for Binding Global Framework on Digital Trade & AI Safety",
+      "subline": "Delegates from over 140 countries begin three days of talks aimed at establishing shared cross-border rules.",
+      "source": "Reuters",
+      "image_path": "D:/Github/new_auto/sample_preview/_raw/un_hall.jpg",
+      "image_position": "center center",
+      "caption": "Diplomats from more than 140 nations gathered at the United Nations General Assembly this week to negotiate a landmark global framework covering digital trade and artificial intelligence governance.\n\nThe talks come after a year of diverging regional regulations that have left tech firms, banks, and developing economies navigating conflicting compliance rules. Smaller nations are pressing for equal access to digital infrastructure and fair data-sharing standards alongside major powers.\n\nIf delegates reach consensus on the draft resolution, a formal signing session could follow in early 2027, setting the first baseline international standards for cross-border digital commerce.\n\nSource: Reuters\nVoice of Memories | #VoiceOfMemories #WorldNews #GlobalAffairs"
+    },
+    {
+      "type": "quote",
+      "category": "GLOBAL MARKETS",
+      "quote": "Steady disinflation gives policymakers the breathing room needed to support jobs and long-term investment without reigniting price pressures.",
+      "speaker": "Jerome Powell",
+      "speaker_title": "Chair, U.S. Federal Reserve",
+      "image_path": "D:/Github/new_auto/sample_preview/_raw/jerome_powell.jpg",
+      "subline": "Asian and European equity indices edged higher following the latest macroeconomic guidance.",
+      "source": "Bloomberg",
+      "caption": "Global financial markets steadied today after senior policymakers highlighted encouraging progress on cooling inflation across major economies.\n\nOver the past two years, elevated borrowing costs have weighed heavily on housing markets, small businesses, and emerging-market currencies. The latest year-end monetary briefing signals that central banks are shifting from aggressive tightening toward a more balanced, data-driven path.\n\nInvestors and everyday borrowers alike are now watching upcoming employment and consumer price reports closely to gauge when further rate relief could arrive.\n\nSource: Bloomberg\nVoice of Memories | #VoiceOfMemories #GlobalMarkets #Economy"
+    }
+  ]
+}
