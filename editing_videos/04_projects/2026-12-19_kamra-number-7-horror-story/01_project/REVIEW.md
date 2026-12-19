@@ -16,6 +16,15 @@
 ## Note on Full Frame-by-Frame 2D Cartoon Character Lip-Sync
 - Full hand-drawn 2D cartoon character acting (illustrated cel-shaded character frames lip-syncing every line, as in Scary Pumpkin's custom studio pipeline) requires either dedicated custom 2D illustrated character sheets or AI image-to-video generation (e.g., Kling / Runway / Veo / LTX). Our image-generation model hit its ~5-hour capacity cap after generating the 14 high-craft plates; once reset (or if the user brings custom character clips/videos), any shot can be swapped directly into the 5 acts in seconds.
 
+## Rigby2D 2D Skeletal Character Upgrade (`tools/rigby2d`)
+- Generated matching *Scary Pumpkin* graphic-novel 2D sprites for all 3 cast members (`rohan`, `oldman`, `doppelganger`), segmented into seam-free layered PSDs (`arm_r`, `arm_l`, `torso`, `head`), and auto-rigged in Rigby2D (`10 bones`, weighted torso & arm meshes, `2 IK constraints` each, `0` warnings).
+- Animated 5 skeletal acting loops via `rigby call batch_edit` and exported seamless transparent VP9 alpha WebM clips (`yuva420p`) composited into all 5 acts:
+  - **Act 1 (`8.2s–18.5s`):** `assets/characters/rohan/rohan_idle_tense.webm`
+  - **Act 2 (`81.0s–132.3s`):** `assets/characters/oldman/oldman_warning.webm`
+  - **Act 3 (`68.0s–118.8s`):** `assets/characters/oldman/oldman_shock.webm`
+  - **Act 4 (`0.0s–58.0s`):** `assets/characters/rohan/rohan_panic.webm`
+  - **Act 5 (`30.0s–84.0s`):** `assets/characters/doppelganger/doppelganger_beckon.webm`
+
 ## Verification
 - `hyperframes lint --json`: `ok: true`, `0` errors.
 - `hyperframes preview`: Live at `http://localhost:3002/#project/01_project` (HTTP 200 verified).

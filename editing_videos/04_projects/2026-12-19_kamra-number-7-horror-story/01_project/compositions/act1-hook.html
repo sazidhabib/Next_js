@@ -56,6 +56,16 @@
       height: 1080px;
       pointer-events: none;
     }
+    .a1-char-video {
+      position: absolute;
+      right: 160px;
+      bottom: 20px;
+      height: 900px;
+      width: auto;
+      object-fit: contain;
+      pointer-events: none;
+      z-index: 4;
+    }
     .a1-title-stage {
       position: absolute;
       left: 192px;
@@ -161,8 +171,19 @@
     <!-- SHOT 1B (8.2 - 18.5s): Rohan Picking Up Receiver — Tense Cut-In + Moonlight Storm Shadows -->
     <div id="a1-shot1b" class="a1-shot" data-layout-allow-overflow>
       <div id="a1-bg1b" class="a1-bg-wrap">
-        <img id="a1-img1b" class="a1-bg" src="assets/images/scene_10.jpg" data-start="0" data-duration="78.5" alt="Rohan holding phone receiver in darkness" />
+        <img id="a1-img1b" class="a1-bg" src="assets/images/scene_01.jpg" data-start="0" data-duration="78.5" alt="Dark hotel bedroom with 2:17 AM clock and rotary phone" />
       </div>
+      <video
+        id="a1-char-rohan"
+        class="clip a1-char-video"
+        src="assets/characters/rohan/rohan_idle_tense.webm"
+        data-start="8.2"
+        data-duration="10.3"
+        data-hf-media-start-basis="local"
+        muted
+        playsinline
+        data-layout-allow-overflow
+      ></video>
       <svg class="a1-svg" viewBox="0 0 1920 1080" data-layout-ignore>
         <g id="a1-ear-wave" opacity="0">
           <circle cx="965" cy="510" r="72" fill="none" stroke="#cf232b" stroke-width="3" opacity="0.75" />
