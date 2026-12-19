@@ -1,0 +1,292 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Noto Serif Devanagari";
+      src: url("assets/fonts/NotoSerifDevanagari.ttf") format("truetype");
+      font-weight: 100 900;
+    }
+    @font-face {
+      font-family: "Noto Sans Devanagari";
+      src: url("assets/fonts/NotoSansDevanagari.ttf") format("truetype");
+      font-weight: 100 900;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #07090c;
+    }
+    .a3-shot {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #a3-shot1b,
+    #a3-shot2,
+    #a3-shot3 {
+      opacity: 0;
+    }
+    .a3-bg-wrap {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+    }
+    .a3-bg {
+      width: 1920px;
+      height: 1080px;
+      object-fit: cover;
+      display: block;
+    }
+    .a3-svg {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      display: block;
+      overflow: visible;
+      pointer-events: none;
+    }
+    #a3-fx-canvas {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      pointer-events: none;
+    }
+    .a3-chapter-wrap {
+      position: absolute;
+      left: 160px;
+      top: 168px;
+      pointer-events: none;
+    }
+    .a3-chapter-card {
+      opacity: 0;
+      padding: 16px 32px;
+      background: rgba(8, 10, 14, 0.84);
+      border-left: 4px solid #b81d24;
+    }
+    .a3-ch-num {
+      font-family: "Noto Sans Devanagari", sans-serif;
+      font-size: 28px;
+      font-weight: 600;
+      color: #d1383f;
+      margin-bottom: 4px;
+    }
+    .a3-ch-title {
+      font-family: "Noto Serif Devanagari", serif;
+      font-size: 46px;
+      font-weight: 700;
+      color: #f3eee6;
+    }
+    .a3-dip {
+      position: absolute;
+      inset: 0;
+      background: #040507;
+      opacity: 1;
+      pointer-events: none;
+    }
+  </style>
+
+  <div id="root" data-composition-id="act3-incidents" data-width="1920" data-height="1080">
+    <!-- SHOT 1A (0 - 14.5s): 11 PM Real Rohan Checking DSLR + Flickering LCD Screen Light -->
+    <div id="a3-shot1a" class="a3-shot" data-layout-allow-overflow>
+      <div id="a3-bg1a" class="a3-bg-wrap">
+        <img id="a3-img1" class="a3-bg" src="assets/images/scene_07.jpg" data-start="0" data-duration="118.8" alt="Rohan looking at DSLR photos on bed at 11 PM" />
+      </div>
+      <svg class="a3-svg" viewBox="0 0 1920 1080" data-layout-ignore>
+        <defs>
+          <radialGradient id="a3-lcd-pulse" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#9ad4ff" stop-opacity="0.28" />
+            <stop offset="100%" stop-color="#9ad4ff" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <circle id="a3-lcd-glow" cx="1010" cy="560" r="320" fill="url(#a3-lcd-pulse)" opacity="0.4" />
+      </svg>
+    </div>
+
+    <!-- SHOT 1B (14.5 - 31.2s): Animated Bare Wet Footprints Appearing Step-By-Step Along Real Corridor Runner! -->
+    <div id="a3-shot1b" class="a3-shot" data-layout-allow-overflow>
+      <div id="a3-bg1b" class="a3-bg-wrap">
+        <img id="a3-img1b" class="a3-bg" src="assets/images/scene_03.jpg" data-start="14" data-duration="18" alt="Low angle dark hotel hallway runner" />
+      </div>
+      <!-- Translucent Dark Wet Footprints Blended Onto Real Hallway Carpet ("ठक... ठक... ठक...") -->
+      <svg class="a3-svg" viewBox="0 0 1920 1080" style="mix-blend-mode: multiply;" data-layout-ignore>
+        <g id="a3-fp1" opacity="0">
+          <ellipse cx="860" cy="870" rx="34" ry="66" fill="#0c0806" />
+          <circle cx="834" cy="792" r="10" fill="#0c0806" /><circle cx="852" cy="785" r="8" fill="#0c0806" />
+          <circle cx="868" cy="787" r="7" fill="#0c0806" /><circle cx="882" cy="794" r="6" fill="#0c0806" />
+        </g>
+        <g id="a3-fp2" opacity="0">
+          <ellipse cx="1030" cy="775" rx="29" ry="56" fill="#0c0806" />
+          <circle cx="1050" cy="708" r="9" fill="#0c0806" /><circle cx="1034" cy="703" r="7" fill="#0c0806" />
+          <circle cx="1020" cy="705" r="6" fill="#0c0806" /><circle cx="1008" cy="712" r="5" fill="#0c0806" />
+        </g>
+        <g id="a3-fp3" opacity="0">
+          <ellipse cx="895" cy="690" rx="24" ry="46" fill="#0c0806" />
+          <circle cx="876" cy="634" r="7" fill="#0c0806" /><circle cx="890" cy="630" r="6" fill="#0c0806" /><circle cx="902" cy="633" r="5" fill="#0c0806" />
+        </g>
+        <g id="a3-fp4" opacity="0">
+          <ellipse cx="1012" cy="618" rx="19" ry="38" fill="#0c0806" />
+          <circle cx="1026" cy="572" r="6" fill="#0c0806" /><circle cx="1014" cy="568" r="5" fill="#0c0806" /><circle cx="1004" cy="571" r="4" fill="#0c0806" />
+        </g>
+        <g id="a3-fp5" opacity="0">
+          <ellipse cx="924" cy="560" rx="15" ry="28" fill="#0c0806" />
+        </g>
+        <g id="a3-fp6" opacity="0">
+          <ellipse cx="992" cy="512" rx="12" ry="22" fill="#0c0806" />
+        </g>
+      </svg>
+    </div>
+
+    <!-- SHOT 2 (31.2 - 68s): Room 7 Door Creaking Further Open + Pale Eyes Glint + Rolling Cold Mist -->
+    <div id="a3-shot2" class="a3-shot" data-layout-allow-overflow>
+      <div id="a3-bg2" class="a3-bg-wrap">
+        <img id="a3-img2" class="a3-bg" src="assets/images/scene_08.jpg" data-start="0" data-duration="118.8" alt="Room 7 door standing ajar into pitch darkness" />
+      </div>
+      <svg class="a3-svg" viewBox="0 0 1920 1080" data-layout-ignore>
+        <rect id="a3-gap-black" x="1030" y="218" width="22" height="632" fill="#030406" opacity="0.96" />
+        <!-- Brief Chilling Pale Eyes Inside the Dark Crack (46 - 51s) -->
+        <g id="a3-crack-eyes" opacity="0">
+          <ellipse cx="1052" cy="442" rx="5.5" ry="3" fill="#d4e3f0" />
+          <ellipse cx="1074" cy="442" rx="5.5" ry="3" fill="#d4e3f0" />
+        </g>
+        <rect id="a3-flicker" x="0" y="0" width="1920" height="1080" fill="#040507" opacity="0" />
+      </svg>
+    </div>
+
+    <!-- SHOT 3 (68 - 118.8s): Real Terrified Old Receptionist Spilling Tea + Dynamic Editorial Cut-Ins + Steam -->
+    <div id="a3-shot3" class="a3-shot" data-layout-allow-overflow>
+      <div id="a3-bg3" class="a3-bg-wrap">
+        <img id="a3-img3" class="a3-bg" src="assets/images/scene_09.jpg" data-start="0" data-duration="118.8" alt="Elderly receptionist trembling and spilling tea in shock" />
+      </div>
+    </div>
+
+    <!-- Canvas2D Corridor Cold Mist & Hot Tea Steam + Foggy Morning Drift -->
+    <canvas id="a3-fx-canvas" width="1920" height="1080" data-layout-ignore></canvas>
+
+    <!-- Chapter 2 Badge -->
+    <div class="a3-chapter-wrap">
+      <div id="a3-ch-card" class="a3-chapter-card">
+        <div class="a3-ch-num">अध्याय २</div>
+        <div class="a3-ch-title">रात के ग्यारह बजे</div>
+      </div>
+    </div>
+
+    <div id="a3-dip" class="a3-dip" data-layout-ignore></div>
+  </div>
+
+  <script>
+    const fxCanvas = document.getElementById("a3-fx-canvas");
+    const fxCtx = fxCanvas.getContext("2d");
+
+    function drawAct3FX(t) {
+      fxCtx.clearRect(0, 0, 1920, 1080);
+
+      if (t >= 31.2 && t < 68.0) {
+        // Volumetric cold mist spilling out of open Room 7
+        for (let i = 0; i < 8; i++) {
+          const x = ((i * 290 + t * (28 + (i % 3) * 12)) % 2300) - 200;
+          const y = 800 + Math.sin(t * 0.7 + i) * 32;
+          const g = fxCtx.createRadialGradient(x, y, 20, x, y, 260);
+          g.addColorStop(0, "rgba(165, 192, 214, 0.24)");
+          g.addColorStop(1, "rgba(165, 192, 214, 0)");
+          fxCtx.fillStyle = g;
+          fxCtx.fillRect(x - 260, y - 160, 520, 320);
+        }
+      } else if (t >= 68.0) {
+        // Rising hot tea steam curls + drifting cold morning window mist
+        fxCtx.strokeStyle = "rgba(235, 230, 222, 0.22)";
+        fxCtx.lineWidth = 3.5;
+        for (let s = 0; s < 3; s++) {
+          const baseX = 960 + s * 28;
+          const phase = (t * 42 + s * 36) % 130;
+          fxCtx.beginPath();
+          fxCtx.moveTo(baseX, 760 - phase);
+          fxCtx.quadraticCurveTo(baseX + Math.sin(t * 2 + s) * 18, 715 - phase, baseX - 8, 670 - phase);
+          fxCtx.stroke();
+        }
+        for (let f = 0; f < 4; f++) {
+          const fx = ((f * 520 + t * 22) % 2300) - 200;
+          const fy = 320 + f * 90;
+          const fg = fxCtx.createRadialGradient(fx, fy, 20, fx, fy, 260);
+          fg.addColorStop(0, "rgba(195, 210, 220, 0.12)");
+          fg.addColorStop(1, "rgba(195, 210, 220, 0)");
+          fxCtx.fillStyle = fg;
+          fxCtx.fillRect(fx - 260, fy - 140, 520, 280);
+        }
+      }
+    }
+
+    const tl = gsap.timeline({ paused: true });
+    const proxy = { t: 0 };
+    tl.to(proxy, { t: 118.8, duration: 118.8, ease: "none", onUpdate: () => drawAct3FX(proxy.t) }, 0);
+
+    tl.to("#a3-dip", { opacity: 0, duration: 0.7 }, 0);
+    tl.fromTo("#a3-ch-card", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" }, 1.2);
+    tl.to("#a3-ch-card", { opacity: 0, duration: 0.5 }, 7.5);
+
+    // === SHOT 1A (0 - 14.5s): Real Rohan Checking DSLR Photos at 11 PM ===
+    tl.fromTo("#a3-bg1a", { scale: 1.03, x: 12 }, { scale: 1.14, x: -16, y: -8, duration: 14.5, ease: "none" }, 0);
+    // DSLR screen flicker pulses as he clicks through photos
+    [2.0, 5.2, 8.4].forEach((pt) => {
+      tl.to("#a3-lcd-glow", { opacity: 0.85, duration: 0.18 }, pt);
+      tl.to("#a3-lcd-glow", { opacity: 0.35, duration: 0.45 }, pt + 0.18);
+    });
+
+    // === SHOT 1B (14.5 - 31.2s): Low-Angle Corridor + Stepping Bare Footprints on Real Carpet! ===
+    tl.set("#a3-shot1a", { opacity: 0 }, 14.5);
+    tl.set("#a3-shot1b", { opacity: 1 }, 14.5);
+    // Crop downward onto the long corridor floor carpet!
+    tl.fromTo("#a3-bg1b", { scale: 1.38, y: -155 }, { scale: 1.54, y: -115, duration: 16.7, ease: "none" }, 14.5);
+    const fpTimes = [15.0, 16.5, 18.0, 19.8, 21.8, 24.0];
+    fpTimes.forEach((ft, idx) => {
+      tl.fromTo(`#a3-fp${idx + 1}`, { opacity: 0, scale: 0.8, transformOrigin: "center" }, { opacity: 0.82, scale: 1, duration: 0.25, ease: "power3.out" }, ft);
+      tl.to("#a3-shot1b", { y: 5, duration: 0.05 }, ft);
+      tl.to("#a3-shot1b", { y: 0, duration: 0.14 }, ft + 0.05);
+    });
+
+    // === SHOT 2 (31.2 - 68s): Room 7 Door Creaking Further Open + Pale Eyes Glint ===
+    tl.to("#a3-dip", { opacity: 1, duration: 0.28 }, 30.92);
+    tl.set("#a3-shot1b", { opacity: 0 }, 31.2);
+    tl.set("#a3-shot2", { opacity: 1 }, 31.2);
+    tl.to("#a3-dip", { opacity: 0, duration: 0.45 }, 31.25);
+
+    tl.fromTo("#a3-bg2", { scale: 1.02, x: 0 }, { scale: 1.19, x: -16, y: 14, duration: 36.8, ease: "none" }, 31.2);
+    tl.to("#a3-gap-black", { attr: { width: 82, x: 1020 }, duration: 12.0, ease: "power1.inOut" }, 33.0);
+    tl.to("#a3-crack-eyes", { opacity: 0.72, duration: 0.8 }, 46.5);
+    tl.to("#a3-crack-eyes", { opacity: 0, duration: 0.35 }, 51.0);
+    [35.5, 44.2, 53.0, 61.5].forEach((ft) => {
+      tl.to("#a3-flicker", { opacity: 0.44, duration: 0.07 }, ft);
+      tl.to("#a3-flicker", { opacity: 0.06, duration: 0.06 }, ft + 0.07);
+      tl.to("#a3-flicker", { opacity: 0.34, duration: 0.05 }, ft + 0.13);
+      tl.to("#a3-flicker", { opacity: 0, duration: 0.14 }, ft + 0.18);
+    });
+
+    // === SHOT 3 (68 - 118.8s): Real Old Man Spilling Tea + Dynamic Reaction Cut-Ins ===
+    tl.to("#a3-dip", { opacity: 1, duration: 0.45 }, 67.55);
+    tl.set("#a3-shot2", { opacity: 0 }, 68.0);
+    tl.set("#a3-shot3", { opacity: 1 }, 68.0);
+    tl.to("#a3-dip", { opacity: 0, duration: 0.65 }, 68.05);
+
+    // 68 - 78s: Wide dining room establishing
+    tl.fromTo("#a3-bg3", { scale: 1.02, x: 16, y: 6 }, { scale: 1.1, x: 4, y: 0, duration: 10.0, ease: "none" }, 68.0);
+    // 78 - 94s: Sharp cut-in to trembling spilling teacup + shock shudder!
+    tl.set("#a3-bg3", { scale: 1.48, x: -45, y: -155 }, 78.0);
+    tl.to("#a3-shot3", { x: -7, y: 3, duration: 0.05 }, 78.1);
+    tl.to("#a3-shot3", { x: 6, y: -2, duration: 0.05 }, 78.15);
+    tl.to("#a3-shot3", { x: 0, y: 0, duration: 0.08 }, 78.2);
+    tl.to("#a3-bg3", { scale: 1.56, x: -30, y: -135, duration: 15.9, ease: "none" }, 78.05);
+    // 94 - 118.8s: Sharp close-up cut-in onto the old receptionist's haunted eyes ("क्योंकि यहां कुछ आवाज़ें इंसानों की नहीं हैं।")
+    tl.set("#a3-bg3", { scale: 1.62, x: 245, y: 120 }, 94.0);
+    tl.to("#a3-bg3", { scale: 1.74, x: 260, y: 128, duration: 24.5, ease: "none" }, 94.05);
+
+    tl.to("#a3-dip", { opacity: 1, duration: 0.7 }, 118.1);
+
+    window.addEventListener("hf-seek", (e) => drawAct3FX(e.detail.time));
+    drawAct3FX(0);
+    window.__timelines["act3-incidents"] = tl;
+  </script>
+</template>

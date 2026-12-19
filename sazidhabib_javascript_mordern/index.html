@@ -15224,7 +15224,7 @@
             const prjSlug = (w.n || `project-${itemNum}`).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
             return `
-          <article class="prj-card" data-idx="${globalIdx}">
+          <article class="prj-card" data-idx="${globalIdx}" style="cursor:pointer">
             <div class="prj-head">
               <span>&gt;_ PRJ // ${itemNum}</span>
               <span class="prj-dot"></span>
@@ -15232,6 +15232,15 @@
             <div class="prj-img-box ${hasVid ? 'has-vid' : ''}">
               ${imgHtml}
               ${vidHtml}
+              ${liveUrl ? `<a class="prj-btn-open" href="${esc(liveUrl)}" target="_blank" rel="noopener">LIVE ↗</a>` : ''}
+              ${ghHtml}
+            </div>
+            <div class="prj-body">
+              <h3 class="prj-title">${esc(w.n)}</h3>
+              <p class="prj-desc">${esc(w.d)}</p>
+              <div class="prj-tags">${tagsHtml}</div>
+            </div>
+            <a href="#/project/${prjSlug}" class="prj-foot prj-dossier-btn" data-prj-idx="${globalIdx}">
               <span>CASE STUDY</span>
               <span class="prj-arr">&rarr;</span>
             </a>
@@ -16083,13 +16092,22 @@
           }, { passive: true });
         }
 
-        // Card button clicks
+        // Card button clicks (and clicking anywhere on a card except external links)
         world.addEventListener('click', e => {
+          if (e.target.closest('a[target="_blank"]')) return;
           const btn = e.target.closest('.prj-dossier-btn');
-          if (!btn) return;
-          e.preventDefault();
-          const idx = parseInt(btn.dataset.prjIdx, 10);
-          if (!isNaN(idx)) openDossier(idx);
+          if (btn) {
+            e.preventDefault();
+            const idx = parseInt(btn.dataset.prjIdx, 10);
+            if (!isNaN(idx)) openDossier(idx);
+            return;
+          }
+          const card = e.target.closest('.prj-card');
+          if (card) {
+            e.preventDefault();
+            const idx = parseInt(card.dataset.idx, 10);
+            if (!isNaN(idx)) openDossier(idx);
+          }
         });
 
         // Close triggers

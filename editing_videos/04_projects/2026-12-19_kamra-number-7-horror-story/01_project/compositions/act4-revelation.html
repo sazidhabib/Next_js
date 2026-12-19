@@ -1,0 +1,373 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Noto Serif Devanagari";
+      src: url("assets/fonts/NotoSerifDevanagari.ttf") format("truetype");
+      font-weight: 100 900;
+    }
+    @font-face {
+      font-family: "Noto Sans Devanagari";
+      src: url("assets/fonts/NotoSansDevanagari.ttf") format("truetype");
+      font-weight: 100 900;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #07090c;
+    }
+    .a4-shot {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #a4-shot2,
+    #a4-shot3,
+    #a4-shot4 {
+      opacity: 0;
+    }
+    .a4-bg-wrap {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+    }
+    .a4-bg {
+      width: 1920px;
+      height: 1080px;
+      object-fit: cover;
+      display: block;
+    }
+    .a4-svg {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      display: block;
+      overflow: visible;
+      pointer-events: none;
+    }
+    #a4-fire-canvas {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      pointer-events: none;
+    }
+    .a4-flashback-tag {
+      position: absolute;
+      right: 160px;
+      top: 168px;
+      opacity: 0;
+      padding: 12px 24px;
+      background: rgba(18, 12, 8, 0.85);
+      border-right: 4px solid #c9581a;
+      font-family: "Noto Sans Devanagari", sans-serif;
+      font-size: 28px;
+      font-weight: 600;
+      color: #e8d2b8;
+      pointer-events: none;
+    }
+    .a4-diary-stage {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+    }
+    .a4-diary-ink {
+      position: absolute;
+      left: 1015px;
+      top: 325px;
+      width: 410px;
+      padding: 16px 20px;
+      mix-blend-mode: multiply;
+      pointer-events: none;
+    }
+    .a4-diary-date {
+      font-family: "Noto Serif Devanagari", serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: #2b211a;
+      opacity: 0;
+      margin-bottom: 12px;
+    }
+    .a4-diary-line {
+      width: 310px;
+      height: 2px;
+      background: rgba(58, 36, 26, 0.65);
+      margin-bottom: 34px;
+      opacity: 0;
+    }
+    .a4-diary-entry {
+      font-family: "Noto Serif Devanagari", serif;
+      font-size: 48px;
+      font-weight: 800;
+      line-height: 1.35;
+      color: #8c1116;
+      opacity: 0;
+    }
+    .a4-page-turn {
+      position: absolute;
+      left: 955px;
+      top: 138px;
+      width: 550px;
+      height: 790px;
+      background: linear-gradient(90deg, rgba(45, 32, 22, 0.82) 0%, #c8b28d 18%, #b39b75 100%);
+      transform-origin: left center;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .a4-chapter-wrap {
+      position: absolute;
+      left: 160px;
+      top: 168px;
+      pointer-events: none;
+    }
+    .a4-chapter-card {
+      opacity: 0;
+      padding: 16px 32px;
+      background: rgba(8, 10, 14, 0.84);
+      border-left: 4px solid #b81d24;
+    }
+    .a4-ch-num {
+      font-family: "Noto Sans Devanagari", sans-serif;
+      font-size: 28px;
+      font-weight: 600;
+      color: #d1383f;
+      margin-bottom: 4px;
+    }
+    .a4-ch-title {
+      font-family: "Noto Serif Devanagari", serif;
+      font-size: 46px;
+      font-weight: 700;
+      color: #f3eee6;
+    }
+    .a4-dip {
+      position: absolute;
+      inset: 0;
+      background: #040507;
+      opacity: 1;
+      pointer-events: none;
+    }
+  </style>
+
+  <div id="root" data-composition-id="act4-revelation" data-width="1920" data-height="1080">
+    <!-- SHOT 1 (0 - 58s): Real Terrified Rohan Holding Receiver + Crimson Voice Ripples + Red Clock Glow + Storm Shadows -->
+    <div id="a4-shot1" class="a4-shot" data-layout-allow-overflow>
+      <div id="a4-bg1" class="a4-bg-wrap">
+        <img id="a4-img1" class="a4-bg" src="assets/images/scene_10.jpg" data-start="0" data-duration="248.9" alt="Sweat-drenched Rohan clutching corded phone receiver in darkness" />
+      </div>
+      <svg class="a4-svg" viewBox="0 0 1920 1080" data-layout-ignore>
+        <defs>
+          <radialGradient id="a4-red-glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#e32227" stop-opacity="0.34" />
+            <stop offset="100%" stop-color="#e32227" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <ellipse id="a4-clock-glow" cx="460" cy="810" rx="280" ry="150" fill="url(#a4-red-glow)" opacity="0.35" />
+        <!-- Crimson Voice Ripples Radiating From Receiver When Ghost Speaks -->
+        <g id="a4-voice-waves" opacity="0">
+          <circle cx="980" cy="520" r="85" fill="none" stroke="#cf232b" stroke-width="3.5" opacity="0.8" />
+          <circle cx="980" cy="520" r="165" fill="none" stroke="#cf232b" stroke-width="2.5" opacity="0.5" />
+          <circle cx="980" cy="520" r="245" fill="none" stroke="#efe6d8" stroke-width="2" opacity="0.28" />
+        </g>
+        <!-- Swaying Storm Window Shadow -->
+        <g id="a4-storm-shadow" opacity="0.26">
+          <polygon points="1540,128 1920,128 1920,952 1360,952" fill="#030508" />
+        </g>
+      </svg>
+    </div>
+
+    <!-- SHOT 2 (58 - 112s): Real Floor-Level Backward-Twisted Bare Feet Under Door + Knocks + Flickering Hallway Light -->
+    <div id="a4-shot2" class="a4-shot" data-layout-allow-overflow>
+      <div id="a4-bg2" class="a4-bg-wrap">
+        <img id="a4-img2" class="a4-bg" src="assets/images/scene_11.jpg" data-start="0" data-duration="248.9" alt="Floor-level shot of backward feet beneath door" />
+      </div>
+      <svg class="a4-svg" viewBox="0 0 1920 1080" data-layout-ignore>
+        <rect id="a4-door-flicker" x="0" y="0" width="1920" height="1080" fill="#030508" opacity="0" />
+        <g id="a4-knock-rings" opacity="0">
+          <line x1="620" y1="220" x2="670" y2="270" stroke="#e8dfd2" stroke-width="5" />
+          <line x1="960" y1="190" x2="960" y2="260" stroke="#cf232b" stroke-width="6" />
+          <line x1="1300" y1="220" x2="1250" y2="270" stroke="#e8dfd2" stroke-width="5" />
+        </g>
+      </svg>
+    </div>
+
+    <!-- SHOT 3 (112 - 192s): 15-Year-Old Hotel Fire Flashback + Roaring Canvas2D Fire, Smoke & Sparks -->
+    <div id="a4-shot3" class="a4-shot" data-layout-allow-overflow>
+      <div id="a4-bg3" class="a4-bg-wrap">
+        <img id="a4-img3" class="a4-bg" src="assets/images/scene_12.jpg" data-start="0" data-duration="248.9" alt="15-year-old fire flashback in Room 7 corridor" />
+      </div>
+      <svg class="a4-svg" viewBox="0 0 1920 1080" data-layout-ignore>
+        <g id="a4-phone-spark" opacity="0">
+          <polygon points="1080,580 1125,555 1105,602 1152,615 1098,630 1112,670 1072,626 1035,642 1062,602 1030,572" fill="#ffe799" stroke="#e35618" stroke-width="4" />
+        </g>
+      </svg>
+    </div>
+
+    <!-- SHOT 4 (192 - 248.9s): Ancient Open Diary — Animated Turning Page + Self-Writing Crimson Ink -->
+    <div id="a4-shot4" class="a4-shot" data-layout-allow-overflow>
+      <div id="a4-diary-stage" class="a4-diary-stage">
+        <img id="a4-img4" class="a4-bg" src="assets/images/scene_13.jpg" data-start="0" data-duration="248.9" alt="Ancient soot-stained open hotel diary" />
+        <div id="a4-diary-ink" class="a4-diary-ink">
+          <div id="a4-diary-date" class="a4-diary-date">तारीख: आज रात</div>
+          <div id="a4-diary-line" class="a4-diary-line" data-layout-ignore></div>
+          <div id="a4-diary-entry" class="a4-diary-entry">कमरा नंबर 7 —<br />रोहन।</div>
+        </div>
+        <div id="a4-page-turn" class="a4-page-turn" data-layout-ignore></div>
+      </div>
+    </div>
+
+    <!-- Canvas2D Roaring Fire, Rising Embers, Smoke & Door Fog -->
+    <canvas id="a4-fire-canvas" width="1920" height="1080" data-layout-ignore></canvas>
+
+    <!-- Chapter 3 Badge -->
+    <div class="a4-chapter-wrap">
+      <div id="a4-ch-card" class="a4-chapter-card">
+        <div class="a4-ch-num">अध्याय ३</div>
+        <div class="a4-ch-title">2:17 की आवाज़</div>
+      </div>
+    </div>
+
+    <!-- Flashback Year Tag -->
+    <div id="a4-fb-tag" class="a4-flashback-tag">१५ साल पहले · 2011</div>
+
+    <div id="a4-dip" class="a4-dip" data-layout-ignore></div>
+  </div>
+
+  <script>
+    const fCanvas = document.getElementById("a4-fire-canvas");
+    const fCtx = fCanvas.getContext("2d");
+
+    function drawAct4FX(t) {
+      fCtx.clearRect(0, 0, 1920, 1080);
+
+      // Cold mist creeping under the door with backward feet (58 - 112s)
+      if (t >= 58.0 && t < 112.0) {
+        const dt = t - 58.0;
+        for (let i = 0; i < 6; i++) {
+          const x = 350 + ((i * 250 + dt * (26 + (i % 3) * 12)) % 1280);
+          const y = 780 + Math.sin(dt + i) * 26;
+          const mg = fCtx.createRadialGradient(x, y, 16, x, y, 220);
+          mg.addColorStop(0, "rgba(150, 188, 218, 0.22)");
+          mg.addColorStop(1, "rgba(150, 188, 218, 0)");
+          fCtx.fillStyle = mg;
+          fCtx.fillRect(x - 220, y - 120, 440, 240);
+        }
+      }
+
+      // Roaring fire flames, smoke & 75 glowing sparks (112 - 192s)
+      if (t >= 112.0 && t < 192.0) {
+        const lt = t - 112.0;
+        for (let s = 0; s < 10; s++) {
+          const sx = ((s * 240 + lt * (25 + (s % 4) * 8)) % 2200) - 140;
+          const sy = 210 + Math.sin(lt * 1.1 + s) * 45;
+          const sg = fCtx.createRadialGradient(sx, sy, 20, sx, sy, 220);
+          sg.addColorStop(0, "rgba(18, 12, 10, 0.55)");
+          sg.addColorStop(1, "rgba(18, 12, 10, 0)");
+          fCtx.fillStyle = sg;
+          fCtx.fillRect(sx - 220, sy - 160, 440, 320);
+        }
+        const pulse = 0.24 + Math.sin(lt * 7.5) * 0.08 + Math.cos(lt * 13.0) * 0.05;
+        const fg = fCtx.createLinearGradient(0, 952, 0, 560);
+        fg.addColorStop(0, `rgba(240, 88, 18, ${(pulse + 0.16).toFixed(3)})`);
+        fg.addColorStop(0.5, `rgba(215, 58, 12, ${pulse.toFixed(3)})`);
+        fg.addColorStop(1, "rgba(180, 28, 8, 0)");
+        fCtx.fillStyle = fg;
+        fCtx.fillRect(0, 560, 1920, 392);
+
+        for (let i = 0; i < 75; i++) {
+          const speed = 130 + (i % 7) * 38;
+          const ex = ((i * 97 + Math.sin(lt * 2.2 + i) * 65 + lt * 22) % 1920 + 1920) % 1920;
+          const ey = 952 - ((i * 61 + lt * speed) % 824);
+          const er = 1.8 + (i % 4) * 1.2;
+          fCtx.fillStyle = i % 3 === 0 ? "rgba(255, 226, 130, 0.85)" : "rgba(255, 118, 28, 0.78)";
+          fCtx.beginPath();
+          fCtx.arc(ex, ey, er, 0, Math.PI * 2);
+          fCtx.fill();
+        }
+      }
+    }
+
+    const tl = gsap.timeline({ paused: true });
+    const proxy = { t: 0 };
+    tl.to(proxy, { t: 248.9, duration: 248.9, ease: "none", onUpdate: () => drawAct4FX(proxy.t) }, 0);
+
+    tl.to("#a4-dip", { opacity: 0, duration: 0.7 }, 0);
+    tl.fromTo("#a4-ch-card", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" }, 1.2);
+    tl.to("#a4-ch-card", { opacity: 0, duration: 0.5 }, 7.5);
+
+    // === SHOT 1 (0 - 58s): Real Terrified Rohan + Multi-Cut Escalation + Voice Ripples ===
+    tl.fromTo("#a4-bg1", { scale: 1.02, x: 0, y: 6 }, { scale: 1.14, x: 12, y: -6, duration: 23.8, ease: "none" }, 0);
+    // Sharp terrifying push-in cut when he hears his own voice at 24.0s!
+    tl.set("#a4-bg1", { scale: 1.38, x: -35, y: 24 }, 24.0);
+    tl.to("#a4-bg1", { scale: 1.52, x: -45, y: 12, duration: 33.8, ease: "none" }, 24.05);
+
+    for (let ct = 1.0; ct < 56.0; ct += 2.2) {
+      tl.to("#a4-clock-glow", { opacity: 0.85, duration: 0.7, ease: "sine.inOut" }, ct);
+      tl.to("#a4-clock-glow", { opacity: 0.2, duration: 0.9, ease: "sine.inOut" }, ct + 0.7);
+    }
+    [24.0, 26.2, 42.2, 44.5, 46.8].forEach((wt) => {
+      tl.fromTo("#a4-voice-waves", { opacity: 0.95, scale: 0.65, transformOrigin: "980px 520px" }, { opacity: 0, scale: 1.55, duration: 1.4, ease: "power2.out", immediateRender: false }, wt);
+    });
+    // Shock shudder at 44s ("मैं तुम हूं... और मैं कमरा नंबर 7 में हूं।")
+    tl.to("#a4-shot1", { x: -9, duration: 0.05 }, 44.0);
+    tl.to("#a4-shot1", { x: 8, duration: 0.05 }, 44.05);
+    tl.to("#a4-shot1", { x: -4, duration: 0.05 }, 44.1);
+    tl.to("#a4-shot1", { x: 0, duration: 0.08 }, 44.15);
+
+    // === SHOT 2 (58 - 112s): Real Backward Feet Under Door + Knocks + Flickering Hallway Light ===
+    tl.to("#a4-dip", { opacity: 1, duration: 0.3 }, 57.7);
+    tl.set("#a4-shot1", { opacity: 0 }, 58.0);
+    tl.set("#a4-shot2", { opacity: 1 }, 58.0);
+    tl.to("#a4-dip", { opacity: 0, duration: 0.45 }, 58.05);
+
+    [58.6, 59.5, 60.4].forEach((kt) => {
+      tl.fromTo("#a4-knock-rings", { opacity: 0.95, scale: 0.8, transformOrigin: "960px 230px" }, { opacity: 0, scale: 1.35, duration: 0.35, immediateRender: false }, kt);
+      tl.to("#a4-shot2", { x: -10, y: 4, duration: 0.04 }, kt);
+      tl.to("#a4-shot2", { x: 9, y: -3, duration: 0.04 }, kt + 0.04);
+      tl.to("#a4-shot2", { x: 0, y: 0, duration: 0.07 }, kt + 0.08);
+    });
+    tl.fromTo("#a4-bg2", { scale: 1.02, y: 0 }, { scale: 1.24, y: -28, duration: 54.0, ease: "none" }, 58.0);
+    [66.0, 77.5, 91.0, 102.5].forEach((ft) => {
+      tl.to("#a4-door-flicker", { opacity: 0.44, duration: 0.08 }, ft);
+      tl.to("#a4-door-flicker", { opacity: 0, duration: 0.14 }, ft + 0.08);
+    });
+
+    // === SHOT 3 (112 - 192s): 15-Year-Old Hotel Fire Flashback + Roaring Canvas2D Fire ===
+    tl.to("#a4-dip", { opacity: 1, duration: 0.55 }, 111.45);
+    tl.set("#a4-shot2", { opacity: 0 }, 112.0);
+    tl.set("#a4-shot3", { opacity: 1 }, 112.0);
+    tl.to("#a4-dip", { opacity: 0, duration: 0.75 }, 112.05);
+
+    tl.fromTo("#a4-fb-tag", { opacity: 0, x: 20 }, { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" }, 113.5);
+    tl.to("#a4-fb-tag", { opacity: 0, duration: 0.55 }, 125.0);
+    tl.fromTo("#a4-bg3", { scale: 1.03, x: -24, y: 6 }, { scale: 1.15, x: 22, y: -12, duration: 80.0, ease: "none" }, 112.0);
+    [147.0, 148.2, 151.5].forEach((sp) => {
+      tl.fromTo("#a4-phone-spark", { opacity: 1, scale: 0.6, transformOrigin: "1090px 610px" }, { opacity: 0, scale: 1.35, duration: 0.25, immediateRender: false }, sp);
+    });
+
+    // === SHOT 4 (192 - 248.9s): Ancient Open Diary — Animated Page Flip + Blood-Ink Reveal ===
+    tl.to("#a4-dip", { opacity: 1, duration: 0.55 }, 191.45);
+    tl.set("#a4-shot3", { opacity: 0 }, 192.0);
+    tl.set("#a4-shot4", { opacity: 1 }, 192.0);
+    tl.to("#a4-dip", { opacity: 0, duration: 0.75 }, 192.05);
+
+    tl.fromTo("#a4-diary-stage", { scale: 1.01, x: 0, y: 0 }, { scale: 1.08, x: -20, y: 0, duration: 28.0, ease: "sine.inOut" }, 192.05);
+    tl.fromTo("#a4-page-turn", { opacity: 0.94, scaleX: 1, skewY: 0 }, { opacity: 0, scaleX: -0.95, skewY: -5, duration: 1.35, ease: "power2.inOut" }, 220.2);
+    tl.to("#a4-diary-stage", { scale: 1.32, x: -235, y: 38, duration: 14.0, ease: "power2.inOut" }, 221.2);
+    tl.set("#a4-diary-ink", { rotation: -1.1 }, 192.05);
+
+    tl.fromTo("#a4-diary-date", { opacity: 0, clipPath: "inset(0 100% 0 0)" }, { opacity: 0.88, clipPath: "inset(0 0% 0 0)", duration: 1.1, ease: "power2.out" }, 224.8);
+    tl.fromTo("#a4-diary-line", { opacity: 0, scaleX: 0 }, { opacity: 0.72, scaleX: 1, duration: 0.7, ease: "power2.out" }, 225.6);
+    tl.fromTo("#a4-diary-entry", { opacity: 0, clipPath: "inset(0 100% 0 0)" }, { opacity: 0.95, clipPath: "inset(0 0% 0 0)", duration: 1.5, ease: "power2.out" }, 228.4);
+
+    tl.to("#a4-dip", { opacity: 1, duration: 0.18, ease: "power4.in" }, 248.68);
+
+    window.addEventListener("hf-seek", (e) => drawAct4FX(e.detail.time));
+    drawAct4FX(0);
+    window.__timelines["act4-revelation"] = tl;
+  </script>
+</template>

@@ -1,0 +1,408 @@
+<!doctype html>
+<html
+  lang="hi"
+  data-composition-variables='[
+    {"id":"filmTitle","type":"string","label":"Film Title","default":"कमरा नंबर 7"},
+    {"id":"filmSubtitle","type":"string","label":"Film Subtitle","default":"जहाँ रात के बाद कोई ज़िंदा नहीं लौटता"},
+    {"id":"accentColor","type":"color","label":"Accent Crimson","default":"#B81D24"},
+    {"id":"channelPrompt","type":"string","label":"Subscribe CTA","default":"चैनल को सब्सक्राइब करें"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>कमरा नंबर 7 — 16:9 YouTube Horror Story</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Noto Serif Devanagari";
+        src: url("assets/fonts/NotoSerifDevanagari.ttf") format("truetype");
+        font-weight: 100 900;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Noto Sans Devanagari";
+        src: url("assets/fonts/NotoSansDevanagari.ttf") format("truetype");
+        font-weight: 100 900;
+        font-display: swap;
+      }
+      :root {
+        --ground: #090b0e;
+        --ink: #efeae2;
+        --ink-muted: #b5aca0;
+        --accent: var(--accentColor, #b81d24);
+        --font-display: "Noto Serif Devanagari", serif;
+        --font-body: "Noto Sans Devanagari", sans-serif;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--ground);
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--ground);
+      }
+      .scene-host {
+        position: absolute;
+        inset: 0;
+        width: 1920px;
+        height: 1080px;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="796"
+      data-width="1920"
+      data-height="1080"
+      data-fps="30"
+    >
+      <!-- Track 1: Back-to-back 5 Acts (16:9 Full-Bleed Cinema Visuals) -->
+      <div
+        id="act1-hook"
+        class="clip scene-host"
+        style="z-index: 1"
+        data-composition-id="act1-hook"
+        data-composition-src="compositions/act1-hook.html"
+        data-track-kind="graphics"
+        data-track-index="1"
+        data-start="0"
+        data-duration="78.5"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <div
+        id="act2-arrival"
+        class="clip scene-host"
+        style="z-index: 2"
+        data-composition-id="act2-arrival"
+        data-composition-src="compositions/act2-arrival.html"
+        data-track-kind="graphics"
+        data-track-index="1"
+        data-start="78.5"
+        data-duration="132.3"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <div
+        id="act3-incidents"
+        class="clip scene-host"
+        style="z-index: 3"
+        data-composition-id="act3-incidents"
+        data-composition-src="compositions/act3-incidents.html"
+        data-track-kind="graphics"
+        data-track-index="1"
+        data-start="210.8"
+        data-duration="118.8"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <div
+        id="act4-revelation"
+        class="clip scene-host"
+        style="z-index: 4"
+        data-composition-id="act4-revelation"
+        data-composition-src="compositions/act4-revelation.html"
+        data-track-kind="graphics"
+        data-track-index="1"
+        data-start="329.6"
+        data-duration="248.9"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <div
+        id="act5-climax"
+        class="clip scene-host"
+        style="z-index: 5"
+        data-composition-id="act5-climax"
+        data-composition-src="compositions/act5-climax.html"
+        data-track-kind="graphics"
+        data-track-index="1"
+        data-start="578.5"
+        data-duration="217.5"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <!-- Track 2: Unified 35mm Cinema Vignette & Letterbox Frame -->
+      <div
+        id="cinema-grade"
+        class="clip scene-host"
+        style="z-index: 20"
+        data-composition-id="cinema-grade"
+        data-composition-src="compositions/cinema-grade.html"
+        data-track-kind="graphics"
+        data-track-index="2"
+        data-start="0"
+        data-duration="796"
+        data-width="1920"
+        data-height="1080"
+        data-layout-ignore
+      ></div>
+
+      <!-- Track 3: Synced Hindi Subtitles / Captions -->
+      <div
+        id="captions"
+        class="clip scene-host"
+        style="z-index: 30"
+        data-composition-id="captions"
+        data-composition-src="compositions/captions.html"
+        data-track-kind="captions"
+        data-track-index="3"
+        data-start="0"
+        data-duration="796"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <!-- Track 4: Gemini 3.8 Flash TTS Hindi Voiceover Narration -->
+      <audio
+        id="vo-act1"
+        class="clip"
+        src="assets/audio/voice/01_hook_intro.wav"
+        data-start="0"
+        data-duration="77.62"
+        data-volume="1"
+        data-track-index="4"
+      ></audio>
+      <audio
+        id="vo-act2"
+        class="clip"
+        src="assets/audio/voice/02_hotel_arrival.wav"
+        data-start="78.5"
+        data-duration="131.4"
+        data-volume="1"
+        data-track-index="4"
+      ></audio>
+      <audio
+        id="vo-act3"
+        class="clip"
+        src="assets/audio/voice/03_supernatural_incidents.wav"
+        data-start="210.8"
+        data-duration="117.9"
+        data-volume="1"
+        data-track-index="4"
+      ></audio>
+      <audio
+        id="vo-act4"
+        class="clip"
+        src="assets/audio/voice/04_mystery_revelation.wav"
+        data-start="329.6"
+        data-duration="247.95"
+        data-volume="1"
+        data-track-index="4"
+      ></audio>
+      <audio
+        id="vo-act5"
+        class="clip"
+        src="assets/audio/voice/05_climax_ending_cta.wav"
+        data-start="578.5"
+        data-duration="212.73"
+        data-volume="1"
+        data-track-index="4"
+      ></audio>
+
+      <!-- Track 5: Purposeful Horror Sound Effects (Impacts, Glitches, Whooshes) -->
+      <audio
+        id="sfx-hook-hit"
+        class="clip"
+        src="assets/audio/sfx/impact-bass-1.mp3"
+        data-start="0.15"
+        data-duration="2.12"
+        data-volume="0.48"
+        data-track-index="5"
+      ></audio>
+      <audio
+        id="sfx-hook-glitch"
+        class="clip"
+        src="assets/audio/sfx/glitch-1.mp3"
+        data-start="13.6"
+        data-duration="2.64"
+        data-volume="0.32"
+        data-track-index="5"
+      ></audio>
+      <audio
+        id="sfx-hook-knock"
+        class="clip"
+        src="assets/audio/sfx/impact-bass-2.mp3"
+        data-start="21.5"
+        data-duration="2.59"
+        data-volume="0.52"
+        data-track-index="5"
+      ></audio>
+      <audio
+        id="sfx-title-riser"
+        class="clip"
+        src="assets/audio/sfx/riser.mp3"
+        data-start="31.5"
+        data-duration="4.2"
+        data-fade-out="0.4"
+        data-volume="0.38"
+        data-track-index="6"
+      ></audio>
+      <audio
+        id="sfx-title-slam"
+        class="clip"
+        src="assets/audio/sfx/impact-bass-1.mp3"
+        data-start="35.1"
+        data-duration="2.12"
+        data-volume="0.58"
+        data-track-index="5"
+      ></audio>
+      <audio
+        id="sfx-act2-whoosh"
+        class="clip"
+        src="assets/audio/sfx/whoosh-cinematic.mp3"
+        data-start="78.5"
+        data-duration="5.54"
+        data-volume="0.42"
+        data-track-index="5"
+      ></audio>
+      <audio
+        id="sfx-act3-whoosh"
+        class="clip"
+        src="assets/audio/sfx/whoosh-short.mp3"
+        data-start="210.8"
+        data-duration="0.57"
+        data-volume="0.38"
+        data-track-index="5"
+      ></audio>
+      <audio
+        id="sfx-room7-ajar"
+        class="clip"
+        src="assets/audio/sfx/impact-bass-2.mp3"
+        data-start="244.0"
+        data-duration="2.59"
+        data-volume="0.52"
+        data-track-index="5"
+      ></audio>
+      <audio
+        id="sfx-act4-glitch"
+        class="clip"
+        src="assets/audio/sfx/glitch-2.mp3"
+        data-start="330.0"
+        data-duration="3.5"
+        data-volume="0.36"
+        data-track-index="5"
+      ></audio>
+      <audio
+        id="sfx-feet-shock"
+        class="clip"
+        src="assets/audio/sfx/impact-bass-1.mp3"
+        data-start="396.0"
+        data-duration="2.12"
+        data-volume="0.55"
+        data-track-index="5"
+      ></audio>
+      <audio
+        id="sfx-fire-whoosh"
+        class="clip"
+        src="assets/audio/sfx/whoosh-cinematic.mp3"
+        data-start="442.0"
+        data-duration="5.54"
+        data-volume="0.45"
+        data-track-index="5"
+      ></audio>
+      <audio
+        id="sfx-diary-riser"
+        class="clip"
+        src="assets/audio/sfx/riser.mp3"
+        data-start="552.0"
+        data-duration="7.0"
+        data-fade-out="0.5"
+        data-volume="0.42"
+        data-track-index="6"
+      ></audio>
+      <audio
+        id="sfx-diary-slam"
+        class="clip"
+        src="assets/audio/sfx/impact-bass-2.mp3"
+        data-start="558.5"
+        data-duration="2.59"
+        data-volume="0.60"
+        data-track-index="5"
+      ></audio>
+      <audio
+        id="sfx-blackout-glitch"
+        class="clip"
+        src="assets/audio/sfx/glitch-3.mp3"
+        data-start="578.6"
+        data-duration="3.1"
+        data-volume="0.52"
+        data-track-index="5"
+      ></audio>
+      <audio
+        id="sfx-doppel-hit"
+        class="clip"
+        src="assets/audio/sfx/impact-bass-1.mp3"
+        data-start="610.0"
+        data-duration="2.12"
+        data-volume="0.60"
+        data-track-index="5"
+      ></audio>
+      <audio
+        id="sfx-climax-riser"
+        class="clip"
+        src="assets/audio/sfx/riser.mp3"
+        data-start="640.0"
+        data-duration="8.0"
+        data-fade-out="0.5"
+        data-volume="0.48"
+        data-track-index="6"
+      ></audio>
+      <audio
+        id="sfx-climax-boom"
+        class="clip"
+        src="assets/audio/sfx/impact-bass-2.mp3"
+        data-start="647.5"
+        data-duration="2.59"
+        data-volume="0.62"
+        data-track-index="5"
+      ></audio>
+      <audio
+        id="sfx-twist-glitch"
+        class="clip"
+        src="assets/audio/sfx/glitch-1.mp3"
+        data-start="728.0"
+        data-duration="2.64"
+        data-volume="0.42"
+        data-track-index="5"
+      ></audio>
+      <audio
+        id="sfx-final-boom"
+        class="clip"
+        src="assets/audio/sfx/impact-bass-1.mp3"
+        data-start="788.0"
+        data-duration="2.12"
+        data-volume="0.50"
+        data-track-index="5"
+      ></audio>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: 796 });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

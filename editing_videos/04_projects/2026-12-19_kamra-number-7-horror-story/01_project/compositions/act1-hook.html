@@ -1,0 +1,391 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Noto Serif Devanagari";
+      src: url("assets/fonts/NotoSerifDevanagari.ttf") format("truetype");
+      font-weight: 100 900;
+    }
+    @font-face {
+      font-family: "Noto Sans Devanagari";
+      src: url("assets/fonts/NotoSansDevanagari.ttf") format("truetype");
+      font-weight: 100 900;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #07090c;
+    }
+    .a1-shot {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #a1-shot1b,
+    #a1-shot2,
+    #a1-shot3 {
+      opacity: 0;
+    }
+    .a1-bg-wrap {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+    }
+    .a1-bg {
+      width: 1920px;
+      height: 1080px;
+      object-fit: cover;
+      display: block;
+    }
+    .a1-svg {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      display: block;
+      overflow: visible;
+      pointer-events: none;
+    }
+    #a1-fx-canvas {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      pointer-events: none;
+    }
+    .a1-title-stage {
+      position: absolute;
+      left: 192px;
+      right: 192px;
+      top: 215px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      pointer-events: none;
+    }
+    .a1-title-inner {
+      opacity: 0;
+      padding: 28px 56px 32px;
+      background: linear-gradient(180deg, rgba(6, 7, 10, 0.78) 0%, rgba(6, 7, 10, 0.9) 100%);
+      border-top: 3px solid #b81d24;
+      border-bottom: 1px solid rgba(239, 234, 226, 0.2);
+    }
+    .a1-eyebrow {
+      font-family: "Noto Sans Devanagari", sans-serif;
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: #c9bfb0;
+      margin-bottom: 10px;
+    }
+    .a1-main-title {
+      font-family: "Noto Serif Devanagari", serif;
+      font-size: 90px;
+      font-weight: 800;
+      line-height: 1.15;
+      color: #f3eee6;
+      text-shadow: 0 6px 26px rgba(0, 0, 0, 0.95);
+    }
+    .a1-seven {
+      color: #cf232b;
+    }
+    .a1-rule {
+      width: 240px;
+      height: 3px;
+      background: #b81d24;
+      margin: 18px auto;
+    }
+    .a1-subtitle {
+      font-family: "Noto Sans Devanagari", sans-serif;
+      font-size: 36px;
+      font-weight: 500;
+      color: #dfd7cb;
+    }
+    .a1-sub-banner {
+      position: absolute;
+      left: 192px;
+      right: 192px;
+      top: 170px;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .a1-sub-inner {
+      opacity: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 32px;
+      background: rgba(10, 11, 15, 0.88);
+      border-left: 4px solid #b81d24;
+      color: #f3eee6;
+      font-family: "Noto Sans Devanagari", sans-serif;
+      font-size: 30px;
+      font-weight: 600;
+    }
+    .a1-dip {
+      position: absolute;
+      inset: 0;
+      background: #040507;
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+
+  <div id="root" data-composition-id="act1-hook" data-width="1920" data-height="1080">
+    <!-- SHOT 1A (0 - 8.2s): 2:17 AM Real Rotary Phone Ringing Shudder + Crimson Clock Pulse + Rain -->
+    <div id="a1-shot1a" class="a1-shot" data-layout-allow-overflow>
+      <div id="a1-bg1a" class="a1-bg-wrap">
+        <img id="a1-img1" class="a1-bg" src="assets/images/scene_01.jpg" data-start="0" data-duration="78.5" alt="2:17 AM rotary phone and glowing red clock" />
+      </div>
+      <svg class="a1-svg" viewBox="0 0 1920 1080" data-layout-ignore>
+        <defs>
+          <radialGradient id="a1-clk-bloom" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ff2b32" stop-opacity="0.48" />
+            <stop offset="100%" stop-color="#ff2b32" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <ellipse id="a1-red-bloom" cx="1235" cy="740" rx="220" ry="120" fill="url(#a1-clk-bloom)" opacity="0.2" />
+        <!-- Concentric Sound Ripples Radiating From the Ringing Rotary Phone -->
+        <g id="a1-ring-ripple" opacity="0">
+          <circle cx="885" cy="675" r="95" fill="none" stroke="#efe6d8" stroke-width="3" opacity="0.7" />
+          <circle cx="885" cy="675" r="165" fill="none" stroke="#cf232b" stroke-width="2.5" opacity="0.5" />
+        </g>
+      </svg>
+    </div>
+
+    <!-- SHOT 1B (8.2 - 18.5s): Rohan Picking Up Receiver — Tense Cut-In + Moonlight Storm Shadows -->
+    <div id="a1-shot1b" class="a1-shot" data-layout-allow-overflow>
+      <div id="a1-bg1b" class="a1-bg-wrap">
+        <img id="a1-img1b" class="a1-bg" src="assets/images/scene_10.jpg" data-start="0" data-duration="78.5" alt="Rohan holding phone receiver in darkness" />
+      </div>
+      <svg class="a1-svg" viewBox="0 0 1920 1080" data-layout-ignore>
+        <g id="a1-ear-wave" opacity="0">
+          <circle cx="965" cy="510" r="72" fill="none" stroke="#cf232b" stroke-width="3" opacity="0.75" />
+          <circle cx="965" cy="510" r="138" fill="none" stroke="#cf232b" stroke-width="2" opacity="0.45" />
+        </g>
+        <!-- Swaying Storm Tree-Branch Shadow Across Bedroom Wall -->
+        <g id="a1-branch-shadow" opacity="0.32">
+          <path d="M-80,140 Q320,260 580,420 L480,470 Q240,340 -80,260 Z" fill="#040609" />
+          <path d="M120,250 Q290,190 470,135 L495,165 Q310,225 140,295 Z" fill="#040609" />
+        </g>
+      </svg>
+    </div>
+
+    <!-- SHOT 2 (18.5 - 35.0s): Shuddering Mahogany Door + 3 Knocks + Creeping Shadow Under Gap -->
+    <div id="a1-shot2" class="a1-shot" data-layout-allow-overflow>
+      <div id="a1-bg2" class="a1-bg-wrap">
+        <img id="a1-img2" class="a1-bg" src="assets/images/scene_02.jpg" data-start="0" data-duration="78.5" alt="Closed wooden hotel door with cold blue light under gap" />
+      </div>
+      <svg class="a1-svg" viewBox="0 0 1920 1080" data-layout-ignore>
+        <g id="a1-knock-burst" opacity="0">
+          <circle cx="960" cy="495" r="75" fill="none" stroke="#efe6d8" stroke-width="4" stroke-dasharray="22 18" />
+          <circle cx="960" cy="495" r="145" fill="none" stroke="#cf232b" stroke-width="3" stroke-dasharray="14 22" />
+        </g>
+        <rect id="a1-crack-shadow" x="860" y="838" width="180" height="24" rx="10" fill="#030508" opacity="0.88" />
+      </svg>
+    </div>
+
+    <!-- SHOT 3 (35.0 - 78.5s): Swinging Corridor Light Cone + Room 7 Creaking Crack + Title -->
+    <div id="a1-shot3" class="a1-shot" data-layout-allow-overflow>
+      <div id="a1-bg3" class="a1-bg-wrap">
+        <img id="a1-img3" class="a1-bg" src="assets/images/scene_03.jpg" data-start="0" data-duration="78.5" alt="Hotel corridor facing sealed Room 7" />
+      </div>
+      <svg class="a1-svg" viewBox="0 0 1920 1080" data-layout-ignore>
+        <defs>
+          <linearGradient id="a1-bulb-cone" x1="50%" y1="0%" x2="50%" y2="100%">
+            <stop offset="0%" stop-color="#ffd585" stop-opacity="0.34" />
+            <stop offset="100%" stop-color="#ffd585" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+        <g id="a1-bulb-swing">
+          <polygon points="940,210 980,210 1380,960 540,960" fill="url(#a1-bulb-cone)" />
+        </g>
+        <rect id="a1-door-crack" x="1032" y="294" width="0" height="474" fill="#030406" opacity="0.96" />
+        <rect id="a1-flicker" x="0" y="0" width="1920" height="1080" fill="#030406" opacity="0" />
+      </svg>
+    </div>
+
+    <!-- Canvas2D Living Atmosphere: Rain + Window Lightning + Billowing Door Fog + Corridor Dust -->
+    <canvas id="a1-fx-canvas" width="1920" height="1080" data-layout-ignore></canvas>
+
+    <!-- Main Theatrical Title Card (35.5 - 50.8s) -->
+    <div class="a1-title-stage">
+      <div id="a1-title-inner" class="a1-title-inner">
+        <div class="a1-eyebrow">माउंटेन व्यू होटल · उत्तराखंड</div>
+        <h1 class="a1-main-title">कमरा नंबर <span class="a1-seven">7</span></h1>
+        <div id="a1-rule" class="a1-rule" data-layout-ignore></div>
+        <p class="a1-subtitle" data-var-text="filmSubtitle">जहाँ रात के बाद कोई ज़िंदा नहीं लौटता</p>
+      </div>
+    </div>
+
+    <!-- Channel Intro Prompt (66.5 - 76.2s) -->
+    <div class="a1-sub-banner">
+      <div id="a1-sub-inner" class="a1-sub-inner">
+        <span data-var-text="channelPrompt">चैनल को सब्सक्राइब करें</span>
+      </div>
+    </div>
+
+    <div id="a1-dip" class="a1-dip" data-layout-ignore></div>
+  </div>
+
+  <script>
+    const fxCanvas = document.getElementById("a1-fx-canvas");
+    const fxCtx = fxCanvas.getContext("2d");
+
+    function drawAct1FX(t) {
+      fxCtx.clearRect(0, 0, 1920, 1080);
+
+      // Rain streaks outside the dark bedroom window (0 - 8.2s)
+      if (t < 8.2) {
+        fxCtx.strokeStyle = "rgba(186, 214, 238, 0.30)";
+        fxCtx.lineWidth = 1.6;
+        for (let i = 0; i < 48; i++) {
+          const x = 310 + ((i * 37 - t * 90) % 690 + 690) % 690;
+          const y = 128 + ((i * 73 + t * 520) % 520);
+          fxCtx.beginPath();
+          fxCtx.moveTo(x, y);
+          fxCtx.lineTo(x - 10, y + 34);
+          fxCtx.stroke();
+        }
+        // Brief distant lightning shimmer through window at 2.8s & 6.2s
+        [2.8, 6.2].forEach((lt) => {
+          if (t >= lt && t < lt + 0.18) {
+            const a = (1 - (t - lt) / 0.18) * 0.28;
+            fxCtx.fillStyle = `rgba(205, 228, 255, ${a.toFixed(3)})`;
+            fxCtx.fillRect(300, 128, 720, 560);
+          }
+        });
+      }
+
+      // Billowing cold blue fog curling under the closed door (18.5 - 35s)
+      if (t >= 18.5 && t < 35.0) {
+        const dt = t - 18.5;
+        for (let i = 0; i < 7; i++) {
+          const x = 420 + ((i * 220 + dt * (32 + (i % 3) * 14)) % 1160);
+          const y = 855 + Math.sin(dt * 1.4 + i) * 24;
+          const g = fxCtx.createRadialGradient(x, y, 16, x, y, 220);
+          g.addColorStop(0, "rgba(145, 188, 222, 0.24)");
+          g.addColorStop(1, "rgba(145, 188, 222, 0)");
+          fxCtx.fillStyle = g;
+          fxCtx.fillRect(x - 220, y - 120, 440, 240);
+        }
+      }
+
+      // Illuminated floating dust motes & mist in the corridor light cone (35 - 78.5s)
+      if (t >= 35.0) {
+        const ct = t - 35.0;
+        for (let i = 0; i < 36; i++) {
+          const x = 480 + ((i * 79 + ct * (18 + (i % 5) * 5)) % 960);
+          const y = 180 + ((i * 67 + Math.sin(ct * 0.8 + i) * 38) % 720);
+          fxCtx.fillStyle = "rgba(242, 222, 182, 0.28)";
+          fxCtx.beginPath();
+          fxCtx.arc(x, y, 1.4 + (i % 3), 0, Math.PI * 2);
+          fxCtx.fill();
+        }
+        if (t >= 52.5) {
+          const mt = t - 52.5;
+          for (let j = 0; j < 6; j++) {
+            const mx = 860 + ((j * 90 + mt * 28) % 340);
+            const my = 780 + Math.sin(mt + j) * 22;
+            const mg = fxCtx.createRadialGradient(mx, my, 12, mx, my, 180);
+            mg.addColorStop(0, "rgba(165, 190, 212, 0.22)");
+            mg.addColorStop(1, "rgba(165, 190, 212, 0)");
+            fxCtx.fillStyle = mg;
+            fxCtx.fillRect(mx - 180, my - 110, 360, 220);
+          }
+        }
+      }
+    }
+
+    const tl = gsap.timeline({ paused: true });
+    const proxy = { t: 0 };
+    tl.to(proxy, { t: 78.5, duration: 78.5, ease: "none", onUpdate: () => drawAct1FX(proxy.t) }, 0);
+
+    // === SHOT 1A (0 - 8.2s): Phone Ringing Bursts & Clock Bloom ===
+    tl.fromTo("#a1-bg1a", { scale: 1.03, x: 0 }, { scale: 1.13, x: -24, y: -10, duration: 8.2, ease: "none" }, 0);
+    for (let ct = 0.2; ct < 7.8; ct += 1.4) {
+      tl.to("#a1-red-bloom", { opacity: 0.95, duration: 0.45, ease: "sine.inOut" }, ct);
+      tl.to("#a1-red-bloom", { opacity: 0.15, duration: 0.65, ease: "sine.inOut" }, ct + 0.45);
+    }
+    // Two ringing shudder bursts with radiating sound ripples
+    [0.4, 4.1].forEach((rs) => {
+      tl.fromTo("#a1-ring-ripple", { opacity: 0.95, scale: 0.6, transformOrigin: "885px 675px" }, { opacity: 0, scale: 1.75, duration: 1.4, ease: "power2.out", immediateRender: false }, rs);
+      for (let k = 0; k < 14; k++) {
+        tl.to("#a1-shot1a", { x: k % 2 === 0 ? -5 : 5, y: k % 2 === 0 ? 2 : -2, duration: 0.05 }, rs + k * 0.1);
+      }
+      tl.to("#a1-shot1a", { x: 0, y: 0, duration: 0.1 }, rs + 1.45);
+    });
+
+    // === SHOT 1B (8.2 - 18.5s): Real Rohan Answering Receiver — Hearing His Own Voice ===
+    tl.set("#a1-shot1a", { opacity: 0 }, 8.2);
+    tl.set("#a1-shot1b", { opacity: 1 }, 8.2);
+    tl.fromTo("#a1-bg1b", { scale: 1.03, x: 14, y: 6 }, { scale: 1.15, x: -16, y: -12, duration: 10.3, ease: "none" }, 8.2);
+    // Swaying storm branch shadows
+    for (let bs = 8.2; bs < 18.0; bs += 3.2) {
+      tl.to("#a1-branch-shadow", { rotation: 4, x: 18, transformOrigin: "0px 160px", duration: 1.6, ease: "sine.inOut" }, bs);
+      tl.to("#a1-branch-shadow", { rotation: -2, x: -10, transformOrigin: "0px 160px", duration: 1.6, ease: "sine.inOut" }, bs + 1.6);
+    }
+    // Eerie crimson voice ripples + terror shock shudder at 11.4s & 13.6s
+    [11.4, 13.6, 15.8].forEach((wt) => {
+      tl.fromTo("#a1-ear-wave", { opacity: 0.9, scale: 0.6, transformOrigin: "965px 510px" }, { opacity: 0, scale: 1.8, duration: 1.2, ease: "power2.out", immediateRender: false }, wt);
+    });
+    tl.to("#a1-shot1b", { x: -8, duration: 0.05 }, 13.6);
+    tl.to("#a1-shot1b", { x: 7, duration: 0.05 }, 13.65);
+    tl.to("#a1-shot1b", { x: 0, duration: 0.08 }, 13.7);
+
+    // === SHOT 2 (18.5 - 35.0s): Shuddering Door + 3 Knocks + Pacing Shadow ===
+    tl.set("#a1-shot1b", { opacity: 0 }, 18.5);
+    tl.set("#a1-shot2", { opacity: 1 }, 18.5);
+    tl.fromTo("#a1-bg2", { scale: 1.03, y: 8 }, { scale: 1.15, y: -16, duration: 16.5, ease: "none" }, 18.5);
+    tl.fromTo("#a1-crack-shadow", { x: -130 }, { x: 50, duration: 4.5, ease: "sine.inOut" }, 19.0);
+    tl.to("#a1-crack-shadow", { x: 0, duration: 2.5, ease: "power2.out" }, 25.0);
+
+    [21.4, 22.1, 22.8].forEach((kt) => {
+      tl.fromTo("#a1-knock-burst", { opacity: 0.95, scale: 0.6, transformOrigin: "960px 495px" }, { opacity: 0, scale: 1.55, duration: 0.42, ease: "power2.out", immediateRender: false }, kt);
+      tl.to("#a1-shot2", { x: -12, y: 4, duration: 0.04 }, kt);
+      tl.to("#a1-shot2", { x: 10, y: -3, duration: 0.04 }, kt + 0.04);
+      tl.to("#a1-shot2", { x: 0, y: 0, duration: 0.07 }, kt + 0.08);
+    });
+
+    // === SHOT 3 (35.0 - 78.5s): Swinging Corridor Light + Room 7 Creaking Ajar ===
+    tl.to("#a1-dip", { opacity: 1, duration: 0.35 }, 34.65);
+    tl.set("#a1-shot2", { opacity: 0 }, 35.0);
+    tl.set("#a1-shot3", { opacity: 1 }, 35.0);
+    tl.to("#a1-dip", { opacity: 0, duration: 0.6 }, 35.05);
+
+    tl.fromTo("#a1-bg3", { scale: 1.01, y: 0 }, { scale: 1.18, y: 18, duration: 43.5, ease: "none" }, 35.0);
+    for (let st = 35.0; st < 77.0; st += 3.2) {
+      tl.to("#a1-bulb-swing", { rotation: 6.5, transformOrigin: "960px 128px", duration: 1.6, ease: "sine.inOut" }, st);
+      tl.to("#a1-bulb-swing", { rotation: -6.5, transformOrigin: "960px 128px", duration: 1.6, ease: "sine.inOut" }, st + 1.6);
+    }
+    // Corridor bulb flickers
+    [39.2, 46.8, 54.1, 61.5, 69.8].forEach((ft) => {
+      tl.to("#a1-flicker", { opacity: 0.44, duration: 0.07 }, ft);
+      tl.to("#a1-flicker", { opacity: 0.06, duration: 0.06 }, ft + 0.07);
+      tl.to("#a1-flicker", { opacity: 0.34, duration: 0.05 }, ft + 0.13);
+      tl.to("#a1-flicker", { opacity: 0, duration: 0.12 }, ft + 0.18);
+    });
+    // Room 7 door crack opens by itself at 52.5s
+    tl.to("#a1-door-crack", { attr: { width: 42, x: 996 }, duration: 4.5, ease: "power2.inOut" }, 52.5);
+
+    // Main Title Card
+    tl.fromTo("#a1-title-inner", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 35.5);
+    tl.fromTo("#a1-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power3.out" }, 35.85);
+    tl.to("#a1-title-inner", { opacity: 0, duration: 0.6, ease: "power2.in" }, 50.5);
+
+    // Subscribe Prompt
+    tl.fromTo("#a1-sub-inner", { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 66.5);
+    tl.to("#a1-sub-inner", { opacity: 0, duration: 0.45, ease: "power2.in" }, 76.0);
+
+    tl.to("#a1-dip", { opacity: 1, duration: 0.65 }, 77.8);
+
+    window.addEventListener("hf-seek", (e) => drawAct1FX(e.detail.time));
+    drawAct1FX(0);
+    window.__timelines["act1-hook"] = tl;
+  </script>
+</template>

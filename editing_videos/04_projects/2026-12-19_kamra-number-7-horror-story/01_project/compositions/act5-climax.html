@@ -1,0 +1,571 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Noto Serif Devanagari";
+      src: url("assets/fonts/NotoSerifDevanagari.ttf") format("truetype");
+      font-weight: 100 900;
+    }
+    @font-face {
+      font-family: "Noto Sans Devanagari";
+      src: url("assets/fonts/NotoSansDevanagari.ttf") format("truetype");
+      font-weight: 100 900;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #040507;
+    }
+    .a5-shot {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #a5-shot1b,
+    #a5-shot2,
+    #a5-shot4,
+    #a5-shot6 {
+      opacity: 0;
+    }
+    .a5-bg-wrap {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+    }
+    .a5-bg {
+      width: 1920px;
+      height: 1080px;
+      object-fit: cover;
+      display: block;
+    }
+    .a5-cold-grade {
+      position: absolute;
+      inset: 0;
+      background: rgba(12, 24, 38, 0.45);
+      pointer-events: none;
+    }
+    .a5-svg {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      display: block;
+      overflow: visible;
+      pointer-events: none;
+    }
+    #a5-fx-canvas {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      pointer-events: none;
+    }
+    .a5-emergency-red {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 45%, rgba(196, 22, 22, 0.26) 0%, rgba(110, 8, 8, 0.38) 100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .a5-pa-wrap {
+      position: absolute;
+      left: 192px;
+      right: 192px;
+      top: 164px;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .a5-pa-card {
+      opacity: 0;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 14px 30px;
+      background: rgba(10, 10, 13, 0.9);
+      border: 2px solid rgba(184, 29, 36, 0.72);
+    }
+    .a5-pa-label {
+      font-family: "Noto Sans Devanagari", sans-serif;
+      font-size: 28px;
+      font-weight: 600;
+      color: #e6dfd4;
+    }
+    .a5-wave {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      height: 28px;
+    }
+    .a5-wbar {
+      width: 4px;
+      height: 12px;
+      background: #cf232b;
+    }
+    .a5-whisper-wrap {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #040507;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .a5-whisper-text {
+      font-family: "Noto Serif Devanagari", serif;
+      font-size: 64px;
+      font-weight: 700;
+      color: #d6c8bc;
+      opacity: 0;
+    }
+    .a5-dslr-shell {
+      position: absolute;
+      inset: 0;
+      background: #0a0c0f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+    }
+    .a5-dslr-bezel {
+      position: relative;
+      width: 1400px;
+      height: 750px;
+      background: #060709;
+      border: 14px solid #181b20;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.92), inset 0 0 0 2px #2c313a;
+      overflow: hidden;
+    }
+    .a5-dslr-photo-wrap {
+      position: absolute;
+      inset: 0;
+      width: 1372px;
+      height: 722px;
+    }
+    .a5-dslr-bg {
+      width: 1372px;
+      height: 722px;
+      object-fit: cover;
+      display: block;
+    }
+    .a5-ghost-portrait {
+      position: absolute;
+      left: 612px;
+      top: 230px;
+      width: 162px;
+      height: 205px;
+      border: 3px solid rgba(58, 42, 30, 0.72);
+      overflow: hidden;
+      opacity: 0;
+      box-shadow: 0 6px 28px rgba(0, 0, 0, 0.92), inset 0 0 26px rgba(0, 0, 0, 0.85);
+    }
+    .a5-ghost-portrait img {
+      width: 325px;
+      height: 230px;
+      object-fit: cover;
+      object-position: 50% 25%;
+      margin-left: -82px;
+      filter: sepia(0.8) contrast(1.22) brightness(0.68);
+      opacity: 0.86;
+      display: block;
+    }
+    .a5-dslr-topbar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 50px;
+      padding: 0 26px;
+      background: rgba(6, 7, 10, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: "Noto Sans Devanagari", sans-serif;
+      font-size: 24px;
+      color: #d7d2ca;
+    }
+    .a5-dslr-red {
+      color: #d42f36;
+      font-weight: 700;
+    }
+    .a5-dslr-focus {
+      position: absolute;
+      left: 594px;
+      top: 214px;
+      width: 198px;
+      height: 238px;
+      border: 2px solid rgba(212, 47, 54, 0.88);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .a5-outro-veil {
+      position: absolute;
+      inset: 0;
+      background: rgba(6, 7, 10, 0.74);
+      pointer-events: none;
+    }
+    .a5-end-stage {
+      position: absolute;
+      left: 192px;
+      right: 192px;
+      top: 165px;
+      bottom: 165px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      pointer-events: none;
+    }
+    .a5-final-q {
+      position: absolute;
+      opacity: 0;
+      font-family: "Noto Serif Devanagari", serif;
+      font-size: 60px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: #f3eee6;
+      max-width: 1300px;
+    }
+    .a5-cta-card {
+      position: absolute;
+      opacity: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 36px 60px;
+      background: rgba(9, 10, 14, 0.88);
+      border-top: 3px solid #b81d24;
+      border-bottom: 1px solid rgba(239, 234, 226, 0.16);
+    }
+    .a5-cta-title {
+      font-family: "Noto Serif Devanagari", serif;
+      font-size: 72px;
+      font-weight: 800;
+      color: #f3eee6;
+      margin-bottom: 12px;
+    }
+    .a5-cta-q {
+      font-family: "Noto Sans Devanagari", sans-serif;
+      font-size: 32px;
+      font-weight: 500;
+      color: #dcd4c8;
+      margin-bottom: 24px;
+    }
+    .a5-cta-btn {
+      padding: 14px 44px;
+      background: #b81d24;
+      color: #f8f5f0;
+      font-family: "Noto Sans Devanagari", sans-serif;
+      font-size: 30px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+    .a5-cta-note {
+      font-family: "Noto Sans Devanagari", sans-serif;
+      font-size: 28px;
+      color: #b5aca0;
+    }
+    .a5-chapter-wrap {
+      position: absolute;
+      left: 160px;
+      top: 168px;
+      pointer-events: none;
+    }
+    .a5-chapter-card {
+      opacity: 0;
+      padding: 16px 32px;
+      background: rgba(8, 10, 14, 0.86);
+      border-left: 4px solid #b81d24;
+    }
+    .a5-ch-num {
+      font-family: "Noto Sans Devanagari", sans-serif;
+      font-size: 28px;
+      font-weight: 600;
+      color: #d1383f;
+      margin-bottom: 4px;
+    }
+    .a5-ch-title {
+      font-family: "Noto Serif Devanagari", serif;
+      font-size: 46px;
+      font-weight: 700;
+      color: #f3eee6;
+    }
+    .a5-dip {
+      position: absolute;
+      inset: 0;
+      background: #040507;
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+
+  <div id="root" data-composition-id="act5-climax" data-width="1920" data-height="1080">
+    <!-- SHOT 1A (0 - 30s): Blackout Corridor + Lightning Bolts + Reception PA Speaker -->
+    <div id="a5-shot1" class="a5-shot" data-layout-allow-overflow>
+      <div id="a5-bg1" class="a5-bg-wrap">
+        <img id="a5-img1" class="a5-bg" src="assets/images/scene_03.jpg" data-start="0" data-duration="32" alt="Blackout hotel corridor" />
+      </div>
+      <div class="a5-cold-grade" data-layout-ignore></div>
+    </div>
+
+    <!-- SHOT 1B (30 - 58s): Shadowy Doppelganger Silhouette Looming in Misty Hallway Flash (Real Scene 04/08 Double Exposure!) -->
+    <div id="a5-shot1b" class="a5-shot" data-layout-allow-overflow>
+      <div id="a5-bg1b" class="a5-bg-wrap">
+        <img id="a5-img1b" class="a5-bg" src="assets/images/scene_08.jpg" data-start="29" data-duration="30" alt="Open Room 7 doorway in darkness" />
+      </div>
+      <!-- Dark Atmospheric Human Shadow Silhouette Stepping Out of Room 7 (Pure Horror Shadow, Not Cartoon!) -->
+      <svg class="a5-svg" viewBox="0 0 1920 1080" data-layout-ignore>
+        <defs>
+          <filter id="a5-shadow-blur">
+            <feGaussianBlur stdDeviation="7" />
+          </filter>
+        </defs>
+        <g id="a5-shadow-figure" filter="url(#a5-shadow-blur)" opacity="0">
+          <ellipse cx="960" cy="405" rx="48" ry="62" fill="#030406" />
+          <path d="M845,940 C855,610 885,485 960,478 C1035,485 1065,610 1075,940 Z" fill="#030406" />
+          <!-- Slowly Raising Shadow Arm Beckoning Forward -->
+          <path id="a5-shadow-arm" d="M1025,540 L1145,455 L1162,485 L1045,595 Z" fill="#030406" />
+        </g>
+      </svg>
+      <div class="a5-cold-grade" data-layout-ignore></div>
+    </div>
+
+    <!-- SHOT 2 (58 - 84s): Real Burned-Face Black-Eyed Doppelganger Close-Up + Rising Glowing Embers + Red Strobe -->
+    <div id="a5-shot2" class="a5-shot" data-layout-allow-overflow>
+      <div id="a5-bg2" class="a5-bg-wrap">
+        <img id="a5-img2" class="a5-bg" src="assets/images/scene_15.jpg" data-start="57" data-duration="28" alt="Burned-face black-eyed doppelganger with elderly hand grabbing shoulder" />
+      </div>
+      <div id="a5-em-red" class="a5-emergency-red" data-layout-ignore></div>
+    </div>
+
+    <!-- SHOT 3 (84 - 116s): Eyes-Closed Darkness & Whisper -->
+    <div id="a5-whisper-wrap" class="a5-whisper-wrap" data-hold>
+      <div id="a5-whisper-text" class="a5-whisper-text">"अब तुम भी यहीं रहोगे..."</div>
+    </div>
+
+    <!-- SHOT 4 (116 - 138s): Empty Misty Morning Hotel Exterior + Rolling Fog -->
+    <div id="a5-shot4" class="a5-shot" data-layout-allow-overflow>
+      <div id="a5-bg4" class="a5-bg-wrap">
+        <img id="a5-img4" class="a5-bg" src="assets/images/scene_05.jpg" data-start="115" data-duration="24" alt="Empty Mountain View Hotel next morning" />
+      </div>
+      <div class="a5-cold-grade" data-layout-ignore></div>
+    </div>
+
+    <!-- SHOT 5 (138 - 183s): DSLR Rear LCD Playback Zoom Reveal -->
+    <div id="a5-dslr-shell" class="a5-dslr-shell">
+      <div class="a5-dslr-bezel" data-layout-allow-overflow>
+        <div id="a5-dslr-photo-wrap" class="a5-dslr-photo-wrap">
+          <img id="a5-img5a" class="a5-dslr-bg" src="assets/images/scene_08.jpg" data-start="137" data-duration="46" alt="Camera photo of open Room 7 doorway" />
+          <div id="a5-ghost-portrait" class="a5-ghost-portrait">
+            <img id="a5-img5b" src="assets/images/scene_06.jpg" data-start="137" data-duration="46" alt="Ghostly portrait of the dead old receptionist" />
+          </div>
+          <div id="a5-dslr-focus" class="a5-dslr-focus" data-layout-ignore></div>
+        </div>
+        <div class="a5-dslr-topbar" data-layout-ignore>
+          <span>DSLR PLAYBACK · IMG_0217.RAW</span>
+          <span class="a5-dslr-red">कमरा नंबर 7 · अंतिम तस्वीर</span>
+          <span>1/30s · ISO 3200</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SHOT 6 (183 - 217.5s): Final Haunting Question & YouTube CTA End Card -->
+    <div id="a5-shot6" class="a5-shot" data-layout-allow-overflow>
+      <div id="a5-bg6" class="a5-bg-wrap">
+        <img id="a5-img6" class="a5-bg" src="assets/images/scene_01.jpg" data-start="182" data-duration="35.5" alt="2:17 AM glowing phone" />
+      </div>
+      <div class="a5-outro-veil" data-layout-ignore></div>
+      <div class="a5-end-stage">
+        <div id="a5-final-q" class="a5-final-q">"क्या आप कमरा नंबर <span style="color:#cf232b;">7</span> में रुकना चाहेंगे?"</div>
+        <div id="a5-cta-card" class="a5-cta-card">
+          <div class="a5-cta-title">कमरा नंबर <span style="color:#cf232b;">7</span></div>
+          <div class="a5-cta-q">कमेंट में बताएं — क्या आप वहाँ एक रात रुकेंगे?</div>
+          <div class="a5-cta-btn" data-var-text="channelPrompt">चैनल को सब्सक्राइब करें</div>
+          <div class="a5-cta-note">आधी रात को फोन बजे... तो उठाने से पहले जरूर सोचिएगा।</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Canvas2D Forked Lightning + Climax Glowing Embers + Morning Mountain Fog -->
+    <canvas id="a5-fx-canvas" width="1920" height="1080" data-layout-ignore></canvas>
+
+    <!-- Chapter 4 Badge -->
+    <div class="a5-chapter-wrap">
+      <div id="a5-ch-card" class="a5-chapter-card">
+        <div class="a5-ch-num">अंतिम अध्याय</div>
+        <div class="a5-ch-title">कमरा नंबर 7 का सच</div>
+      </div>
+    </div>
+
+    <!-- Reception PA Speaker Wave Indicator -->
+    <div class="a5-pa-wrap">
+      <div id="a5-pa-card" class="a5-pa-card">
+        <div class="a5-wave" data-layout-ignore>
+          <div id="a5-wb1" class="a5-wbar"></div>
+          <div id="a5-wb2" class="a5-wbar"></div>
+          <div id="a5-wb3" class="a5-wbar"></div>
+          <div id="a5-wb4" class="a5-wbar"></div>
+          <div id="a5-wb5" class="a5-wbar"></div>
+        </div>
+        <div class="a5-pa-label">रिसेप्शन स्पीकर · इंटरकॉम चालू</div>
+      </div>
+    </div>
+
+    <div id="a5-dip" class="a5-dip" data-layout-ignore></div>
+  </div>
+
+  <script>
+    const fxCanvas = document.getElementById("a5-fx-canvas");
+    const fxCtx = fxCanvas.getContext("2d");
+
+    function drawClimaxFX(t) {
+      fxCtx.clearRect(0, 0, 1920, 1080);
+
+      // 1. Jagged Blue-White Lightning Bolts during Blackout & Silhouette Chase
+      const strikes = [1.3, 28.5, 39.2, 51.0];
+      for (const s of strikes) {
+        if (t >= s && t < s + 0.24) {
+          const alpha = 1 - (t - s) / 0.24;
+          fxCtx.fillStyle = `rgba(210, 232, 255, ${(alpha * 0.45).toFixed(3)})`;
+          fxCtx.fillRect(0, 128, 1920, 824);
+          fxCtx.strokeStyle = `rgba(238, 248, 255, ${alpha.toFixed(3)})`;
+          fxCtx.lineWidth = 4;
+          fxCtx.beginPath();
+          const bx = 420 + ((s * 313) % 1080);
+          fxCtx.moveTo(bx, 128);
+          fxCtx.lineTo(bx - 35, 320);
+          fxCtx.lineTo(bx + 28, 490);
+          fxCtx.lineTo(bx - 42, 680);
+          fxCtx.lineTo(bx + 14, 920);
+          fxCtx.stroke();
+        }
+      }
+
+      // 2. Crackling Glowing Fire Embers rising over Burned-Face Doppelganger (58 - 84s)
+      if (t >= 58.0 && t < 84.0) {
+        const lt = t - 58.0;
+        for (let i = 0; i < 65; i++) {
+          const ex = ((i * 83 + Math.sin(lt * 2.5 + i) * 55) % 1920 + 1920) % 1920;
+          const ey = 952 - ((i * 59 + lt * (110 + (i % 5) * 35)) % 824);
+          const er = 1.6 + (i % 4) * 1.1;
+          fxCtx.fillStyle = i % 2 === 0 ? "rgba(255, 195, 88, 0.8)" : "rgba(235, 68, 24, 0.72)";
+          fxCtx.beginPath();
+          fxCtx.arc(ex, ey, er, 0, Math.PI * 2);
+          fxCtx.fill();
+        }
+      }
+
+      // 3. Cold Morning Mountain Fog Drift (116 - 138s)
+      if (t >= 116.0 && t < 138.0) {
+        const mt = t - 116.0;
+        for (let i = 0; i < 7; i++) {
+          const x = ((i * 340 + mt * 32) % 2400) - 240;
+          const y = 740 + Math.sin(mt + i) * 40;
+          const mg = fxCtx.createRadialGradient(x, y, 25, x, y, 300);
+          mg.addColorStop(0, "rgba(205, 220, 232, 0.25)");
+          mg.addColorStop(1, "rgba(205, 220, 232, 0)");
+          fxCtx.fillStyle = mg;
+          fxCtx.fillRect(x - 300, y - 180, 600, 360);
+        }
+      }
+    }
+
+    const tl = gsap.timeline({ paused: true });
+    const proxy = { t: 0 };
+    tl.to(proxy, { t: 217.5, duration: 217.5, ease: "none", onUpdate: () => drawClimaxFX(proxy.t) }, 0);
+
+    // 0 - 1.3s: Sudden power-cut blackout
+    tl.fromTo("#a5-dip", { opacity: 0.94 }, { opacity: 0.88, duration: 1.25 }, 0);
+    tl.to("#a5-dip", { opacity: 0.22, duration: 0.12 }, 1.3);
+    tl.to("#a5-dip", { opacity: 0.82, duration: 0.12 }, 1.45);
+    tl.to("#a5-dip", { opacity: 0.15, duration: 0.55 }, 1.65);
+
+    tl.fromTo("#a5-ch-card", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" }, 2.2);
+    tl.to("#a5-ch-card", { opacity: 0, duration: 0.5 }, 8.0);
+
+    tl.fromTo("#a5-bg1", { scale: 1.02, y: 0 }, { scale: 1.18, y: 14, duration: 30.0, ease: "none" }, 0);
+
+    // PA Speaker Intercom Waveform (13.5 - 26.5s)
+    tl.fromTo("#a5-pa-card", { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.35 }, 13.5);
+    for (let wt = 13.8; wt < 26.0; wt += 0.45) {
+      tl.to("#a5-wb1", { scaleY: 1.9, duration: 0.2 }, wt);
+      tl.to("#a5-wb2", { scaleY: 0.7, duration: 0.2 }, wt);
+      tl.to("#a5-wb3", { scaleY: 2.3, duration: 0.2 }, wt);
+      tl.to("#a5-wb4", { scaleY: 1.1, duration: 0.2 }, wt);
+      tl.to("#a5-wb5", { scaleY: 1.7, duration: 0.2 }, wt);
+      tl.to("#a5-wb1", { scaleY: 0.8, duration: 0.22 }, wt + 0.2);
+      tl.to("#a5-wb2", { scaleY: 2.1, duration: 0.22 }, wt + 0.2);
+      tl.to("#a5-wb3", { scaleY: 0.9, duration: 0.22 }, wt + 0.2);
+      tl.to("#a5-wb4", { scaleY: 2.0, duration: 0.22 }, wt + 0.2);
+      tl.to("#a5-wb5", { scaleY: 0.7, duration: 0.22 }, wt + 0.2);
+    }
+    tl.to("#a5-pa-card", { opacity: 0, duration: 0.4 }, 26.2);
+
+    // === SHOT 1B (30 - 58s): Shadowy Beckoning Figure Emerging From Open Room 7 ===
+    tl.set("#a5-shot1", { opacity: 0 }, 30.0);
+    tl.set("#a5-shot1b", { opacity: 1 }, 30.0);
+    tl.fromTo("#a5-bg1b", { scale: 1.03, y: 0 }, { scale: 1.22, y: 12, duration: 28.0, ease: "none" }, 30.0);
+    tl.fromTo("#a5-shadow-figure", { opacity: 0, scale: 0.62, y: 40, transformOrigin: "960px 880px" }, { opacity: 0.88, scale: 1.16, y: 0, duration: 27.5, ease: "power1.in" }, 30.2);
+    for (let bv = 36.0; bv < 55.0; bv += 1.6) {
+      tl.to("#a5-shadow-arm", { rotation: -18, transformOrigin: "1035px 555px", duration: 0.8, ease: "sine.inOut" }, bv);
+      tl.to("#a5-shadow-arm", { rotation: 6, transformOrigin: "1035px 555px", duration: 0.8, ease: "sine.inOut" }, bv + 0.8);
+    }
+
+    // === SHOT 2 (58 - 84s): Real Burned-Face Black-Eyed Doppelganger Close-Up ===
+    tl.set("#a5-dip", { opacity: 0 }, 58.0);
+    tl.set("#a5-shot1b", { opacity: 0 }, 58.0);
+    tl.set("#a5-shot2", { opacity: 1 }, 58.0);
+    tl.fromTo("#a5-bg2", { scale: 1.03, y: 8 }, { scale: 1.2, y: -14, duration: 26.0, ease: "none" }, 58.0);
+    for (let rt = 58.5; rt < 83.5; rt += 2.1) {
+      tl.to("#a5-em-red", { opacity: 0.95, duration: 0.6, ease: "sine.inOut" }, rt);
+      tl.to("#a5-em-red", { opacity: 0.22, duration: 0.9, ease: "sine.inOut" }, rt + 0.6);
+    }
+    [69.0, 69.2, 69.4, 69.6].forEach((st, idx) => {
+      const dir = idx % 2 === 0 ? -12 : 11;
+      tl.to("#a5-shot2", { x: dir, y: -dir * 0.4, duration: 0.05 }, st);
+    });
+    tl.to("#a5-shot2", { x: 0, y: 0, duration: 0.1 }, 69.8);
+
+    // === SHOT 3 (84 - 116s): Eyes Closed Pitch-Black Whisper Hold ===
+    tl.set("#a5-shot2", { opacity: 0 }, 84.0);
+    tl.set("#a5-whisper-wrap", { opacity: 1 }, 84.0);
+    tl.fromTo("#a5-whisper-text", { opacity: 0, scale: 0.96 }, { opacity: 0.92, scale: 1.05, duration: 22.0, ease: "sine.inOut" }, 85.5);
+    tl.to("#a5-whisper-text", { opacity: 0, duration: 2.5 }, 108.5);
+
+    // === SHOT 4 (116 - 138s): Empty Misty Morning Hotel ===
+    tl.to("#a5-whisper-wrap", { opacity: 0, duration: 0.9 }, 115.6);
+    tl.set("#a5-shot4", { opacity: 1 }, 115.6);
+    tl.fromTo("#a5-bg4", { scale: 1.02, x: -12 }, { scale: 1.12, x: 14, duration: 22.4, ease: "none" }, 115.6);
+
+    // === SHOT 5 (138 - 183s): DSLR Camera LCD Playback Ending Twist ===
+    tl.to("#a5-dip", { opacity: 1, duration: 0.45 }, 137.55);
+    tl.set("#a5-shot4", { opacity: 0 }, 138.0);
+    tl.set("#a5-dslr-shell", { opacity: 1 }, 138.0);
+    tl.to("#a5-dip", { opacity: 0, duration: 0.55 }, 138.05);
+
+    tl.fromTo("#a5-dslr-photo-wrap", { scale: 1.0, x: 0, y: 0 }, { scale: 1.06, duration: 11.0, ease: "none" }, 138.0);
+    tl.to("#a5-ghost-portrait", { opacity: 0.78, duration: 2.4, ease: "power2.out" }, 149.0);
+    tl.to("#a5-dslr-focus", { opacity: 0.95, duration: 0.4 }, 150.2);
+    tl.to("#a5-dslr-photo-wrap", { scale: 2.45, x: -12, y: 120, duration: 31.0, ease: "power1.inOut" }, 151.0);
+
+    // === SHOT 6 (183 - 217.5s): Final Haunting Question & YouTube End Card ===
+    tl.to("#a5-dip", { opacity: 1, duration: 0.55 }, 182.0);
+    tl.set("#a5-dslr-shell", { opacity: 0 }, 182.6);
+    tl.set("#a5-shot6", { opacity: 1 }, 182.6);
+    tl.to("#a5-dip", { opacity: 0, duration: 0.75 }, 182.65);
+
+    tl.fromTo("#a5-bg6", { scale: 1.02 }, { scale: 1.12, x: -16, duration: 34.9, ease: "none" }, 182.6);
+    tl.fromTo("#a5-final-q", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 183.5);
+    tl.to("#a5-final-q", { opacity: 0, duration: 0.65 }, 195.2);
+    tl.fromTo("#a5-cta-card", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 196.2);
+
+    window.addEventListener("hf-seek", (e) => drawClimaxFX(e.detail.time));
+    drawClimaxFX(0);
+    window.__timelines["act5-climax"] = tl;
+  </script>
+</template>

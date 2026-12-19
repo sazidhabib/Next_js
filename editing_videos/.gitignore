@@ -37,6 +37,14 @@ node_modules/
 04_projects/*/03_audio/**
 04_projects/*/05_exports/**
 
+# Local CLI binaries & tools
+tools/
+
+# Environment & API keys
+.env
+.env.*
+!.env.example
+
 # OS & Editor junk
 .DS_Store
 Thumbs.db
