@@ -1,0 +1,350 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #09090B;
+      font-family: 'Inter', sans-serif;
+      color: #FAFAFA;
+    }
+    .outro-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 76% 42%, rgba(59, 130, 246, 0.30), transparent 54%),
+        radial-gradient(circle at 20% 78%, rgba(16, 185, 129, 0.14), transparent 46%),
+        linear-gradient(rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+        #09090B;
+      background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px, 100% 100%;
+    }
+    /* Phase 1: Verified Recap + Engagement CTA (0.0s - 19.8s) */
+    .recap-stage {
+      position: absolute;
+      inset: 72px 104px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 32px;
+    }
+    .recap-badge {
+      display: inline-flex;
+      width: fit-content;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.18);
+      border: 1.5px solid rgba(16, 185, 129, 0.50);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 20px;
+      font-weight: 700;
+      color: #34D399;
+    }
+    .recap-title {
+      font-size: 66px;
+      font-weight: 900;
+      letter-spacing: -0.035em;
+      color: #FAFAFA;
+    }
+    .check-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .check-chip {
+      background: rgba(17, 17, 20, 0.94);
+      border: 1.5px solid rgba(16, 185, 129, 0.45);
+      border-radius: 16px;
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .check-ok {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 22px;
+      font-weight: 700;
+      color: #10B981;
+    }
+    .check-name {
+      font-size: 26px;
+      font-weight: 800;
+      color: #FAFAFA;
+    }
+    .check-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 17px;
+      color: #D4D4D8;
+    }
+    .cta-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .cta-pill {
+      background: rgba(17, 17, 20, 0.94);
+      border: 1.5px solid rgba(59, 130, 246, 0.48);
+      border-radius: 16px;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .cta-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: rgba(59, 130, 246, 0.22);
+      color: #22D3EE;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 22px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .cta-logo-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      padding: 2px;
+      border: 1.5px solid rgba(59, 130, 246, 0.55);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cta-logo-icon img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      display: block;
+    }
+    .cta-text-main { font-size: 24px; font-weight: 800; color: #FAFAFA; }
+    .cta-text-sub  { font-family: 'JetBrains Mono', monospace; font-size: 16px; color: #D4D4D8; }
+
+    .pinned-toast {
+      background: rgba(17, 17, 20, 0.95);
+      border: 1.5px solid rgba(34, 211, 238, 0.45);
+      border-radius: 16px;
+      padding: 18px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 20px;
+      color: #FAFAFA;
+    }
+    .pinned-tag {
+      color: #22D3EE;
+      font-weight: 700;
+      margin-right: 14px;
+    }
+
+    /* Phase 2: Loop-Bridge YouTube End Card (20.0s - 33.4s) */
+    .endcard-stage {
+      position: absolute;
+      inset: 84px 108px;
+      display: grid;
+      grid-template-columns: 1fr 740px;
+      gap: 56px;
+      align-items: center;
+    }
+    .ec-left {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .ec-brand-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .ec-logo {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      padding: 4px;
+      background: rgba(17, 17, 20, 0.92);
+      border: 2px solid rgba(59, 130, 246, 0.65);
+      box-shadow: 0 0 28px rgba(59, 130, 246, 0.35);
+      flex-shrink: 0;
+    }
+    .ec-logo img { width: 100%; height: 100%; border-radius: 50%; display: block; }
+    .ec-brand-name { font-size: 40px; font-weight: 900; color: #FAFAFA; letter-spacing: -0.03em; }
+    .ec-brand-handle { font-family: 'JetBrains Mono', monospace; font-size: 22px; color: #22D3EE; font-weight: 700; }
+    .ec-next-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 22px;
+      font-weight: 700;
+      color: #22D3EE;
+      letter-spacing: 0.06em;
+    }
+    .ec-heading {
+      font-size: 62px;
+      font-weight: 900;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+      color: #FAFAFA;
+    }
+    .ec-sub {
+      font-size: 26px;
+      color: #D4D4D8;
+      line-height: 1.45;
+    }
+    .ec-video-slot {
+      width: 740px;
+      height: 416px;
+      border-radius: 24px;
+      background: rgba(17, 17, 20, 0.92);
+      border: 3px solid #3B82F6;
+      box-shadow: 0 0 48px rgba(59, 130, 246, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: 36px;
+      text-align: center;
+    }
+    .ec-slot-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 20px;
+      font-weight: 700;
+      color: #09090B;
+      background: #22D3EE;
+      padding: 8px 20px;
+      border-radius: 999px;
+    }
+    .ec-slot-title {
+      font-size: 42px;
+      font-weight: 900;
+      color: #FAFAFA;
+      letter-spacing: -0.025em;
+    }
+    .ec-slot-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 20px;
+      color: #D4D4D8;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene_08_outro" data-width="1920" data-height="1080">
+    <div class="outro-bg" data-layout-ignore="true"></div>
+
+    <!-- Phase 1: Verified Recap + Engagement CTA -->
+    <div class="recap-stage" id="outro-recap">
+      <div class="recap-badge" id="rc-badge">✓ ALL SYSTEMS VERIFIED · READY TO CODE</div>
+      <h2 class="recap-title" id="rc-title">Python 3.15.3 Is Live on Windows 11</h2>
+
+      <div class="check-row">
+        <div class="check-chip" id="vc-1">
+          <div class="check-ok">✓ READY</div>
+          <div class="check-name">Python 3.15.3</div>
+          <div class="check-sub">64-bit System Install</div>
+        </div>
+        <div class="check-chip" id="vc-2">
+          <div class="check-ok">✓ READY</div>
+          <div class="check-name">pip &amp; py</div>
+          <div class="check-sub">Packages &amp; Launcher</div>
+        </div>
+        <div class="check-chip" id="vc-3">
+          <div class="check-ok">✓ READY</div>
+          <div class="check-name">System PATH</div>
+          <div class="check-sub">Verified in CMD</div>
+        </div>
+        <div class="check-chip" id="vc-4">
+          <div class="check-ok">✓ READY</div>
+          <div class="check-name">IDLE Editor</div>
+          <div class="check-sub">First Script Executed</div>
+        </div>
+      </div>
+
+      <div class="cta-strip" id="cta-strip">
+        <div class="cta-pill" id="cta-like">
+          <div class="cta-icon">▲</div>
+          <div>
+            <div class="cta-text-main">Hit Like</div>
+            <div class="cta-text-sub">If this saved you time</div>
+          </div>
+        </div>
+        <div class="cta-pill" id="cta-sub">
+          <div class="cta-logo-icon"><img src="assets/images/sazidhabib_logo.png" alt="Sazid Habib" /></div>
+          <div>
+            <div class="cta-text-main">Subscribe</div>
+            <div class="cta-text-sub" data-var-text="channelHandle">@sazidhabib</div>
+          </div>
+        </div>
+        <div class="cta-pill" id="cta-cmt">
+          <div class="cta-icon">?</div>
+          <div>
+            <div class="cta-text-main">Drop a Comment</div>
+            <div class="cta-text-sub">Need help? Ask below</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pinned-toast" id="pinned-toast">
+        <div><span class="pinned-tag">PINNED COMMENT</span> python.org/downloads/ · C:\Program Files\Python315 · python --version</div>
+        <div style="color:#34D399; font-weight:700;">COPY-PASTE READY</div>
+      </div>
+    </div>
+
+    <!-- Phase 2: Loop-Bridge End Card (VO 282.5s -> 295.0s, local 20.9s -> 33.4s) -->
+    <div class="endcard-stage" id="outro-endcard">
+      <div class="ec-left">
+        <div class="ec-brand-row" id="ec-brand">
+          <div class="ec-logo"><img src="assets/images/sazidhabib_logo.png" alt="Sazid Habib" /></div>
+          <div>
+            <div class="ec-brand-name" data-var-text="channelName">Sazid Habib</div>
+            <div class="ec-brand-handle" data-var-text="channelHandle">@sazidhabib</div>
+          </div>
+        </div>
+        <div class="ec-next-kicker" id="ec-kicker">WATCH NEXT →</div>
+        <h2 class="ec-heading" id="ec-heading">Set Up VS Code for Python 3.15</h2>
+        <div class="ec-sub" id="ec-sub">Write, debug, and run larger Python projects even faster on Windows 11.</div>
+      </div>
+
+      <div class="ec-video-slot" id="ec-slot">
+        <div class="ec-slot-pill">NEXT VIDEO</div>
+        <div class="ec-slot-title">VS Code + Python Setup</div>
+        <div class="ec-slot-sub">Click right here to continue →</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Local 0.0s = global 261.60s; total duration 33.40s
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo('#rc-badge', { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.24, ease: 'expo.out' }, 0.08)
+      .fromTo('#rc-title', { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.22, ease: 'power3.out' }, 0.20)
+      .fromTo('#vc-1', { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.24, ease: 'expo.out' }, 0.45)
+      .fromTo('#vc-2', { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.24, ease: 'expo.out' }, 1.25)
+      .fromTo('#vc-3', { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.24, ease: 'expo.out' }, 2.15)
+      .fromTo('#vc-4', { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.24, ease: 'expo.out' }, 3.10)
+
+      // Engagement CTA synced to VO 269.2s (local 7.6s)
+      .fromTo('#cta-like', { autoAlpha: 0, y: 22, scale: 0.96 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.26, ease: 'expo.out' }, 9.20)
+      .fromTo('#cta-sub',  { autoAlpha: 0, y: 22, scale: 0.96 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.26, ease: 'expo.out' }, 10.60)
+      .fromTo('#cta-cmt',  { autoAlpha: 0, y: 22, scale: 0.96 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.26, ease: 'expo.out' }, 13.80)
+
+      // Pinned Comment Toast synced to VO 278.3s (local 16.7s)
+      .fromTo('#pinned-toast', { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.26, ease: 'expo.out' }, 16.50)
+
+      // Transition to Loop-Bridge End Card at VO 282.5s (local 20.9s) — all elements land together before 04:43
+      .to('#outro-recap', { autoAlpha: 0, filter: 'blur(8px)', duration: 0.18, ease: 'power3.in' }, 20.45)
+      .fromTo('#outro-endcard', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.08, ease: 'none' }, 20.68)
+      .fromTo('#ec-brand', { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.24, ease: 'expo.out' }, 20.75)
+      .fromTo('#ec-kicker', { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.20, ease: 'expo.out' }, 20.85)
+      .fromTo('#ec-heading', { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.22, ease: 'power3.out' }, 20.95)
+      .fromTo('#ec-sub', { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.22, ease: 'expo.out' }, 21.05)
+      .fromTo('#ec-slot', { autoAlpha: 0, scale: 0.95, y: 18 }, { autoAlpha: 1, scale: 1, y: 0, duration: 0.28, ease: 'expo.out' }, 20.95);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines['scene_08_outro'] = tl;
+  </script>
+</template>

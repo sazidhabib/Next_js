@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Next Digit — Info</title>
+  <meta name="description" content="About Next Digit, Engineering Blog, Open Careers, Privacy Policy, and Contact details.">
+  <meta name="theme-color" content="#141414">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/motion.css">
+  <link rel="stylesheet" href="css/components.css">
+
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skip.main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <div class="container nav-inner">
+      <a class="brand-link" href="index.html" aria-label="Next Digit Home">
+        <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true">
+          <rect x="2" y="2" width="32" height="32" rx="9" fill="var(--surface-elevated)" stroke="var(--border-strong)" stroke-width="1.25"/>
+          <path d="M10 25V11l9.5 14V11" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <polygon points="22.5,12.5 28.5,18 22.5,23.5" fill="var(--primary)"/>
+        </svg>
+        <span class="brand-wordmark">Next<span class="brand-digit">Digit</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a class="nav-link" href="index.html#services" data-i18n="nav.services">Services</a>
+        <a class="nav-link" href="index.html#work" data-i18n="nav.work">Case Studies</a>
+        <a class="nav-link" href="index.html#process" data-i18n="nav.process">Process</a>
+        <a class="nav-link" href="index.html#stack" data-i18n="nav.stack">Stack</a>
+        <a class="nav-link" href="index.html#tools" data-i18n="nav.tools">Tools</a>
+        <a class="nav-link" href="info.html?page=blog" data-i18n="nav.blog">Blog</a>
+        <a class="nav-link" href="index.html#contact" data-i18n="nav.contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-primary btn-sm btn-demo-desktop" href="https://demo.nextdigit.dev/" target="_blank" rel="noopener noreferrer">
+          <span data-i18n="nav.demo">Live Demo</span>
+          <i data-lucide="arrow-up-right"></i>
+        </a>
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch theme">
+          <i data-lucide="sun"></i>
+        </button>
+        <button type="button" class="lang-btn" data-lang-toggle aria-label="Switch language">
+          <span data-i18n="nav.langSwitch">বাংলা</span>
+        </button>
+        <button type="button" class="icon-btn nav-menu-btn" id="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="mobile-drawer" id="mobile-drawer" aria-hidden="true" aria-label="Mobile navigation">
+    <div class="drawer-header">
+      <span class="brand-wordmark" style="font-family:var(--font-display);font-weight:800;font-size:1.1rem;">Next<span class="brand-digit">Digit</span></span>
+      <button type="button" class="icon-btn" id="drawer-close-btn" aria-label="Close menu">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <nav class="drawer-links">
+      <a href="index.html" data-i18n="info.backHome">Back to Home</a>
+      <a href="info.html?page=about" data-i18n="info.aboutTab">About Us</a>
+      <a href="info.html?page=blog" data-i18n="info.blogTab">Blog</a>
+      <a href="info.html?page=careers" data-i18n="info.careersTab">Careers</a>
+      <a href="info.html?page=privacy" data-i18n="info.privacyTab">Privacy</a>
+      <a href="info.html?page=contact" data-i18n="info.contactTab">Contact</a>
+    </nav>
+    <div class="drawer-footer">
+      <a class="btn btn-primary" href="index.html#contact">Start a project</a>
+    </div>
+  </aside>
+
+  <main id="main-content">
+    <section class="subpage-hero">
+      <div class="parallax-stage" aria-hidden="true">
+        <div class="parallax-grid" data-parallax-speed="-0.1"></div>
+        <div class="parallax-orb parallax-orb-primary" data-parallax-speed="0.16" style="width:320px;height:320px;top:-20%;right:10%;"></div>
+      </div>
+
+      <div class="container" style="position:relative;z-index:var(--z-content);">
+        <a href="index.html" class="btn btn-ghost btn-sm" style="padding-left:0;margin-bottom:var(--space-4);">
+          <i data-lucide="arrow-left"></i>
+          <span data-i18n="info.backHome">Back to Home</span>
+        </a>
+        <h1 id="subpage-title" style="font-size:clamp(2rem, 4vw, 3.25rem);">About Next Digit</h1>
+        <p id="subpage-subtitle" class="section-lead"></p>
+
+        <nav class="subpage-tabs" aria-label="Company pages">
+          <a class="pill-btn" data-page-tab="about" href="info.html?page=about" data-i18n="info.aboutTab">About Us</a>
+          <a class="pill-btn" data-page-tab="blog" href="info.html?page=blog" data-i18n="info.blogTab">Blog</a>
+          <a class="pill-btn" data-page-tab="careers" href="info.html?page=careers" data-i18n="info.careersTab">Careers</a>
+          <a class="pill-btn" data-page-tab="privacy" href="info.html?page=privacy" data-i18n="info.privacyTab">Privacy</a>
+          <a class="pill-btn" data-page-tab="contact" href="info.html?page=contact" data-i18n="info.contactTab">Contact</a>
+        </nav>
+      </div>
+    </section>
+
+    <section class="subpage-content">
+      <div class="container" id="subpage-content"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:0;">
+        <span data-i18n="footer.rights">© 2026 Next Digit — Next Tech, Next Innovation, Next Solution.</span>
+        <div class="social-row" id="footer-socials" style="margin-top:0;"></div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shared Modal for Blog Article Reader & Careers Application -->
+  <dialog class="nd-dialog" id="info-dialog" aria-labelledby="info-dialog-title">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <div>
+          <div id="info-dialog-meta" style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:0.5rem;"></div>
+          <h3 id="info-dialog-title">Details</h3>
+        </div>
+        <button type="button" class="icon-btn" id="info-dialog-close" aria-label="Close dialog">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div class="dialog-body" id="info-dialog-body"></div>
+    </div>
+  </dialog>
+
+  <script type="module" src="js/info-page.js"></script>
+</body>
+</html>

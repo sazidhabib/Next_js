@@ -1,0 +1,174 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #09090B;
+      font-family: 'Inter', sans-serif;
+    }
+    .cam {
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 50%;
+    }
+    .cam video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .focus-box {
+      position: absolute;
+      border: 4px solid #3B82F6;
+      border-radius: 12px;
+      background: rgba(59, 130, 246, 0.14);
+      box-shadow: 0 0 28px rgba(59, 130, 246, 0.55);
+      pointer-events: none;
+    }
+    .focus-tag {
+      position: absolute;
+      right: -4px;
+      top: -36px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #3B82F6;
+      color: #FFFFFF;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .box-allusers {
+      left: 770px;
+      top: 344px;
+      width: 348px;
+      height: 40px;
+    }
+    .box-path {
+      left: 770px;
+      top: 628px;
+      width: 472px;
+      height: 46px;
+      border-color: #22D3EE;
+      background: rgba(34, 211, 238, 0.12);
+    }
+    .box-path .focus-tag {
+      background: #22D3EE;
+      color: #09090B;
+    }
+    .path-card {
+      position: absolute;
+      left: 56px;
+      bottom: 64px;
+      padding: 18px 26px;
+      border-radius: 16px;
+      background: rgba(17, 17, 20, 0.94);
+      border: 1.5px solid rgba(59, 130, 246, 0.55);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.50);
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .pc-pill {
+      padding: 6px 14px;
+      border-radius: 8px;
+      background: rgba(59, 130, 246, 0.22);
+      color: #60A5FA;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .pc-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 24px;
+      font-weight: 700;
+      color: #FAFAFA;
+    }
+    .ff-badge {
+      position: absolute;
+      right: 56px;
+      top: 44px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      background: rgba(17, 17, 20, 0.92);
+      border: 1.5px solid rgba(34, 211, 238, 0.50);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 18px;
+      font-weight: 700;
+      color: #22D3EE;
+    }
+    .ok-toast {
+      position: absolute;
+      left: 56px;
+      bottom: 64px;
+      padding: 18px 28px;
+      border-radius: 16px;
+      background: rgba(17, 17, 20, 0.95);
+      border: 1.5px solid rgba(16, 185, 129, 0.60);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.50);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 24px;
+      font-weight: 700;
+      color: #34D399;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene_04c_advanced" data-width="1920" data-height="1080">
+    <div class="cam" id="s3-camera" data-layout-allow-overflow="true">
+      <video id="s3-vid" class="clip" src="assets/footage/clip_02c_advanced_install.mp4" muted playsinline data-start="0" data-duration="35.69"></video>
+      <div class="focus-box box-allusers" id="s3-focus-all" data-layout-ignore="true">
+        <div class="focus-tag">CHECK FOR ALL USERS</div>
+      </div>
+      <div class="focus-box box-path" id="s3-focus-path" data-layout-ignore="true">
+        <div class="focus-tag">CLEAN SYSTEM FOLDER</div>
+      </div>
+    </div>
+
+    <div class="path-card" id="s3-path-card">
+      <div class="pc-pill">INSTALL PATH</div>
+      <div class="pc-code" data-var-text="installPath">C:\Program Files\Python315</div>
+    </div>
+
+    <div class="ff-badge" id="s3-ff">⏩ SPEEDING UP INSTALL · 48×</div>
+
+    <div class="ok-toast" id="s3-ok">
+      <span>✓</span>
+      <span>Python 3.15.3 Setup Successful</span>
+    </div>
+  </div>
+
+  <script>
+    // Local 0.0s = global 124.02s; duration = 35.69s
+    // Video structure: 0-27.0s Advanced Options -> 27.0-31.2s Progress 48x -> 31.2-35.8s Setup Successful
+    const tl = gsap.timeline({ paused: true });
+
+    gsap.set(['#s3-focus-all', '#s3-focus-path'], { autoAlpha: 0, scale: 0.94 });
+    gsap.set(['#s3-path-card', '#s3-ok'], { autoAlpha: 0, y: 20 });
+    gsap.set('#s3-ff', { autoAlpha: 0, y: -14 });
+
+    tl.to('#s3-camera', { scale: 1.50, x: -30, y: 20, duration: 0.32, ease: 'power2.inOut' }, 1.20)
+      .fromTo('#s3-focus-all', { autoAlpha: 0, scale: 0.94 }, { autoAlpha: 1, scale: 1, duration: 0.24, ease: 'expo.out' }, 2.60)
+      .to('#s3-focus-all', { autoAlpha: 0, duration: 0.14, ease: 'power3.in' }, 10.60)
+      .to('#s3-camera', { scale: 1.52, x: -40, y: -100, duration: 0.30, ease: 'power2.inOut' }, 10.80)
+      .fromTo('#s3-focus-path', { autoAlpha: 0, scale: 0.94 }, { autoAlpha: 1, scale: 1, duration: 0.24, ease: 'expo.out' }, 11.10)
+      .fromTo('#s3-path-card', { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.26, ease: 'expo.out' }, 11.40)
+      .to(['#s3-focus-path', '#s3-path-card'], { autoAlpha: 0, duration: 0.16, ease: 'power3.in' }, 23.00)
+      .to('#s3-camera', { scale: 1, x: 0, y: 0, duration: 0.28, ease: 'power2.inOut' }, 23.20)
+
+      // Progress bar speed-ramp badge (27.0s - 31.1s)
+      .fromTo('#s3-ff', { autoAlpha: 0, y: -14 }, { autoAlpha: 1, y: 0, duration: 0.22, ease: 'expo.out' }, 27.10)
+      .to('#s3-ff', { autoAlpha: 0, y: -10, duration: 0.14, ease: 'power3.in' }, 31.05)
+
+      // Setup was successful toast (31.3s - 35.3s)
+      .fromTo('#s3-ok', { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.26, ease: 'expo.out' }, 31.35)
+      .to('#s3-ok', { autoAlpha: 0, y: 12, duration: 0.16, ease: 'power3.in' }, 35.30);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines['scene_04c_advanced'] = tl;
+  </script>
+</template>

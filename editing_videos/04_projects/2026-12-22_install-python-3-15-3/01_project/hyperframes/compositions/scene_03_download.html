@@ -1,0 +1,164 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #09090B;
+      font-family: 'Inter', sans-serif;
+    }
+    .cam {
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 50%;
+    }
+    .cam video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .focus-box {
+      position: absolute;
+      border: 4px solid #3B82F6;
+      border-radius: 12px;
+      background: rgba(59, 130, 246, 0.14);
+      box-shadow: 0 0 28px rgba(59, 130, 246, 0.55);
+      pointer-events: none;
+    }
+    .focus-tag {
+      position: absolute;
+      right: -4px;
+      top: -36px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #3B82F6;
+      color: #FFFFFF;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .focus-box.amber {
+      border-color: #F59E0B;
+      background: rgba(245, 158, 11, 0.12);
+      box-shadow: 0 0 26px rgba(245, 158, 11, 0.48);
+    }
+    .focus-box.amber .focus-tag {
+      background: #F59E0B;
+      color: #09090B;
+    }
+    .dl-focus-mgr {
+      left: 358px;
+      top: 466px;
+      width: 328px;
+      height: 58px;
+    }
+    .dl-focus-link {
+      left: 356px;
+      top: 528px;
+      width: 426px;
+      height: 44px;
+    }
+    .dl-focus-exe {
+      left: 1432px;
+      top: 162px;
+      width: 382px;
+      height: 64px;
+      border-color: #22D3EE;
+      background: rgba(34, 211, 238, 0.14);
+      box-shadow: 0 0 30px rgba(34, 211, 238, 0.55);
+    }
+    .dl-focus-exe .focus-tag {
+      top: auto;
+      bottom: -38px;
+      right: 0;
+      background: #22D3EE;
+      color: #09090B;
+    }
+    .dl-card {
+      position: absolute;
+      left: 56px;
+      bottom: 64px;
+      padding: 18px 26px;
+      border-radius: 16px;
+      background: rgba(17, 17, 20, 0.94);
+      border: 1.5px solid rgba(34, 211, 238, 0.45);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.50);
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .dl-pill {
+      padding: 6px 14px;
+      border-radius: 8px;
+      background: rgba(34, 211, 238, 0.16);
+      color: #22D3EE;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .dl-text {
+      font-size: 22px;
+      font-weight: 600;
+      color: #FAFAFA;
+    }
+    .dl-mono {
+      font-family: 'JetBrains Mono', monospace;
+      color: #22D3EE;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene_03_download" data-width="1920" data-height="1080">
+    <div class="cam" id="dl-camera" data-layout-allow-overflow="true">
+      <video id="dl-vid" class="clip" src="assets/footage/clip_01_download.mp4" muted playsinline data-start="0" data-duration="34.57"></video>
+      <div class="focus-box amber dl-focus-mgr" id="dl-focus-mgr" data-layout-ignore="true">
+        <div class="focus-tag">NEW INSTALL MANAGER</div>
+      </div>
+      <div class="focus-box dl-focus-link" id="dl-focus" data-layout-ignore="true">
+        <div class="focus-tag">CLICK STANDALONE INSTALLER</div>
+      </div>
+      <div class="focus-box dl-focus-exe" id="dl-focus-exe" data-layout-ignore="true">
+        <div class="focus-tag">CLICK TO LAUNCH INSTALLER</div>
+      </div>
+    </div>
+
+    <div class="dl-card" id="dl-card">
+      <div class="dl-pill">TIP</div>
+      <div class="dl-text">Direct <span class="dl-mono">python-3.15.3-amd64.exe</span> — full control over PATH &amp; install folder</div>
+    </div>
+  </div>
+
+  <script>
+    // Local 0.0s = global 46.03s; duration = 34.57s
+    // 0.0-3.8s: Google search -> 3.8-6.8s: python.org -> 6.8-8.7s: Downloads
+    // 8.7-13.3s: Yellow Python Install Manager button
+    // 13.3-31.0s: Standalone installer Python 3.15.3
+    // 31.0-34.6s: Chrome Recent download history -> click python-3.15.3-amd64.exe (global 1:17-1:20)
+    const tl = gsap.timeline({ paused: true });
+
+    gsap.set(['#dl-focus-mgr', '#dl-focus', '#dl-focus-exe'], { autoAlpha: 0, scale: 0.94 });
+    gsap.set('#dl-card', { autoAlpha: 0, y: 20 });
+
+    // Zoom into python.org/downloads/ at local 8.8s (global 0:54.8) & highlight big yellow Install Manager button
+    tl.to('#dl-camera', { scale: 1.48, x: 250, y: 40, duration: 0.34, ease: 'power2.inOut' }, 8.80)
+      .fromTo('#dl-focus-mgr', { autoAlpha: 0, scale: 0.94 }, { autoAlpha: 1, scale: 1, duration: 0.22, ease: 'expo.out' }, 9.10)
+      .to('#dl-focus-mgr', { autoAlpha: 0, duration: 0.14, ease: 'power3.in' }, 13.05)
+
+      // Shift highlight to standalone installer Python 3.15.3 right at local 13.3s (global 0:59.3)
+      .fromTo('#dl-focus', { autoAlpha: 0, scale: 0.94 }, { autoAlpha: 1, scale: 1, duration: 0.24, ease: 'expo.out' }, 13.30)
+      .fromTo('#dl-card', { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.28, ease: 'expo.out' }, 18.20)
+      .to('#dl-focus', { autoAlpha: 0, duration: 0.16, ease: 'power3.in' }, 30.20)
+      .to('#dl-card', { autoAlpha: 0, y: 14, duration: 0.16, ease: 'power3.in' }, 30.25)
+
+      // Pan smoothly to top-right Chrome Downloads popup & HIGHLIGHT python-3.15.3-amd64.exe (global 1:17-1:20)
+      .to('#dl-camera', { scale: 1.38, x: -240, y: 160, duration: 0.30, ease: 'power2.inOut' }, 30.50)
+      .fromTo('#dl-focus-exe', { autoAlpha: 0, scale: 0.94 }, { autoAlpha: 1, scale: 1, duration: 0.22, ease: 'expo.out' }, 30.90)
+      .to('#dl-focus-exe', { autoAlpha: 0, duration: 0.14, ease: 'power3.in' }, 34.15)
+      .to('#dl-camera', { scale: 1, x: 0, y: 0, duration: 0.26, ease: 'power2.inOut' }, 34.25);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines['scene_03_download'] = tl;
+  </script>
+</template>

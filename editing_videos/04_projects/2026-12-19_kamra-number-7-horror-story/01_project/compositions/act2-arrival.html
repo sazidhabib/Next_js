@@ -22,7 +22,12 @@
       overflow: hidden;
     }
     #a2-shot2,
-    #a2-shot3 {
+    #a2-shot3,
+    #a2-shot4,
+    #a2-shot5,
+    #a2-shot6,
+    #a2-shot6b,
+    #a2-shot7 {
       opacity: 0;
     }
     .a2-bg-wrap {
@@ -54,17 +59,64 @@
       width: 1920px;
       height: 1080px;
       pointer-events: none;
+      z-index: 8;
+    }
+    .a2-char-stage {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 4;
+    }
+    .a2-actor {
+      position: absolute;
+      pointer-events: none;
+    }
+    .a2-actor video {
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+      display: block;
+      pointer-events: none;
+    }
+    .a2-rohan-box {
+      right: 120px;
+      bottom: 8px;
+      width: 659px;
+      height: 920px;
+      filter: contrast(1.05) brightness(0.92) drop-shadow(-16px 10px 24px rgba(0, 0, 0, 0.78));
+    }
+    .a2-rohan-cu-box {
+      right: 170px;
+      bottom: -24px;
+      width: 673px;
+      height: 940px;
+      filter: contrast(1.06) brightness(0.93) drop-shadow(-16px 10px 26px rgba(0, 0, 0, 0.8));
+    }
+    .a2-oldman-box1 {
+      left: 260px;
+      bottom: 0px;
+      width: 756px;
+      height: 950px;
+      filter: contrast(1.06) brightness(0.94) drop-shadow(18px 10px 26px rgba(0, 0, 0, 0.8));
+    }
+    .a2-oldman-box2 {
+      left: 420px;
+      bottom: -25px;
+      width: 796px;
+      height: 1000px;
+      filter: contrast(1.06) brightness(0.94) drop-shadow(18px 10px 26px rgba(0, 0, 0, 0.8));
     }
     .a2-chapter-wrap {
       position: absolute;
       left: 160px;
       top: 168px;
       pointer-events: none;
+      z-index: 10;
     }
     .a2-chapter-card {
       opacity: 0;
       padding: 16px 32px;
-      background: rgba(8, 10, 14, 0.84);
+      background: rgba(8, 10, 14, 0.86);
       border-left: 4px solid #b81d24;
     }
     .a2-ch-num {
@@ -86,16 +138,32 @@
       background: #040507;
       opacity: 1;
       pointer-events: none;
+      z-index: 15;
     }
   </style>
 
   <div id="root" data-composition-id="act2-arrival" data-width="1920" data-height="1080">
-    <!-- SHOT 1 (0 - 43s): Real Rohan Walking Rain-Soaked Uttarakhand Road + 2.5D Swaying Foreground Pines + Mist + Rain -->
+    <!-- SHOT 1 (0 - 17.0s): 2D Comic Establishing Shot — Misty Uttarakhand Pine Village -->
     <div id="a2-shot1" class="a2-shot" data-layout-allow-overflow>
       <div id="a2-bg1" class="a2-bg-wrap">
-        <img id="a2-img1" class="a2-bg" src="assets/images/scene_04.jpg" data-start="0" data-duration="132.3" alt="Rohan walking misty Uttarakhand road in rain" />
+        <img id="a2-img1" class="a2-bg" src="assets/images/comic_village_aerial.jpg" data-start="0" data-duration="17.2" alt="2D comic Uttarakhand Himalayan village in storm fog" />
       </div>
-      <!-- Multi-Plane Parallax Swaying Foreground Pine Silhouettes (True Scary Pumpkin Depth!) -->
+    </div>
+
+    <!-- SHOT 2 (17.0 - 33.8s): 2D Animated Rohan (Back View) Walking Rain-Soaked Mountain Road -->
+    <div id="a2-shot2" class="a2-shot" data-layout-allow-overflow>
+      <div id="a2-bg2" class="a2-bg-wrap">
+        <video
+          id="a2-vid2"
+          class="clip a2-bg"
+          src="assets/video/flow_01_ext.mp4"
+          data-start="17.0"
+          data-duration="16.8"
+          data-hf-media-start-basis="local"
+          muted
+          playsinline
+        ></video>
+      </div>
       <svg class="a2-svg" viewBox="0 0 1920 1080" data-layout-ignore>
         <g id="a2-pine-left" opacity="0.88">
           <path d="M-60,128 L240,128 L145,250 L220,275 L105,410 L175,440 L70,620 L130,660 L40,952 L-60,952 Z" fill="#06090c" />
@@ -103,15 +171,22 @@
         <g id="a2-pine-right" opacity="0.82">
           <path d="M1980,128 L1720,128 L1810,260 L1745,295 L1845,455 L1785,495 L1890,710 L1980,952 Z" fill="#06090c" />
         </g>
-        <!-- Distant Flickering Amber Hotel Beacon Ahead in Mist -->
-        <circle id="a2-beacon" cx="1180" cy="510" r="36" fill="#ffbe64" opacity="0.24" />
       </svg>
     </div>
 
-    <!-- SHOT 2 (43 - 81s): Mountain View Hotel in Pouring Storm + Swinging Wooden Hindi Signboard + Lightning -->
-    <div id="a2-shot2" class="a2-shot" data-layout-allow-overflow>
-      <div id="a2-bg2" class="a2-bg-wrap">
-        <img id="a2-img2" class="a2-bg" src="assets/images/scene_05.jpg" data-start="0" data-duration="132.3" alt="Mountain View Hotel exterior in heavy rain" />
+    <!-- SHOT 3 (33.8 - 54.8s): 2D Animated Mountain View Hotel Exterior + Swinging Flickering Hindi Signboard -->
+    <div id="a2-shot3" class="a2-shot" data-layout-allow-overflow>
+      <div id="a2-bg3" class="a2-bg-wrap">
+        <video
+          id="a2-vid3"
+          class="clip a2-bg"
+          src="assets/video/flow_03_ext.mp4"
+          data-start="33.8"
+          data-duration="21.0"
+          data-hf-media-start-basis="local"
+          muted
+          playsinline
+        ></video>
       </div>
       <svg class="a2-svg" viewBox="0 0 1920 1080" data-layout-ignore>
         <defs>
@@ -120,7 +195,6 @@
             <stop offset="100%" stop-color="#ffd27d" stop-opacity="0" />
           </radialGradient>
         </defs>
-        <!-- Foreground Weathered Wooden Hindi Signboard Swinging in Wind (Scary Pumpkin Ref 150s Style!) -->
         <g id="a2-sign-post">
           <rect x="1455" y="128" width="40" height="824" fill="#251b14" stroke="#080605" stroke-width="6" />
           <g id="a2-sign-board">
@@ -141,37 +215,120 @@
       </svg>
     </div>
 
-    <!-- SHOT 3 (81 - 132.3s): Real Receptionist & Sepia Photo — Dynamic Multi-Cut Reframing + Flickering Lamp + Red "7" Pulse -->
-    <div id="a2-shot3" class="a2-shot" data-layout-allow-overflow>
-      <div id="a2-bg3" class="a2-bg-wrap">
-        <img id="a2-img3" class="a2-bg" src="assets/images/scene_06.jpg" data-start="0" data-duration="132.3" alt="Gaunt elderly receptionist sliding ledger with sepia wall photo behind" />
+    <!-- SHOT 4 (54.8 - 65.8s): Reception Lobby — Rohan Enters & Asks for a Room (Lip-Sync 62.60-65.45s) -->
+    <div id="a2-shot4" class="a2-shot" data-layout-allow-overflow>
+      <div id="a2-bg4" class="a2-bg-wrap">
+        <img id="a2-img4" class="a2-bg" src="assets/images/comic_reception_bg.jpg" data-start="54.7" data-duration="11.3" alt="2D comic colonial hotel reception lobby" />
       </div>
-      <video
-        id="a2-char-oldman"
-        class="clip"
-        style="position: absolute; left: 345px; bottom: 0px; height: 950px; width: auto; object-fit: contain; pointer-events: none; z-index: 4;"
-        src="assets/characters/oldman/oldman_warning.webm"
-        data-start="81"
-        data-duration="51.3"
-        data-hf-media-start-basis="local"
-        muted
-        playsinline
-        data-layout-allow-overflow
-      ></video>
-      <svg class="a2-svg" viewBox="0 0 1920 1080" data-layout-ignore>
+      <div id="a2-rohan-wrap1" class="a2-char-stage" data-layout-allow-overflow>
+        <div id="a2-actor-rohan1" class="a2-actor a2-rohan-box" data-layout-allow-overflow>
+          <video
+            id="a2-char-rohan1"
+            class="clip"
+            src="assets/characters/rohan/rohan_idle_tense.webm"
+            data-start="54.8"
+            data-duration="11.0"
+            data-hf-media-start-basis="local"
+            muted
+            playsinline
+            data-layout-allow-overflow
+          ></video>
+        </div>
+      </div>
+    </div>
+
+    <!-- SHOT 5 (65.8 - 79.6s): Reception Desk — Old Man Offers Room 4 (Lip-Sync 70.55-74.80s) -->
+    <div id="a2-shot5" class="a2-shot" data-layout-allow-overflow>
+      <div id="a2-bg5" class="a2-bg-wrap">
+        <img id="a2-img5" class="a2-bg" src="assets/images/comic_reception_bg.jpg" data-start="65.7" data-duration="14.1" alt="2D comic hotel reception desk and key rack" />
+      </div>
+      <div id="a2-oldman-wrap1" class="a2-char-stage" data-layout-allow-overflow>
+        <div id="a2-actor-oldman1" class="a2-actor a2-oldman-box1" data-layout-allow-overflow>
+          <video
+            id="a2-char-oldman1"
+            class="clip"
+            src="assets/characters/oldman/oldman_warning.webm"
+            data-start="65.8"
+            data-duration="13.8"
+            data-hf-media-start-basis="local"
+            muted
+            playsinline
+            data-layout-allow-overflow
+          ></video>
+        </div>
+      </div>
+      <svg class="a2-svg" viewBox="0 0 1920 1080" style="z-index: 6;" data-layout-ignore>
         <defs>
           <radialGradient id="a2-lamp-flicker" cx="50%" cy="50%" r="50%">
             <stop offset="0%" stop-color="#ffd58c" stop-opacity="0.28" />
             <stop offset="100%" stop-color="#ffd58c" stop-opacity="0" />
           </radialGradient>
         </defs>
-        <circle id="a2-lamp-aura" cx="1240" cy="610" r="460" fill="url(#a2-lamp-flicker)" opacity="0.55" />
-        <!-- Crimson Dread Highlight Pulsing Over the Framed Sepia Photo When Rohan Spots Room 7 (105 - 132s) -->
-        <circle id="a2-photo-crimson" cx="980" cy="480" r="150" fill="#c9262d" opacity="0" />
+        <circle id="a2-lamp-aura" cx="1160" cy="560" r="440" fill="url(#a2-lamp-flicker)" opacity="0.55" />
       </svg>
     </div>
 
-    <!-- Canvas2D Monsoon Rain + Ground Splashes + Volumetric Mountain Fog + Storm Lightning + Dust Motes -->
+    <!-- SHOT 6 (79.6 - 95.0s): Antique Framed Sepia Photo With Blood-Red Number 7 -->
+    <div id="a2-shot6" class="a2-shot" data-layout-allow-overflow>
+      <div id="a2-bg6" class="a2-bg-wrap">
+        <img id="a2-img6" class="a2-bg" src="assets/images/comic_wall_photo_7.jpg" data-start="79.5" data-duration="15.7" alt="Antique framed sepia hotel photo with blood-red painted number 7" />
+      </div>
+      <svg class="a2-svg" viewBox="0 0 1920 1080" data-layout-ignore>
+        <defs>
+          <radialGradient id="a2-red7-glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#cf232b" stop-opacity="0.34" />
+            <stop offset="100%" stop-color="#cf232b" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <circle id="a2-photo-crimson" cx="965" cy="495" r="260" fill="url(#a2-red7-glow)" opacity="0" />
+      </svg>
+    </div>
+
+    <!-- SHOT 6B (95.0 - 100.0s): Rohan Curious Close-Up Asking About Room 7 (Lip-Sync 97.05-99.50s) -->
+    <div id="a2-shot6b" class="a2-shot" data-layout-allow-overflow>
+      <div id="a2-bg6b" class="a2-bg-wrap">
+        <img id="a2-img6b" class="a2-bg" src="assets/images/comic_reception_bg.jpg" data-start="94.9" data-duration="5.3" alt="2D comic reception background behind curious Rohan" />
+      </div>
+      <div id="a2-rohan-wrap2" class="a2-char-stage" data-layout-allow-overflow>
+        <div id="a2-actor-rohan2" class="a2-actor a2-rohan-cu-box" data-layout-allow-overflow>
+          <video
+            id="a2-char-rohan2"
+            class="clip"
+            src="assets/characters/rohan/rohan_idle_tense.webm"
+            data-start="95.0"
+            data-duration="5.0"
+            data-hf-media-start-basis="local"
+            muted
+            playsinline
+            data-layout-allow-overflow
+          ></video>
+        </div>
+      </div>
+    </div>
+
+    <!-- SHOT 7 (100.0 - 121.2s): Old Man Turns Grave & Warns About Room 7 (Lip-Sync 106.55-111.00s) -->
+    <div id="a2-shot7" class="a2-shot" data-layout-allow-overflow>
+      <div id="a2-bg7" class="a2-bg-wrap">
+        <img id="a2-img7" class="a2-bg" src="assets/images/comic_reception_bg.jpg" data-start="99.9" data-duration="21.3" alt="Dimly lit hotel reception lobby warning scene" />
+      </div>
+      <div id="a2-oldman-wrap2" class="a2-char-stage" data-layout-allow-overflow>
+        <div id="a2-actor-oldman2" class="a2-actor a2-oldman-box2" data-layout-allow-overflow>
+          <video
+            id="a2-char-oldman2"
+            class="clip"
+            src="assets/characters/oldman/oldman_warning.webm"
+            data-start="100.0"
+            data-duration="21.2"
+            data-hf-media-start-basis="local"
+            muted
+            playsinline
+            data-layout-allow-overflow
+          ></video>
+        </div>
+      </div>
+    </div>
+
+    <!-- Canvas2D Monsoon Rain + Mountain Fog + Storm Lightning + Dust Motes -->
     <canvas id="a2-fx-canvas" width="1920" height="1080" data-layout-ignore></canvas>
 
     <!-- Chapter 1 Badge -->
@@ -192,8 +349,7 @@
     function drawAct2FX(t) {
       fxCtx.clearRect(0, 0, 1920, 1080);
 
-      if (t < 81.0) {
-        // Volumetric rolling Himalayan fog banks
+      if (t < 54.8) {
         for (let f = 0; f < 6; f++) {
           const fx = ((f * 390 + t * (28 + (f % 3) * 12)) % 2400) - 240;
           const fy = 420 + (f % 3) * 140 + Math.sin(t * 0.6 + f) * 30;
@@ -204,13 +360,12 @@
           fxCtx.fillRect(fx - 320, fy - 180, 640, 360);
         }
 
-        // Heavy slanted monsoon rain + road splash rings
-        const count = t < 43.0 ? 120 : 155;
+        const count = t < 17.0 ? 85 : t < 33.8 ? 130 : 160;
         fxCtx.strokeStyle = "rgba(202, 224, 244, 0.34)";
         fxCtx.lineWidth = 1.7;
         for (let i = 0; i < count; i++) {
           const spd = 800 + (i % 5) * 130;
-          const rx = ((i * 67 - t * 260) % 2100 + 2100) % 2100 - 90;
+          const rx = (((i * 67 - t * 260) % 2100) + 2100) % 2100 - 90;
           const ry = 128 + ((i * 113 + t * spd) % 824);
           fxCtx.beginPath();
           fxCtx.moveTo(rx, ry);
@@ -218,8 +373,7 @@
           fxCtx.stroke();
         }
 
-        // Forked storm lightning behind hotel at 51.5s & 68.0s
-        [51.5, 68.0].forEach((lt) => {
+        [39.5, 49.5].forEach((lt) => {
           if (t >= lt && t < lt + 0.24) {
             const a = 1 - (t - lt) / 0.24;
             fxCtx.fillStyle = `rgba(210, 232, 255, ${(a * 0.38).toFixed(3)})`;
@@ -227,7 +381,7 @@
             fxCtx.strokeStyle = `rgba(240, 248, 255, ${a.toFixed(3)})`;
             fxCtx.lineWidth = 3.5;
             fxCtx.beginPath();
-            const bx = lt < 60 ? 520 : 1080;
+            const bx = lt < 45 ? 520 : 1080;
             fxCtx.moveTo(bx, 128);
             fxCtx.lineTo(bx - 30, 270);
             fxCtx.lineTo(bx + 22, 390);
@@ -236,12 +390,11 @@
           }
         });
       } else {
-        // Warm lamp dust motes floating inside quiet reception lobby (81 - 132.3s)
-        const rt = t - 81.0;
+        const rt = t - 54.8;
         for (let i = 0; i < 32; i++) {
-          const dx = 420 + ((i * 89 + rt * (14 + (i % 4) * 5)) % 1100);
-          const dy = 200 + ((i * 71 + Math.sin(rt * 0.8 + i) * 32) % 680);
-          fxCtx.fillStyle = "rgba(242, 215, 165, 0.26)";
+          const dx = 360 + ((i * 89 + rt * (14 + (i % 4) * 5)) % 1200);
+          const dy = 190 + ((i * 71 + Math.sin(rt * 0.8 + i) * 32) % 690);
+          fxCtx.fillStyle = "rgba(242, 215, 165, 0.28)";
           fxCtx.beginPath();
           fxCtx.arc(dx, dy, 1.4 + (i % 3), 0, Math.PI * 2);
           fxCtx.fill();
@@ -251,35 +404,37 @@
 
     const tl = gsap.timeline({ paused: true });
     const proxy = { t: 0 };
-    tl.to(proxy, { t: 132.3, duration: 132.3, ease: "none", onUpdate: () => drawAct2FX(proxy.t) }, 0);
+    tl.to(proxy, { t: 121.2, duration: 121.2, ease: "none", onUpdate: () => drawAct2FX(proxy.t) }, 0);
 
     tl.to("#a2-dip", { opacity: 0, duration: 0.7 }, 0);
     tl.fromTo("#a2-ch-card", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" }, 1.2);
     tl.to("#a2-ch-card", { opacity: 0, duration: 0.5 }, 7.5);
 
-    // === SHOT 1 (0 - 43s): Real Rohan Walking Rain Road + Multi-Plane Parallax Pine Sway + Handheld Gait ===
-    tl.fromTo("#a2-bg1", { scale: 1.03, y: 12 }, { scale: 1.15, y: -16, duration: 43.0, ease: "none" }, 0);
-    // Foreground dark pine silhouettes swaying in storm wind & drifting outward for 3D parallax!
-    tl.fromTo("#a2-pine-left", { x: 0, rotation: 0, transformOrigin: "0px 950px" }, { x: -75, rotation: -3, duration: 43.0, ease: "none" }, 0);
-    tl.fromTo("#a2-pine-right", { x: 0, rotation: 0, transformOrigin: "1920px 950px" }, { x: 75, rotation: 3, duration: 43.0, ease: "none" }, 0);
-    // Flickering distant amber hotel light in mist
-    for (let b = 2.0; b < 41.0; b += 2.6) {
-      tl.to("#a2-beacon", { opacity: 0.55, duration: 0.7, ease: "sine.inOut" }, b);
-      tl.to("#a2-beacon", { opacity: 0.14, duration: 0.9, ease: "sine.inOut" }, b + 0.7);
-    }
+    // === SHOT 1 (0 - 17.0s): 2D Comic Village Aerial Push-In ===
+    tl.fromTo("#a2-bg1", { scale: 1.02, x: 18, y: 10 }, { scale: 1.16, x: -22, y: -14, duration: 17.0, ease: "none" }, 0);
 
-    // === SHOT 2 (43 - 81s): Mountain View Hotel + Swinging Wooden Hindi Signboard ===
-    tl.to("#a2-dip", { opacity: 1, duration: 0.35 }, 42.65);
-    tl.set("#a2-shot1", { opacity: 0 }, 43.0);
-    tl.set("#a2-shot2", { opacity: 1 }, 43.0);
-    tl.to("#a2-dip", { opacity: 0, duration: 0.5 }, 43.05);
+    // === SHOT 2 (17.0 - 33.8s): Rain-Soaked Mountain Road + Swaying Pines ===
+    tl.to("#a2-dip", { opacity: 0.88, duration: 0.25 }, 16.75);
+    tl.set("#a2-shot1", { opacity: 0 }, 17.0);
+    tl.set("#a2-shot2", { opacity: 1 }, 17.0);
+    tl.to("#a2-dip", { opacity: 0, duration: 0.4 }, 17.05);
 
-    tl.fromTo("#a2-bg2", { scale: 1.04, x: 18 }, { scale: 1.14, x: -18, duration: 38.0, ease: "none" }, 43.0);
-    for (let sw = 43.0; sw < 80.0; sw += 2.6) {
+    tl.fromTo("#a2-bg2", { scale: 1.03, y: 10 }, { scale: 1.15, y: -16, duration: 16.8, ease: "none" }, 17.0);
+    tl.fromTo("#a2-pine-left", { x: 0, rotation: 0, transformOrigin: "0px 950px" }, { x: -65, rotation: -3, duration: 16.8, ease: "none" }, 17.0);
+    tl.fromTo("#a2-pine-right", { x: 0, rotation: 0, transformOrigin: "1920px 950px" }, { x: 65, rotation: 3, duration: 16.8, ease: "none" }, 17.0);
+
+    // === SHOT 3 (33.8 - 54.8s): Mountain View Hotel + Swinging Flickering Signboard ===
+    tl.to("#a2-dip", { opacity: 1, duration: 0.3 }, 33.5);
+    tl.set("#a2-shot2", { opacity: 0 }, 33.8);
+    tl.set("#a2-shot3", { opacity: 1 }, 33.8);
+    tl.to("#a2-dip", { opacity: 0, duration: 0.45 }, 33.85);
+
+    tl.fromTo("#a2-bg3", { scale: 1.04, x: 18 }, { scale: 1.15, x: -18, duration: 21.0, ease: "none" }, 33.8);
+    for (let sw = 33.8; sw < 54.0; sw += 2.6) {
       tl.to("#a2-sign-board", { rotation: 3.4, transformOrigin: "1475px 235px", duration: 1.3, ease: "sine.inOut" }, sw);
       tl.to("#a2-sign-board", { rotation: -3.2, transformOrigin: "1475px 235px", duration: 1.3, ease: "sine.inOut" }, sw + 1.3);
     }
-    [48.0, 54.5, 62.0, 71.0, 76.5].forEach((ft) => {
+    [40.0, 49.4, 51.4, 53.1].forEach((ft) => {
       tl.to("#a2-bulb-glow", { opacity: 0.12, duration: 0.08 }, ft);
       tl.to("#a2-bulb-dot", { opacity: 0.2, duration: 0.08 }, ft);
       tl.to("#a2-bulb-glow", { opacity: 1, duration: 0.08 }, ft + 0.08);
@@ -289,33 +444,53 @@
       tl.to("#a2-bulb-dot", { opacity: 1, duration: 0.14 }, ft + 0.22);
     });
 
-    // === SHOT 3 (81 - 132.3s): Real Receptionist + Dynamic Editorial Cuts (Wide -> Old Man Eyes -> Wall Photo!) ===
-    tl.to("#a2-dip", { opacity: 1, duration: 0.35 }, 80.65);
-    tl.set("#a2-shot2", { opacity: 0 }, 81.0);
-    tl.set("#a2-shot3", { opacity: 1 }, 81.0);
-    tl.to("#a2-dip", { opacity: 0, duration: 0.5 }, 81.05);
+    // === SHOT 4 (54.8 - 65.8s): Reception — Rigby2D Rohan Asking For a Room (Lip-Sync 62.60-65.45s) ===
+    tl.to("#a2-dip", { opacity: 1, duration: 0.3 }, 54.5);
+    tl.set("#a2-shot3", { opacity: 0 }, 54.8);
+    tl.set("#a2-shot4", { opacity: 1 }, 54.8);
+    tl.to("#a2-dip", { opacity: 0, duration: 0.4 }, 54.85);
 
-    // Cut 3A (81 - 95s): Wide establishing on dusty reception counter
-    tl.fromTo("#a2-bg3", { scale: 1.02, x: 10, y: 0 }, { scale: 1.1, x: -8, y: 4, duration: 14.0, ease: "none" }, 81.0);
-    // Cut 3B (95 - 106s): Sharp cinematic cut-in onto the gaunt receptionist's stern eyes ("कमरा नंबर 4 खाली है")
-    tl.set("#a2-bg3", { scale: 1.42, x: 190, y: 85 }, 95.0);
-    tl.to("#a2-bg3", { scale: 1.48, x: 180, y: 80, duration: 10.9, ease: "none" }, 95.05);
-    // Cut 3C (106 - 119s): Sharp cut-in straight onto the framed sepia wall photograph behind him!
-    tl.set("#a2-bg3", { scale: 1.72, x: -75, y: 155 }, 106.0);
-    tl.to("#a2-bg3", { scale: 1.88, x: -85, y: 165, duration: 12.9, ease: "power1.inOut" }, 106.05);
-    tl.to("#a2-photo-crimson", { opacity: 0.22, duration: 2.0, ease: "sine.inOut" }, 108.5);
-    tl.to("#a2-photo-crimson", { opacity: 0, duration: 1.2 }, 117.5);
-    // Cut 3D (119 - 132.3s): Cut back to intense close-up of old man warning ("वहां कोई नहीं रुकता")
-    tl.set("#a2-bg3", { scale: 1.54, x: 215, y: 98 }, 119.0);
-    tl.to("#a2-bg3", { scale: 1.62, x: 225, y: 104, duration: 13.0, ease: "none" }, 119.05);
+    tl.fromTo("#a2-bg4", { scale: 1.04, x: 18, y: 4 }, { scale: 1.13, x: -14, y: -6, duration: 11.0, ease: "none" }, 54.8);
+    tl.fromTo("#a2-rohan-wrap1", { x: 40, scale: 1.0 }, { x: 0, scale: 1.04, duration: 11.0, ease: "none" }, 54.8);
 
-    // Warm desk lamp breathing pulse
-    for (let lp = 82.0; lp < 130.0; lp += 3.2) {
+    // === SHOT 5 (65.8 - 79.6s): Reception — Rigby2D Old Man Offering Room 4 (Lip-Sync 70.55-74.80s) ===
+    tl.set("#a2-shot4", { opacity: 0 }, 65.8);
+    tl.set("#a2-shot5", { opacity: 1 }, 65.8);
+    tl.fromTo("#a2-bg5", { scale: 1.12, x: -24, y: 6 }, { scale: 1.2, x: 10, y: -8, duration: 13.8, ease: "none" }, 65.8);
+    tl.fromTo("#a2-oldman-wrap1", { x: -25, scale: 1.0 }, { x: 12, scale: 1.05, duration: 13.8, ease: "none" }, 65.8);
+    for (let lp = 66.2; lp < 78.8; lp += 3.0) {
       tl.to("#a2-lamp-aura", { opacity: 0.78, duration: 1.4, ease: "sine.inOut" }, lp);
       tl.to("#a2-lamp-aura", { opacity: 0.42, duration: 1.5, ease: "sine.inOut" }, lp + 1.4);
     }
 
-    tl.to("#a2-dip", { opacity: 1, duration: 0.7 }, 131.6);
+    // === SHOT 6 (79.6 - 95.0s): Framed Sepia Photo With Blood-Red Number 7 ===
+    tl.set("#a2-shot5", { opacity: 0 }, 79.6);
+    tl.set("#a2-shot6", { opacity: 1 }, 79.6);
+    tl.fromTo("#a2-bg6", { scale: 1.02, x: 0, y: 0 }, { scale: 1.26, x: -10, y: 12, duration: 15.4, ease: "power1.inOut" }, 79.6);
+    tl.to("#a2-photo-crimson", { opacity: 0.72, duration: 2.2, ease: "sine.inOut" }, 88.5);
+    tl.to("#a2-photo-crimson", { opacity: 0.25, duration: 2.0, ease: "sine.inOut" }, 92.2);
+
+    // === SHOT 6B (95.0 - 100.0s): Rohan Asking "यह कमरा नंबर 7 बंद क्यों है?" (Lip-Sync 97.05-99.50s) ===
+    tl.set("#a2-shot6", { opacity: 0 }, 95.0);
+    tl.set("#a2-shot6b", { opacity: 1 }, 95.0);
+    tl.fromTo("#a2-bg6b", { scale: 1.14, x: 12, y: 4 }, { scale: 1.2, x: -6, y: -4, duration: 5.0, ease: "none" }, 95.0);
+    tl.fromTo("#a2-rohan-wrap2", { x: 14, scale: 1.0 }, { x: 0, scale: 1.04, duration: 5.0, ease: "none" }, 95.0);
+
+    // === SHOT 7 (100.0 - 121.2s): Old Man Turns Grave & Warns Rohan (Lip-Sync 106.55-111.00s) ===
+    tl.set("#a2-shot6b", { opacity: 0 }, 100.0);
+    tl.set("#a2-shot7", { opacity: 1 }, 100.0);
+    tl.fromTo("#a2-bg7", { scale: 1.18, x: -16, y: 10, filter: "brightness(0.76)" }, { scale: 1.28, x: 18, y: -6, filter: "brightness(0.68)", duration: 21.2, ease: "none" }, 100.0);
+    tl.fromTo("#a2-oldman-wrap2", { scale: 1.0, y: 10 }, { scale: 1.09, y: -12, duration: 21.2, ease: "none" }, 100.0);
+
+    // Attach deterministic Rhubarb 2D comic-ink lip-sync strictly on spoken quotes
+    if (window.attachComicLipSync) {
+      window.attachComicLipSync(tl, { actorSelector: "#a2-actor-rohan1", character: "rohan", cueKey: "act2_rohan1" });
+      window.attachComicLipSync(tl, { actorSelector: "#a2-actor-oldman1", character: "oldman", cueKey: "act2_oldman1" });
+      window.attachComicLipSync(tl, { actorSelector: "#a2-actor-rohan2", character: "rohan", cueKey: "act2_rohan2" });
+      window.attachComicLipSync(tl, { actorSelector: "#a2-actor-oldman2", character: "oldman", cueKey: "act2_oldman2" });
+    }
+
+    tl.to("#a2-dip", { opacity: 1, duration: 0.7 }, 120.5);
 
     window.addEventListener("hf-seek", (e) => drawAct2FX(e.detail.time));
     drawAct2FX(0);

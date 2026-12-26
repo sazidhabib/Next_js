@@ -22,9 +22,15 @@
       overflow: hidden;
     }
     #a5-shot1b,
+    #a5-shot1c,
     #a5-shot2,
+    #a5-shot3,
     #a5-shot4,
-    #a5-shot6 {
+    #a5-shot4b,
+    #a5-shot5,
+    #a5-shot7,
+    #a5-shot7b,
+    #a5-shot9 {
       opacity: 0;
     }
     .a5-bg-wrap {
@@ -42,7 +48,7 @@
     .a5-cold-grade {
       position: absolute;
       inset: 0;
-      background: rgba(12, 24, 38, 0.45);
+      background: rgba(10, 20, 34, 0.46);
       pointer-events: none;
     }
     .a5-svg {
@@ -55,6 +61,39 @@
       overflow: visible;
       pointer-events: none;
     }
+    .a5-char-stage {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+    }
+    .a5-actor {
+      position: absolute;
+      pointer-events: none;
+    }
+    .a5-actor video {
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+      display: block;
+      pointer-events: none;
+    }
+    .a5-doppel-stairs-box {
+      left: 50%;
+      margin-left: -402px;
+      bottom: -8px;
+      width: 803px;
+      height: 890px;
+      filter: contrast(1.12) brightness(0.88) drop-shadow(0 0 32px rgba(0, 0, 0, 0.92));
+    }
+    .a5-doppel-cu-box {
+      left: 50%;
+      margin-left: -465px;
+      bottom: -50px;
+      width: 930px;
+      height: 1030px;
+      filter: contrast(1.14) brightness(0.92) drop-shadow(0 0 36px rgba(180, 18, 22, 0.55));
+    }
     #a5-fx-canvas {
       position: absolute;
       left: 0;
@@ -62,13 +101,15 @@
       width: 1920px;
       height: 1080px;
       pointer-events: none;
+      z-index: 8;
     }
     .a5-emergency-red {
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 50% 45%, rgba(196, 22, 22, 0.26) 0%, rgba(110, 8, 8, 0.38) 100%);
+      background: radial-gradient(circle at 50% 45%, rgba(196, 22, 22, 0.28) 0%, rgba(110, 8, 8, 0.44) 100%);
       opacity: 0;
       pointer-events: none;
+      z-index: 6;
     }
     .a5-pa-wrap {
       position: absolute;
@@ -78,6 +119,7 @@
       display: flex;
       justify-content: center;
       pointer-events: none;
+      z-index: 10;
     }
     .a5-pa-card {
       opacity: 0;
@@ -85,8 +127,8 @@
       align-items: center;
       gap: 20px;
       padding: 14px 30px;
-      background: rgba(10, 10, 13, 0.9);
-      border: 2px solid rgba(184, 29, 36, 0.72);
+      background: rgba(10, 10, 13, 0.92);
+      border: 2px solid rgba(184, 29, 36, 0.78);
     }
     .a5-pa-label {
       font-family: "Noto Sans Devanagari", sans-serif;
@@ -114,6 +156,7 @@
       background: #040507;
       opacity: 0;
       pointer-events: none;
+      z-index: 7;
     }
     .a5-whisper-text {
       font-family: "Noto Serif Devanagari", serif;
@@ -130,6 +173,7 @@
       align-items: center;
       justify-content: center;
       opacity: 0;
+      z-index: 7;
     }
     .a5-dslr-bezel {
       position: relative;
@@ -152,27 +196,6 @@
       object-fit: cover;
       display: block;
     }
-    .a5-ghost-portrait {
-      position: absolute;
-      left: 612px;
-      top: 230px;
-      width: 162px;
-      height: 205px;
-      border: 3px solid rgba(58, 42, 30, 0.72);
-      overflow: hidden;
-      opacity: 0;
-      box-shadow: 0 6px 28px rgba(0, 0, 0, 0.92), inset 0 0 26px rgba(0, 0, 0, 0.85);
-    }
-    .a5-ghost-portrait img {
-      width: 325px;
-      height: 230px;
-      object-fit: cover;
-      object-position: 50% 25%;
-      margin-left: -82px;
-      filter: sepia(0.8) contrast(1.22) brightness(0.68);
-      opacity: 0.86;
-      display: block;
-    }
     .a5-dslr-topbar {
       position: absolute;
       left: 0;
@@ -180,13 +203,14 @@
       top: 0;
       height: 50px;
       padding: 0 26px;
-      background: rgba(6, 7, 10, 0.8);
+      background: rgba(6, 7, 10, 0.84);
       display: flex;
       align-items: center;
       justify-content: space-between;
       font-family: "Noto Sans Devanagari", sans-serif;
       font-size: 24px;
       color: #d7d2ca;
+      z-index: 4;
     }
     .a5-dslr-red {
       color: #d42f36;
@@ -194,18 +218,19 @@
     }
     .a5-dslr-focus {
       position: absolute;
-      left: 594px;
-      top: 214px;
-      width: 198px;
-      height: 238px;
-      border: 2px solid rgba(212, 47, 54, 0.88);
+      left: 746px;
+      top: 210px;
+      width: 126px;
+      height: 162px;
+      border: 3px solid rgba(212, 47, 54, 0.94);
+      box-shadow: 0 0 18px rgba(212, 47, 54, 0.55);
       opacity: 0;
       pointer-events: none;
     }
     .a5-outro-veil {
       position: absolute;
       inset: 0;
-      background: rgba(6, 7, 10, 0.74);
+      background: rgba(6, 7, 10, 0.72);
       pointer-events: none;
     }
     .a5-end-stage {
@@ -225,11 +250,12 @@
       position: absolute;
       opacity: 0;
       font-family: "Noto Serif Devanagari", serif;
-      font-size: 60px;
+      font-size: 62px;
       font-weight: 700;
       line-height: 1.35;
       color: #f3eee6;
       max-width: 1300px;
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.92);
     }
     .a5-cta-card {
       position: absolute;
@@ -238,7 +264,7 @@
       flex-direction: column;
       align-items: center;
       padding: 36px 60px;
-      background: rgba(9, 10, 14, 0.88);
+      background: rgba(9, 10, 14, 0.9);
       border-top: 3px solid #b81d24;
       border-bottom: 1px solid rgba(239, 234, 226, 0.16);
     }
@@ -275,6 +301,7 @@
       left: 160px;
       top: 168px;
       pointer-events: none;
+      z-index: 10;
     }
     .a5-chapter-card {
       opacity: 0;
@@ -301,93 +328,148 @@
       background: #040507;
       opacity: 0;
       pointer-events: none;
+      z-index: 15;
     }
   </style>
 
   <div id="root" data-composition-id="act5-climax" data-width="1920" data-height="1080">
-    <!-- SHOT 1A (0 - 30s): Blackout Corridor + Lightning Bolts + Reception PA Speaker -->
+    <!-- SHOT 1A (0 - 4.4s): Sudden Power-Cut Blackout in Reception Lobby -->
     <div id="a5-shot1" class="a5-shot" data-layout-allow-overflow>
       <div id="a5-bg1" class="a5-bg-wrap">
-        <img id="a5-img1" class="a5-bg" src="assets/images/scene_03.jpg" data-start="0" data-duration="32" alt="Blackout hotel corridor" />
+        <img id="a5-img1" class="a5-bg" src="assets/images/comic_reception_bg.jpg" data-start="0" data-duration="4.6" alt="Blacked-out 2D comic hotel reception lobby" />
       </div>
       <div class="a5-cold-grade" data-layout-ignore></div>
     </div>
 
-    <!-- SHOT 1B (30 - 58s): Shadowy Doppelganger Silhouette Looming in Misty Hallway Flash (Real Scene 04/08 Double Exposure!) -->
+    <!-- SHOT 1B (4.4 - 13.2s): Pitch-Dark Upper Floor Staircase — Phone Ringing ("ट्रिन... ट्रिन... ट्रिन...") -->
     <div id="a5-shot1b" class="a5-shot" data-layout-allow-overflow>
       <div id="a5-bg1b" class="a5-bg-wrap">
-        <img id="a5-img1b" class="a5-bg" src="assets/images/scene_08.jpg" data-start="29" data-duration="30" alt="Open Room 7 doorway in darkness" />
+        <img id="a5-img1b" class="a5-bg" src="assets/images/comic_staircase_bg.jpg" data-start="4.3" data-duration="9.1" alt="Dark upper floor hotel staircase echoing with ringing phone" />
       </div>
-      <video
-        id="a5-char-doppel"
-        class="clip"
-        style="position: absolute; left: 50%; margin-left: -450px; bottom: 18px; height: 920px; width: auto; object-fit: contain; pointer-events: none; z-index: 5;"
-        src="assets/characters/doppelganger/doppelganger_beckon.webm"
-        data-start="30"
-        data-duration="28"
-        data-hf-media-start-basis="local"
-        muted
-        playsinline
-        data-layout-allow-overflow
-      ></video>
-      <!-- Dark Atmospheric Human Shadow Silhouette Stepping Out of Room 7 (Pure Horror Shadow, Not Cartoon!) -->
       <svg class="a5-svg" viewBox="0 0 1920 1080" data-layout-ignore>
-        <defs>
-          <filter id="a5-shadow-blur">
-            <feGaussianBlur stdDeviation="7" />
-          </filter>
-        </defs>
-        <g id="a5-shadow-figure" filter="url(#a5-shadow-blur)" opacity="0">
-          <ellipse cx="960" cy="405" rx="48" ry="62" fill="#030406" />
-          <path d="M845,940 C855,610 885,485 960,478 C1035,485 1065,610 1075,940 Z" fill="#030406" />
-          <!-- Slowly Raising Shadow Arm Beckoning Forward -->
-          <path id="a5-shadow-arm" d="M1025,540 L1145,455 L1162,485 L1045,595 Z" fill="#030406" />
+        <g id="a5-ring-waves" opacity="0">
+          <circle cx="960" cy="340" r="80" fill="none" stroke="#cf232b" stroke-width="4" opacity="0.88" />
+          <circle cx="960" cy="340" r="175" fill="none" stroke="#cf232b" stroke-width="3" opacity="0.56" />
+          <circle cx="960" cy="340" r="275" fill="none" stroke="#efe6d8" stroke-width="2" opacity="0.32" />
         </g>
       </svg>
-      <div class="a5-cold-grade" data-layout-ignore></div>
     </div>
 
-    <!-- SHOT 2 (58 - 84s): Real Burned-Face Black-Eyed Doppelganger Close-Up + Rising Glowing Embers + Red Strobe -->
+    <!-- SHOT 1C (13.2 - 26.2s): Antique Rusted Wall PA Speaker Crackling to Life Above Reception! -->
+    <div id="a5-shot1c" class="a5-shot" data-layout-allow-overflow>
+      <div id="a5-bg1c" class="a5-bg-wrap">
+        <img id="a5-img1c" class="a5-bg" src="assets/images/comic_pa_speaker_wall.jpg" data-start="13.1" data-duration="13.3" alt="Rusted antique colonial PA intercom speaker crackling red in blackout" />
+      </div>
+    </div>
+
+    <!-- SHOT 2 (26.2 - 48.5s): 2D Comic Grand Staircase + Rigby2D Doppelganger Beckoning -->
     <div id="a5-shot2" class="a5-shot" data-layout-allow-overflow>
       <div id="a5-bg2" class="a5-bg-wrap">
-        <img id="a5-img2" class="a5-bg" src="assets/images/scene_08.jpg" data-start="57" data-duration="28" alt="Open Room 7 doorway in darkness" />
+        <img id="a5-img2" class="a5-bg" src="assets/images/comic_staircase_bg.jpg" data-start="26.1" data-duration="22.6" alt="2D comic dark hotel grand staircase under blue lightning" />
       </div>
-      <video
-        id="a5-char-doppel-cu"
-        class="clip"
-        style="position: absolute; left: 50%; margin-left: -500px; bottom: -40px; height: 1020px; width: auto; object-fit: contain; pointer-events: none; z-index: 5;"
-        src="assets/characters/doppelganger/doppelganger_beckon.webm"
-        data-start="58"
-        data-duration="26"
-        data-hf-media-start-basis="local"
-        muted
-        playsinline
-        data-layout-allow-overflow
-      ></video>
+      <div id="a5-doppel-wrap1" class="a5-char-stage" data-layout-allow-overflow>
+        <div id="a5-actor-doppel1" class="a5-actor a5-doppel-stairs-box" data-layout-allow-overflow>
+          <video
+            id="a5-char-doppel1"
+            class="clip"
+            src="assets/characters/doppelganger/doppelganger_beckon.webm"
+            data-start="26.2"
+            data-duration="22.3"
+            data-hf-media-start-basis="local"
+            muted
+            playsinline
+            data-layout-allow-overflow
+          ></video>
+        </div>
+      </div>
+    </div>
+
+    <!-- SHOT 3 (48.5 - 57.5s): 2D Animated Action — Terrified Rohan Slamming Locked Hotel Entrance Doors -->
+    <div id="a5-shot3" class="a5-shot" data-layout-allow-overflow>
+      <div id="a5-bg3" class="a5-bg-wrap">
+        <video
+          id="a5-vid3"
+          class="clip a5-bg"
+          src="assets/video/flow_09_ext.mp4"
+          data-start="48.5"
+          data-duration="9.0"
+          data-hf-media-start-basis="local"
+          muted
+          playsinline
+        ></video>
+      </div>
+    </div>
+
+    <!-- SHOT 4A (57.5 - 68.8s): Extreme Close-Up — Rigby2D Speaking Doppelganger + Lip-Sync (57.95-63.05s) -->
+    <div id="a5-shot4" class="a5-shot" data-layout-allow-overflow>
+      <div id="a5-bg4" class="a5-bg-wrap">
+        <img id="a5-img4" class="a5-bg" src="assets/images/comic_room7_corridor.jpg" data-start="57.4" data-duration="11.6" alt="2D comic dark hotel corridor background" />
+      </div>
+      <div id="a5-doppel-wrap2" class="a5-char-stage" data-layout-allow-overflow>
+        <div id="a5-actor-doppel2" class="a5-actor a5-doppel-cu-box" data-layout-allow-overflow>
+          <video
+            id="a5-char-doppel2"
+            class="clip"
+            src="assets/characters/doppelganger/doppelganger_beckon.webm"
+            data-start="57.5"
+            data-duration="11.3"
+            data-hf-media-start-basis="local"
+            muted
+            playsinline
+            data-layout-allow-overflow
+          ></video>
+        </div>
+      </div>
       <div id="a5-em-red" class="a5-emergency-red" data-layout-ignore></div>
     </div>
 
-    <!-- SHOT 3 (84 - 116s): Eyes-Closed Darkness & Whisper -->
+    <!-- SHOT 4B (68.8 - 74.7s): Terrifying Extreme Close-Up — Pitch-Black Eyes & Burning Ember Skin Cracking Open! -->
+    <div id="a5-shot4b" class="a5-shot" data-layout-allow-overflow>
+      <div id="a5-bg4b" class="a5-bg-wrap">
+        <img id="a5-img4b" class="a5-bg" src="assets/images/comic_doppel_burning_face.jpg" data-start="68.7" data-duration="6.2" alt="Demonic doppelganger with hollow black eyes and charring burning skin" />
+      </div>
+    </div>
+
+    <!-- SHOT 5 (74.7 - 85.0s): Old Receptionist Grabs Rohan's Wrist ("अपनी आंखें बंद करो!") -->
+    <div id="a5-shot5" class="a5-shot" data-layout-allow-overflow>
+      <div id="a5-bg5" class="a5-bg-wrap">
+        <img id="a5-img5" class="a5-bg" src="assets/images/comic_oldman_grab.jpg" data-start="74.6" data-duration="10.6" alt="2D comic Old Receptionist grabbing Rohan's wrist in crimson light" />
+      </div>
+    </div>
+
+    <!-- SHOT 6 (85.0 - 100.0s): Eyes-Closed Pitch-Black Darkness & Ear Whisper ("अब तुम भी यहीं रहोगे...") -->
     <div id="a5-whisper-wrap" class="a5-whisper-wrap" data-hold>
       <div id="a5-whisper-text" class="a5-whisper-text">"अब तुम भी यहीं रहोगे..."</div>
     </div>
 
-    <!-- SHOT 4 (116 - 138s): Empty Misty Morning Hotel Exterior + Rolling Fog -->
-    <div id="a5-shot4" class="a5-shot" data-layout-allow-overflow>
-      <div id="a5-bg4" class="a5-bg-wrap">
-        <img id="a5-img4" class="a5-bg" src="assets/images/scene_05.jpg" data-start="115" data-duration="24" alt="Empty Mountain View Hotel next morning" />
+    <!-- SHOT 7A (100.0 - 109.0s): Next Morning Empty Misty Hotel Lobby & Dropped DSLR Camera -->
+    <div id="a5-shot7" class="a5-shot" data-layout-allow-overflow>
+      <div id="a5-bg7" class="a5-bg-wrap">
+        <video
+          id="a5-vid7"
+          class="clip a5-bg"
+          src="assets/video/flow_05_ext.mp4"
+          data-start="100.0"
+          data-duration="9.0"
+          data-hf-media-start-basis="local"
+          muted
+          playsinline
+        ></video>
       </div>
-      <div class="a5-cold-grade" data-layout-ignore></div>
     </div>
 
-    <!-- SHOT 5 (138 - 183s): DSLR Rear LCD Playback Zoom Reveal -->
+    <!-- SHOT 7B (109.0 - 112.9s): Police Officers Investigating Misty Lobby & Discovering Rohan's DSLR -->
+    <div id="a5-shot7b" class="a5-shot" data-layout-allow-overflow>
+      <div id="a5-bg7b" class="a5-bg-wrap">
+        <img id="a5-img7b" class="a5-bg" src="assets/images/comic_police_lobby.jpg" data-start="108.9" data-duration="4.2" alt="Indian police officers shining flashlights onto Rohan's dropped DSLR camera in empty misty hotel lobby" />
+      </div>
+    </div>
+
+    <!-- SHOT 8 (112.9 - 138.6s): DSLR Rear LCD Playback Twist — Zooming Into Dead Old Man's Portrait -->
     <div id="a5-dslr-shell" class="a5-dslr-shell">
       <div class="a5-dslr-bezel" data-layout-allow-overflow>
         <div id="a5-dslr-photo-wrap" class="a5-dslr-photo-wrap">
-          <img id="a5-img5a" class="a5-dslr-bg" src="assets/images/scene_08.jpg" data-start="137" data-duration="46" alt="Camera photo of open Room 7 doorway" />
-          <div id="a5-ghost-portrait" class="a5-ghost-portrait">
-            <img id="a5-img5b" src="assets/images/scene_06.jpg" data-start="137" data-duration="46" alt="Ghostly portrait of the dead old receptionist" />
-          </div>
+          <img id="a5-img8" class="a5-dslr-bg" src="assets/images/comic_final_photo.jpg" data-start="112.8" data-duration="26.0" alt="DSLR final photo showing Rohan trapped in Room 7 with dead Old Man portrait behind him" />
           <div id="a5-dslr-focus" class="a5-dslr-focus" data-layout-ignore></div>
         </div>
         <div class="a5-dslr-topbar" data-layout-ignore>
@@ -398,10 +480,10 @@
       </div>
     </div>
 
-    <!-- SHOT 6 (183 - 217.5s): Final Haunting Question & YouTube CTA End Card -->
-    <div id="a5-shot6" class="a5-shot" data-layout-allow-overflow>
-      <div id="a5-bg6" class="a5-bg-wrap">
-        <img id="a5-img6" class="a5-bg" src="assets/images/scene_01.jpg" data-start="182" data-duration="35.5" alt="2:17 AM glowing phone" />
+    <!-- SHOT 9 (138.6 - 191.5s): 2:17 AM Haunting Question & YouTube CTA End Card -->
+    <div id="a5-shot9" class="a5-shot" data-layout-allow-overflow>
+      <div id="a5-bg9" class="a5-bg-wrap">
+        <img id="a5-img9" class="a5-bg" src="assets/images/comic_bedroom_217.jpg" data-start="138.5" data-duration="53.0" alt="2:17 AM glowing bedroom rotary phone" />
       </div>
       <div class="a5-outro-veil" data-layout-ignore></div>
       <div class="a5-end-stage">
@@ -415,10 +497,8 @@
       </div>
     </div>
 
-    <!-- Canvas2D Forked Lightning + Climax Glowing Embers + Morning Mountain Fog -->
     <canvas id="a5-fx-canvas" width="1920" height="1080" data-layout-ignore></canvas>
 
-    <!-- Chapter 4 Badge -->
     <div class="a5-chapter-wrap">
       <div id="a5-ch-card" class="a5-chapter-card">
         <div class="a5-ch-num">अंतिम अध्याय</div>
@@ -426,7 +506,6 @@
       </div>
     </div>
 
-    <!-- Reception PA Speaker Wave Indicator -->
     <div class="a5-pa-wrap">
       <div id="a5-pa-card" class="a5-pa-card">
         <div class="a5-wave" data-layout-ignore>
@@ -450,12 +529,12 @@
     function drawClimaxFX(t) {
       fxCtx.clearRect(0, 0, 1920, 1080);
 
-      // 1. Jagged Blue-White Lightning Bolts during Blackout & Silhouette Chase
-      const strikes = [1.3, 28.5, 39.2, 51.0];
+      // 1. Jagged Blue-White Lightning Bolts during Blackout, Staircase & Locked Door
+      const strikes = [1.2, 26.8, 38.2, 50.0, 55.2];
       for (const s of strikes) {
         if (t >= s && t < s + 0.24) {
           const alpha = 1 - (t - s) / 0.24;
-          fxCtx.fillStyle = `rgba(210, 232, 255, ${(alpha * 0.45).toFixed(3)})`;
+          fxCtx.fillStyle = `rgba(210, 232, 255, ${(alpha * 0.42).toFixed(3)})`;
           fxCtx.fillRect(0, 128, 1920, 824);
           fxCtx.strokeStyle = `rgba(238, 248, 255, ${alpha.toFixed(3)})`;
           fxCtx.lineWidth = 4;
@@ -470,28 +549,29 @@
         }
       }
 
-      // 2. Crackling Glowing Fire Embers rising over Burned-Face Doppelganger (58 - 84s)
-      if (t >= 58.0 && t < 84.0) {
-        const lt = t - 58.0;
-        for (let i = 0; i < 65; i++) {
-          const ex = ((i * 83 + Math.sin(lt * 2.5 + i) * 55) % 1920 + 1920) % 1920;
-          const ey = 952 - ((i * 59 + lt * (110 + (i % 5) * 35)) % 824);
+      // 2. Crackling Glowing Fire Embers rising during Burning Doppelganger & Old Man Rescue (57.5 - 85.0s)
+      if (t >= 57.5 && t < 85.0) {
+        const lt = t - 57.5;
+        const count = t >= 68.8 && t < 74.7 ? 110 : 64;
+        for (let i = 0; i < count; i++) {
+          const ex = (((i * 83 + Math.sin(lt * 2.5 + i) * 55) % 1920) + 1920) % 1920;
+          const ey = 952 - ((i * 59 + lt * (115 + (i % 5) * 35)) % 824);
           const er = 1.6 + (i % 4) * 1.1;
-          fxCtx.fillStyle = i % 2 === 0 ? "rgba(255, 195, 88, 0.8)" : "rgba(235, 68, 24, 0.72)";
+          fxCtx.fillStyle = i % 2 === 0 ? "rgba(255, 195, 88, 0.86)" : "rgba(235, 68, 24, 0.78)";
           fxCtx.beginPath();
           fxCtx.arc(ex, ey, er, 0, Math.PI * 2);
           fxCtx.fill();
         }
       }
 
-      // 3. Cold Morning Mountain Fog Drift (116 - 138s)
-      if (t >= 116.0 && t < 138.0) {
-        const mt = t - 116.0;
+      // 3. Cold Morning Mountain Fog Drift (100.0 - 112.9s)
+      if (t >= 100.0 && t < 112.9) {
+        const mt = t - 100.0;
         for (let i = 0; i < 7; i++) {
           const x = ((i * 340 + mt * 32) % 2400) - 240;
           const y = 740 + Math.sin(mt + i) * 40;
           const mg = fxCtx.createRadialGradient(x, y, 25, x, y, 300);
-          mg.addColorStop(0, "rgba(205, 220, 232, 0.25)");
+          mg.addColorStop(0, "rgba(205, 220, 232, 0.22)");
           mg.addColorStop(1, "rgba(205, 220, 232, 0)");
           fxCtx.fillStyle = mg;
           fxCtx.fillRect(x - 300, y - 180, 600, 360);
@@ -501,22 +581,35 @@
 
     const tl = gsap.timeline({ paused: true });
     const proxy = { t: 0 };
-    tl.to(proxy, { t: 217.5, duration: 217.5, ease: "none", onUpdate: () => drawClimaxFX(proxy.t) }, 0);
+    tl.to(proxy, { t: 191.5, duration: 191.5, ease: "none", onUpdate: () => drawClimaxFX(proxy.t) }, 0);
 
-    // 0 - 1.3s: Sudden power-cut blackout
-    tl.fromTo("#a5-dip", { opacity: 0.94 }, { opacity: 0.88, duration: 1.25 }, 0);
-    tl.to("#a5-dip", { opacity: 0.22, duration: 0.12 }, 1.3);
-    tl.to("#a5-dip", { opacity: 0.82, duration: 0.12 }, 1.45);
-    tl.to("#a5-dip", { opacity: 0.15, duration: 0.55 }, 1.65);
+    // === SHOT 1A (0 - 4.4s): Sudden Power-Cut Blackout ===
+    tl.fromTo("#a5-dip", { opacity: 0.94 }, { opacity: 0.88, duration: 1.15 }, 0);
+    tl.to("#a5-dip", { opacity: 0.22, duration: 0.12 }, 1.2);
+    tl.to("#a5-dip", { opacity: 0.82, duration: 0.12 }, 1.35);
+    tl.to("#a5-dip", { opacity: 0.18, duration: 0.5 }, 1.55);
 
-    tl.fromTo("#a5-ch-card", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" }, 2.2);
-    tl.to("#a5-ch-card", { opacity: 0, duration: 0.5 }, 8.0);
+    tl.fromTo("#a5-ch-card", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" }, 1.8);
+    tl.to("#a5-ch-card", { opacity: 0, duration: 0.5 }, 7.4);
+    tl.fromTo("#a5-bg1", { scale: 1.02, filter: "brightness(0.42)" }, { scale: 1.12, y: 8, filter: "brightness(0.32)", duration: 4.4, ease: "none" }, 0);
 
-    tl.fromTo("#a5-bg1", { scale: 1.02, y: 0 }, { scale: 1.18, y: 14, duration: 30.0, ease: "none" }, 0);
+    // === SHOT 1B (4.4 - 13.2s): Upstairs Phone Ringing in Dark Staircase ("ट्रिन... ट्रिन... ट्रिन...") ===
+    tl.set("#a5-shot1", { opacity: 0 }, 4.4);
+    tl.set("#a5-shot1b", { opacity: 1 }, 4.4);
+    tl.fromTo("#a5-bg1b", { scale: 1.04, y: 12, filter: "brightness(0.55)" }, { scale: 1.18, y: -14, filter: "brightness(0.45)", duration: 8.8, ease: "none" }, 4.4);
+    [7.6, 9.0, 10.2].forEach((rt) => {
+      tl.fromTo("#a5-ring-waves", { opacity: 0.96, scale: 0.45, transformOrigin: "960px 340px" }, { opacity: 0, scale: 1.75, duration: 0.95, ease: "power2.out", immediateRender: false }, rt);
+    });
 
-    // PA Speaker Intercom Waveform (13.5 - 26.5s)
-    tl.fromTo("#a5-pa-card", { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.35 }, 13.5);
-    for (let wt = 13.8; wt < 26.0; wt += 0.45) {
+    // === SHOT 1C (13.2 - 26.2s): Vintage Rusted Wall PA Speaker Crackling Red ===
+    tl.set("#a5-dip", { opacity: 0 }, 13.2);
+    tl.set("#a5-shot1b", { opacity: 0 }, 13.2);
+    tl.set("#a5-shot1c", { opacity: 1 }, 13.2);
+    tl.fromTo("#a5-bg1c", { scale: 1.02, x: -12, y: 6 }, { scale: 1.18, x: 16, y: -10, duration: 13.0, ease: "none" }, 13.2);
+
+    // PA Speaker Intercom Waveform synced to real spoken audio (14.0 - 25.8s)
+    tl.fromTo("#a5-pa-card", { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.35 }, 14.0);
+    for (let wt = 14.4; wt < 25.5; wt += 0.45) {
       tl.to("#a5-wb1", { scaleY: 1.9, duration: 0.2 }, wt);
       tl.to("#a5-wb2", { scaleY: 0.7, duration: 0.2 }, wt);
       tl.to("#a5-wb3", { scaleY: 2.3, duration: 0.2 }, wt);
@@ -528,65 +621,94 @@
       tl.to("#a5-wb4", { scaleY: 2.0, duration: 0.22 }, wt + 0.2);
       tl.to("#a5-wb5", { scaleY: 0.7, duration: 0.22 }, wt + 0.2);
     }
-    tl.to("#a5-pa-card", { opacity: 0, duration: 0.4 }, 26.2);
+    tl.to("#a5-pa-card", { opacity: 0, duration: 0.35 }, 25.8);
 
-    // === SHOT 1B (30 - 58s): Shadowy Beckoning Figure Emerging From Open Room 7 ===
-    tl.set("#a5-shot1", { opacity: 0 }, 30.0);
-    tl.set("#a5-shot1b", { opacity: 1 }, 30.0);
-    tl.fromTo("#a5-bg1b", { scale: 1.03, y: 0 }, { scale: 1.22, y: 12, duration: 28.0, ease: "none" }, 30.0);
-    tl.fromTo("#a5-shadow-figure", { opacity: 0, scale: 0.62, y: 40, transformOrigin: "960px 880px" }, { opacity: 0.88, scale: 1.16, y: 0, duration: 27.5, ease: "power1.in" }, 30.2);
-    for (let bv = 36.0; bv < 55.0; bv += 1.6) {
-      tl.to("#a5-shadow-arm", { rotation: -18, transformOrigin: "1035px 555px", duration: 0.8, ease: "sine.inOut" }, bv);
-      tl.to("#a5-shadow-arm", { rotation: 6, transformOrigin: "1035px 555px", duration: 0.8, ease: "sine.inOut" }, bv + 0.8);
-    }
+    // === SHOT 2 (26.2 - 48.5s): 2D Grand Staircase + Rigby2D Doppelganger Beckoning ===
+    tl.set("#a5-shot1c", { opacity: 0 }, 26.2);
+    tl.set("#a5-shot2", { opacity: 1 }, 26.2);
+    tl.fromTo("#a5-bg2", { scale: 1.02, y: 8 }, { scale: 1.18, y: -10, duration: 22.3, ease: "none" }, 26.2);
+    tl.fromTo("#a5-doppel-wrap1", { scale: 0.96, y: 18 }, { scale: 1.09, y: -12, duration: 22.3, ease: "power1.in" }, 26.2);
 
-    // === SHOT 2 (58 - 84s): Real Burned-Face Black-Eyed Doppelganger Close-Up ===
-    tl.set("#a5-dip", { opacity: 0 }, 58.0);
-    tl.set("#a5-shot1b", { opacity: 0 }, 58.0);
-    tl.set("#a5-shot2", { opacity: 1 }, 58.0);
-    tl.fromTo("#a5-bg2", { scale: 1.03, y: 8 }, { scale: 1.2, y: -14, duration: 26.0, ease: "none" }, 58.0);
-    for (let rt = 58.5; rt < 83.5; rt += 2.1) {
-      tl.to("#a5-em-red", { opacity: 0.95, duration: 0.6, ease: "sine.inOut" }, rt);
-      tl.to("#a5-em-red", { opacity: 0.22, duration: 0.9, ease: "sine.inOut" }, rt + 0.6);
-    }
-    [69.0, 69.2, 69.4, 69.6].forEach((st, idx) => {
-      const dir = idx % 2 === 0 ? -12 : 11;
-      tl.to("#a5-shot2", { x: dir, y: -dir * 0.4, duration: 0.05 }, st);
+    // === SHOT 3 (48.5 - 57.5s): 2D Animated Rohan Slamming Locked Hotel Entrance Door ===
+    tl.set("#a5-shot2", { opacity: 0 }, 48.5);
+    tl.set("#a5-shot3", { opacity: 1 }, 48.5);
+    tl.fromTo("#a5-bg3", { scale: 1.03, x: 14, y: 6 }, { scale: 1.14, x: -16, y: -8, duration: 9.0, ease: "none" }, 48.5);
+    [49.8, 51.6, 53.2, 54.8].forEach((rk) => {
+      tl.to("#a5-shot3", { x: -12, y: 4, duration: 0.05 }, rk);
+      tl.to("#a5-shot3", { x: 11, y: -3, duration: 0.05 }, rk + 0.05);
+      tl.to("#a5-shot3", { x: -6, y: 2, duration: 0.05 }, rk + 0.1);
+      tl.to("#a5-shot3", { x: 0, y: 0, duration: 0.08 }, rk + 0.15);
     });
-    tl.to("#a5-shot2", { x: 0, y: 0, duration: 0.1 }, 69.8);
 
-    // === SHOT 3 (84 - 116s): Eyes Closed Pitch-Black Whisper Hold ===
-    tl.set("#a5-shot2", { opacity: 0 }, 84.0);
-    tl.set("#a5-whisper-wrap", { opacity: 1 }, 84.0);
-    tl.fromTo("#a5-whisper-text", { opacity: 0, scale: 0.96 }, { opacity: 0.92, scale: 1.05, duration: 22.0, ease: "sine.inOut" }, 85.5);
-    tl.to("#a5-whisper-text", { opacity: 0, duration: 2.5 }, 108.5);
+    // === SHOT 4A (57.5 - 68.8s): Speaking Doppelganger + Exact Lip-Sync (57.95-63.05s) ===
+    tl.set("#a5-shot3", { opacity: 0 }, 57.5);
+    tl.set("#a5-shot4", { opacity: 1 }, 57.5);
+    tl.fromTo("#a5-bg4", { scale: 1.15, filter: "brightness(0.45) contrast(1.15)" }, { scale: 1.28, y: -12, filter: "brightness(0.36) contrast(1.2)", duration: 11.3, ease: "none" }, 57.5);
+    tl.fromTo("#a5-doppel-wrap2", { scale: 1.0, y: 14 }, { scale: 1.12, y: -14, duration: 11.3, ease: "power1.in" }, 57.5);
+    for (let rt = 58.0; rt < 68.2; rt += 1.9) {
+      tl.to("#a5-em-red", { opacity: 0.95, duration: 0.55, ease: "sine.inOut" }, rt);
+      tl.to("#a5-em-red", { opacity: 0.22, duration: 0.85, ease: "sine.inOut" }, rt + 0.55);
+    }
 
-    // === SHOT 4 (116 - 138s): Empty Misty Morning Hotel ===
-    tl.to("#a5-whisper-wrap", { opacity: 0, duration: 0.9 }, 115.6);
-    tl.set("#a5-shot4", { opacity: 1 }, 115.6);
-    tl.fromTo("#a5-bg4", { scale: 1.02, x: -12 }, { scale: 1.12, x: 14, duration: 22.4, ease: "none" }, 115.6);
+    // === SHOT 4B (68.8 - 74.7s): Extreme Close-Up — Black Void Eyes & Burning Ember Face! ===
+    tl.set("#a5-shot4", { opacity: 0 }, 68.8);
+    tl.set("#a5-shot4b", { opacity: 1 }, 68.8);
+    tl.fromTo("#a5-bg4b", { scale: 1.02, y: 8 }, { scale: 1.2, y: -12, duration: 5.9, ease: "power1.in" }, 68.8);
+    [68.9, 69.1, 69.3, 69.5].forEach((st, idx) => {
+      const dir = idx % 2 === 0 ? -13 : 12;
+      tl.to("#a5-shot4b", { x: dir, y: -dir * 0.4, duration: 0.05 }, st);
+    });
+    tl.to("#a5-shot4b", { x: 0, y: 0, duration: 0.1 }, 69.7);
 
-    // === SHOT 5 (138 - 183s): DSLR Camera LCD Playback Ending Twist ===
-    tl.to("#a5-dip", { opacity: 1, duration: 0.45 }, 137.55);
-    tl.set("#a5-shot4", { opacity: 0 }, 138.0);
-    tl.set("#a5-dslr-shell", { opacity: 1 }, 138.0);
-    tl.to("#a5-dip", { opacity: 0, duration: 0.55 }, 138.05);
+    // === SHOT 5 (74.7 - 85.0s): Old Man Grabbing Rohan's Wrist ("अपनी आंखें बंद करो!") ===
+    tl.set("#a5-shot4b", { opacity: 0 }, 74.7);
+    tl.set("#a5-shot5", { opacity: 1 }, 74.7);
+    tl.fromTo("#a5-bg5", { scale: 1.04, x: -10, y: 6 }, { scale: 1.16, x: 16, y: -10, duration: 10.3, ease: "none" }, 74.7);
+    tl.to("#a5-shot5", { x: -10, duration: 0.05 }, 75.0);
+    tl.to("#a5-shot5", { x: 8, duration: 0.05 }, 75.05);
+    tl.to("#a5-shot5", { x: 0, duration: 0.08 }, 75.1);
 
-    tl.fromTo("#a5-dslr-photo-wrap", { scale: 1.0, x: 0, y: 0 }, { scale: 1.06, duration: 11.0, ease: "none" }, 138.0);
-    tl.to("#a5-ghost-portrait", { opacity: 0.78, duration: 2.4, ease: "power2.out" }, 149.0);
-    tl.to("#a5-dslr-focus", { opacity: 0.95, duration: 0.4 }, 150.2);
-    tl.to("#a5-dslr-photo-wrap", { scale: 2.45, x: -12, y: 120, duration: 31.0, ease: "power1.inOut" }, 151.0);
+    // === SHOT 6 (85.0 - 100.0s): Eyes Closed Pitch-Black Whisper Hold ===
+    tl.set("#a5-shot5", { opacity: 0 }, 85.0);
+    tl.set("#a5-whisper-wrap", { opacity: 1 }, 85.0);
+    tl.fromTo("#a5-whisper-text", { opacity: 0, scale: 0.95 }, { opacity: 0.92, scale: 1.06, duration: 4.0, ease: "sine.inOut" }, 93.6);
+    tl.to("#a5-whisper-text", { opacity: 0, duration: 1.4 }, 97.8);
 
-    // === SHOT 6 (183 - 217.5s): Final Haunting Question & YouTube End Card ===
-    tl.to("#a5-dip", { opacity: 1, duration: 0.55 }, 182.0);
-    tl.set("#a5-dslr-shell", { opacity: 0 }, 182.6);
-    tl.set("#a5-shot6", { opacity: 1 }, 182.6);
-    tl.to("#a5-dip", { opacity: 0, duration: 0.75 }, 182.65);
+    // === SHOT 7A (100.0 - 109.0s): Empty Misty Morning Lobby ===
+    tl.to("#a5-whisper-wrap", { opacity: 0, duration: 0.6 }, 99.6);
+    tl.set("#a5-shot7", { opacity: 1 }, 100.0);
+    tl.fromTo("#a5-bg7", { scale: 1.02, x: -10 }, { scale: 1.09, x: 8, duration: 9.0, ease: "none" }, 100.0);
 
-    tl.fromTo("#a5-bg6", { scale: 1.02 }, { scale: 1.12, x: -16, duration: 34.9, ease: "none" }, 182.6);
-    tl.fromTo("#a5-final-q", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 183.5);
-    tl.to("#a5-final-q", { opacity: 0, duration: 0.65 }, 195.2);
-    tl.fromTo("#a5-cta-card", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 196.2);
+    // === SHOT 7B (109.0 - 112.9s): Police Officers Discovering Rohan's Camera ===
+    tl.set("#a5-shot7", { opacity: 0 }, 109.0);
+    tl.set("#a5-shot7b", { opacity: 1 }, 109.0);
+    tl.fromTo("#a5-bg7b", { scale: 1.02, x: 10, y: 4 }, { scale: 1.14, x: -14, y: -12, duration: 3.9, ease: "none" }, 109.0);
+
+    // === SHOT 8 (112.9 - 138.6s): DSLR Rear LCD Playback Reveal — Dead Old Man's Portrait ===
+    tl.to("#a5-dip", { opacity: 1, duration: 0.35 }, 112.55);
+    tl.set("#a5-shot7b", { opacity: 0 }, 112.9);
+    tl.set("#a5-dslr-shell", { opacity: 1 }, 112.9);
+    tl.to("#a5-dip", { opacity: 0, duration: 0.45 }, 112.95);
+
+    tl.fromTo("#a5-dslr-photo-wrap", { scale: 1.0, transformOrigin: "809px 291px" }, { scale: 1.12, duration: 12.1, ease: "none" }, 112.9);
+    tl.to("#a5-dslr-focus", { opacity: 0.96, duration: 0.35 }, 125.2);
+    tl.to("#a5-dslr-photo-wrap", { scale: 2.75, transformOrigin: "809px 291px", duration: 12.6, ease: "power1.inOut" }, 125.6);
+
+    // === SHOT 9 (138.6 - 191.5s): 2:17 AM Final Haunting Question & YouTube End Card ===
+    tl.to("#a5-dip", { opacity: 1, duration: 0.45 }, 138.15);
+    tl.set("#a5-dslr-shell", { opacity: 0 }, 138.6);
+    tl.set("#a5-shot9", { opacity: 1 }, 138.6);
+    tl.to("#a5-dip", { opacity: 0, duration: 0.6 }, 138.65);
+
+    tl.fromTo("#a5-bg9", { scale: 1.02, x: 0 }, { scale: 1.14, x: 24, duration: 52.9, ease: "none" }, 138.6);
+    tl.fromTo("#a5-final-q", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 151.0);
+    tl.to("#a5-final-q", { opacity: 0, duration: 0.55 }, 155.5);
+    tl.fromTo("#a5-cta-card", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 156.2);
+
+    // Attach deterministic Rhubarb 2D comic-ink lip-sync for speaking Doppelganger climax line
+    if (window.attachComicLipSync) {
+      window.attachComicLipSync(tl, { actorSelector: "#a5-actor-doppel2", character: "doppelganger", cueKey: "act5_doppel2" });
+    }
 
     window.addEventListener("hf-seek", (e) => drawClimaxFX(e.detail.time));
     drawClimaxFX(0);

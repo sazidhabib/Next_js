@@ -1,0 +1,181 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #09090B;
+      font-family: 'Inter', sans-serif;
+    }
+    .cam {
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 50%;
+    }
+    .cam video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .focus-box {
+      position: absolute;
+      border: 4px solid #3B82F6;
+      border-radius: 10px;
+      background: rgba(59, 130, 246, 0.14);
+      box-shadow: 0 0 28px rgba(59, 130, 246, 0.55);
+      pointer-events: none;
+    }
+    .focus-tag {
+      position: absolute;
+      right: -4px;
+      top: -36px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: #3B82F6;
+      color: #FFFFFF;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 15px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .focus-box.cyan {
+      border-color: #22D3EE;
+      background: rgba(34, 211, 238, 0.14);
+      box-shadow: 0 0 28px rgba(34, 211, 238, 0.55);
+    }
+    .focus-box.cyan .focus-tag { background: #22D3EE; color: #09090B; }
+
+    .focus-box.amber {
+      border-color: #F59E0B;
+      background: rgba(245, 158, 11, 0.16);
+      box-shadow: 0 0 30px rgba(245, 158, 11, 0.60);
+    }
+    .focus-box.amber .focus-tag { background: #F59E0B; color: #09090B; top: auto; bottom: -36px; }
+
+    .focus-box.green {
+      border-color: #10B981;
+      background: rgba(16, 185, 129, 0.15);
+      box-shadow: 0 0 28px rgba(16, 185, 129, 0.55);
+    }
+    .focus-box.green .focus-tag { background: #10B981; color: #09090B; }
+
+    .f-desk  { left: 650px; top: 418px; width: 234px; height: 36px; }
+    .f-open  { left: 650px; top: 474px; width: 486px; height: 64px; }
+    .f-reg   { left: 650px; top: 536px; width: 370px; height: 30px; }
+    .f-path  { left: 650px; top: 562px; width: 320px; height: 36px; }
+    .f-next  { left: 1102px; top: 742px; width: 100px; height: 38px; }
+
+    .callout-card {
+      position: absolute;
+      left: 56px;
+      bottom: 58px;
+      padding: 18px 26px;
+      border-radius: 16px;
+      background: rgba(17, 17, 20, 0.95);
+      border: 1.5px solid rgba(34, 211, 238, 0.52);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.54);
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .callout-card.amber-border { border-color: rgba(245, 158, 11, 0.65); }
+    .callout-card.green-border { border-color: rgba(16, 185, 129, 0.65); }
+    .c-pill {
+      padding: 7px 14px;
+      border-radius: 8px;
+      background: rgba(34, 211, 238, 0.18);
+      color: #22D3EE;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 17px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .c-pill.amber { background: rgba(245, 158, 11, 0.22); color: #FBBF24; }
+    .c-pill.green { background: rgba(16, 185, 129, 0.22); color: #34D399; }
+    .c-text { font-size: 22px; font-weight: 700; color: #FAFAFA; }
+    .c-mono { font-family: 'JetBrains Mono', monospace; color: #22D3EE; }
+  </style>
+
+  <div id="root" data-composition-id="scene_05_tasks" data-width="1920" data-height="1080">
+    <div class="cam" id="tasks-camera" data-layout-allow-overflow="true">
+      <video id="tasks-vid" class="clip" src="assets/footage/clip_02b_tasks.mp4" muted playsinline data-start="0" data-duration="32.79"></video>
+
+      <div class="focus-box f-desk" id="f-desk" data-layout-ignore="true">
+        <div class="focus-tag">1 · DESKTOP ICON</div>
+      </div>
+      <div class="focus-box cyan f-open" id="f-open" data-layout-ignore="true">
+        <div class="focus-tag">2 &amp; 3 · RIGHT-CLICK OPEN WITH CODE</div>
+      </div>
+      <div class="focus-box f-reg" id="f-reg" data-layout-ignore="true">
+        <div class="focus-tag">4 · REGISTER EDITOR</div>
+      </div>
+      <div class="focus-box amber f-path" id="f-path" data-layout-ignore="true">
+        <div class="focus-tag">5 · MUST CHECK: ADD TO PATH</div>
+      </div>
+      <div class="focus-box green f-next" id="f-next" data-layout-ignore="true">
+        <div class="focus-tag">5/5 ✓ NEXT</div>
+      </div>
+    </div>
+
+    <div class="callout-card" id="card-open">
+      <div class="c-pill">TIME SAVER</div>
+      <div class="c-text">Right-click any Windows file or folder → <span class="c-mono">Open with Code</span></div>
+    </div>
+
+    <div class="callout-card amber-border" id="card-path">
+      <div class="c-pill amber">CRITICAL</div>
+      <div class="c-text"><span class="c-mono">Add to PATH</span> unlocks <span class="c-mono">code .</span> in PowerShell &amp; CMD</div>
+    </div>
+
+    <div class="callout-card green-border" id="card-all5">
+      <div class="c-pill green">5 / 5 CHECKED ✓</div>
+      <div class="c-text">All five tasks enabled — click <span class="c-mono">Next</span></div>
+    </div>
+  </div>
+
+  <script>
+    // Local 0.0s = global 75.56s; duration = 32.79s
+    // 0.5-5.8s: Pause on Select Additional Tasks
+    // 6.2-10.0s: Create a desktop icon
+    // 10.5-19.6s: Both Open with Code options (files + folders)
+    // 20.2-22.5s: Register Code as an editor
+    // 22.6-29.7s: Add to PATH (PowerShell / CMD)
+    // 30.1-32.5s: All five checked -> click Next
+    const tl = gsap.timeline({ paused: true });
+
+    gsap.set(['#f-desk', '#f-open', '#f-reg', '#f-path', '#f-next'], { autoAlpha: 0, scale: 0.94 });
+    gsap.set(['#card-open', '#card-path', '#card-all5'], { autoAlpha: 0, y: 20 });
+
+    // Punch in tightly onto Select Additional Tasks dialog while keeping titlebar clear of top-left HUD
+    tl.to('#tasks-camera', { scale: 1.56, x: 10, y: 0, duration: 0.34, ease: 'power2.inOut' }, 0.35)
+
+      // Checkbox 1: Desktop icon
+      .fromTo('#f-desk', { autoAlpha: 0, scale: 0.94 }, { autoAlpha: 1, scale: 1, duration: 0.22, ease: 'expo.out' }, 6.15)
+      .to('#f-desk', { autoAlpha: 0, duration: 0.14, ease: 'power3.in' }, 10.10)
+
+      // Checkboxes 2 & 3: Both Open with Code options
+      .fromTo('#f-open', { autoAlpha: 0, scale: 0.94 }, { autoAlpha: 1, scale: 1, duration: 0.24, ease: 'expo.out' }, 10.45)
+      .fromTo('#card-open', { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.26, ease: 'expo.out' }, 11.20)
+      .to(['#f-open', '#card-open'], { autoAlpha: 0, duration: 0.15, ease: 'power3.in' }, 19.75)
+
+      // Checkbox 4: Register Code as an editor
+      .fromTo('#f-reg', { autoAlpha: 0, scale: 0.94 }, { autoAlpha: 1, scale: 1, duration: 0.20, ease: 'expo.out' }, 20.15)
+      .to('#f-reg', { autoAlpha: 0, duration: 0.14, ease: 'power3.in' }, 22.50)
+
+      // Checkbox 5: Add to PATH (CRITICAL Amber highlight!)
+      .fromTo('#f-path', { autoAlpha: 0, scale: 0.94 }, { autoAlpha: 1, scale: 1, duration: 0.24, ease: 'expo.out' }, 22.65)
+      .fromTo('#card-path', { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.26, ease: 'expo.out' }, 23.00)
+      .to(['#f-path', '#card-path'], { autoAlpha: 0, duration: 0.15, ease: 'power3.in' }, 29.75)
+
+      // All 5 checked -> Next
+      .to('#tasks-camera', { scale: 1.42, x: 0, y: 10, duration: 0.26, ease: 'power2.inOut' }, 29.85)
+      .fromTo('#f-next', { autoAlpha: 0, scale: 0.94 }, { autoAlpha: 1, scale: 1, duration: 0.22, ease: 'expo.out' }, 30.00)
+      .fromTo('#card-all5', { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.24, ease: 'expo.out' }, 30.05)
+      .to(['#f-next', '#card-all5'], { autoAlpha: 0, duration: 0.14, ease: 'power3.in' }, 32.55);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines['scene_05_tasks'] = tl;
+  </script>
+</template>

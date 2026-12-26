@@ -1,0 +1,247 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #09090B;
+      font-family: 'Inter', sans-serif;
+      color: #FAFAFA;
+    }
+    .hook-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 78% 24%, rgba(59, 130, 246, 0.30), transparent 52%),
+        radial-gradient(circle at 18% 82%, rgba(34, 211, 238, 0.16), transparent 46%),
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        #09090B;
+      background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px, 100% 100%;
+    }
+    .hook-frame {
+      position: absolute;
+      inset: 60px 96px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .hook-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+    }
+    .hook-top-pill {
+      display: inline-flex;
+      width: fit-content;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.18);
+      border: 1.5px solid rgba(59, 130, 246, 0.52);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 20px;
+      font-weight: 700;
+      color: #22D3EE;
+      letter-spacing: 0.04em;
+    }
+    .hook-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #10B981;
+    }
+    .hook-brand-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 18px 8px 10px;
+      border-radius: 999px;
+      background: rgba(17, 17, 20, 0.88);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      font-size: 22px;
+      font-weight: 800;
+      color: #FAFAFA;
+      letter-spacing: -0.02em;
+    }
+    .hook-brand-tag img {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: block;
+    }
+    .hook-headline {
+      font-size: 76px;
+      font-weight: 900;
+      letter-spacing: -0.035em;
+      line-height: 1.05;
+      margin-bottom: 30px;
+      color: #FAFAFA;
+    }
+    .hook-word {
+      display: inline-block;
+      margin-right: 16px;
+    }
+    .hook-word.cyan { color: #22D3EE; }
+    .hook-word.cobalt { color: #60A5FA; }
+
+    .proof-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      width: 100%;
+    }
+    .proof-card {
+      background: rgba(17, 17, 20, 0.94);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .proof-card.verified { border-color: rgba(16, 185, 129, 0.56); }
+    .proof-card.cobalt { border-color: rgba(59, 130, 246, 0.56); }
+    .proof-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 22px;
+      background: rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 18px;
+      font-weight: 700;
+      color: #E4E4E7;
+    }
+    .proof-ok {
+      color: #34D399;
+      font-size: 16px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+    }
+    .proof-img-wrap {
+      width: 100%;
+      height: 350px;
+      overflow: hidden;
+      background: #0B0B0E;
+    }
+    .proof-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 34% 72%;
+    }
+    .proof-img-wrap.cmd img {
+      object-position: 20% 28%;
+    }
+    .hook-promise-bar {
+      margin-top: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 26px;
+      border-radius: 16px;
+      background: rgba(17, 17, 20, 0.92);
+      border: 1.5px solid rgba(34, 211, 238, 0.48);
+    }
+    .hp-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 24px;
+      font-weight: 800;
+      color: #FAFAFA;
+    }
+    .hp-tag {
+      padding: 6px 14px;
+      border-radius: 8px;
+      background: rgba(34, 211, 238, 0.18);
+      color: #22D3EE;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 17px;
+      font-weight: 700;
+    }
+    .hp-right {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 19px;
+      font-weight: 700;
+      color: #34D399;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene_01_hook" data-width="1920" data-height="1080">
+    <div class="hook-bg" data-layout-ignore="true"></div>
+
+    <div class="hook-frame" id="hook-frame">
+      <div class="hook-header-row" id="hook-pill">
+        <div class="hook-top-pill">
+          <span class="hook-dot"></span>
+          <span data-var-text="yearBadge">2026</span> · WINDOWS · PYTHON + VS CODE
+        </div>
+        <div class="hook-brand-tag">
+          <img src="assets/images/sazidhabib_logo.png" alt="Sazid Habib Logo" />
+          <span data-var-text="channelName">Sazid Habib</span>
+        </div>
+      </div>
+
+      <h1 class="hook-headline" id="hook-headline">
+        <span class="hook-word">Run</span>
+        <span class="hook-word cyan">Python</span>
+        <span class="hook-word">Cleanly</span>
+        <span class="hook-word">in</span>
+        <span class="hook-word cobalt">VS Code</span>
+      </h1>
+
+      <div class="proof-grid">
+        <div class="proof-card verified" id="hook-proof-term">
+          <div class="proof-head">
+            <span>app.py · Interactive input() Live</span>
+            <span class="proof-ok">✓ ZERO ERRORS</span>
+          </div>
+          <div class="proof-img-wrap">
+            <img src="assets/images/proof_terminal.jpg" alt="Python running interactively inside VS Code Terminal" />
+          </div>
+        </div>
+        <div class="proof-card cobalt" id="hook-proof-cmd">
+          <div class="proof-head">
+            <span data-var-text="pythonVersion">Python 3.15.3</span>
+            <span class="proof-ok">✓ ON PATH</span>
+          </div>
+          <div class="proof-img-wrap cmd">
+            <img src="assets/images/proof_cmd.jpg" alt="Python 3.15.3 verified in Command Prompt" />
+          </div>
+        </div>
+      </div>
+
+      <div class="hook-promise-bar" id="hook-promise">
+        <div class="hp-left">
+          <span class="hp-tag">3-MIN SETUP</span>
+          <span>Live User Input · Zero Read-Only Terminal Errors</span>
+        </div>
+        <div class="hp-right">BEGINNER + PRO READY →</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Duration = 10.20s | VO 0.15s -> 9.99s
+    const tl = gsap.timeline({ paused: true });
+
+    gsap.set(['#hook-pill', '#hook-headline .hook-word'], { autoAlpha: 1, opacity: 1, y: 0, filter: 'blur(0px)' });
+
+    tl.fromTo('#hook-proof-term', { autoAlpha: 0, y: 24, scale: 0.97 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.28, ease: 'expo.out' }, 0.12)
+      .fromTo('#hook-proof-cmd', { autoAlpha: 0, y: 24, scale: 0.97 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.28, ease: 'expo.out' }, 0.28)
+      .fromTo('#hook-promise', { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.28, ease: 'expo.out' }, 2.65)
+      .to('#hook-promise', { borderColor: 'rgba(16, 185, 129, 0.72)', duration: 0.30, ease: 'power2.out' }, 5.45)
+
+      // Clean exit right before Intro
+      .to('#hook-frame', { autoAlpha: 0, filter: 'blur(8px)', duration: 0.18, ease: 'power3.in' }, 9.95);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines['scene_01_hook'] = tl;
+  </script>
+</template>

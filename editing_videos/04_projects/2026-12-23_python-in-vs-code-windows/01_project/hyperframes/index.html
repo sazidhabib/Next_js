@@ -1,0 +1,269 @@
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[
+    {"id":"channelName","type":"string","label":"Channel Name","default":"Sazid Habib"},
+    {"id":"channelHandle","type":"string","label":"Channel Handle","default":"@sazidhabib"},
+    {"id":"yearBadge","type":"string","label":"Year Badge","default":"2026"},
+    {"id":"pythonVersion","type":"string","label":"Python Version","default":"Python 3.15.3"},
+    {"id":"scriptFile","type":"string","label":"Script File","default":"app.py"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>How to Run Python in VS Code on Windows (2026) — Sazid Habib</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --bg-canvas: #09090B;
+        --bg-surface: #111114;
+        --accent-primary: #3B82F6;
+        --accent-highlight: #22D3EE;
+        --status-success: #10B981;
+        --status-warning: #F59E0B;
+        --status-error: #F43F5E;
+        --text-primary: #FAFAFA;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--bg-canvas);
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--bg-canvas);
+      }
+      .scene-host {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1920px;
+        height: 1080px;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="225.50"
+      data-width="1920"
+      data-height="1080"
+      data-fps="30"
+    >
+      <!-- Lane 0: Sequential Main Scenes (0.00s -> 225.50s) -->
+      <div
+        id="scene_01_hook"
+        class="clip scene-host"
+        data-composition-id="scene_01_hook"
+        data-composition-src="compositions/scene_01_hook.html"
+        data-track-kind="graphics"
+        data-track-index="0"
+        data-start="0"
+        data-duration="10.20"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 1;"
+      ></div>
+
+      <div
+        id="scene_02_intro"
+        class="clip scene-host"
+        data-composition-id="scene_02_intro"
+        data-composition-src="compositions/scene_02_intro.html"
+        data-track-kind="graphics"
+        data-track-index="0"
+        data-start="10.20"
+        data-duration="16.50"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 2;"
+      ></div>
+
+      <div
+        id="scene_03_step1_verify"
+        class="clip scene-host"
+        data-composition-id="scene_03_step1_verify"
+        data-composition-src="compositions/scene_03_step1_verify.html"
+        data-track-kind="graphics"
+        data-track-index="0"
+        data-start="26.70"
+        data-duration="20.80"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 3;"
+      ></div>
+
+      <div
+        id="scene_04_step2_extensions"
+        class="clip scene-host"
+        data-composition-id="scene_04_step2_extensions"
+        data-composition-src="compositions/scene_04_step2_extensions.html"
+        data-track-kind="graphics"
+        data-track-index="0"
+        data-start="47.50"
+        data-duration="30.80"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 4;"
+      ></div>
+
+      <div
+        id="scene_05_step3_workspace"
+        class="clip scene-host"
+        data-composition-id="scene_05_step3_workspace"
+        data-composition-src="compositions/scene_05_step3_workspace.html"
+        data-track-kind="graphics"
+        data-track-index="0"
+        data-start="78.30"
+        data-duration="41.50"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 5;"
+      ></div>
+
+      <div
+        id="scene_06_step4_gotcha"
+        class="clip scene-host"
+        data-composition-id="scene_06_step4_gotcha"
+        data-composition-src="compositions/scene_06_step4_gotcha.html"
+        data-track-kind="graphics"
+        data-track-index="0"
+        data-start="119.80"
+        data-duration="58.20"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 6;"
+      ></div>
+
+      <div
+        id="scene_07_step5_payoff"
+        class="clip scene-host"
+        data-composition-id="scene_07_step5_payoff"
+        data-composition-src="compositions/scene_07_step5_payoff.html"
+        data-track-kind="graphics"
+        data-track-index="0"
+        data-start="178.00"
+        data-duration="23.70"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 7;"
+      ></div>
+
+      <div
+        id="scene_08_outro"
+        class="clip scene-host"
+        data-composition-id="scene_08_outro"
+        data-composition-src="compositions/scene_08_outro.html"
+        data-track-kind="graphics"
+        data-track-index="0"
+        data-start="201.70"
+        data-duration="23.80"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 8;"
+      ></div>
+
+      <!-- Lane 1: Persistent Step Progress HUD Overlay (Steps 01 -> 05) -->
+      <div
+        id="step_hud"
+        class="clip scene-host"
+        data-composition-id="step_hud"
+        data-composition-src="compositions/step_hud.html"
+        data-track-kind="graphics"
+        data-track-index="1"
+        data-start="26.70"
+        data-duration="175.00"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 20;"
+      ></div>
+
+      <!-- Lane 2: Mastered Gemini 3.8 Flash TTS Voiceover Beats (-14 LUFS, 48kHz stereo) -->
+      <audio id="vo-01" class="clip" src="assets/audio/vo_01_hook.wav" data-start="0.15" data-duration="9.84" data-volume="1" data-track-index="2"></audio>
+      <audio id="vo-02" class="clip" src="assets/audio/vo_02_intro.wav" data-start="10.35" data-duration="16.04" data-volume="1" data-track-index="2"></audio>
+      <audio id="vo-03" class="clip" src="assets/audio/vo_03_step1.wav" data-start="26.85" data-duration="20.27" data-volume="1" data-track-index="2"></audio>
+      <audio id="vo-04" class="clip" src="assets/audio/vo_04_step2.wav" data-start="47.65" data-duration="30.27" data-volume="1" data-track-index="2"></audio>
+      <audio id="vo-05" class="clip" src="assets/audio/vo_05_step3.wav" data-start="78.45" data-duration="40.96" data-volume="1" data-track-index="2"></audio>
+      <audio id="vo-06" class="clip" src="assets/audio/vo_06_step4.wav" data-start="119.95" data-duration="57.63" data-volume="1" data-track-index="2"></audio>
+      <audio id="vo-07" class="clip" src="assets/audio/vo_07_step5.wav" data-start="178.15" data-duration="23.15" data-volume="1" data-track-index="2"></audio>
+      <audio id="vo-08" class="clip" src="assets/audio/vo_08_outro.wav" data-start="201.85" data-duration="20.85" data-volume="1" data-track-index="2"></audio>
+
+      <!-- Lane 3: Subtle Dark-Tech Ambient Bed (-32 dB under voiceover) -->
+      <audio
+        id="bgm-ambient"
+        class="clip"
+        src="assets/audio/ambient_bed.wav"
+        data-start="0"
+        data-duration="225.50"
+        data-volume="0.06"
+        data-fade-in="1.2"
+        data-fade-out="2.4"
+        data-track-index="3"
+      ></audio>
+
+      <!-- Lane 4: Frame-Accurate Micro-SFX (Step Ticks, Zoom Whooshes, Keycaps, Warnings, Chimes) -->
+      <audio id="sfx-hook-ok" class="clip" src="assets/audio/sfx_success_chime.wav" data-start="0.35" data-duration="0.70" data-volume="0.20" data-track-index="4"></audio>
+
+      <!-- Intro Roadmap Stagger Ticks -->
+      <audio id="sfx-rm-1" class="clip" src="assets/audio/sfx_step_tick.wav" data-start="18.10" data-duration="0.14" data-volume="0.18" data-track-index="4"></audio>
+      <audio id="sfx-rm-2" class="clip" src="assets/audio/sfx_step_tick.wav" data-start="19.65" data-duration="0.14" data-volume="0.18" data-track-index="4"></audio>
+      <audio id="sfx-rm-3" class="clip" src="assets/audio/sfx_step_tick.wav" data-start="21.55" data-duration="0.14" data-volume="0.18" data-track-index="4"></audio>
+      <audio id="sfx-rm-4" class="clip" src="assets/audio/sfx_step_tick.wav" data-start="23.95" data-duration="0.14" data-volume="0.18" data-track-index="4"></audio>
+
+      <!-- Step 1: Verify Python -->
+      <audio id="sfx-s1" class="clip" src="assets/audio/sfx_step_tick.wav" data-start="26.75" data-duration="0.14" data-volume="0.22" data-track-index="4"></audio>
+      <audio id="sfx-s1-z" class="clip" src="assets/audio/sfx_zoom_whoosh.wav" data-start="36.85" data-duration="0.30" data-volume="0.18" data-track-index="4"></audio>
+      <audio id="sfx-s1-ok" class="clip" src="assets/audio/sfx_success_chime.wav" data-start="37.20" data-duration="0.70" data-volume="0.22" data-track-index="4"></audio>
+
+      <!-- Step 2: Extensions -->
+      <audio id="sfx-s2" class="clip" src="assets/audio/sfx_step_tick.wav" data-start="47.55" data-duration="0.14" data-volume="0.22" data-track-index="4"></audio>
+      <audio id="sfx-s2-key" class="clip" src="assets/audio/sfx_keycap.wav" data-start="51.60" data-duration="0.09" data-volume="0.24" data-track-index="4"></audio>
+      <audio id="sfx-s2-z1" class="clip" src="assets/audio/sfx_zoom_whoosh.wav" data-start="54.50" data-duration="0.30" data-volume="0.18" data-track-index="4"></audio>
+      <audio id="sfx-s2-z2" class="clip" src="assets/audio/sfx_zoom_whoosh.wav" data-start="70.10" data-duration="0.30" data-volume="0.18" data-track-index="4"></audio>
+
+      <!-- Step 3: Workspace, Trust & app.py -->
+      <audio id="sfx-s3" class="clip" src="assets/audio/sfx_step_tick.wav" data-start="78.35" data-duration="0.14" data-volume="0.22" data-track-index="4"></audio>
+      <audio id="sfx-s3-trust" class="clip" src="assets/audio/sfx_warn_ping.wav" data-start="95.40" data-duration="0.38" data-volume="0.24" data-track-index="4"></audio>
+      <audio id="sfx-s3-save" class="clip" src="assets/audio/sfx_keycap.wav" data-start="112.90" data-duration="0.09" data-volume="0.24" data-track-index="4"></audio>
+      <audio id="sfx-s3-ok" class="clip" src="assets/audio/sfx_success_chime.wav" data-start="116.50" data-duration="0.70" data-volume="0.24" data-track-index="4"></audio>
+
+      <!-- Step 4: Fix Interactive input() & Read-Only Trap -->
+      <audio id="sfx-s4" class="clip" src="assets/audio/sfx_step_tick.wav" data-start="119.85" data-duration="0.14" data-volume="0.22" data-track-index="4"></audio>
+      <audio id="sfx-s4-save" class="clip" src="assets/audio/sfx_keycap.wav" data-start="128.40" data-duration="0.09" data-volume="0.24" data-track-index="4"></audio>
+      <audio id="sfx-s4-err" class="clip" src="assets/audio/sfx_warn_ping.wav" data-start="140.40" data-duration="0.38" data-volume="0.28" data-track-index="4"></audio>
+      <audio id="sfx-s4-z1" class="clip" src="assets/audio/sfx_zoom_whoosh.wav" data-start="140.20" data-duration="0.30" data-volume="0.18" data-track-index="5"></audio>
+      <audio id="sfx-s4-z2" class="clip" src="assets/audio/sfx_zoom_whoosh.wav" data-start="164.15" data-duration="0.30" data-volume="0.18" data-track-index="4"></audio>
+      <audio id="sfx-s4-fix" class="clip" src="assets/audio/sfx_keycap.wav" data-start="165.20" data-duration="0.09" data-volume="0.24" data-track-index="4"></audio>
+      <audio id="sfx-s4-tip" class="clip" src="assets/audio/sfx_warn_ping.wav" data-start="167.20" data-duration="0.38" data-volume="0.20" data-track-index="4"></audio>
+
+      <!-- Step 5: Verified Payoff -->
+      <audio id="sfx-s5" class="clip" src="assets/audio/sfx_step_tick.wav" data-start="178.05" data-duration="0.14" data-volume="0.22" data-track-index="4"></audio>
+      <audio id="sfx-s5-z1" class="clip" src="assets/audio/sfx_zoom_whoosh.wav" data-start="180.50" data-duration="0.30" data-volume="0.18" data-track-index="4"></audio>
+      <audio id="sfx-s5-z2" class="clip" src="assets/audio/sfx_zoom_whoosh.wav" data-start="188.80" data-duration="0.30" data-volume="0.18" data-track-index="4"></audio>
+      <audio id="sfx-s5-enter" class="clip" src="assets/audio/sfx_keycap.wav" data-start="194.20" data-duration="0.09" data-volume="0.26" data-track-index="4"></audio>
+      <audio id="sfx-s5-ok" class="clip" src="assets/audio/sfx_success_chime.wav" data-start="197.40" data-duration="0.70" data-volume="0.26" data-track-index="4"></audio>
+
+      <!-- Outro CTA -->
+      <audio id="sfx-outro" class="clip" src="assets/audio/sfx_success_chime.wav" data-start="201.90" data-duration="0.70" data-volume="0.22" data-track-index="4"></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines['main'] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

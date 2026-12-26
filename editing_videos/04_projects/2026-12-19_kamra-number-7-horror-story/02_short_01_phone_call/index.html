@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="hi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Short 1 — रात के 2:17 बजे अपनी ही आवाज़ का फोन! | कमरा नंबर 7</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Noto Serif Devanagari";
+        src: url("assets/fonts/NotoSerifDevanagari.ttf") format("truetype");
+        font-weight: 100 900;
+      }
+      @font-face {
+        font-family: "Noto Sans Devanagari";
+        src: url("assets/fonts/NotoSansDevanagari.ttf") format("truetype");
+        font-weight: 100 900;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body, #root {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #050608;
+        position: relative;
+      }
+      .s-shot {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+      }
+      #s1-shot2, #s1-shot3, #s1-shot4, #s1-shot5 { opacity: 0; }
+      .s-bg-wrap {
+        position: absolute;
+        inset: 0;
+        width: 1080px;
+        height: 1920px;
+      }
+      .s-media {
+        width: 1080px;
+        height: 1920px;
+        object-fit: cover;
+        display: block;
+      }
+      .s-rohan-wrap {
+        position: absolute;
+        left: 50%;
+        margin-left: -490px;
+        bottom: -20px;
+        width: 980px;
+        height: 1368px;
+        pointer-events: none;
+        z-index: 4;
+      }
+      .s-rohan-vid {
+        width: 100%;
+        height: 100%;
+        object-fit: fill;
+        display: block;
+        filter: contrast(1.06) brightness(0.92) drop-shadow(0 12px 32px rgba(0, 0, 0, 0.85));
+      }
+      .s-vignette {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(4,5,8,0.82) 0%, rgba(4,5,8,0.12) 24%, rgba(4,5,8,0.12) 68%, rgba(4,5,8,0.92) 100%);
+        pointer-events: none;
+        z-index: 6;
+      }
+      .s-top-badge {
+        position: absolute;
+        top: 118px;
+        left: 72px;
+        right: 72px;
+        display: flex;
+        justify-content: center;
+        z-index: 10;
+        pointer-events: none;
+      }
+      .s-badge-inner {
+        padding: 14px 34px;
+        background: rgba(8, 9, 13, 0.86);
+        border-top: 3px solid #cf232b;
+        border-bottom: 1px solid rgba(243, 238, 230, 0.2);
+        font-family: "Noto Serif Devanagari", serif;
+        font-size: 38px;
+        font-weight: 800;
+        color: #f3eee6;
+        letter-spacing: 0.04em;
+      }
+      .s-red { color: #cf232b; }
+      .s-cap-stage {
+        position: absolute;
+        left: 64px;
+        right: 64px;
+        bottom: 290px;
+        min-height: 170px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 12;
+        pointer-events: none;
+      }
+      .s-cap {
+        position: absolute;
+        left: 0;
+        right: 0;
+        text-align: center;
+        opacity: 0;
+      }
+      .s-cap-box {
+        display: inline-block;
+        max-width: 940px;
+        padding: 18px 30px;
+        background: rgba(6, 7, 10, 0.86);
+        border-left: 5px solid #cf232b;
+        font-family: "Noto Sans Devanagari", sans-serif;
+        font-size: 46px;
+        font-weight: 700;
+        line-height: 1.35;
+        color: #f6f1e8;
+        text-shadow: 0 3px 14px rgba(0, 0, 0, 0.9);
+      }
+      .s-cta-stage {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 14;
+        pointer-events: none;
+      }
+      .s-cta-card {
+        opacity: 0;
+        width: 880px;
+        padding: 46px 48px;
+        background: rgba(7, 8, 12, 0.92);
+        border-top: 4px solid #cf232b;
+        border-bottom: 2px solid rgba(243, 238, 230, 0.2);
+        text-align: center;
+      }
+      .s-cta-title {
+        font-family: "Noto Serif Devanagari", serif;
+        font-size: 84px;
+        font-weight: 800;
+        color: #f3eee6;
+        margin-bottom: 18px;
+      }
+      .s-cta-sub {
+        font-family: "Noto Sans Devanagari", sans-serif;
+        font-size: 40px;
+        font-weight: 600;
+        color: #dfd7cb;
+        margin-bottom: 30px;
+        line-height: 1.35;
+      }
+      .s-cta-btn {
+        display: inline-block;
+        padding: 18px 46px;
+        background: #b81d24;
+        color: #fff;
+        font-family: "Noto Sans Devanagari", sans-serif;
+        font-size: 38px;
+        font-weight: 700;
+      }
+      .s-dip {
+        position: absolute;
+        inset: 0;
+        background: #040507;
+        opacity: 0;
+        pointer-events: none;
+        z-index: 20;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="short-01-phone" data-start="0" data-duration="34" data-width="1080" data-height="1920" data-fps="30">
+      <!-- SHOT 1 (0 - 8.2s): 2:17 AM Phone Ringing -->
+      <div id="s1-shot1" class="s-shot" data-layout-allow-overflow>
+        <div id="s1-bg1" class="s-bg-wrap">
+          <img id="s1-img1" class="s-media" style="object-position: 24% 55%;" src="assets/images/comic_bedroom_217.jpg" data-start="0" data-duration="8.4" alt="2:17 AM rotary phone ringing" />
+        </div>
+      </div>
+
+      <!-- SHOT 2 (8.2 - 18.4s): Rigby2D Rohan Hearing His Own Voice -->
+      <div id="s1-shot2" class="s-shot" data-layout-allow-overflow>
+        <div id="s1-bg2" class="s-bg-wrap">
+          <img id="s1-img2" class="s-media" style="object-position: 28% 50%; filter: brightness(0.65);" src="assets/images/comic_bedroom_217.jpg" data-start="8.1" data-duration="10.5" alt="Dark hotel bedroom" />
+        </div>
+        <div id="s1-rohan-wrap" class="s-rohan-wrap" data-layout-allow-overflow>
+          <video id="s1-char-rohan" class="clip s-rohan-vid" src="assets/char/rohan_idle_tense.webm" data-start="8.2" data-duration="10.2" muted playsinline></video>
+        </div>
+      </div>
+
+      <!-- SHOT 3 (18.4 - 25.5s): 2D Animated Ghostly Hand Knocking 3x -->
+      <div id="s1-shot3" class="s-shot" data-layout-allow-overflow>
+        <div id="s1-bg3" class="s-bg-wrap">
+          <video id="s1-vid3" class="clip s-media" style="object-position: 48% 50%;" src="assets/video/flow_07_ext.mp4" data-start="18.4" data-duration="7.1" muted playsinline></video>
+        </div>
+      </div>
+
+      <!-- SHOT 4 (25.5 - 30.0s): 2D Animated Closed Door Shadow & Mist -->
+      <div id="s1-shot4" class="s-shot" data-layout-allow-overflow>
+        <div id="s1-bg4" class="s-bg-wrap">
+          <video id="s1-vid4" class="clip s-media" style="object-position: 50% 50%;" src="assets/video/flow_04_ext.mp4" data-start="25.5" data-duration="4.5" muted playsinline></video>
+        </div>
+      </div>
+
+      <!-- SHOT 5 (30.0 - 34.0s): Room 7 Corridor Cliffhanger CTA -->
+      <div id="s1-shot5" class="s-shot" data-layout-allow-overflow>
+        <div id="s1-bg5" class="s-bg-wrap">
+          <img id="s1-img5" class="s-media" style="object-position: 50% 50%; filter: brightness(0.55);" src="assets/images/comic_room7_corridor.jpg" data-start="29.9" data-duration="4.1" alt="Room 7 corridor" />
+        </div>
+      </div>
+
+      <div class="s-vignette" data-layout-ignore></div>
+
+      <div class="s-top-badge">
+        <div class="s-badge-inner">कमरा नंबर <span class="s-red">7</span> · 2:17 AM</div>
+      </div>
+
+      <!-- Viral Synced Hindi Captions -->
+      <div class="s-cap-stage" data-layout-allow-caption-zone>
+        <div id="c1" class="s-cap"><span class="s-cap-box">रात के ठीक 2:17 बजे रोहन के कमरे का फोन बजा।</span></div>
+        <div id="c2" class="s-cap"><span class="s-cap-box">फोन उठाया तो दूसरी तरफ उसकी अपनी ही आवाज़ थी!</span></div>
+        <div id="c3" class="s-cap"><span class="s-cap-box">"रोहन... दरवाज़ा मत खोलना। मैं कमरे के बाहर खड़ा हूं।"</span></div>
+        <div id="c4" class="s-cap"><span class="s-cap-box">अगले ही पल दरवाज़े पर तीन बार दस्तक हुई...</span></div>
+        <div id="c5" class="s-cap"><span class="s-cap-box">और बाहर से आवाज़ आई — "रोहन, दरवाज़ा खोलो... मैं हूं!"</span></div>
+      </div>
+
+      <!-- Cliffhanger CTA -->
+      <div class="s-cta-stage">
+        <div id="s1-cta" class="s-cta-card">
+          <div class="s-cta-title">कमरा नंबर <span class="s-red">7</span></div>
+          <div class="s-cta-sub">आगे क्या हुआ? कौन था दरवाज़े के बाहर?</div>
+          <div class="s-cta-btn">पूरी कहानी चैनल पर देखें</div>
+        </div>
+      </div>
+
+      <div id="s1-dip" class="s-dip" data-layout-ignore></div>
+
+      <!-- Audio: Normalized Gemini 3.8 Flash Hindi Hook + Timed Horror SFX -->
+      <audio id="vo1" class="clip" src="assets/audio/short1_vo.wav" data-start="0" data-duration="29.8" data-volume="1" data-track-index="2"></audio>
+      <audio id="sfx1" class="clip" src="assets/audio/impact-bass-1.mp3" data-start="0.1" data-duration="2.1" data-volume="0.5" data-track-index="3"></audio>
+      <audio id="sfx2" class="clip" src="assets/audio/glitch-1.mp3" data-start="13.5" data-duration="2.6" data-volume="0.34" data-track-index="3"></audio>
+      <audio id="sfx3" class="clip" src="assets/audio/impact-bass-2.mp3" data-start="20.4" data-duration="2.5" data-volume="0.55" data-track-index="3"></audio>
+      <audio id="sfx4" class="clip" src="assets/audio/riser.mp3" data-start="27.2" data-duration="3.0" data-fade-out="0.3" data-volume="0.4" data-track-index="4"></audio>
+      <audio id="sfx5" class="clip" src="assets/audio/impact-bass-1.mp3" data-start="30.0" data-duration="2.1" data-volume="0.6" data-track-index="3"></audio>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+
+      // Shot 1 (0 - 8.2s)
+      tl.fromTo("#s1-bg1", { scale: 1.04 }, { scale: 1.16, duration: 8.2, ease: "none" }, 0);
+      [0.4, 4.1].forEach((rs) => {
+        for (let k = 0; k < 10; k++) {
+          tl.to("#s1-shot1", { x: k % 2 === 0 ? -6 : 6, duration: 0.05 }, rs + k * 0.1);
+        }
+        tl.to("#s1-shot1", { x: 0, duration: 0.08 }, rs + 1.05);
+      });
+
+      // Shot 2 (8.2 - 18.4s)
+      tl.set("#s1-shot1", { opacity: 0 }, 8.2);
+      tl.set("#s1-shot2", { opacity: 1 }, 8.2);
+      tl.fromTo("#s1-bg2", { scale: 1.05 }, { scale: 1.14, duration: 10.2, ease: "none" }, 8.2);
+      tl.fromTo("#s1-rohan-wrap", { scale: 0.96, y: 20 }, { scale: 1.06, y: -15, duration: 10.2, ease: "none" }, 8.2);
+      tl.to("#s1-shot2", { x: -12, duration: 0.05 }, 13.6);
+      tl.to("#s1-shot2", { x: 10, duration: 0.05 }, 13.65);
+      tl.to("#s1-shot2", { x: 0, duration: 0.08 }, 13.7);
+
+      // Shot 3 (18.4 - 25.5s)
+      tl.set("#s1-shot2", { opacity: 0 }, 18.4);
+      tl.set("#s1-shot3", { opacity: 1 }, 18.4);
+      tl.fromTo("#s1-bg3", { scale: 1.03 }, { scale: 1.14, duration: 7.1, ease: "none" }, 18.4);
+      [20.2, 21.1, 22.0].forEach((kt) => {
+        tl.to("#s1-shot3", { x: -14, y: 5, duration: 0.04 }, kt);
+        tl.to("#s1-shot3", { x: 12, y: -4, duration: 0.04 }, kt + 0.04);
+        tl.to("#s1-shot3", { x: 0, y: 0, duration: 0.08 }, kt + 0.08);
+      });
+
+      // Shot 4 (25.5 - 30.0s)
+      tl.set("#s1-shot3", { opacity: 0 }, 25.5);
+      tl.set("#s1-shot4", { opacity: 1 }, 25.5);
+      tl.fromTo("#s1-bg4", { scale: 1.03 }, { scale: 1.14, duration: 4.5, ease: "none" }, 25.5);
+
+      // Shot 5 (30.0 - 34.0s): Cliffhanger CTA
+      tl.to("#s1-dip", { opacity: 0.95, duration: 0.22 }, 29.78);
+      tl.set("#s1-shot4", { opacity: 0 }, 30.0);
+      tl.set("#s1-shot5", { opacity: 1 }, 30.0);
+      tl.to("#s1-dip", { opacity: 0, duration: 0.35 }, 30.05);
+      tl.fromTo("#s1-bg5", { scale: 1.04 }, { scale: 1.16, duration: 4.0, ease: "none" }, 30.0);
+      tl.fromTo("#s1-cta", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.45, ease: "power3.out" }, 30.15);
+
+      // Captions synced to 01_hook_intro.wav
+      const caps = [
+        ["#c1", 0.25, 4.7],
+        ["#c2", 4.85, 11.15],
+        ["#c3", 11.3, 18.25],
+        ["#c4", 18.45, 23.4],
+        ["#c5", 23.55, 29.5],
+      ];
+      for (const [sel, s, e] of caps) {
+        tl.to(sel, { opacity: 1, duration: 0.14 }, s);
+        tl.to(sel, { opacity: 0, duration: 0.14 }, e - 0.14);
+      }
+
+      tl.to({}, { duration: 34 }, 0);
+      window.__timelines["short-01-phone"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

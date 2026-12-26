@@ -1,31 +1,26 @@
-# REVIEW.md — कमरा नंबर 7 (Scary Pumpkin 2.39:1 Animated Horror Upgrade)
+# Visual & Verification Review — कमरा नंबर 7 (v7: Full Sync, Lip-Sync & Post-8:15 Scene Overhaul)
 
-## Reference Grammar Applied (`Scary Pumpkin — Kalliyankattu Neeli`)
-- **2.39:1 Deep Cinemascope Matte Bars (128 px top & bottom):** Subtitles sit cleanly inside the bottom black bar (`Noto Sans Devanagari`, 35 px, `#F2ECE2`) so zero dark UI box ever covers the animated artwork.
-- **15 fps 35mm Aged Celluloid Scratch & Dust Overlay (`compositions/cinema-grade.html`):** Deterministic Canvas2D vertical film scratches, fleeting curved dust hairs, specks, and gate-flicker wash matching Scary Pumpkin's signature reel look.
-- **2.5D Living World Animations (Beyond Still Zoom):**
-  - **Act 1:** Vibrating 2:17 AM ringing rotary phone with radiating sound ripples, window rain & lightning flashes, swaying storm branch shadows on Rohan, 3 heavy door-knock burst rings with creeping cold blue fog & pacing shadow beneath the crack, swinging overhead corridor bulb light cone with illuminated dust motes, and Room 7's door crack widening on its own.
-  - **Act 2:** Multi-plane parallax swaying dark pine silhouettes over the misty Himalayan road with rolling volumetric fog and slanted monsoon rain; swinging weathered wooden Hindi signboard (`माउंटेन व्यू होटल — कमरा नंबर 7 बंद है`) with sputtering bulb & forked sky lightning; dynamic multi-cut reception editing (wide → stern eyes → red-pulsing sepia wall photo → warning close-up) with dancing lamp dust.
-  - **Act 3:** Flickering DSLR LCD light in Room 4; dark bare footprints materializing step-by-step down the real hallway runner carpet synced to `"ठक... ठक... ठक..."`; Room 7 door crack widening with billowing cold mist and a brief glint of pale eyes; rising hot tea steam and shock cut-in onto the spilling teacup and terrified receptionist's eyes.
-  - **Act 4:** Escalating 2:17 AM nightmare call with crimson receiver sound-ripples & blinking red clock reflection; 3 door-knock shudders & flickering hallway strobe over backward-bent toes; roaring Canvas2D fire flames, dark smoke plumes, 75 rising embers, and dead-phone electric sparks over the 15-year-old flashback; physical turning diary page flip revealing self-writing crimson ink `"कमरा नंबर 7 — रोहन।"` blended onto real yellowed paper.
-  - **Act 5:** Power outage blackout with forked blue-white Canvas2D lightning bolts, vintage PA intercom waveform, emerging beckoning horror shadow silhouette from Room 7, close-up ember-burned doppelganger with 65 rising glowing sparks & emergency red strobe, pitch-black eyes-closed whisper hold, cold misty morning fog, DSLR rear-LCD autofocus zoom twist revealing the dead receptionist portrait, and clean Cinemascope YouTube end card.
+## Audio & Sync Audit Fixes (v7)
+- **Act 2 (`02_hotel_arrival.wav`, `120.27s`)**: Identified and cleanly trimmed an unscripted `11.10s` Gemini TTS hallucination (`41.75–52.85s` / `2:00–2:11` global) at silence, fixing all downstream Act 2–5 scene & lip-sync drift.
+- **Act 4 (`04_mystery_revelation.wav`, `216.03s`)**: Identified and cleanly trimmed the duplicate *"अचानक फोन कट गया।"* repetition at `45.25–47.00s` (`6:17` global).
+- **Exact Rhubarb Lip-Sync (`assets/js/lipsync-data.js`)**: Regenerated Rhubarb phonetic JSONs on trimmed Act 2 & Act 4 WAVs and wired **15 exact spoken-dialogue lip-sync windows** strictly to Rohan, Old Receptionist, and Doppelganger quotes across Acts 2–5 (mouth stays cleanly closed during narration).
+- **Exact Hindi Subtitles (`compositions/captions.html`)**: Rebuilt all **134 captions** directly from FFmpeg `silencedetect` utterance boundaries + verified transcripts (`0.00s -> 723.14s`).
+- *(Audio levels, peak headroom, and transcript timestamps were verified via FFmpeg `volumedetect`, `silencedetect`, and Gemini transcription — not aurally heard.)*
 
-## Review Pass Catch & Fix
-- First 2D-character attempt layered geometric SVG cartoon faces over photorealistic frames; snapshot inspection caught the style clash immediately as a P0 defect. Replaced every geometric SVG cartoon overlay with unified 2.5D cinematic depth parallax, organic shadows, dynamic editorial cutting, and real Canvas2D atmospheric physics (rain, fog, lightning, fire, embers, footprints, swinging light cones, turning pages, film scratches).
+## 21 Cohesive 2D Comic-Ink Scenes + 10 Google Flow 2D Videos
+- **5 New Post-8:15 2D Scenes Added**:
+  - `comic_ghost_phone_lure.jpg` — Terrified hotel guest on rotary phone with Vikram's shadowed silhouette & fog at cracked door (`8:00–8:10`).
+  - `comic_vanished_guest_room.jpg` — Abandoned empty room next morning with dangling phone & billowing curtains (`8:10–8:15`).
+  - `comic_room7_padlocked.jpg` — Room 7 permanently sealed with heavy rusted iron chains & padlock (`8:15–8:21`).
+  - `comic_pa_speaker_wall.jpg` — Rusted wall PA intercom speaker crackling red above dark reception (`9:08–9:21`).
+  - `comic_doppel_burning_face.jpg` — Extreme close-up of Doppelganger Rohan with hollow pitch-black eyes & glowing burning ember cracks (`10:04–10:10`).
+- **Back-and-Forth Character Dialogue Cuts**: Added dedicated close-up reaction cuts for Rohan (`act2_rohan2`, `act3_rohan2`, `act3_rohan3`, `act4_rohan2`) and Old Man (`act4_oldman1`) so every spoken character is on screen with active Rhubarb lip-sync.
 
-## Note on Full Frame-by-Frame 2D Cartoon Character Lip-Sync
-- Full hand-drawn 2D cartoon character acting (illustrated cel-shaded character frames lip-syncing every line, as in Scary Pumpkin's custom studio pipeline) requires either dedicated custom 2D illustrated character sheets or AI image-to-video generation (e.g., Kling / Runway / Veo / LTX). Our image-generation model hit its ~5-hour capacity cap after generating the 14 high-craft plates; once reset (or if the user brings custom character clips/videos), any shot can be swapped directly into the 5 acts in seconds.
+## Final Export Verification (`04_exports/`)
+- **Main Lint (`hyperframes lint --json`)**: **`ok: true`, `0` errors**.
 
-## Rigby2D 2D Skeletal Character Upgrade (`tools/rigby2d`)
-- Generated matching *Scary Pumpkin* graphic-novel 2D sprites for all 3 cast members (`rohan`, `oldman`, `doppelganger`), segmented into seam-free layered PSDs (`arm_r`, `arm_l`, `torso`, `head`), and auto-rigged in Rigby2D (`10 bones`, weighted torso & arm meshes, `2 IK constraints` each, `0` warnings).
-- Animated 5 skeletal acting loops via `rigby call batch_edit` and exported seamless transparent VP9 alpha WebM clips (`yuva420p`) composited into all 5 acts:
-  - **Act 1 (`8.2s–18.5s`):** `assets/characters/rohan/rohan_idle_tense.webm`
-  - **Act 2 (`81.0s–132.3s`):** `assets/characters/oldman/oldman_warning.webm`
-  - **Act 3 (`68.0s–118.8s`):** `assets/characters/oldman/oldman_shock.webm`
-  - **Act 4 (`0.0s–58.0s`):** `assets/characters/rohan/rohan_panic.webm`
-  - **Act 5 (`30.0s–84.0s`):** `assets/characters/doppelganger/doppelganger_beckon.webm`
-
-## Verification
-- `hyperframes lint --json`: `ok: true`, `0` errors.
-- `hyperframes preview`: Live at `http://localhost:3002/#project/01_project` (HTTP 200 verified).
-- Audio: All 5 voiceover tracks normalized to `-16 LUFS / -1.5 dBTP` via FFmpeg `loudnorm` (measured, not heard).
+| Export File | Resolution & FPS | Duration | Size | Streams | Measured Audio (`volumedetect`) |
+|---|---|---|---|---|---|
+| `kamra_number_7_16x9_youtube.mp4` | `1920×1080 @ 24 fps` | `12:07` (`727.0s`) | `489.74 MB` | `h264` + `aac` 48 kHz stereo | mean `-17.7 dB` / peak `-1.3 dB` |
+| `short_01_217am_phone_call_9x16.mp4` | `1080×1920 @ 24 fps` | `34.0s` | `19.78 MB` | `h264` + `aac` 48 kHz stereo | mean `-14.1 dB` / peak `-1.0 dB` |
+| `short_02_backward_feet_twist_9x16.mp4` | `1080×1920 @ 24 fps` | `37.5s` | `22.70 MB` | `h264` + `aac` 48 kHz stereo | mean `-15.1 dB` / peak `-1.2 dB` |

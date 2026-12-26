@@ -1,0 +1,274 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #09090B;
+      font-family: 'Inter', sans-serif;
+    }
+    .cam {
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 50%;
+    }
+    .cam video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .focus-warn {
+      position: absolute;
+      left: 722px;
+      top: 344px;
+      width: 454px;
+      height: 232px;
+      border: 4px solid #F59E0B;
+      border-radius: 14px;
+      background: rgba(245, 158, 11, 0.12);
+      box-shadow: 0 0 32px rgba(245, 158, 11, 0.50);
+      pointer-events: none;
+    }
+    .focus-warn-tag {
+      position: absolute;
+      right: -4px;
+      top: -36px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #F59E0B;
+      color: #09090B;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .keycap-pill {
+      position: absolute;
+      right: 56px;
+      top: 42px;
+      padding: 14px 24px;
+      border-radius: 18px;
+      background: rgba(17, 17, 20, 0.94);
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .k-cap {
+      padding: 8px 16px;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #2C2C32 0%, #18181C 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
+      border-bottom: 4px solid #09090B;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 22px;
+      font-weight: 700;
+      color: #FAFAFA;
+    }
+    .k-plus {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 20px;
+      font-weight: 700;
+      color: #22D3EE;
+    }
+    .k-label {
+      font-size: 20px;
+      font-weight: 600;
+      color: #E4E4E7;
+      margin-left: 6px;
+    }
+    .code-card {
+      position: absolute;
+      left: 56px;
+      bottom: 64px;
+      padding: 20px 28px;
+      border-radius: 18px;
+      background: rgba(17, 17, 20, 0.95);
+      border: 1.5px solid rgba(59, 130, 246, 0.55);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.52);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .cc-head {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16px;
+      font-weight: 700;
+      color: #22D3EE;
+      margin-bottom: 4px;
+    }
+    .cc-line {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 23px;
+      font-weight: 600;
+      color: #FAFAFA;
+    }
+    .gotcha-card {
+      position: absolute;
+      left: 56px;
+      right: 56px;
+      bottom: 60px;
+      padding: 22px 30px;
+      border-radius: 18px;
+      background: rgba(17, 17, 20, 0.96);
+      border: 2px solid #F59E0B;
+      box-shadow: 0 16px 44px rgba(0, 0, 0, 0.62);
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .gc-badge {
+      padding: 10px 18px;
+      border-radius: 12px;
+      background: rgba(245, 158, 11, 0.22);
+      border: 1px solid rgba(245, 158, 11, 0.55);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 20px;
+      font-weight: 700;
+      color: #FBBF24;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .gc-title {
+      font-size: 25px;
+      font-weight: 800;
+      color: #FAFAFA;
+      margin-bottom: 4px;
+    }
+    .gc-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 19px;
+      color: #E4E4E7;
+    }
+    .ok-card {
+      position: absolute;
+      left: 56px;
+      bottom: 64px;
+      padding: 20px 30px;
+      border-radius: 18px;
+      background: rgba(17, 17, 20, 0.95);
+      border: 2px solid #10B981;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .ok-pill {
+      padding: 8px 16px;
+      border-radius: 10px;
+      background: rgba(16, 185, 129, 0.22);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 22px;
+      font-weight: 700;
+      color: #34D399;
+    }
+    .ok-text {
+      font-size: 26px;
+      font-weight: 800;
+      color: #FAFAFA;
+    }
+    .ok-mono {
+      font-family: 'JetBrains Mono', monospace;
+      color: #34D399;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene_07_script_gotcha" data-width="1920" data-height="1080">
+    <div class="cam" id="sc-camera" data-layout-allow-overflow="true">
+      <video id="sc-vid" class="clip" src="assets/footage/clip_05_script_gotcha_run.mp4" muted playsinline data-start="0" data-duration="52.56"></video>
+      <div class="focus-warn" id="sc-focus-warn" data-layout-ignore="true">
+        <div class="focus-warn-tag">COMMON BEGINNER TRAP</div>
+      </div>
+    </div>
+
+    <div class="keycap-pill" id="sc-key-new">
+      <span class="k-cap">File</span>
+      <span class="k-plus">→</span>
+      <span class="k-cap">New File</span>
+      <span class="k-label">(Ctrl + N)</span>
+    </div>
+
+    <div class="code-card" id="sc-code-card">
+      <div class="cc-head">FIRST PYTHON SCRIPT · sumxy.py</div>
+      <div class="cc-line">x = 10 &nbsp;|&nbsp; y = 20 &nbsp;|&nbsp; z = 2</div>
+      <div class="cc-line" style="color:#22D3EE;">print(y - x + z) &nbsp;# 20 - 10 + 2 = 12</div>
+    </div>
+
+    <div class="keycap-pill" id="sc-key-save">
+      <span class="k-cap">Ctrl</span>
+      <span class="k-plus">+</span>
+      <span class="k-cap">S</span>
+      <span class="k-label">Save Python File</span>
+    </div>
+
+    <div class="gotcha-card" id="sc-gotcha">
+      <div class="gc-badge">⚠ PERMISSION FIX</div>
+      <div>
+        <div class="gc-title">Don't save scripts inside C:\Program Files\Python315!</div>
+        <div class="gc-sub">Windows write-protects Program Files — save to Desktop or a Projects folder instead ✓</div>
+      </div>
+    </div>
+
+    <div class="keycap-pill" id="sc-key-run">
+      <span class="k-cap">F5</span>
+      <span class="k-label">Run → Run Module</span>
+    </div>
+
+    <div class="ok-card" id="sc-ok">
+      <div class="ok-pill">✓ VERIFIED</div>
+      <div class="ok-text">Script Executed Cleanly · Output: <span class="ok-mono">12</span></div>
+    </div>
+  </div>
+
+  <script>
+    // Local 0.0s = global 209.04s; duration = 52.56s
+    // Video structure:
+    // 0.0 - 8.5s: File -> New File
+    // 8.5 - 18.3s: Typing x=10, y=20, z=2, print(y-x+z)
+    // 18.3 - 43.5s: Save As -> Program Files permission popup (~28s local) -> Desktop save
+    // 43.5 - 52.6s: Run -> Run Module (F5) -> Output 12
+    const tl = gsap.timeline({ paused: true });
+
+    gsap.set(['#sc-key-new', '#sc-key-save', '#sc-key-run'], { autoAlpha: 0, y: -16 });
+    gsap.set(['#sc-code-card', '#sc-gotcha', '#sc-ok'], { autoAlpha: 0, y: 22 });
+    gsap.set('#sc-focus-warn', { autoAlpha: 0, scale: 0.94 });
+
+    // File -> New File (local 4.2s)
+    tl.fromTo('#sc-key-new', { autoAlpha: 0, y: -16 }, { autoAlpha: 1, y: 0, duration: 0.24, ease: 'expo.out' }, 4.20)
+      .to('#sc-key-new', { autoAlpha: 0, y: -12, duration: 0.14, ease: 'power3.in' }, 8.30)
+
+      // Zoom onto right editor window & show Glass Code Card (local 8.8s - 18.2s)
+      .to('#sc-camera', { scale: 1.46, x: -160, y: 170, duration: 0.32, ease: 'power2.inOut' }, 8.80)
+      .fromTo('#sc-code-card', { autoAlpha: 0, y: 22 }, { autoAlpha: 1, y: 0, duration: 0.26, ease: 'expo.out' }, 9.40)
+      .to('#sc-code-card', { autoAlpha: 0, y: 14, duration: 0.16, ease: 'power3.in' }, 18.20)
+      .to('#sc-camera', { scale: 1, x: 0, y: 0, duration: 0.28, ease: 'power2.inOut' }, 18.40)
+
+      // Ctrl + S keycap synced to VO "When you press Control S" (local 22.4s)
+      .fromTo('#sc-key-save', { autoAlpha: 0, y: -16 }, { autoAlpha: 1, y: 0, duration: 0.24, ease: 'expo.out' }, 22.40)
+      .to('#sc-key-save', { autoAlpha: 0, y: -12, duration: 0.14, ease: 'power3.in' }, 28.40)
+
+      // GOTCHA MOMENT: Permission warning popup (local 29.5s - 43.0s)
+      .to('#sc-camera', { scale: 1.45, x: 10, y: 40, duration: 0.30, ease: 'power2.inOut' }, 29.50)
+      .fromTo('#sc-focus-warn', { autoAlpha: 0, scale: 0.94 }, { autoAlpha: 1, scale: 1, duration: 0.24, ease: 'expo.out' }, 29.80)
+      .fromTo('#sc-gotcha', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.28, ease: 'expo.out' }, 30.00)
+      .to('#sc-focus-warn', { autoAlpha: 0, duration: 0.16, ease: 'power3.in' }, 35.80)
+      .to('#sc-camera', { scale: 1, x: 0, y: 0, duration: 0.28, ease: 'power2.inOut' }, 36.00)
+      .to('#sc-gotcha', { autoAlpha: 0, y: 16, duration: 0.16, ease: 'power3.in' }, 43.00)
+
+      // F5 Run Module (local 43.5s -> 49.0s)
+      .fromTo('#sc-key-run', { autoAlpha: 0, y: -16 }, { autoAlpha: 1, y: 0, duration: 0.24, ease: 'expo.out' }, 43.50)
+      .to('#sc-key-run', { autoAlpha: 0, y: -12, duration: 0.14, ease: 'power3.in' }, 48.90)
+
+      // Punch-in zoom on IDLE Shell Output: 12 right as 12 prints (local 49.2s)
+      .to('#sc-camera', { scale: 1.62, x: 220, y: 195, duration: 0.28, ease: 'power2.inOut' }, 49.20)
+      .fromTo('#sc-ok', { autoAlpha: 0, y: 22 }, { autoAlpha: 1, y: 0, duration: 0.24, ease: 'expo.out' }, 49.50)
+      .to('#sc-ok', { autoAlpha: 0, y: 14, duration: 0.16, ease: 'power3.in' }, 52.18)
+      .to('#sc-camera', { scale: 1, x: 0, y: 0, duration: 0.24, ease: 'power2.inOut' }, 52.28);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines['scene_07_script_gotcha'] = tl;
+  </script>
+</template>

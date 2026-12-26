@@ -1,0 +1,254 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #09090B;
+      font-family: 'Inter', sans-serif;
+      color: #FAFAFA;
+    }
+    .intro-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 25%, rgba(59, 130, 246, 0.26), transparent 55%),
+        radial-gradient(circle at 80% 80%, rgba(34, 211, 238, 0.14), transparent 45%),
+        linear-gradient(rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+        #09090B;
+      background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px, 100% 100%;
+    }
+    .brand-stage {
+      position: absolute;
+      inset: 80px 120px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .brand-logo-wrap {
+      width: 164px;
+      height: 164px;
+      margin-bottom: 28px;
+      border-radius: 50%;
+      padding: 6px;
+      background: rgba(17, 17, 20, 0.92);
+      border: 2.5px solid rgba(59, 130, 246, 0.65);
+      box-shadow: 0 0 44px rgba(59, 130, 246, 0.36);
+    }
+    .brand-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      display: block;
+    }
+    .brand-name {
+      font-size: 84px;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      color: #FAFAFA;
+      margin-bottom: 12px;
+    }
+    .brand-handle {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 26px;
+      font-weight: 700;
+      color: #22D3EE;
+      padding: 8px 22px;
+      border-radius: 999px;
+      background: rgba(34, 211, 238, 0.12);
+      border: 1.5px solid rgba(34, 211, 238, 0.40);
+      margin-bottom: 28px;
+    }
+    .brand-tagline {
+      font-size: 34px;
+      font-weight: 600;
+      color: #E4E4E7;
+      margin-bottom: 36px;
+    }
+    .audience-row {
+      display: flex;
+      gap: 20px;
+    }
+    .aud-chip {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 22px;
+      font-weight: 600;
+      color: #FAFAFA;
+      padding: 14px 26px;
+      border-radius: 14px;
+      background: rgba(17, 17, 20, 0.92);
+      border: 1.5px solid rgba(59, 130, 246, 0.45);
+    }
+    /* Roadmap Phase */
+    .road-stage {
+      position: absolute;
+      inset: 80px 96px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .road-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 22px;
+      font-weight: 700;
+      color: #22D3EE;
+      letter-spacing: 0.06em;
+      margin-bottom: 12px;
+    }
+    .road-title {
+      font-size: 64px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      margin-bottom: 48px;
+      color: #FAFAFA;
+    }
+    .road-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 20px;
+    }
+    .road-card {
+      background: rgba(17, 17, 20, 0.92);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      border-radius: 20px;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .road-step-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 22px;
+      font-weight: 700;
+      color: #22D3EE;
+      background: rgba(59, 130, 246, 0.20);
+      border: 1px solid rgba(59, 130, 246, 0.45);
+      width: fit-content;
+      padding: 6px 14px;
+      border-radius: 10px;
+    }
+    .road-card-title {
+      font-size: 28px;
+      font-weight: 800;
+      color: #FAFAFA;
+      line-height: 1.2;
+    }
+    .road-card-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 18px;
+      color: #D4D4D8;
+      line-height: 1.4;
+    }
+    .road-bar {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.10);
+      overflow: hidden;
+      margin-top: auto;
+    }
+    .road-fill {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, #3B82F6, #22D3EE);
+      transform-origin: left center;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene_02_intro" data-width="1920" data-height="1080">
+    <div class="intro-bg" data-layout-ignore="true"></div>
+
+    <!-- Phase 1: Brand Welcome (0.0s - 11.4s) -->
+    <div class="brand-stage" id="intro-brand">
+      <div class="brand-logo-wrap" id="brand-logo">
+        <img src="assets/images/sazidhabib_logo.png" alt="Sazid Habib official logo" />
+      </div>
+      <h1 class="brand-name" id="brand-name" data-var-text="channelName">Sazid Habib</h1>
+      <div class="brand-handle" id="brand-handle" data-var-text="channelHandle">@sazidhabib</div>
+      <div class="brand-tagline" id="brand-tag">Clean installs &amp; quick Windows fixes. Zero guesswork.</div>
+      <div class="audience-row" id="aud-row">
+        <div class="aud-chip">✓ First-Time Beginners</div>
+        <div class="aud-chip">✓ Pro Dev Environments</div>
+      </div>
+    </div>
+
+    <!-- Phase 2: 5-Step Micro-Roadmap (11.6s - 23.6s) -->
+    <div class="road-stage" id="intro-roadmap">
+      <div class="road-kicker" id="road-kicker">QUICK GAME PLAN · 5 CLEAN STEPS</div>
+      <h2 class="road-title" id="road-title">Your Python 3.15.3 Setup Roadmap</h2>
+      <div class="road-row">
+        <div class="road-card" id="rc-1">
+          <div class="road-step-badge">01</div>
+          <div class="road-card-title">Download</div>
+          <div class="road-card-sub">Official standalone 64-bit .exe</div>
+          <div class="road-bar"><div class="road-fill" id="rf-1"></div></div>
+        </div>
+        <div class="road-card" id="rc-2">
+          <div class="road-step-badge">02</div>
+          <div class="road-card-title">Custom Setup</div>
+          <div class="road-card-sub">PATH + All Users + pip + py</div>
+          <div class="road-bar"><div class="road-fill" id="rf-2"></div></div>
+        </div>
+        <div class="road-card" id="rc-3">
+          <div class="road-step-badge">03</div>
+          <div class="road-card-title">Verify CMD</div>
+          <div class="road-card-sub">Live check in Command Prompt</div>
+          <div class="road-bar"><div class="road-fill" id="rf-3"></div></div>
+        </div>
+        <div class="road-card" id="rc-4">
+          <div class="road-step-badge">04</div>
+          <div class="road-card-title">IDLE Shell</div>
+          <div class="road-card-sub">Interactive single-line test</div>
+          <div class="road-bar"><div class="road-fill" id="rf-4"></div></div>
+        </div>
+        <div class="road-card" id="rc-5">
+          <div class="road-step-badge">05</div>
+          <div class="road-card-title">First Script</div>
+          <div class="road-card-sub">Save fix + Run Module (F5)</div>
+          <div class="road-bar"><div class="road-fill" id="rf-5"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Brand Welcome phase (VO 22.15 - 33.8s -> local 0.0 - 11.6s)
+    tl.fromTo('#brand-logo', { autoAlpha: 0, scale: 0.88, y: 18 }, { autoAlpha: 1, scale: 1, y: 0, duration: 0.30, ease: 'expo.out' }, 0.15)
+      .fromTo('#brand-name', { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.22, ease: 'power3.out' }, 0.35)
+      .fromTo('#brand-handle', { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.24, ease: 'expo.out' }, 0.55)
+      .fromTo('#brand-tag', { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.26, ease: 'expo.out' }, 1.90)
+      .fromTo('#aud-row', { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.28, ease: 'expo.out' }, 6.10)
+
+      // Transition to Roadmap right at "here is our quick game plan" (~11.4s local)
+      .to('#intro-brand', { autoAlpha: 0, filter: 'blur(8px)', duration: 0.18, ease: 'power3.in' }, 11.20)
+      .fromTo('#intro-roadmap', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.08, ease: 'none' }, 11.40)
+      .fromTo('#road-kicker', { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.22, ease: 'expo.out' }, 11.45)
+      .fromTo('#road-title', { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.22, ease: 'power3.out' }, 11.58)
+
+      // 5 Step Cards light up synced to VO (34.7s - 45.8s -> local 12.55s - 23.65s)
+      .fromTo('#rc-1', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.26, ease: 'expo.out' }, 12.30)
+      .fromTo('#rf-1', { scaleX: 0 }, { scaleX: 1, duration: 0.32, ease: 'power3.out' }, 12.45)
+
+      .fromTo('#rc-2', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.26, ease: 'expo.out' }, 14.50)
+      .fromTo('#rf-2', { scaleX: 0 }, { scaleX: 1, duration: 0.32, ease: 'power3.out' }, 14.65)
+
+      .fromTo('#rc-3', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.26, ease: 'expo.out' }, 17.30)
+      .fromTo('#rf-3', { scaleX: 0 }, { scaleX: 1, duration: 0.32, ease: 'power3.out' }, 17.45)
+
+      .fromTo('#rc-4', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.26, ease: 'expo.out' }, 19.60)
+      .fromTo('#rf-4', { scaleX: 0 }, { scaleX: 1, duration: 0.32, ease: 'power3.out' }, 19.75)
+
+      .fromTo('#rc-5', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.26, ease: 'expo.out' }, 21.10)
+      .fromTo('#rf-5', { scaleX: 0 }, { scaleX: 1, duration: 0.32, ease: 'power3.out' }, 21.25)
+
+      .to('#intro-roadmap', { autoAlpha: 0, filter: 'blur(6px)', duration: 0.16, ease: 'power3.in' }, 23.62);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines['scene_02_intro'] = tl;
+  </script>
+</template>

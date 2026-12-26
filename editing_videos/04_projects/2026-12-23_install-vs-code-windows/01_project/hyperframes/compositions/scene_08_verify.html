@@ -1,0 +1,164 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #09090B;
+      font-family: 'Inter', sans-serif;
+    }
+    .cam {
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 50%;
+    }
+    .cam video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .focus-box {
+      position: absolute;
+      border: 4px solid #3B82F6;
+      border-radius: 10px;
+      background: rgba(59, 130, 246, 0.16);
+      box-shadow: 0 0 28px rgba(59, 130, 246, 0.58);
+      pointer-events: none;
+    }
+    .focus-tag {
+      position: absolute;
+      left: 0;
+      top: -38px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #3B82F6;
+      color: #FFFFFF;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .focus-box.cyan {
+      border-color: #22D3EE;
+      background: rgba(34, 211, 238, 0.16);
+      box-shadow: 0 0 28px rgba(34, 211, 238, 0.56);
+    }
+    .focus-box.cyan .focus-tag { background: #22D3EE; color: #09090B; }
+
+    .f-openwith { left: 468px; top: 874px; width: 204px; height: 38px; }
+    .f-index    { left: 374px; top: 248px; width: 326px; height: 38px; }
+    .f-tab      { left: 850px; top: 180px; width: 150px; height: 42px; }
+
+    .keycap-badge {
+      position: absolute;
+      right: 64px;
+      bottom: 64px;
+      padding: 14px 24px;
+      border-radius: 16px;
+      background: rgba(17, 17, 20, 0.95);
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.50);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .keycap {
+      padding: 8px 18px;
+      border-radius: 10px;
+      background: #18181B;
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
+      border-bottom: 4px solid rgba(255, 255, 255, 0.30);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 22px;
+      font-weight: 700;
+      color: #22D3EE;
+    }
+    .keycap-label { font-size: 21px; font-weight: 700; color: #FAFAFA; }
+
+    .verified-card {
+      position: absolute;
+      left: 56px;
+      bottom: 60px;
+      padding: 20px 30px;
+      border-radius: 18px;
+      background: rgba(17, 17, 20, 0.96);
+      border: 2px solid #10B981;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.58), 0 0 32px rgba(16, 185, 129, 0.28);
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .v-pill {
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: #10B981;
+      color: #09090B;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 18px;
+      font-weight: 800;
+    }
+    .v-text { font-size: 24px; font-weight: 800; color: #FAFAFA; }
+    .v-mono { font-family: 'JetBrains Mono', monospace; color: #34D399; }
+  </style>
+
+  <div id="root" data-composition-id="scene_08_verify" data-width="1920" data-height="1080">
+    <div class="cam" id="ver-camera" data-layout-allow-overflow="true">
+      <video id="ver-vid" class="clip" src="assets/footage/clip_05_verify.mp4" muted playsinline data-start="0" data-duration="27.70"></video>
+
+      <div class="focus-box f-openwith" id="f-openwith" data-layout-ignore="true">
+        <div class="focus-tag">CLICK OPEN WITH CODE</div>
+      </div>
+      <div class="focus-box cyan f-index" id="f-index" data-layout-ignore="true">
+        <div class="focus-tag">NEW FILE CREATED</div>
+      </div>
+      <div class="focus-box cyan f-tab" id="f-tab" data-layout-ignore="true">
+        <div class="focus-tag">READY TO CODE</div>
+      </div>
+    </div>
+
+    <div class="keycap-badge" id="key-enter">
+      <div class="keycap">Enter</div>
+      <div class="keycap-label">Create <span style="font-family:'JetBrains Mono',monospace; color:#22D3EE;">index.htm</span></div>
+    </div>
+
+    <div class="verified-card" id="verified-card">
+      <div class="v-pill">✓ VERIFIED</div>
+      <div class="v-text">Folder opened in VS Code &amp; <span class="v-mono">index.htm</span> saved on disk</div>
+    </div>
+  </div>
+
+  <script>
+    // Local 0.0s = global 161.60s; duration = 27.70s
+    // 0.0-5.8s: Desktop -> New Folder
+    // 5.8-11.5s: Right-click -> App extensions -> Open with Code
+    // 11.5-14.8s: VS Code opens directly inside New folder
+    // 14.8-20.6s: New File icon -> index.htm created cleanly
+    // 20.6-27.7s: File Explorer proves index.htm is saved on PC
+    const tl = gsap.timeline({ paused: true });
+
+    gsap.set(['#f-openwith', '#f-index', '#f-tab'], { autoAlpha: 0, scale: 0.94 });
+    gsap.set(['#key-enter', '#verified-card'], { autoAlpha: 0, y: 20 });
+
+    // Zoom flush to bottom-left corner (scale 1.50, x: 480, y: -270) so full "New folder" label + "Open with Code" stay 100% uncropped
+    tl.to('#ver-camera', { scale: 1.50, x: 480, y: -270, duration: 0.30, ease: 'power2.inOut' }, 6.20)
+      .fromTo('#f-openwith', { autoAlpha: 0, scale: 0.94 }, { autoAlpha: 1, scale: 1, duration: 0.22, ease: 'expo.out' }, 7.60)
+      .to('#f-openwith', { autoAlpha: 0, duration: 0.14, ease: 'power3.in' }, 11.20)
+      .to('#ver-camera', { scale: 1.0, x: 0, y: 0, duration: 0.28, ease: 'power2.inOut' }, 11.35)
+
+      // Zoom into VS Code sidebar & index.htm tab
+      .to('#ver-camera', { scale: 1.40, x: 160, y: 120, duration: 0.30, ease: 'power2.inOut' }, 15.00)
+      .fromTo(['#f-index', '#f-tab'], { autoAlpha: 0, scale: 0.94 }, { autoAlpha: 1, scale: 1, duration: 0.22, stagger: 0.10, ease: 'expo.out' }, 17.85)
+      .fromTo('#key-enter', { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.24, ease: 'expo.out' }, 18.80)
+      .to(['#f-index', '#f-tab', '#key-enter'], { autoAlpha: 0, duration: 0.14, ease: 'power3.in' }, 20.30)
+      .to('#ver-camera', { scale: 1.0, x: 0, y: 0, duration: 0.28, ease: 'power2.inOut' }, 20.45)
+
+      // Emerald Verified Payoff Card as File Explorer proves index.htm is saved
+      .fromTo('#verified-card', { autoAlpha: 0, y: 24, scale: 0.97 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.30, ease: 'expo.out' }, 23.40)
+      .to('#verified-card', { autoAlpha: 0, y: 16, duration: 0.16, ease: 'power3.in' }, 27.45);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines['scene_08_verify'] = tl;
+  </script>
+</template>

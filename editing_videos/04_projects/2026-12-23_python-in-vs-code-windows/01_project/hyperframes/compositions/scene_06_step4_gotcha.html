@@ -1,0 +1,275 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #09090B;
+      font-family: 'Inter', sans-serif;
+    }
+    .cam {
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 50%;
+    }
+    .cam video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .focus-box {
+      position: absolute;
+      border: 4px solid #F43F5E;
+      border-radius: 10px;
+      background: rgba(244, 63, 94, 0.16);
+      box-shadow: 0 0 30px rgba(244, 63, 94, 0.62);
+      pointer-events: none;
+    }
+    .focus-box.emerald {
+      border-color: #10B981;
+      background: rgba(16, 185, 129, 0.15);
+      box-shadow: 0 0 28px rgba(16, 185, 129, 0.58);
+    }
+    .focus-box.amber {
+      border-color: #F59E0B;
+      background: rgba(245, 158, 11, 0.16);
+      box-shadow: 0 0 28px rgba(245, 158, 11, 0.58);
+    }
+    .focus-tag {
+      position: absolute;
+      left: 0;
+      top: -36px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: #F43F5E;
+      color: #FFFFFF;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .focus-box.emerald .focus-tag { background: #10B981; color: #09090B; }
+    .focus-box.amber .focus-tag { background: #F59E0B; color: #09090B; }
+
+    .f-readonly { left: 694px; top: 888px; width: 280px; height: 48px; }
+    .f-runterm  { left: 472px; top: 278px; width: 428px; height: 74px; }
+    .f-already  { left: 1338px; top: 922px; width: 568px; height: 62px; }
+
+    .callout-card {
+      position: absolute;
+      left: 64px;
+      bottom: 64px;
+      padding: 18px 26px;
+      border-radius: 16px;
+      background: rgba(17, 17, 20, 0.96);
+      border: 1.5px solid rgba(59, 130, 246, 0.56);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.58);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      max-width: 1180px;
+    }
+    .callout-card.rose  { border-color: rgba(244, 63, 94, 0.72); }
+    .callout-card.amber { border-color: rgba(245, 158, 11, 0.72); }
+    .callout-card.green { border-color: rgba(16, 185, 129, 0.72); }
+    .callout-card.pos-tr { left: auto; right: 64px; top: 135px; bottom: auto; }
+    .pill {
+      padding: 7px 14px;
+      border-radius: 8px;
+      background: rgba(59, 130, 246, 0.22);
+      color: #60A5FA;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .pill.rose  { background: rgba(244, 63, 94, 0.24); color: #FB7185; }
+    .pill.amber { background: rgba(245, 158, 11, 0.24); color: #FBBF24; }
+    .pill.green { background: rgba(16, 185, 129, 0.22); color: #34D399; }
+    .c-text { font-size: 22px; font-weight: 700; color: #FAFAFA; }
+    .c-mono { font-family: 'JetBrains Mono', monospace; color: #22D3EE; }
+
+    .keycap-badge {
+      position: absolute;
+      right: 64px;
+      bottom: 64px;
+      padding: 16px 24px;
+      border-radius: 16px;
+      background: rgba(17, 17, 20, 0.95);
+      border: 1.5px solid rgba(34, 211, 238, 0.55);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.54);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .key {
+      padding: 6px 14px;
+      border-radius: 8px;
+      background: #18181B;
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
+      box-shadow: 0 3px 0 rgba(255, 255, 255, 0.14);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 20px;
+      font-weight: 700;
+      color: #FAFAFA;
+    }
+    .key-plus { font-family: 'JetBrains Mono', monospace; font-size: 18px; color: #A1A1AA; font-weight: 700; }
+    .key-desc { margin-left: 10px; font-size: 20px; font-weight: 700; color: #22D3EE; }
+
+    /* Clean VS Code Context-Menu Visual Card for Stop Code Run */
+    .stop-menu-card {
+      position: absolute;
+      left: 740px;
+      top: 520px;
+      width: 440px;
+      border-radius: 16px;
+      background: rgba(17, 17, 20, 0.97);
+      border: 2px solid rgba(245, 158, 11, 0.72);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.75), 0 0 32px rgba(245, 158, 11, 0.25);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .sm-head {
+      padding: 6px 14px 8px 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      font-weight: 700;
+      color: #FBBF24;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+      letter-spacing: 0.04em;
+    }
+    .sm-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 19px;
+      font-weight: 600;
+      color: #A1A1AA;
+    }
+    .sm-item.active {
+      background: rgba(245, 158, 11, 0.22);
+      border: 1.5px solid #F59E0B;
+      color: #FAFAFA;
+      font-weight: 800;
+    }
+    .sm-stop-dot {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      background: #F43F5E;
+      margin-right: 10px;
+    }
+    .sm-key {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 15px;
+      font-weight: 700;
+      color: #FBBF24;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene_06_step4_gotcha" data-width="1920" data-height="1080">
+    <div class="cam" id="s4-cam" data-layout-allow-overflow="true">
+      <video id="s4-vid-a" class="clip" src="assets/footage/clip_04a_input.mp4" muted playsinline data-start="0" data-duration="14.50"></video>
+      <video id="s4-vid-b" class="clip" src="assets/footage/clip_04b_readonly.mp4" muted playsinline data-start="14.50" data-duration="21.00" data-hf-media-start-basis="local"></video>
+      <video id="s4-vid-c" class="clip" src="assets/footage/clip_04c_settings.mp4" muted playsinline data-start="35.50" data-duration="11.30" data-hf-media-start-basis="local"></video>
+      <video id="s4-vid-d" class="clip" src="assets/footage/clip_04d_already.mp4" muted playsinline data-start="46.80" data-duration="11.40" data-hf-media-start-basis="local"></video>
+
+      <div class="focus-box f-readonly" id="f-readonly" data-layout-ignore="true">
+        <div class="focus-tag">✗ READ-ONLY OUTPUT PANEL</div>
+      </div>
+      <div class="focus-box emerald f-runterm" id="f-runterm" data-layout-ignore="true">
+        <div class="focus-tag">✓ CHECK: RUN IN TERMINAL</div>
+      </div>
+      <div class="focus-box amber f-already" id="f-already" data-layout-ignore="true">
+        <div class="focus-tag">STUCK INPUT PROCESS</div>
+      </div>
+    </div>
+
+    <div class="callout-card amber" id="c-unsaved">
+      <div class="pill amber">SAVE FIRST</div>
+      <div class="c-text">White dot on tab = unsaved! Press <span class="c-mono">Ctrl + S</span> before running</div>
+    </div>
+
+    <div class="keycap-badge" id="kb-save4">
+      <span class="key">Ctrl</span>
+      <span class="key-plus">+</span>
+      <span class="key">S</span>
+      <span class="key-desc">Save</span>
+    </div>
+
+    <div class="callout-card rose pos-tr" id="c-readonly">
+      <div class="pill rose">TRAP #2 · #1 BEGINNER ERROR</div>
+      <div class="c-text"><span class="c-mono">Output</span> tab is read-only — it cannot accept keyboard <span class="c-mono">input()</span></div>
+    </div>
+
+    <div class="callout-card green" id="c-fix">
+      <div class="pill green">PERMANENT FIX</div>
+      <div class="c-text">Settings → search <span class="c-mono">run in terminal</span> → check <span class="c-mono">Code-runner: Run In Terminal</span></div>
+    </div>
+
+    <div class="callout-card amber pos-tr" id="c-already">
+      <div class="pill amber">PRO TIP</div>
+      <div class="c-text"><span class="c-mono">Code is already running!</span> → Right-click Output → <span class="c-mono">Stop Code Run</span></div>
+    </div>
+
+    <div class="stop-menu-card" id="stop-menu">
+      <div class="sm-head">OUTPUT CONTEXT MENU · STOP STUCK RUN</div>
+      <div class="sm-item"><span>Copy</span><span class="sm-key">Ctrl+C</span></div>
+      <div class="sm-item active"><span><span class="sm-stop-dot"></span>Stop Code Run</span><span class="sm-key">Ctrl+Alt+M</span></div>
+      <div class="sm-item"><span>Clear Output</span><span class="sm-key"></span></div>
+    </div>
+  </div>
+
+  <script>
+    // Local 0.00s = global 119.80s | duration = 58.20s
+    // 0.0-14.5s: Add input() + white dot unsaved reminder (8.4-14.2s)
+    // 14.5-35.5s: Save + Run -> 20.6s "Cannot edit in read-only editor"
+    // 35.5-46.8s: Gear -> Settings -> search "run in terminal" -> check Code-runner: Run In Terminal
+    // 46.8-58.2s: Pro Tip: "Code is already running!" -> Stop Code Run
+    const tl = gsap.timeline({ paused: true });
+
+    gsap.set(['#f-readonly', '#f-runterm', '#f-already'], { autoAlpha: 0, scale: 0.94 });
+    gsap.set(['#c-unsaved', '#kb-save4', '#c-readonly', '#c-fix', '#c-already', '#stop-menu'], { autoAlpha: 0, y: 20 });
+
+    // Unsaved white dot tip
+    tl.fromTo('#c-unsaved', { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.26, ease: 'expo.out' }, 8.30)
+      .fromTo('#kb-save4', { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.24, ease: 'expo.out' }, 8.50)
+      .to(['#c-unsaved', '#kb-save4'], { autoAlpha: 0, y: 12, duration: 0.14, ease: 'power3.in' }, 14.25)
+
+      // #1 Gotcha: Cannot edit in read-only editor! (Output panel 100% unobstructed)
+      .to('#s4-cam', { scale: 1.36, x: 40, y: -165, duration: 0.32, ease: 'power2.inOut' }, 20.30)
+      .fromTo('#f-readonly', { autoAlpha: 0, scale: 0.94 }, { autoAlpha: 1, scale: 1, duration: 0.24, ease: 'expo.out' }, 20.55)
+      .fromTo('#c-readonly', { autoAlpha: 0, y: -16 }, { autoAlpha: 1, y: 0, duration: 0.26, ease: 'expo.out' }, 20.60)
+      .to(['#f-readonly', '#c-readonly'], { autoAlpha: 0, duration: 0.15, ease: 'power3.in' }, 35.15)
+
+      // Reset camera for Gear -> Settings (35.5-40.6s) -> search "run in terminal" (40.6-44.6s) -> zoom & tick [✓] ON at 45.4s!
+      .to('#s4-cam', { scale: 1.0, x: 0, y: 0, duration: 0.26, ease: 'power2.inOut' }, 35.40)
+      .fromTo('#c-fix', { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.26, ease: 'expo.out' }, 36.20)
+      .to('#s4-cam', { scale: 1.38, x: 160, y: 145, duration: 0.30, ease: 'power2.inOut' }, 44.35)
+      .fromTo('#f-runterm', { autoAlpha: 0, scale: 0.94 }, { autoAlpha: 1, scale: 1, duration: 0.24, ease: 'expo.out' }, 44.65)
+      .to(['#f-runterm', '#c-fix'], { autoAlpha: 0, duration: 0.14, ease: 'power3.in' }, 46.55)
+
+      // Pro Tip: 46.8-54.0s "Code is already running!" -> 54.0-58.2s Output + Stop Code Run Menu Card
+      .to('#s4-cam', { scale: 1.32, x: -245, y: -165, duration: 0.30, ease: 'power2.inOut' }, 46.90)
+      .fromTo('#f-already', { autoAlpha: 0, scale: 0.94 }, { autoAlpha: 1, scale: 1, duration: 0.24, ease: 'expo.out' }, 47.20)
+      .fromTo('#c-already', { autoAlpha: 0, y: -16 }, { autoAlpha: 1, y: 0, duration: 0.26, ease: 'expo.out' }, 47.30)
+      .to('#f-already', { autoAlpha: 0, duration: 0.14, ease: 'power3.in' }, 53.80)
+      .to('#s4-cam', { scale: 1.18, x: 40, y: -95, duration: 0.30, ease: 'power2.inOut' }, 54.00)
+      .fromTo('#stop-menu', { autoAlpha: 0, y: 18, scale: 0.95 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.26, ease: 'expo.out' }, 54.30)
+
+      // Clean exit
+      .to(['#c-already', '#stop-menu'], { autoAlpha: 0, y: -12, duration: 0.14, ease: 'power3.in' }, 57.85)
+      .to('#s4-cam', { scale: 1.0, x: 0, y: 0, duration: 0.24, ease: 'power2.inOut' }, 57.85);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines['scene_06_step4_gotcha'] = tl;
+  </script>
+</template>

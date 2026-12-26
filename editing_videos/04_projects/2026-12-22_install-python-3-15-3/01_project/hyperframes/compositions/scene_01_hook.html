@@ -1,0 +1,320 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #09090B;
+      font-family: 'Inter', sans-serif;
+      color: #FAFAFA;
+    }
+    .hook-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 78% 24%, rgba(59, 130, 246, 0.30), transparent 52%),
+        radial-gradient(circle at 18% 82%, rgba(34, 211, 238, 0.16), transparent 46%),
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        #09090B;
+      background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px, 100% 100%;
+    }
+    .hook-frame {
+      position: absolute;
+      inset: 64px 96px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .hook-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+    .hook-top-pill {
+      display: inline-flex;
+      width: fit-content;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.18);
+      border: 1.5px solid rgba(59, 130, 246, 0.50);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 20px;
+      font-weight: 700;
+      color: #22D3EE;
+      letter-spacing: 0.04em;
+    }
+    .hook-brand-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 18px 8px 10px;
+      border-radius: 999px;
+      background: rgba(17, 17, 20, 0.88);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      font-size: 22px;
+      font-weight: 800;
+      color: #FAFAFA;
+      letter-spacing: -0.02em;
+    }
+    .hook-brand-tag img {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: block;
+    }
+    .hook-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #10B981;
+    }
+    .hook-headline {
+      font-size: 76px;
+      font-weight: 900;
+      letter-spacing: -0.035em;
+      line-height: 1.06;
+      margin-bottom: 36px;
+      color: #FAFAFA;
+    }
+    .hook-word {
+      display: inline-block;
+      margin-right: 18px;
+    }
+    .hook-word.cyan {
+      color: #22D3EE;
+    }
+    .proof-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      width: 100%;
+    }
+    .proof-card {
+      background: rgba(17, 17, 20, 0.94);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .proof-card.verified {
+      border-color: rgba(16, 185, 129, 0.50);
+    }
+    .proof-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 22px;
+      background: rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 18px;
+      font-weight: 700;
+      color: #E4E4E7;
+    }
+    .proof-ok {
+      color: #10B981;
+      font-size: 17px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.40);
+    }
+    .proof-img-wrap {
+      width: 100%;
+      height: 360px;
+      overflow: hidden;
+      background: #0B0B0E;
+    }
+    .proof-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 42% 38%;
+    }
+    .proof-img-wrap.idle img {
+      object-position: 50% 34%;
+    }
+    /* Phase 2: 4 Promise Cards */
+    .promise-stage {
+      position: absolute;
+      inset: 64px 96px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .promise-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 22px;
+      font-weight: 700;
+      color: #22D3EE;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .promise-title {
+      font-size: 62px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      color: #FAFAFA;
+      margin-bottom: 42px;
+    }
+    .promise-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .p-card {
+      background: rgba(17, 17, 20, 0.94);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      border-radius: 18px;
+      padding: 28px 32px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .p-card.cobalt { border-color: rgba(59, 130, 246, 0.55); }
+    .p-card.cyan   { border-color: rgba(34, 211, 238, 0.50); }
+    .p-card.amber  { border-color: rgba(245, 158, 11, 0.55); }
+    .p-card.green  { border-color: rgba(16, 185, 129, 0.55); }
+    .p-num {
+      width: 64px;
+      height: 64px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 26px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .p-card.cobalt .p-num { background: rgba(59, 130, 246, 0.20); color: #60A5FA; }
+    .p-card.cyan   .p-num { background: rgba(34, 211, 238, 0.18); color: #22D3EE; }
+    .p-card.amber  .p-num { background: rgba(245, 158, 11, 0.20); color: #FBBF24; }
+    .p-card.green  .p-num { background: rgba(16, 185, 129, 0.20); color: #34D399; }
+    .p-label {
+      font-size: 30px;
+      font-weight: 700;
+      color: #FAFAFA;
+      margin-bottom: 6px;
+    }
+    .p-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 19px;
+      color: #D4D4D8;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene_01_hook" data-width="1920" data-height="1080">
+    <div class="hook-bg" data-layout-ignore="true"></div>
+
+    <!-- Phase 1: Proof-First Visual Hook (0.0s - 9.4s) -->
+    <div class="hook-frame" id="hook-phase-1">
+      <div class="hook-header-row" id="hook-pill">
+        <div class="hook-top-pill">
+          <span class="hook-dot"></span>
+          <span data-var-text="yearBadge">2026</span> · WINDOWS 11 · VERIFIED SETUP
+        </div>
+        <div class="hook-brand-tag">
+          <img src="assets/images/sazidhabib_logo.png" alt="Sazid Habib Logo" />
+          <span data-var-text="channelName">Sazid Habib</span>
+        </div>
+      </div>
+      <h1 class="hook-headline" id="hook-headline">
+        <span class="hook-word">Install</span>
+        <span class="hook-word cyan" data-var-text="pythonVersion">Python 3.15.3</span>
+        <span class="hook-word">Cleanly</span>
+        <span class="hook-word">on</span>
+        <span class="hook-word">Windows 11</span>
+      </h1>
+      <div class="proof-grid">
+        <div class="proof-card verified" id="hook-proof-cmd">
+          <div class="proof-head">
+            <span>Command Prompt · PATH Live</span>
+            <span class="proof-ok">✓ VERIFIED</span>
+          </div>
+          <div class="proof-img-wrap">
+            <img src="assets/images/proof_cmd.jpg" alt="Python 3.15.3 running in Command Prompt" />
+          </div>
+        </div>
+        <div class="proof-card verified" id="hook-proof-idle">
+          <div class="proof-head">
+            <span>IDLE 3.15.3 · First Script Executed</span>
+            <span class="proof-ok">✓ OUTPUT: 12</span>
+          </div>
+          <div class="proof-img-wrap idle">
+            <img src="assets/images/proof_idle.jpg" alt="Python 3.15.3 script running in IDLE" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 2: 4 Outcome Promises (9.5s - 22.0s) -->
+    <div class="promise-stage" id="hook-phase-2">
+      <div class="promise-kicker" id="promise-kicker">IN THE NEXT 4 MINUTES</div>
+      <h2 class="promise-title" id="promise-title">Everything Working on the First Try</h2>
+      <div class="promise-grid">
+        <div class="p-card cobalt" id="p-card-1">
+          <div class="p-num">01</div>
+          <div>
+            <div class="p-label">Official 64-bit Installer</div>
+            <div class="p-sub">python.org standalone .exe</div>
+          </div>
+        </div>
+        <div class="p-card cyan" id="p-card-2">
+          <div class="p-num">02</div>
+          <div>
+            <div class="p-label">System PATH Configured</div>
+            <div class="p-sub">C:\Program Files\Python315</div>
+          </div>
+        </div>
+        <div class="p-card amber" id="p-card-3">
+          <div class="p-num">!</div>
+          <div>
+            <div class="p-label">Avoid Permission Error</div>
+            <div class="p-sub">Fix the #1 beginner IDLE save trap</div>
+          </div>
+        </div>
+        <div class="p-card green" id="p-card-4">
+          <div class="p-num">✓</div>
+          <div>
+            <div class="p-label">First Python Program Live</div>
+            <div class="p-sub">Verified in CMD &amp; IDLE Shell</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Frame 0 already shows the hero badge + headline crisply (zero blank Frame 0), proof cards punch in immediately
+    gsap.set(['#hook-pill', '#hook-headline .hook-word'], { autoAlpha: 1, opacity: 1, y: 0, filter: 'blur(0px)' });
+    tl.fromTo('#hook-proof-cmd', { autoAlpha: 0, y: 24, scale: 0.97 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.28, ease: 'expo.out' }, 0.10)
+      .fromTo('#hook-proof-idle', { autoAlpha: 0, y: 24, scale: 0.97 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.28, ease: 'expo.out' }, 0.28)
+
+      // Clean blur-out of Phase 1 right before "In the next four minutes..."
+      .to('#hook-phase-1', { autoAlpha: 0, filter: 'blur(8px)', duration: 0.20, ease: 'power3.in' }, 9.25)
+
+      // Phase 2 arrival
+      .fromTo('#hook-phase-2', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.08, ease: 'none' }, 9.45)
+      .fromTo('#promise-kicker', { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.24, ease: 'expo.out' }, 9.50)
+      .fromTo('#promise-title', { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.22, ease: 'power3.out' }, 9.64)
+      .fromTo('#p-card-1', { autoAlpha: 0, y: 22, scale: 0.97 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.28, ease: 'expo.out' }, 10.70)
+      .fromTo('#p-card-2', { autoAlpha: 0, y: 22, scale: 0.97 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.28, ease: 'expo.out' }, 13.40)
+      .fromTo('#p-card-3', { autoAlpha: 0, y: 22, scale: 0.97 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.28, ease: 'expo.out' }, 15.80)
+      .fromTo('#p-card-4', { autoAlpha: 0, y: 22, scale: 0.97 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.28, ease: 'expo.out' }, 18.60)
+
+      // Clean exit before scene ends at 22.15s
+      .to('#hook-phase-2', { autoAlpha: 0, filter: 'blur(6px)', duration: 0.18, ease: 'power3.in' }, 21.85);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines['scene_01_hook'] = tl;
+  </script>
+</template>

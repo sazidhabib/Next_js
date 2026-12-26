@@ -1,0 +1,6 @@
+{
+  "assertions": [
+    { "kind": "appearsBy", "selector": "#brand-name", "bySec": 0.8 },
+    { "kind": "staysInFrame", "selector": "#brand-name" }
+  ]
+}

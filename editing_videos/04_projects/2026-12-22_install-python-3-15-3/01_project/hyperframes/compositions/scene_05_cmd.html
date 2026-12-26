@@ -1,0 +1,149 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #09090B;
+      font-family: 'Inter', sans-serif;
+    }
+    .cam {
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 50%;
+    }
+    .cam video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .keycap-pill {
+      position: absolute;
+      right: 56px;
+      top: 42px;
+      padding: 14px 24px;
+      border-radius: 18px;
+      background: rgba(17, 17, 20, 0.94);
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .k-cap {
+      padding: 8px 16px;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #2C2C32 0%, #18181C 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
+      border-bottom: 4px solid #09090B;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 22px;
+      font-weight: 700;
+      color: #FAFAFA;
+    }
+    .k-plus {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 20px;
+      font-weight: 700;
+      color: #22D3EE;
+    }
+    .k-label {
+      font-size: 20px;
+      font-weight: 600;
+      color: #E4E4E7;
+      margin-left: 6px;
+    }
+    .term-card {
+      position: absolute;
+      left: 56px;
+      bottom: 64px;
+      padding: 20px 28px;
+      border-radius: 18px;
+      background: rgba(17, 17, 20, 0.95);
+      border: 1.5px solid rgba(16, 185, 129, 0.55);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .term-card.cyan {
+      border-color: rgba(34, 211, 238, 0.50);
+    }
+    .tc-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 17px;
+      font-weight: 700;
+      color: #34D399;
+    }
+    .term-card.cyan .tc-top {
+      color: #22D3EE;
+    }
+    .tc-cmd {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 28px;
+      font-weight: 700;
+      color: #FAFAFA;
+    }
+    .tc-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 18px;
+      color: #D4D4D8;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene_05_cmd" data-width="1920" data-height="1080">
+    <div class="cam" id="cmd-camera" data-layout-allow-overflow="true">
+      <video id="cmd-vid" class="clip" src="assets/footage/clip_03_cmd.mp4" muted playsinline data-start="0" data-duration="31.19"></video>
+    </div>
+
+    <div class="keycap-pill" id="cmd-key">
+      <span class="k-cap">Win</span>
+      <span class="k-plus">+</span>
+      <span class="k-cap">cmd</span>
+      <span class="k-label">Command Prompt</span>
+    </div>
+
+    <div class="term-card" id="cmd-verified">
+      <div class="tc-top">✓ VERIFIED · SYSTEM PATH WORKING</div>
+      <div class="tc-cmd">Python 3.15.3 (64-bit) Live</div>
+      <div class="tc-sub">Pro tip: run python --version anytime to check active version</div>
+    </div>
+
+    <div class="term-card cyan" id="cmd-hello">
+      <div class="tc-top">$ INTERACTIVE PYTHON TEST</div>
+      <div class="tc-cmd">&gt;&gt;&gt; print("Hello world")</div>
+      <div class="tc-sub" style="color:#34D399;">→ Hello world ✓</div>
+    </div>
+  </div>
+
+  <script>
+    // Local 0.0s = global 159.71s; duration = 31.19s
+    const tl = gsap.timeline({ paused: true });
+
+    gsap.set('#cmd-key', { autoAlpha: 0, y: -16 });
+    gsap.set(['#cmd-verified', '#cmd-hello'], { autoAlpha: 0, y: 22 });
+
+    // Keycap Win + cmd at local 4.0s (global 163.7s)
+    tl.fromTo('#cmd-key', { autoAlpha: 0, y: -16 }, { autoAlpha: 1, y: 0, duration: 0.24, ease: 'expo.out' }, 4.00)
+      .to('#cmd-key', { autoAlpha: 0, y: -12, duration: 0.14, ease: 'power3.in' }, 8.10)
+
+      // Punch-in zoom onto top-left Command Prompt output (local 8.6s)
+      .to('#cmd-camera', { scale: 1.54, x: 240, y: 170, duration: 0.32, ease: 'power2.inOut' }, 8.60)
+      // Emerald Verified card right at "Boom -- Python 3.15.3 64-bit" (local 11.2s)
+      .fromTo('#cmd-verified', { autoAlpha: 0, y: 22 }, { autoAlpha: 1, y: 0, duration: 0.28, ease: 'expo.out' }, 11.20)
+      .to('#cmd-verified', { autoAlpha: 0, y: 14, duration: 0.16, ease: 'power3.in' }, 22.90)
+
+      // Print Hello world glass card (local 23.4s)
+      .fromTo('#cmd-hello', { autoAlpha: 0, y: 22 }, { autoAlpha: 1, y: 0, duration: 0.28, ease: 'expo.out' }, 23.40)
+      .to('#cmd-hello', { autoAlpha: 0, y: 14, duration: 0.16, ease: 'power3.in' }, 30.65)
+      .to('#cmd-camera', { scale: 1, x: 0, y: 0, duration: 0.28, ease: 'power2.inOut' }, 30.80);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines['scene_05_cmd'] = tl;
+  </script>
+</template>

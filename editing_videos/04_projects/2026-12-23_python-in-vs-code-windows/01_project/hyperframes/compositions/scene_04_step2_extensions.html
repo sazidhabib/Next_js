@@ -1,0 +1,191 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #09090B;
+      font-family: 'Inter', sans-serif;
+    }
+    .cam {
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 50%;
+    }
+    .cam video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .focus-box {
+      position: absolute;
+      border: 4px solid #3B82F6;
+      border-radius: 10px;
+      background: rgba(59, 130, 246, 0.14);
+      box-shadow: 0 0 28px rgba(59, 130, 246, 0.55);
+      pointer-events: none;
+    }
+    .focus-box.cyan {
+      border-color: #22D3EE;
+      background: rgba(34, 211, 238, 0.14);
+      box-shadow: 0 0 28px rgba(34, 211, 238, 0.55);
+    }
+    .focus-tag {
+      position: absolute;
+      left: 0;
+      top: -36px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: #3B82F6;
+      color: #FFFFFF;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .focus-box.cyan .focus-tag { background: #22D3EE; color: #09090B; }
+    .f-runner .focus-tag { left: auto; right: 0; top: 202px; }
+
+    .f-py-main { left: 60px; top: 128px; width: 348px; height: 80px; }
+    .f-py-pack { left: 60px; top: 128px; width: 348px; height: 256px; }
+    .f-runner  { left: 454px; top: 96px; width: 650px; height: 196px; }
+
+    .keycap-badge {
+      position: absolute;
+      right: 64px;
+      bottom: 64px;
+      padding: 16px 24px;
+      border-radius: 16px;
+      background: rgba(17, 17, 20, 0.95);
+      border: 1.5px solid rgba(59, 130, 246, 0.55);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.54);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .key {
+      padding: 6px 14px;
+      border-radius: 8px;
+      background: #18181B;
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
+      box-shadow: 0 3px 0 rgba(255, 255, 255, 0.14);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 20px;
+      font-weight: 700;
+      color: #FAFAFA;
+    }
+    .key-plus { font-family: 'JetBrains Mono', monospace; font-size: 18px; color: #A1A1AA; font-weight: 700; }
+    .key-desc { margin-left: 10px; font-size: 20px; font-weight: 700; color: #22D3EE; }
+
+    .callout-card {
+      position: absolute;
+      left: 64px;
+      bottom: 64px;
+      padding: 18px 26px;
+      border-radius: 16px;
+      background: rgba(17, 17, 20, 0.95);
+      border: 1.5px solid rgba(59, 130, 246, 0.58);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.54);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .callout-card.cyan { border-color: rgba(34, 211, 238, 0.58); }
+    .pill {
+      padding: 7px 14px;
+      border-radius: 8px;
+      background: rgba(59, 130, 246, 0.22);
+      color: #60A5FA;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .pill.cyan { background: rgba(34, 211, 238, 0.20); color: #22D3EE; }
+    .c-text { font-size: 22px; font-weight: 700; color: #FAFAFA; }
+    .c-mono { font-family: 'JetBrains Mono', monospace; color: #22D3EE; }
+  </style>
+
+  <div id="root" data-composition-id="scene_04_step2_extensions" data-width="1920" data-height="1080">
+    <div class="cam" id="s2-cam" data-layout-allow-overflow="true">
+      <video id="s2-vid-a" class="clip" src="assets/footage/clip_02a_python_ext.mp4" muted playsinline data-start="0" data-duration="22.50"></video>
+      <video id="s2-vid-b" class="clip" src="assets/footage/clip_02b_coderunner.mp4" muted playsinline data-start="22.50" data-duration="8.30" data-hf-media-start-basis="local"></video>
+
+      <div class="focus-box f-py-main" id="f-py-main" data-layout-ignore="true">
+        <div class="focus-tag">OFFICIAL · MICROSOFT</div>
+      </div>
+      <div class="focus-box cyan f-py-pack" id="f-py-pack" data-layout-ignore="true">
+        <div class="focus-tag">AUTO-BUNDLED PRO PACK</div>
+      </div>
+      <div class="focus-box cyan f-runner" id="f-runner" data-layout-ignore="true">
+        <div class="focus-tag">CODE RUNNER · JUN HAN</div>
+      </div>
+    </div>
+
+    <div class="keycap-badge" id="kb-ext">
+      <span class="key">Ctrl</span>
+      <span class="key-plus">+</span>
+      <span class="key">Shift</span>
+      <span class="key-plus">+</span>
+      <span class="key">X</span>
+      <span class="key-desc">Extensions</span>
+    </div>
+
+    <div class="callout-card" id="c-py">
+      <div class="pill">EXTENSION 01</div>
+      <div class="c-text">Install official <span class="c-mono">Python</span> by Microsoft</div>
+    </div>
+
+    <div class="callout-card cyan" id="c-pack">
+      <div class="pill cyan">INCLUDED FREE</div>
+      <div class="c-text"><span class="c-mono">Pylance</span> · <span class="c-mono">Python Debugger</span> · <span class="c-mono">Python Environments</span></div>
+    </div>
+
+    <div class="callout-card cyan" id="c-runner">
+      <div class="pill cyan">EXTENSION 02</div>
+      <div class="c-text"><span class="c-mono">Code Runner</span> by Jun Han → 1-Click Play Button</div>
+    </div>
+  </div>
+
+  <script>
+    // Local 0.00s = global 47.50s | duration = 30.80s
+    // VO 0.15-11.21s: Open VS Code -> Ctrl+Shift+X -> Search Python -> Install Microsoft Python
+    // VO 12.75-22.21s: Bundles Pylance, Python Debugger, Python Environments
+    // VO 23.04-30.42s: Search Code Runner by Jun Han -> Install -> 1-click Run button
+    const tl = gsap.timeline({ paused: true });
+
+    gsap.set(['#f-py-main', '#f-py-pack', '#f-runner'], { autoAlpha: 0, scale: 0.94 });
+    gsap.set(['#kb-ext', '#c-py', '#c-pack', '#c-runner'], { autoAlpha: 0, y: 20 });
+
+    // Keycap Ctrl+Shift+X
+    tl.fromTo('#kb-ext', { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.24, ease: 'expo.out' }, 3.80)
+      .to('#kb-ext', { autoAlpha: 0, y: 12, duration: 0.14, ease: 'power3.in' }, 6.90)
+
+      // Zoom into Extensions sidebar with ZERO left crop so typing "python" & Microsoft Python are 100% visible
+      .to('#s2-cam', { scale: 1.32, x: 300, y: 130, duration: 0.32, ease: 'power2.inOut' }, 5.40)
+      .fromTo('#f-py-main', { autoAlpha: 0, scale: 0.94 }, { autoAlpha: 1, scale: 1, duration: 0.24, ease: 'expo.out' }, 8.50)
+      .fromTo('#c-py', { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.24, ease: 'expo.out' }, 7.25)
+
+      // Transition to Auto-Bundled Pack (Pylance, Debugger, Environments)
+      .to(['#f-py-main', '#c-py'], { autoAlpha: 0, duration: 0.14, ease: 'power3.in' }, 12.40)
+      .fromTo('#f-py-pack', { autoAlpha: 0, scale: 0.94 }, { autoAlpha: 1, scale: 1, duration: 0.24, ease: 'expo.out' }, 12.65)
+      .fromTo('#c-pack', { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.26, ease: 'expo.out' }, 12.70)
+      .to(['#f-py-pack', '#c-pack'], { autoAlpha: 0, duration: 0.14, ease: 'power3.in' }, 22.15)
+
+      // Code Runner by Jun Han:
+      // 22.5-26.2s: keep uncropped Extensions sidebar framing so typing "code runner" is 100% visible
+      // 26.2-30.4s: smoothly frame BOTH the "code runner" search bar AND the Code Runner card cleanly below step_hud
+      .fromTo('#c-runner', { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.26, ease: 'expo.out' }, 23.10)
+      .to('#s2-cam', { scale: 1.18, x: 165, y: 120, duration: 0.34, ease: 'power2.inOut' }, 26.20)
+      .fromTo('#f-runner', { autoAlpha: 0, scale: 0.94 }, { autoAlpha: 1, scale: 1, duration: 0.24, ease: 'expo.out' }, 26.60)
+
+      // Clean exit
+      .to(['#f-runner', '#c-runner'], { autoAlpha: 0, duration: 0.14, ease: 'power3.in' }, 30.40)
+      .to('#s2-cam', { scale: 1, x: 0, y: 0, duration: 0.22, ease: 'power2.inOut' }, 30.40);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines['scene_04_step2_extensions'] = tl;
+  </script>
+</template>

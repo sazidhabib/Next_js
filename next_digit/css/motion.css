@@ -1,0 +1,434 @@
+/* Motion, Multi-Layer Parallax, 3D Card Tilt & Isometric Architecture Stack */
+
+/* Scroll progress line at top of sticky navbar */
+.scroll-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--primary);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Ambient spatial depth layers (GPU composited, never affect layout) */
+.parallax-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: var(--z-base);
+}
+
+.parallax-grid {
+  position: absolute;
+  inset: -12% -6%;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 72% at 55% 42%, black 20%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 72% at 55% 42%, black 20%, transparent 80%);
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+}
+
+.parallax-grid-perspective {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  bottom: -18%;
+  height: 55%;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  transform: perspective(680px) rotateX(68deg);
+  transform-origin: bottom center;
+  mask-image: linear-gradient(to top, black 5%, transparent 90%);
+  -webkit-mask-image: linear-gradient(to top, black 5%, transparent 90%);
+  opacity: 0.72;
+}
+
+.parallax-orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform;
+  opacity: 0.42;
+  filter: blur(88px);
+}
+
+.parallax-orb-primary {
+  width: 420px;
+  height: 420px;
+  top: 8%;
+  right: 8%;
+  background: radial-gradient(circle, var(--primary) 0%, transparent 70%);
+}
+
+.parallax-orb-accent {
+  width: 360px;
+  height: 360px;
+  bottom: 10%;
+  left: -4%;
+  background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+}
+
+[data-theme="light"] .parallax-orb {
+  opacity: 0.16;
+}
+
+/* Spatial depth markers floating at staggered parallax speeds */
+.depth-node {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+  opacity: 0.42;
+  letter-spacing: 0.06em;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform;
+}
+
+.depth-reticle {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  opacity: 0.25;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.depth-reticle::before,
+.depth-reticle::after {
+  content: '';
+  position: absolute;
+  background-color: var(--ink);
+}
+
+.depth-reticle::before {
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  transform: translateY(-50%);
+}
+
+.depth-reticle::after {
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  transform: translateX(-50%);
+}
+
+[data-parallax-speed] {
+  will-change: transform;
+}
+
+/* True 3D Z-Axis Tilt Cards with Cursor Specular Edge Lighting */
+.tilt-card {
+  position: relative;
+  transform-style: preserve-3d;
+  transform: perspective(1100px) rotateX(0deg) rotateY(0deg);
+  transition: transform 280ms var(--ease-out),
+              border-color var(--dur-fast) var(--ease-out),
+              background-color var(--dur-fast) var(--ease-out);
+  will-change: transform;
+}
+
+.tilt-card.is-tilting {
+  transition: border-color var(--dur-fast) var(--ease-out),
+              background-color var(--dur-fast) var(--ease-out);
+}
+
+.tilt-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    var(--specular-color),
+    transparent 65%
+  );
+  transition: opacity var(--dur-base) var(--ease-out);
+  z-index: 0;
+}
+
+.tilt-card:hover::before,
+.tilt-card.is-tilting::before {
+  opacity: 1;
+}
+
+.tilt-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.tilt-lift-sm {
+  transform: translateZ(14px);
+}
+
+.tilt-lift-md {
+  transform: translateZ(24px);
+}
+
+.tilt-lift-lg {
+  transform: translateZ(34px);
+}
+
+/* 3D Isometric Architecture Stack */
+.iso-scene {
+  position: relative;
+  perspective: 1400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 490px;
+  padding: var(--space-12) var(--space-4) var(--space-16);
+  overflow: visible;
+}
+
+.iso-stack {
+  --iso-spread: 0.6;
+  position: relative;
+  width: min(100%, 400px);
+  height: 256px;
+  transform-style: preserve-3d;
+  transform: rotateX(54deg) rotateZ(-36deg) translate3d(0, -18px, 0);
+  transition: transform 520ms var(--ease-out);
+}
+
+.iso-plate {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--space-5);
+  border-radius: var(--radius-md);
+  background-color: var(--surface);
+  border: 1px solid var(--border-strong);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transform: translateZ(calc((var(--layer-index) - 1.5) * (40px + var(--iso-spread) * 24px)));
+  transition: transform 380ms var(--ease-out),
+              border-color var(--dur-fast) var(--ease-out),
+              background-color var(--dur-fast) var(--ease-out);
+}
+
+.iso-plate::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid transparent;
+  background: linear-gradient(135deg, var(--primary-soft), transparent 55%) border-box;
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-out);
+  pointer-events: none;
+}
+
+.iso-plate:hover {
+  border-color: var(--accent);
+  background-color: var(--surface-elevated);
+  transform: translateZ(calc((var(--layer-index) - 1.5) * (40px + var(--iso-spread) * 24px) + 16px));
+}
+
+.iso-plate.is-active {
+  border-color: var(--primary);
+  background-color: var(--surface-elevated);
+  transform: translateZ(calc((var(--layer-index) - 1.5) * (40px + var(--iso-spread) * 24px) + 24px));
+}
+
+.iso-plate.is-active::after {
+  opacity: 1;
+}
+
+.iso-plate-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.iso-plate-id {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.iso-plate.is-active .iso-plate-id {
+  color: var(--accent);
+}
+
+.iso-plate-badge {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  padding: 0.16rem 0.45rem;
+}
+
+.iso-plate-title {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.iso-plate-sub {
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+/* Smooth infinite marquee */
+.marquee {
+  position: relative;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  width: max-content;
+  animation: nd-marquee 38s linear infinite;
+}
+
+.marquee-track-reverse {
+  animation-name: nd-marquee-reverse;
+  animation-duration: 44s;
+}
+
+.marquee:hover .marquee-track,
+.marquee.is-paused .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes nd-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes nd-marquee-reverse {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Subtle interactive entrance (content ALWAYS visible by default: opacity 1!) */
+@keyframes nd-fade-slide {
+  from {
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.panel-swap-anim {
+  animation: nd-fade-slide 280ms var(--ease-out);
+}
+
+/* Dialog reveal */
+dialog[open] {
+  animation: nd-dialog-in 260ms var(--ease-out);
+}
+
+@keyframes nd-dialog-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@media (max-width: 767px) {
+  .iso-scene {
+    min-height: 360px;
+    padding-block: var(--space-8) var(--space-10);
+  }
+
+  .iso-stack {
+    width: min(100%, 290px);
+    height: 210px;
+    transform: rotateX(50deg) rotateZ(-30deg) scale(0.84) translate3d(0, -14px, 0);
+  }
+
+  .iso-plate {
+    transform: translateZ(calc((var(--layer-index) - 1.5) * 36px));
+    padding: var(--space-4);
+  }
+
+  .iso-plate.is-active {
+    transform: translateZ(calc((var(--layer-index) - 1.5) * 36px + 16px));
+  }
+
+  .depth-node,
+  .depth-reticle {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .parallax-grid,
+  .parallax-orb,
+  [data-parallax-speed],
+  .tilt-card,
+  .iso-plate {
+    transform: none !important;
+  }
+
+  .iso-stack {
+    transform: none !important;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+    height: auto;
+    width: 100%;
+  }
+
+  .iso-plate {
+    position: relative;
+    inset: auto;
+  }
+
+  .marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .marquee {
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+}

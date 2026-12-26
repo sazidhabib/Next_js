@@ -1,13 +1,34 @@
-# Heavy video & raw screen recordings
+# Heavy video & raw screen recordings (case-insensitive coverage)
 *.mp4
+*.MP4
 *.mkv
+*.MKV
 *.mov
+*.MOV
 *.avi
+*.AVI
 *.wmv
+*.WMV
 *.flv
+*.FLV
 *.webm
+*.WEBM
 *.m4v
+*.M4V
+*.mpg
+*.mpeg
+*.MPG
+*.MPEG
 *.ts
+*.mts
+*.m2ts
+*.MTS
+*.M2TS
+*.3gp
+*.3GP
+*.ogv
+*.vob
+*.mxf
 
 # Heavy uncompressed audio & music stems
 *.wav
@@ -26,6 +47,9 @@ CacheClip/
 # HyperFrames render & media caches
 .hyperframes/
 .media/
+.thumbnails/
+.transcode-cache/
+.waveform-cache/
 renders/
 out/
 node_modules/
@@ -35,7 +59,10 @@ node_modules/
 !00_references/.gitkeep
 04_projects/*/02_footage/**
 04_projects/*/03_audio/**
+04_projects/*/04_exports/**
 04_projects/*/05_exports/**
+**/assets/footage/**
+**/screen_recordings/**
 
 # Local CLI binaries & tools
 tools/

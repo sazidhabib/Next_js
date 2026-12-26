@@ -1,0 +1,125 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #09090B;
+      font-family: 'Inter', sans-serif;
+    }
+    .cam {
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 50%;
+    }
+    .cam video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .keycap-pill {
+      position: absolute;
+      right: 56px;
+      top: 42px;
+      padding: 14px 24px;
+      border-radius: 18px;
+      background: rgba(17, 17, 20, 0.94);
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .k-cap {
+      padding: 8px 16px;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #2C2C32 0%, #18181C 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
+      border-bottom: 4px solid #09090B;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 22px;
+      font-weight: 700;
+      color: #FAFAFA;
+    }
+    .k-plus {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 20px;
+      font-weight: 700;
+      color: #22D3EE;
+    }
+    .k-label {
+      font-size: 20px;
+      font-weight: 600;
+      color: #E4E4E7;
+      margin-left: 6px;
+    }
+    .idle-card {
+      position: absolute;
+      left: 56px;
+      bottom: 64px;
+      padding: 18px 26px;
+      border-radius: 16px;
+      background: rgba(17, 17, 20, 0.94);
+      border: 1.5px solid rgba(34, 211, 238, 0.48);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.50);
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .ic-pill {
+      padding: 6px 14px;
+      border-radius: 8px;
+      background: rgba(34, 211, 238, 0.18);
+      color: #22D3EE;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .ic-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 24px;
+      font-weight: 700;
+      color: #FAFAFA;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene_06_idle" data-width="1920" data-height="1080">
+    <div class="cam" id="idle-camera" data-layout-allow-overflow="true">
+      <video id="idle-vid" class="clip" src="assets/footage/clip_04_idle_shell.mp4" muted playsinline data-start="0" data-duration="18.14"></video>
+    </div>
+
+    <div class="keycap-pill" id="idle-key">
+      <span class="k-cap">Win</span>
+      <span class="k-plus">+</span>
+      <span class="k-cap">IDLE</span>
+      <span class="k-label">Python 3.15 Editor</span>
+    </div>
+
+    <div class="idle-card" id="idle-card">
+      <div class="ic-pill">IDLE SHELL</div>
+      <div class="ic-code">&gt;&gt;&gt; print("hello sazid habib")</div>
+    </div>
+  </div>
+
+  <script>
+    // Local 0.0s = global 190.90s; duration = 18.14s
+    const tl = gsap.timeline({ paused: true });
+
+    gsap.set('#idle-key', { autoAlpha: 0, y: -16 });
+    gsap.set('#idle-card', { autoAlpha: 0, y: 20 });
+
+    tl.fromTo('#idle-key', { autoAlpha: 0, y: -16 }, { autoAlpha: 1, y: 0, duration: 0.24, ease: 'expo.out' }, 4.00)
+      .to('#idle-key', { autoAlpha: 0, y: -12, duration: 0.14, ease: 'power3.in' }, 9.80)
+
+      // Zoom cleanly onto IDLE Shell top lines (local 10.5s)
+      .to('#idle-camera', { scale: 1.50, x: 40, y: 210, duration: 0.32, ease: 'power2.inOut' }, 10.50)
+      .fromTo('#idle-card', { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.26, ease: 'expo.out' }, 11.20)
+      .to('#idle-card', { autoAlpha: 0, y: 14, duration: 0.16, ease: 'power3.in' }, 17.65)
+      .to('#idle-camera', { scale: 1, x: 0, y: 0, duration: 0.28, ease: 'power2.inOut' }, 17.80);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines['scene_06_idle'] = tl;
+  </script>
+</template>

@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 1280px;
+      height: 720px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 78% 36%, rgba(59, 130, 246, 0.42), transparent 52%),
+        radial-gradient(circle at 18% 85%, rgba(34, 211, 238, 0.22), transparent 46%),
+        linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        #09090B;
+      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px, 100% 100%;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: #FAFAFA;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      padding: 50px 58px;
+      gap: 36px;
+      align-items: center;
+    }
+    .left {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .top-pill {
+      display: inline-flex;
+      width: fit-content;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.22);
+      border: 2px solid rgba(59, 130, 246, 0.60);
+      font-family: 'Cascadia Code', Consolas, monospace;
+      font-size: 22px;
+      font-weight: 800;
+      color: #22D3EE;
+      letter-spacing: 0.06em;
+    }
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #10B981;
+    }
+    .hero {
+      font-size: 98px;
+      font-weight: 900;
+      line-height: 0.96;
+      letter-spacing: -0.04em;
+    }
+    .hero .cyan {
+      background: linear-gradient(90deg, #3B82F6, #22D3EE);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: block;
+    }
+    .hero .sub-hero {
+      font-size: 72px;
+      display: block;
+      color: #FAFAFA;
+      margin-top: 6px;
+    }
+    .proof-pill {
+      display: inline-flex;
+      width: fit-content;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 24px;
+      border-radius: 14px;
+      background: rgba(17, 17, 20, 0.94);
+      border: 2px solid rgba(16, 185, 129, 0.68);
+      font-family: 'Cascadia Code', Consolas, monospace;
+      font-size: 23px;
+      font-weight: 800;
+      color: #FAFAFA;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+    .ok { color: #10B981; }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 4px;
+      font-family: 'Cascadia Code', Consolas, monospace;
+      font-size: 20px;
+      font-weight: 700;
+      color: #A1A1AA;
+    }
+    .brand-row img {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 2px solid rgba(59, 130, 246, 0.6);
+    }
+    .right {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .card {
+      width: 460px;
+      height: 550px;
+      border-radius: 28px;
+      background: rgba(17, 17, 20, 0.94);
+      border: 2.5px solid rgba(59, 130, 246, 0.68);
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.65), 0 0 60px rgba(59, 130, 246, 0.30);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 36px 32px;
+    }
+    .logos-pair {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      margin-top: 12px;
+    }
+    .plus {
+      font-family: 'Cascadia Code', Consolas, monospace;
+      font-size: 46px;
+      font-weight: 900;
+      color: #22D3EE;
+    }
+    .logo-svg {
+      width: 148px;
+      height: 148px;
+      filter: drop-shadow(0 12px 28px rgba(34, 211, 238, 0.32));
+    }
+    .err-badge {
+      width: 100%;
+      padding: 12px 18px;
+      border-radius: 12px;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1.5px solid rgba(245, 158, 11, 0.65);
+      font-family: 'Cascadia Code', Consolas, monospace;
+      font-size: 19px;
+      font-weight: 800;
+      color: #FBBF24;
+      text-align: center;
+    }
+    .card-code {
+      width: 100%;
+      padding: 18px 20px;
+      border-radius: 16px;
+      background: #09090B;
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      font-family: 'Cascadia Code', Consolas, monospace;
+      font-size: 20px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .line1 { color: #22D3EE; }
+    .line2 { color: #FAFAFA; font-size: 18px; }
+    .line3 { color: #34D399; font-size: 18px; }
+  </style>
+</head>
+<body>
+  <div class="left">
+    <div class="top-pill"><span class="dot"></span> 2026 · WINDOWS 11</div>
+    <div class="hero">
+      RUN
+      <span class="cyan">PYTHON</span>
+      <span class="sub-hero">IN VS CODE</span>
+    </div>
+    <div class="proof-pill"><span class="ok">✓</span> Input() + Read-Only Fix</div>
+    <div class="brand-row">
+      <img src="../../01_project/hyperframes/assets/images/sazidhabib_logo.png" alt="Sazid Habib" />
+      <span>Sazid Habib · @sazidhabib</span>
+    </div>
+  </div>
+  <div class="right">
+    <div class="card">
+      <div class="logos-pair">
+        <!-- Python Emblem -->
+        <svg class="logo-svg" viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M54.5 10C31.5 10 33 20 33 20V31H55.5V34.5H24C24 34.5 10 32.8 10 56C10 79.2 22.3 78.3 22.3 78.3H30V66.5C30 66.5 29.6 54.2 42 54.2H64.2C64.2 54.2 75.5 54.4 75.5 43.2V22.5C75.5 22.5 77.3 10 54.5 10ZM42.8 17.5C45.3 17.5 47.3 19.5 47.3 22C47.3 24.5 45.3 26.5 42.8 26.5C40.3 26.5 38.3 24.5 38.3 22C38.3 19.5 40.3 17.5 42.8 17.5Z" fill="#3B82F6"/>
+          <path d="M55.5 100C78.5 100 77 90 77 90V79H54.5V75.5H86C86 75.5 100 77.2 100 54C100 30.8 87.7 31.7 87.7 31.7H80V43.5C80 43.5 80.4 55.8 68 55.8H45.8C45.8 55.8 34.5 55.6 34.5 66.8V87.5C34.5 87.5 32.7 100 55.5 100ZM67.2 92.5C64.7 92.5 62.7 90.5 62.7 88C62.7 85.5 64.7 83.5 67.2 83.5C69.7 83.5 71.7 85.5 71.7 88C71.7 90.5 69.7 92.5 67.2 92.5Z" fill="#FBBF24"/>
+        </svg>
+        <div class="plus">+</div>
+        <!-- VS Code Emblem -->
+        <svg class="logo-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M74.6 9.6L94 19.1V80.9L74.6 90.4L74.6 9.6Z" fill="#007ACC"/>
+          <path d="M74.6 9.6L35.4 48.8L16.5 34.4L8 39.2L26.2 50L8 60.8L16.5 65.6L35.4 51.2L74.6 90.4L74.6 69.2L48.4 50L74.6 30.8V9.6Z" fill="#22D3EE"/>
+          <path d="M74.6 30.8L48.4 50L74.6 69.2V30.8Z" fill="#111114" fill-opacity="0.35"/>
+        </svg>
+      </div>
+      <div class="err-badge">FIXED: Read-Only Terminal Error</div>
+      <div class="card-code">
+        <div class="line1">&gt; python app.py</div>
+        <div class="line2">Hello, World!</div>
+        <div class="line3">✓ Python 3.15.3 Ready</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

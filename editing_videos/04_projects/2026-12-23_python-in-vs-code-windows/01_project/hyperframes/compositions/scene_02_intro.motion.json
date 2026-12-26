@@ -1,0 +1,9 @@
+{
+  "assertions": [
+    { "kind": "appearsBy", "selector": "#intro-heading", "bySec": 0.5 },
+    { "kind": "before", "a": "#rm-1", "b": "#rm-2" },
+    { "kind": "before", "a": "#rm-2", "b": "#rm-3" },
+    { "kind": "before", "a": "#rm-3", "b": "#rm-4" },
+    { "kind": "staysInFrame", "selector": "#rm-4" }
+  ]
+}

@@ -1,0 +1,164 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #09090B;
+      font-family: 'Inter', sans-serif;
+    }
+    .cam {
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 50%;
+    }
+    .cam video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .launch-toast {
+      position: absolute;
+      right: 56px;
+      top: 44px;
+      padding: 16px 26px;
+      border-radius: 16px;
+      background: rgba(17, 17, 20, 0.95);
+      border: 1.5px solid rgba(16, 185, 129, 0.65);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.50);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 22px;
+      font-weight: 700;
+      color: #FAFAFA;
+    }
+    .launch-ok {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 20px;
+      font-weight: 700;
+      color: #10B981;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.18);
+    }
+    /* Signature Amber Gotcha Warning Card */
+    .gotcha-card {
+      position: absolute;
+      left: 50%;
+      bottom: 64px;
+      width: 1220px;
+      margin-left: -610px;
+      padding: 26px 32px;
+      border-radius: 20px;
+      background: rgba(17, 17, 20, 0.96);
+      border: 2px solid #F59E0B;
+      box-shadow: 0 20px 56px rgba(0, 0, 0, 0.65), 0 0 36px rgba(245, 158, 11, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+    .g-left {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .g-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 18px;
+      font-weight: 700;
+      color: #FBBF24;
+      letter-spacing: 0.05em;
+    }
+    .g-badge {
+      padding: 4px 12px;
+      border-radius: 6px;
+      background: #F59E0B;
+      color: #09090B;
+      font-weight: 800;
+    }
+    .g-title {
+      font-size: 30px;
+      font-weight: 800;
+      color: #FAFAFA;
+      letter-spacing: -0.02em;
+    }
+    .g-desc {
+      font-size: 21px;
+      color: #D4D4D8;
+    }
+    .g-term {
+      flex-shrink: 0;
+      padding: 18px 24px;
+      border-radius: 14px;
+      background: #09090B;
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      font-family: 'JetBrains Mono', monospace;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 340px;
+    }
+    .g-term-line {
+      font-size: 22px;
+      font-weight: 700;
+      color: #22D3EE;
+    }
+    .g-term-fix {
+      font-size: 16px;
+      font-weight: 600;
+      color: #34D399;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene_07_launch_gotcha" data-width="1920" data-height="1080">
+    <div class="cam" id="launch-camera" data-layout-allow-overflow="true">
+      <video id="launch-vid" class="clip" src="assets/footage/clip_04_launch.mp4" muted playsinline data-start="0" data-duration="17.75"></video>
+    </div>
+
+    <div class="launch-toast" id="launch-toast">
+      <span class="launch-ok">✓ LIVE</span>
+      <span>Visual Studio Code Launched</span>
+    </div>
+
+    <div class="gotcha-card" id="gotcha-card">
+      <div class="g-left">
+        <div class="g-kicker">
+          <span class="g-badge">PRO TIP</span>
+          <span>AVOID THE #1 PATH GOTCHA</span>
+        </div>
+        <div class="g-title">See &ldquo;code is not recognized&rdquo; in PowerShell?</div>
+        <div class="g-desc">Close and reopen your terminal window so Windows loads your updated PATH.</div>
+      </div>
+      <div class="g-term">
+        <div class="g-term-line">PS&gt; code .</div>
+        <div class="g-term-fix">✓ Works in fresh terminal</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Local 0.0s = global 143.85s; duration = 17.75s
+    // 0.61-2.64s: "And just like that, VS Code launches cleanly."
+    // 3.54-17.40s: Quick pro tip (Add to PATH -> reopen PowerShell for `code .`)
+    const tl = gsap.timeline({ paused: true });
+
+    gsap.set('#launch-toast', { autoAlpha: 0, y: -16 });
+    gsap.set('#gotcha-card', { autoAlpha: 0, y: 28, scale: 0.97 });
+
+    tl.fromTo('#launch-toast', { autoAlpha: 0, y: -16 }, { autoAlpha: 1, y: 0, duration: 0.26, ease: 'expo.out' }, 0.50)
+      .to('#launch-toast', { autoAlpha: 0, y: -12, duration: 0.16, ease: 'power3.in' }, 3.25)
+
+      .fromTo('#gotcha-card', { autoAlpha: 0, y: 28, scale: 0.97 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.30, ease: 'expo.out' }, 3.55)
+      .to('#gotcha-card', { autoAlpha: 0, y: 18, duration: 0.18, ease: 'power3.in' }, 17.45);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines['scene_07_launch_gotcha'] = tl;
+  </script>
+</template>

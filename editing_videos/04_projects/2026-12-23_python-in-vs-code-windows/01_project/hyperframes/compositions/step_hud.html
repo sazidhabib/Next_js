@@ -1,0 +1,186 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      font-family: 'Inter', sans-serif;
+    }
+    .hud-pill {
+      position: absolute;
+      left: 710px;
+      top: 24px;
+      width: 550px;
+      padding: 12px 18px 13px 18px;
+      border-radius: 16px;
+      background: rgba(17, 17, 20, 0.93);
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.52);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .hud-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .hud-counter {
+      position: relative;
+      width: 80px;
+      height: 30px;
+      border-radius: 8px;
+      background: rgba(59, 130, 246, 0.22);
+      border: 1px solid rgba(59, 130, 246, 0.54);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 15px;
+      font-weight: 700;
+      color: #22D3EE;
+      flex-shrink: 0;
+    }
+    .hud-title-slot {
+      position: relative;
+      flex: 1;
+      height: 28px;
+    }
+    .slot-item {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+    }
+    .hud-counter .slot-item {
+      justify-content: center;
+    }
+    .hud-title-slot .slot-item {
+      font-size: 19px;
+      font-weight: 700;
+      color: #FAFAFA;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    .hud-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+    .hud-brand img {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: block;
+    }
+    .hud-handle {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      font-weight: 600;
+      color: #A1A1AA;
+      flex-shrink: 0;
+    }
+    .hud-track {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+      height: 6px;
+    }
+    .hud-seg {
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .hud-seg-fill {
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #3B82F6, #22D3EE);
+      transform-origin: left center;
+    }
+    .hud-seg-fill.amber {
+      background: linear-gradient(90deg, #F59E0B, #FBBF24);
+    }
+    .hud-seg-fill.emerald {
+      background: linear-gradient(90deg, #10B981, #34D399);
+    }
+  </style>
+
+  <div id="root" data-composition-id="step_hud" data-width="1920" data-height="1080">
+    <div class="hud-pill" id="hud-pill" data-layout-allow-overlap="true">
+      <div class="hud-top">
+        <div class="hud-counter" data-layout-allow-overlap="true">
+          <span class="slot-item" id="hc-1">01 / 05</span>
+          <span class="slot-item" id="hc-2">02 / 05</span>
+          <span class="slot-item" id="hc-3">03 / 05</span>
+          <span class="slot-item" id="hc-4">04 / 05</span>
+          <span class="slot-item" id="hc-5">05 / 05</span>
+        </div>
+        <div class="hud-title-slot" data-layout-allow-overlap="true">
+          <span class="slot-item" id="ht-1">Verify Python on Windows</span>
+          <span class="slot-item" id="ht-2">Install Python Extensions</span>
+          <span class="slot-item" id="ht-3">Workspace, Trust &amp; app.py</span>
+          <span class="slot-item" id="ht-4">Fix Read-Only Input Trap</span>
+          <span class="slot-item" id="ht-5">Run Python File Cleanly</span>
+        </div>
+        <div class="hud-brand">
+          <img src="assets/images/sazidhabib_logo.png" alt="Sazid Habib" />
+          <div class="hud-handle" data-var-text="channelHandle">@sazidhabib</div>
+        </div>
+      </div>
+      <div class="hud-track">
+        <div class="hud-seg"><div class="hud-seg-fill" id="hs-1"></div></div>
+        <div class="hud-seg"><div class="hud-seg-fill" id="hs-2"></div></div>
+        <div class="hud-seg"><div class="hud-seg-fill" id="hs-3"></div></div>
+        <div class="hud-seg"><div class="hud-seg-fill amber" id="hs-4"></div></div>
+        <div class="hud-seg"><div class="hud-seg-fill emerald" id="hs-5"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Global span: 26.70s -> 201.70s (duration = 175.00s)
+    // Local step starts:
+    // Step 1: 0.00s   (global 26.70s)
+    // Step 2: 20.80s  (global 47.50s)
+    // Step 3: 51.60s  (global 78.30s)
+    // Step 4: 93.10s  (global 119.80s)
+    // Step 5: 151.30s (global 178.00s)
+    const tl = gsap.timeline({ paused: true });
+
+    gsap.set(['#hc-2', '#hc-3', '#hc-4', '#hc-5', '#ht-2', '#ht-3', '#ht-4', '#ht-5'], { autoAlpha: 0 });
+    gsap.set(['#hs-2', '#hs-3', '#hs-4', '#hs-5'], { scaleX: 0 });
+
+    tl.fromTo('#hud-pill', { autoAlpha: 0, y: -18 }, { autoAlpha: 1, y: 0, duration: 0.28, ease: 'expo.out' }, 0.05)
+      .fromTo(['#hc-1', '#ht-1'], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.16, ease: 'power3.out' }, 0.05)
+      .fromTo('#hs-1', { scaleX: 0 }, { scaleX: 1, duration: 0.28, ease: 'power3.out' }, 0.15)
+
+      // Step 2 at 20.80s
+      .to(['#hc-1', '#ht-1'], { autoAlpha: 0, duration: 0.12, ease: 'power3.in' }, 20.68)
+      .fromTo(['#hc-2', '#ht-2'], { autoAlpha: 0, y: 6 }, { autoAlpha: 1, y: 0, duration: 0.18, ease: 'expo.out' }, 20.80)
+      .fromTo('#hs-2', { scaleX: 0 }, { scaleX: 1, duration: 0.28, ease: 'power3.out' }, 20.80)
+
+      // Step 3 at 51.60s (global 78.30s)
+      .to(['#hc-2', '#ht-2'], { autoAlpha: 0, duration: 0.12, ease: 'power3.in' }, 51.48)
+      .fromTo(['#hc-3', '#ht-3'], { autoAlpha: 0, y: 6 }, { autoAlpha: 1, y: 0, duration: 0.18, ease: 'expo.out' }, 51.60)
+      .fromTo('#hs-3', { scaleX: 0 }, { scaleX: 1, duration: 0.28, ease: 'power3.out' }, 51.60)
+
+      // Smoothly glide HUD to top-right (clear of Restricted Mode banner + Manage/Learn More) during 1:24.7 -> 1:51.7
+      .to('#hud-pill', { x: 560, duration: 0.34, ease: 'power2.inOut' }, 58.00)
+      .to('#hud-pill', { x: 0, duration: 0.34, ease: 'power2.inOut' }, 85.00)
+
+      // Step 4 at 93.10s
+      .to(['#hc-3', '#ht-3'], { autoAlpha: 0, duration: 0.12, ease: 'power3.in' }, 92.98)
+      .fromTo(['#hc-4', '#ht-4'], { autoAlpha: 0, y: 6 }, { autoAlpha: 1, y: 0, duration: 0.18, ease: 'expo.out' }, 93.10)
+      .fromTo('#hs-4', { scaleX: 0 }, { scaleX: 1, duration: 0.28, ease: 'power3.out' }, 93.10)
+
+      // Step 5 at 151.30s
+      .to(['#hc-4', '#ht-4'], { autoAlpha: 0, duration: 0.12, ease: 'power3.in' }, 151.18)
+      .fromTo(['#hc-5', '#ht-5'], { autoAlpha: 0, y: 6 }, { autoAlpha: 1, y: 0, duration: 0.18, ease: 'expo.out' }, 151.30)
+      .fromTo('#hs-5', { scaleX: 0 }, { scaleX: 1, duration: 0.28, ease: 'power3.out' }, 151.30)
+
+      // Exit cleanly before Outro
+      .to('#hud-pill', { autoAlpha: 0, y: -16, duration: 0.18, ease: 'power3.in' }, 174.75);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines['step_hud'] = tl;
+  </script>
+</template>

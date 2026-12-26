@@ -1,0 +1,201 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #09090B;
+      font-family: 'Inter', sans-serif;
+    }
+    .cam {
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 50%;
+    }
+    .cam video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .focus-box {
+      position: absolute;
+      border: 4px solid #3B82F6;
+      border-radius: 14px;
+      background: rgba(59, 130, 246, 0.14);
+      box-shadow: 0 0 28px rgba(59, 130, 246, 0.55);
+      pointer-events: none;
+    }
+    .focus-tag {
+      position: absolute;
+      right: -4px;
+      top: -38px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #3B82F6;
+      color: #FFFFFF;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .f-google {
+      left: 184px;
+      top: 316px;
+      width: 730px;
+      height: 98px;
+    }
+    .f-winbtn {
+      left: 354px;
+      top: 638px;
+      width: 352px;
+      height: 78px;
+    }
+    .f-topbtn {
+      left: 1268px;
+      top: 124px;
+      width: 310px;
+      height: 62px;
+      border-color: #22D3EE;
+      background: rgba(34, 211, 238, 0.14);
+      box-shadow: 0 0 28px rgba(34, 211, 238, 0.50);
+    }
+    .f-topbtn .focus-tag {
+      background: #22D3EE;
+      color: #09090B;
+      top: auto;
+      bottom: -38px;
+    }
+    .f-exe {
+      left: 1436px;
+      top: 162px;
+      width: 364px;
+      height: 64px;
+      border-color: #22D3EE;
+      background: rgba(34, 211, 238, 0.14);
+      box-shadow: 0 0 30px rgba(34, 211, 238, 0.55);
+    }
+    .f-exe .focus-tag {
+      top: -40px;
+      bottom: auto;
+      left: 0;
+      right: auto;
+      background: #22D3EE;
+      color: #09090B;
+    }
+    .tip-card {
+      position: absolute;
+      left: 56px;
+      bottom: 62px;
+      padding: 18px 26px;
+      border-radius: 16px;
+      background: rgba(17, 17, 20, 0.94);
+      border: 1.5px solid rgba(34, 211, 238, 0.48);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.52);
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .tip-pill {
+      padding: 6px 14px;
+      border-radius: 8px;
+      background: rgba(34, 211, 238, 0.18);
+      color: #22D3EE;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .tip-text {
+      font-size: 22px;
+      font-weight: 600;
+      color: #FAFAFA;
+    }
+    .tip-mono {
+      font-family: 'JetBrains Mono', monospace;
+      color: #22D3EE;
+    }
+    .speed-badge {
+      position: absolute;
+      right: 56px;
+      bottom: 62px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      background: rgba(17, 17, 20, 0.94);
+      border: 1.5px solid rgba(59, 130, 246, 0.55);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 19px;
+      font-weight: 700;
+      color: #60A5FA;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene_03_download" data-width="1920" data-height="1080">
+    <div class="cam" id="dl-camera" data-layout-allow-overflow="true">
+      <video id="dl-vid" class="clip" src="assets/footage/clip_01_download.mp4" muted playsinline data-start="0" data-duration="28.00"></video>
+
+      <div class="focus-box f-google" id="f-google" data-layout-ignore="true">
+        <div class="focus-tag">OFFICIAL · CODE.VISUALSTUDIO.COM</div>
+      </div>
+      <div class="focus-box f-winbtn" id="f-winbtn" data-layout-ignore="true">
+        <div class="focus-tag">64-BIT USER INSTALLER</div>
+      </div>
+      <div class="focus-box f-topbtn" id="f-topbtn" data-layout-ignore="true">
+        <div class="focus-tag">DOWNLOAD FOR WINDOWS</div>
+      </div>
+      <div class="focus-box f-exe" id="f-exe" data-layout-ignore="true">
+        <div class="focus-tag">CLICK TO LAUNCH SETUP</div>
+      </div>
+    </div>
+
+    <div class="tip-card" id="tip-user">
+      <div class="tip-pill">PRO TIP</div>
+      <div class="tip-text"><span class="tip-mono">User Installer</span> auto-updates smoothly — zero admin prompts</div>
+    </div>
+
+    <div class="speed-badge" id="dl-speed">⚡ 7.5× FAST-FORWARD</div>
+  </div>
+
+  <script>
+    // Local 0.0s = global 30.80s; duration = 28.00s
+    // 0.0-6.2s: Chrome search "vs code download"
+    // 6.2-10.5s: Google results -> click official code.visualstudio.com
+    // 10.5-17.06s: Download page -> Windows 64-bit User Installer / Download for Windows
+    // 17.06-22.06s: Thank You page + Chrome Downloads popup
+    // 22.06-25.00s: 7.5x fast-forward download progress
+    // 25.00-28.00s: Done -> click VSCodeUserSetup-x64-1.151.1.exe
+    const tl = gsap.timeline({ paused: true });
+
+    gsap.set(['#f-google', '#f-winbtn', '#f-topbtn', '#f-exe'], { autoAlpha: 0, scale: 0.94 });
+    gsap.set(['#tip-user', '#dl-speed'], { autoAlpha: 0, y: 18 });
+
+    // Highlight official Google result (6.5s -> 10.1s)
+    tl.fromTo('#f-google', { autoAlpha: 0, scale: 0.94 }, { autoAlpha: 1, scale: 1, duration: 0.22, ease: 'expo.out' }, 6.50)
+      .to('#f-google', { autoAlpha: 0, duration: 0.14, ease: 'power3.in' }, 10.05)
+
+      // Zoom into Download for Windows + User Installer (10.8s -> 16.9s)
+      .to('#dl-camera', { scale: 1.32, x: 120, y: -20, duration: 0.30, ease: 'power2.inOut' }, 10.75)
+      .fromTo('#f-winbtn', { autoAlpha: 0, scale: 0.94 }, { autoAlpha: 1, scale: 1, duration: 0.22, ease: 'expo.out' }, 11.10)
+      .to('#f-winbtn', { autoAlpha: 0, duration: 0.14, ease: 'power3.in' }, 15.10)
+      .to('#dl-camera', { scale: 1.0, x: 0, y: 0, duration: 0.26, ease: 'power2.inOut' }, 15.20)
+      .fromTo('#f-topbtn', { autoAlpha: 0, scale: 0.94 }, { autoAlpha: 1, scale: 1, duration: 0.22, ease: 'expo.out' }, 15.40)
+      .to('#f-topbtn', { autoAlpha: 0, duration: 0.14, ease: 'power3.in' }, 17.00)
+
+      // User Installer Tip Card during VO 46.97-53.63s (local 16.17-22.83s)
+      .fromTo('#tip-user', { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.28, ease: 'expo.out' }, 16.40)
+      .to('#tip-user', { autoAlpha: 0, y: 14, duration: 0.16, ease: 'power3.in' }, 23.00)
+
+      // Fast-forward badge during 7.5x download bar (22.05s -> 24.95s)
+      .fromTo('#dl-speed', { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.20, ease: 'expo.out' }, 22.05)
+      .to('#dl-speed', { autoAlpha: 0, y: 10, duration: 0.14, ease: 'power3.in' }, 24.80)
+
+      // Pan to top-right Chrome Downloads popup & highlight installer file (24.85s -> 27.9s)
+      .to('#dl-camera', { scale: 1.40, x: -250, y: 165, duration: 0.28, ease: 'power2.inOut' }, 24.85)
+      .fromTo('#f-exe', { autoAlpha: 0, scale: 0.94 }, { autoAlpha: 1, scale: 1, duration: 0.22, ease: 'expo.out' }, 25.15)
+      .to('#f-exe', { autoAlpha: 0, duration: 0.14, ease: 'power3.in' }, 27.65)
+      .to('#dl-camera', { scale: 1, x: 0, y: 0, duration: 0.22, ease: 'power2.inOut' }, 27.72);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines['scene_03_download'] = tl;
+  </script>
+</template>

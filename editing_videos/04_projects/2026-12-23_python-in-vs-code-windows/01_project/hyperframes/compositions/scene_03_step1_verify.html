@@ -1,0 +1,132 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #09090B;
+      font-family: 'Inter', sans-serif;
+    }
+    .cam {
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 50%;
+    }
+    .cam video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .focus-box {
+      position: absolute;
+      border: 4px solid #10B981;
+      border-radius: 10px;
+      background: rgba(16, 185, 129, 0.14);
+      box-shadow: 0 0 28px rgba(16, 185, 129, 0.55);
+      pointer-events: none;
+    }
+    .focus-tag {
+      position: absolute;
+      right: -4px;
+      top: -36px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: #10B981;
+      color: #09090B;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 15px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .f-pyver { left: 128px; top: 242px; width: 420px; height: 76px; }
+
+    .cmd-card {
+      position: absolute;
+      left: 64px;
+      bottom: 64px;
+      padding: 18px 26px;
+      border-radius: 16px;
+      background: rgba(17, 17, 20, 0.95);
+      border: 1.5px solid rgba(59, 130, 246, 0.55);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.54);
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .cmd-card.green { border-color: rgba(16, 185, 129, 0.65); }
+    .cmd-card.amber { border-color: rgba(245, 158, 11, 0.65); }
+    .pill {
+      padding: 7px 14px;
+      border-radius: 8px;
+      background: rgba(59, 130, 246, 0.22);
+      color: #60A5FA;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .pill.green { background: rgba(16, 185, 129, 0.22); color: #34D399; }
+    .pill.amber { background: rgba(245, 158, 11, 0.22); color: #FBBF24; }
+    .c-text { font-size: 22px; font-weight: 700; color: #FAFAFA; }
+    .c-mono { font-family: 'JetBrains Mono', monospace; color: #22D3EE; }
+  </style>
+
+  <div id="root" data-composition-id="scene_03_step1_verify" data-width="1920" data-height="1080">
+    <div class="cam" id="s1-cam" data-layout-allow-overflow="true">
+      <video id="s1-vid" class="clip" src="assets/footage/clip_01_verify.mp4" muted playsinline data-start="0" data-duration="20.80"></video>
+
+      <div class="focus-box f-pyver" id="f-pyver" data-layout-ignore="true">
+        <div class="focus-tag">✓ PYTHON 3.15.3 ON PATH</div>
+      </div>
+    </div>
+
+    <div class="cmd-card" id="s1-cmd">
+      <div class="pill">COMMAND PROMPT</div>
+      <div class="c-text">Run <span class="c-mono">python --version</span> to verify Windows PATH</div>
+    </div>
+
+    <div class="cmd-card green" id="s1-ok">
+      <div class="pill green">✓ VERIFIED</div>
+      <div class="c-text"><span class="c-mono" data-var-text="pythonVersion">Python 3.15.3</span> is installed &amp; ready on system PATH</div>
+    </div>
+
+    <div class="cmd-card amber" id="s1-note">
+      <div class="pill amber">PREREQUISITE</div>
+      <div class="c-text">Seeing an error? Install Python from <span class="c-mono">python.org</span> with Add to PATH checked</div>
+    </div>
+  </div>
+
+  <script>
+    // Local 0.00s = global 26.70s | duration = 20.80s
+    // VO 0.15-3.50s: Make sure Windows can see Python
+    // VO 3.90-9.40s: Start -> Command Prompt -> python --version
+    // VO 10.27-16.44s: Python 3.15.3 confirmed on system PATH
+    // VO 16.81-20.42s: If error, install Python first
+    const tl = gsap.timeline({ paused: true });
+
+    gsap.set('#f-pyver', { autoAlpha: 0, scale: 0.94 });
+    gsap.set(['#s1-cmd', '#s1-ok', '#s1-note'], { autoAlpha: 0, y: 20 });
+
+    tl.fromTo('#s1-cmd', { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.26, ease: 'expo.out' }, 4.20)
+      .to('#s1-cmd', { autoAlpha: 0, y: 12, duration: 0.14, ease: 'power3.in' }, 10.05)
+
+      // Punch in cleanly right as Python 3.15.3 prints at local 10.2s (zero left crop)
+      .to('#s1-cam', { scale: 1.36, x: 345, y: 130, duration: 0.32, ease: 'power2.inOut' }, 10.15)
+      .fromTo('#f-pyver', { autoAlpha: 0, scale: 0.94 }, { autoAlpha: 1, scale: 1, duration: 0.24, ease: 'expo.out' }, 10.35)
+      .fromTo('#s1-ok', { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.26, ease: 'expo.out' }, 10.45)
+
+      // Swap to prerequisite tip
+      .to(['#s1-ok', '#f-pyver'], { autoAlpha: 0, duration: 0.15, ease: 'power3.in' }, 16.45)
+      .to('#s1-cam', { scale: 1.15, x: 60, y: 30, duration: 0.30, ease: 'power2.inOut' }, 16.60)
+      .fromTo('#s1-note', { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.26, ease: 'expo.out' }, 16.75)
+
+      // Clean exit
+      .to('#s1-note', { autoAlpha: 0, y: 12, duration: 0.14, ease: 'power3.in' }, 20.45)
+      .to('#s1-cam', { scale: 1, x: 0, y: 0, duration: 0.24, ease: 'power2.inOut' }, 20.45);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines['scene_03_step1_verify'] = tl;
+  </script>
+</template>

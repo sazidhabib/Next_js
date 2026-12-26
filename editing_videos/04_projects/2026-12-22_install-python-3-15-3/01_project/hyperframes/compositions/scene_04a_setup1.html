@@ -1,0 +1,135 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #09090B;
+      font-family: 'Inter', sans-serif;
+    }
+    .cam {
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 50%;
+    }
+    .cam video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .focus-box {
+      position: absolute;
+      border: 4px solid #3B82F6;
+      border-radius: 12px;
+      background: rgba(59, 130, 246, 0.14);
+      box-shadow: 0 0 28px rgba(59, 130, 246, 0.55);
+      pointer-events: none;
+    }
+    .focus-tag {
+      position: absolute;
+      right: -4px;
+      top: -36px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #3B82F6;
+      color: #FFFFFF;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .box-checks {
+      left: 768px;
+      top: 686px;
+      width: 446px;
+      height: 68px;
+    }
+    .box-custom {
+      left: 782px;
+      top: 608px;
+      width: 328px;
+      height: 64px;
+      border-color: #22D3EE;
+      background: rgba(34, 211, 238, 0.12);
+      box-shadow: 0 0 28px rgba(34, 211, 238, 0.45);
+    }
+    .box-custom .focus-tag {
+      background: #22D3EE;
+      color: #09090B;
+    }
+    .path-tip {
+      position: absolute;
+      left: 56px;
+      bottom: 64px;
+      padding: 18px 26px;
+      border-radius: 16px;
+      background: rgba(17, 17, 20, 0.94);
+      border: 1.5px solid rgba(59, 130, 246, 0.55);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.50);
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .pt-badge {
+      padding: 6px 14px;
+      border-radius: 8px;
+      background: rgba(59, 130, 246, 0.22);
+      color: #60A5FA;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .pt-text {
+      font-size: 22px;
+      font-weight: 600;
+      color: #FAFAFA;
+    }
+    .pt-code {
+      font-family: 'JetBrains Mono', monospace;
+      color: #22D3EE;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene_04a_setup1" data-width="1920" data-height="1080">
+    <div class="cam" id="s1-camera" data-layout-allow-overflow="true">
+      <video id="s1-vid" class="clip" src="assets/footage/clip_02a_setup1.mp4" muted playsinline data-start="0" data-duration="26.34"></video>
+      <div class="focus-box box-checks" id="s1-focus-checks" data-layout-ignore="true">
+        <div class="focus-tag">CHECK BOTH BOXES</div>
+      </div>
+      <div class="focus-box box-custom" id="s1-focus-custom" data-layout-ignore="true">
+        <div class="focus-tag">CLICK CUSTOMIZE</div>
+      </div>
+    </div>
+
+    <div class="path-tip" id="s1-path-tip">
+      <div class="pt-badge">WHY PATH?</div>
+      <div class="pt-text">Lets Windows run <span class="pt-code">python</span> from any folder in Command Prompt or PowerShell</div>
+    </div>
+  </div>
+
+  <script>
+    // Local 0.0s = global 80.60s; duration = 26.34s
+    const tl = gsap.timeline({ paused: true });
+
+    gsap.set(['#s1-focus-checks', '#s1-focus-custom'], { autoAlpha: 0, scale: 0.94 });
+    gsap.set('#s1-path-tip', { autoAlpha: 0, y: 20 });
+
+    // Punch-in zoom to bottom checkboxes right at "look down at the bottom two checkboxes" (local 4.2s)
+    tl.to('#s1-camera', { scale: 1.62, x: -30, y: -155, duration: 0.34, ease: 'power2.inOut' }, 4.20)
+      .fromTo('#s1-focus-checks', { autoAlpha: 0, scale: 0.94 }, { autoAlpha: 1, scale: 1, duration: 0.24, ease: 'expo.out' }, 6.80)
+      // Beginner PATH explanation toast at local 14.4s (global 95.0s)
+      .fromTo('#s1-path-tip', { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.28, ease: 'expo.out' }, 14.40)
+      .to('#s1-focus-checks', { autoAlpha: 0, duration: 0.14, ease: 'power3.in' }, 21.80)
+      .to('#s1-path-tip', { autoAlpha: 0, y: 14, duration: 0.14, ease: 'power3.in' }, 21.85)
+      // Shift highlight to Customize installation at local 22.0s (global 102.6s)
+      .to('#s1-camera', { scale: 1.55, x: -10, y: -90, duration: 0.26, ease: 'power2.inOut' }, 22.00)
+      .fromTo('#s1-focus-custom', { autoAlpha: 0, scale: 0.94 }, { autoAlpha: 1, scale: 1, duration: 0.22, ease: 'expo.out' }, 22.40)
+      .to('#s1-focus-custom', { autoAlpha: 0, duration: 0.14, ease: 'power3.in' }, 25.80)
+      .to('#s1-camera', { scale: 1, x: 0, y: 0, duration: 0.28, ease: 'power2.inOut' }, 25.95);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines['scene_04a_setup1'] = tl;
+  </script>
+</template>

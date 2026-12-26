@@ -1,0 +1,161 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #09090B;
+      font-family: 'Inter', sans-serif;
+    }
+    .cam {
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 50%;
+    }
+    .cam video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .focus-box {
+      position: absolute;
+      border: 4px solid #F59E0B;
+      border-radius: 10px;
+      background: rgba(245, 158, 11, 0.14);
+      box-shadow: 0 0 28px rgba(245, 158, 11, 0.52);
+      pointer-events: none;
+    }
+    .focus-tag {
+      position: absolute;
+      right: -4px;
+      top: -36px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: #F59E0B;
+      color: #09090B;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 15px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .focus-box.green {
+      border-color: #10B981;
+      background: rgba(16, 185, 129, 0.15);
+      box-shadow: 0 0 30px rgba(16, 185, 129, 0.58);
+    }
+    .focus-box.green .focus-tag { background: #10B981; color: #09090B; top: auto; bottom: -36px; }
+    .focus-box.cobalt {
+      border-color: #3B82F6;
+      background: rgba(59, 130, 246, 0.15);
+      box-shadow: 0 0 28px rgba(59, 130, 246, 0.55);
+    }
+    .focus-box.cobalt .focus-tag { background: #3B82F6; color: #FFFFFF; }
+
+    .f-cop-top  { left: 650px; top: 374px; width: 578px; height: 50px; }
+    .f-cop-skip { left: 650px; top: 472px; width: 530px; height: 52px; }
+    .f-launch   { left: 868px; top: 432px; width: 212px; height: 36px; }
+    .f-finish   { left: 1102px; top: 742px; width: 100px; height: 38px; }
+
+    .callout-card {
+      position: absolute;
+      left: 56px;
+      bottom: 60px;
+      padding: 18px 26px;
+      border-radius: 16px;
+      background: rgba(17, 17, 20, 0.95);
+      border: 1.5px solid rgba(16, 185, 129, 0.58);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.52);
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .c-pill {
+      padding: 7px 14px;
+      border-radius: 8px;
+      background: rgba(16, 185, 129, 0.22);
+      color: #34D399;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 17px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .c-text { font-size: 22px; font-weight: 600; color: #FAFAFA; }
+    .speed-badge {
+      position: absolute;
+      right: 56px;
+      bottom: 60px;
+      padding: 14px 24px;
+      border-radius: 999px;
+      background: rgba(17, 17, 20, 0.95);
+      border: 1.5px solid rgba(34, 211, 238, 0.58);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 20px;
+      font-weight: 700;
+      color: #22D3EE;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene_06_copilot_install" data-width="1920" data-height="1080">
+    <div class="cam" id="cop-camera" data-layout-allow-overflow="true">
+      <video id="cop-vid" class="clip" src="assets/footage/clip_03_copilot_install.mp4" muted playsinline data-start="0" data-duration="35.50"></video>
+
+      <div class="focus-box f-cop-top" id="f-cop-top" data-layout-ignore="true">
+        <div class="focus-tag">OPTIONAL EXTRA CLI DOWNLOAD</div>
+      </div>
+      <div class="focus-box green f-cop-skip" id="f-cop-skip" data-layout-ignore="true">
+        <div class="focus-tag">FAST &amp; LIGHTWEIGHT CHOICE ✓</div>
+      </div>
+      <div class="focus-box cobalt f-launch" id="f-launch" data-layout-ignore="true">
+        <div class="focus-tag">KEEP CHECKED</div>
+      </div>
+      <div class="focus-box green f-finish" id="f-finish" data-layout-ignore="true">
+        <div class="focus-tag">FINISH ✓</div>
+      </div>
+    </div>
+
+    <div class="callout-card" id="card-cop">
+      <div class="c-pill">LIGHTWEIGHT SETUP</div>
+      <div class="c-text">Copilot still works inside VS Code anytime later — zero extra bloat now</div>
+    </div>
+
+    <div class="speed-badge" id="ext-speed">⚡ 7.9× INSTALLING FILES</div>
+  </div>
+
+  <script>
+    // Local 0.0s = global 108.35s; duration = 35.50s
+    // 0.0-12.3s: GitHub Copilot CLI screen intro (amber highlight on extra download)
+    // 12.3-21.5s: Select "Don't add the copilot command"
+    // 21.5-25.3s: Ready to Install -> Install
+    // 25.3-29.8s: 7.9x fast-forward Extracting Files
+    // 29.8-35.5s: Completing Setup -> Launch VS Code + Finish
+    const tl = gsap.timeline({ paused: true });
+
+    gsap.set(['#f-cop-top', '#f-cop-skip', '#f-launch', '#f-finish'], { autoAlpha: 0, scale: 0.94 });
+    gsap.set(['#card-cop', '#ext-speed'], { autoAlpha: 0, y: 18 });
+
+    tl.to('#cop-camera', { scale: 1.50, x: 0, y: 40, duration: 0.34, ease: 'power2.inOut' }, 0.65)
+      .fromTo('#f-cop-top', { autoAlpha: 0, scale: 0.94 }, { autoAlpha: 1, scale: 1, duration: 0.24, ease: 'expo.out' }, 4.20)
+      .to('#f-cop-top', { autoAlpha: 0, duration: 0.14, ease: 'power3.in' }, 12.05)
+
+      .fromTo('#f-cop-skip', { autoAlpha: 0, scale: 0.94 }, { autoAlpha: 1, scale: 1, duration: 0.24, ease: 'expo.out' }, 12.30)
+      .fromTo('#card-cop', { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.26, ease: 'expo.out' }, 13.00)
+      .to(['#f-cop-skip', '#card-cop'], { autoAlpha: 0, duration: 0.15, ease: 'power3.in' }, 21.35)
+
+      // Ready to Install + 7.9x Extracting Files
+      .to('#cop-camera', { scale: 1.28, x: 0, y: 20, duration: 0.28, ease: 'power2.inOut' }, 21.50)
+      .fromTo('#ext-speed', { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.22, ease: 'expo.out' }, 25.35)
+      .to('#ext-speed', { autoAlpha: 0, y: 10, duration: 0.14, ease: 'power3.in' }, 29.60)
+
+      // Completing Setup Wizard -> Launch VS Code + Finish
+      .to('#cop-camera', { scale: 1.42, x: -30, y: 20, duration: 0.28, ease: 'power2.inOut' }, 29.85)
+      .fromTo('#f-launch', { autoAlpha: 0, scale: 0.94 }, { autoAlpha: 1, scale: 1, duration: 0.22, ease: 'expo.out' }, 31.20)
+      .fromTo('#f-finish', { autoAlpha: 0, scale: 0.94 }, { autoAlpha: 1, scale: 1, duration: 0.22, ease: 'expo.out' }, 33.40)
+      .to(['#f-launch', '#f-finish'], { autoAlpha: 0, duration: 0.14, ease: 'power3.in' }, 35.25);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines['scene_06_copilot_install'] = tl;
+  </script>
+</template>
