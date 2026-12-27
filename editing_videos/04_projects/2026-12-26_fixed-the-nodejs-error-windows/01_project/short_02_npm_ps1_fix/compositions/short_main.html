@@ -1,0 +1,302 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #09090B;
+      font-family: 'Inter', sans-serif;
+      color: #FAFAFA;
+    }
+    .bg-grid {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 75% 18%, rgba(245, 158, 11, 0.22), transparent 46%),
+        radial-gradient(circle at 22% 76%, rgba(59, 130, 246, 0.24), transparent 46%),
+        linear-gradient(rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+        #09090B;
+      background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px, 100% 100%;
+    }
+    .safe-col {
+      position: absolute;
+      left: 64px;
+      top: 200px;
+      width: 866px;
+      height: 1290px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .top-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.20);
+      border: 2px solid rgba(245, 158, 11, 0.65);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 22px;
+      font-weight: 700;
+      color: #FBBF24;
+    }
+    .brand-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 18px 8px 10px;
+      border-radius: 999px;
+      background: rgba(17, 17, 20, 0.92);
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 20px;
+      font-weight: 700;
+      color: #E4E4E7;
+    }
+    .brand-tag img { width: 32px; height: 32px; border-radius: 50%; display: block; }
+
+    .hero-title {
+      font-size: 60px;
+      font-weight: 900;
+      letter-spacing: -0.035em;
+      line-height: 1.05;
+      color: #FAFAFA;
+    }
+    .hero-title .amber { color: #FBBF24; }
+    .hero-title .rose { color: #FB7185; }
+
+    .step-track {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      height: 10px;
+    }
+    .seg { background: rgba(255, 255, 255, 0.14); border-radius: 999px; overflow: hidden; }
+    .seg-fill {
+      width: 100%; height: 100%; border-radius: 999px; transform-origin: left center;
+      background: linear-gradient(90deg, #3B82F6, #22D3EE);
+    }
+    .seg-fill.rose { background: linear-gradient(90deg, #F43F5E, #FB7185); }
+    .seg-fill.amber { background: linear-gradient(90deg, #F59E0B, #FBBF24); }
+    .seg-fill.green { background: linear-gradient(90deg, #10B981, #34D399); }
+
+    .stage-frame {
+      position: relative;
+      width: 866px;
+      height: 578px;
+      border-radius: 26px;
+      overflow: hidden;
+      background: #111114;
+      border: 3px solid rgba(244, 63, 94, 0.72);
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.60);
+      flex-shrink: 0;
+    }
+    .stage-frame video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .stage-cta {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(59, 130, 246, 0.30), transparent 62%),
+        #111114;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      padding: 40px;
+      text-align: center;
+    }
+    .cta-logo { width: 88px; height: 88px; border-radius: 50%; border: 3px solid #3B82F6; }
+    .cta-big { font-size: 46px; font-weight: 900; line-height: 1.12; color: #FAFAFA; letter-spacing: -0.03em; }
+    .cta-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 26px;
+      font-weight: 700;
+      color: #09090B;
+      background: #22D3EE;
+      padding: 12px 26px;
+      border-radius: 999px;
+    }
+
+    .cmd-box {
+      position: relative;
+      height: 126px;
+      border-radius: 20px;
+      background: rgba(17, 17, 20, 0.96);
+      border: 2px solid rgba(244, 63, 94, 0.65);
+      padding: 0 24px;
+    }
+    .cmd-slot {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 24px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 29px;
+      font-weight: 700;
+      line-height: 1.28;
+      color: #22D3EE;
+      text-align: center;
+    }
+    .cmd-slot.rose { color: #FB7185; }
+    .cmd-slot.amber { color: #FBBF24; }
+    .cmd-slot.green { color: #34D399; }
+
+    .cap-box {
+      position: relative;
+      height: 148px;
+      border-radius: 22px;
+      background: rgba(17, 17, 20, 0.92);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      padding: 0 28px;
+    }
+    .cap {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 28px;
+      font-size: 40px;
+      font-weight: 800;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+      color: #FAFAFA;
+    }
+    .cap .hl { color: #22D3EE; }
+    .cap .ok { color: #34D399; }
+    .cap .err { color: #FB7185; }
+    .cap .warn { color: #FBBF24; }
+  </style>
+
+  <div id="root" data-composition-id="short_main" data-width="1080" data-height="1920">
+    <div class="bg-grid" data-layout-ignore="true"></div>
+
+    <div class="safe-col" id="safe-col">
+      <div class="top-bar">
+        <div class="top-pill">VS CODE · 1-COMMAND FIX</div>
+        <div class="brand-tag">
+          <img src="assets/images/sazidhabib_logo.png" alt="Sazid Habib" />
+          <span data-var-text="channelHandle">@sazidhabib</span>
+        </div>
+      </div>
+
+      <h1 class="hero-title" id="short-title">
+        Fix <span class="rose">npm.ps1</span> <span class="amber">Scripts Disabled</span>
+      </h1>
+
+      <div class="step-track">
+        <div class="seg"><div class="seg-fill rose" id="seg-1"></div></div>
+        <div class="seg"><div class="seg-fill amber" id="seg-2"></div></div>
+        <div class="seg"><div class="seg-fill" id="seg-3"></div></div>
+        <div class="seg"><div class="seg-fill green" id="seg-4"></div></div>
+      </div>
+
+      <div class="stage-frame" id="stage-frame" data-layout-allow-overlap="true">
+        <video id="v-err" class="clip" src="assets/footage/s2_ps1_err.mp4" muted playsinline data-start="0" data-duration="16.80"></video>
+        <video id="v-fix" class="clip" src="assets/footage/s2_policy_run.mp4" muted playsinline data-start="16.80" data-duration="12.20" data-hf-media-start-basis="local"></video>
+        <video id="v-ok"  class="clip" src="assets/footage/s2_react_live.mp4" muted playsinline data-start="29.00" data-duration="8.80" data-hf-media-start-basis="local"></video>
+
+        <div class="stage-cta" id="stage-cta">
+          <img class="cta-logo" src="assets/images/sazidhabib_logo.png" alt="Sazid Habib" />
+          <div class="cta-big">Need the full Node.js<br/>PATH &amp; VS Code fix?</div>
+          <div class="cta-sub">FULL VIDEO LINKED BELOW ↓</div>
+        </div>
+      </div>
+
+      <div class="cmd-box" id="cmd-box" data-layout-allow-overlap="true">
+        <div class="cmd-slot rose" id="cmd-1">✗ npm.ps1 cannot be loaded</div>
+        <div class="cmd-slot amber" id="cmd-2">VS Code = PowerShell (Blocked by Default)</div>
+        <div class="cmd-slot" id="cmd-3" data-var-text="policyCmd">Set-ExecutionPolicy -Scope CurrentUser Unrestricted</div>
+        <div class="cmd-slot green" id="cmd-4">✓ PowerShell Unlocked · localhost:3000 Live</div>
+        <div class="cmd-slot" id="cmd-5">Copy Command in Full Video ↓</div>
+      </div>
+
+      <div class="cap-box" id="cap-box" data-layout-allow-overlap="true">
+        <div class="cap" id="cap-1"><span><span class="err">npm.ps1</span> running scripts is disabled?</span></div>
+        <div class="cap" id="cap-2"><span>Here is the <span class="ok">1-command fix!</span></span></div>
+        <div class="cap" id="cap-3"><span>VS Code uses <span class="warn">PowerShell</span>, blocked by default</span></div>
+        <div class="cap" id="cap-4"><span>Paste this exact <span class="hl">Set-ExecutionPolicy</span> command</span></div>
+        <div class="cap" id="cap-5"><span>Press <span class="ok">Enter</span> — no red text means unlocked!</span></div>
+        <div class="cap" id="cap-6"><span>Now run <span class="hl">npm install</span> &amp; <span class="hl">npm start</span></span></div>
+        <div class="cap" id="cap-7"><span><span class="ok">Boom!</span> React app live on <span class="hl">localhost:3000</span>!</span></div>
+        <div class="cap" id="cap-8"><span>Need the full Node.js PATH fix? Tap below ↓</span></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Total 43.60s | VO 0.15s -> 42.55s
+    const tl = gsap.timeline({ paused: true });
+
+    gsap.set('#stage-cta', { autoAlpha: 0 });
+    gsap.set(['#seg-2', '#seg-3', '#seg-4'], { scaleX: 0 });
+    gsap.set(['#cmd-2', '#cmd-3', '#cmd-4', '#cmd-5'], { autoAlpha: 0, y: 12 });
+    gsap.set(['#cap-2', '#cap-3', '#cap-4', '#cap-5', '#cap-6', '#cap-7', '#cap-8'], { autoAlpha: 0, y: 10 });
+
+    // Hook beat 2 ("Here is the 1-command fix", 7.8s)
+    tl.to('#cap-1', { autoAlpha: 0, duration: 0.12 }, 7.65)
+      .to('#cap-2', { autoAlpha: 1, y: 0, duration: 0.18, ease: 'expo.out' }, 7.80)
+
+      // Why PowerShell blocks it (10.0s)
+      .to('#stage-frame', { borderColor: 'rgba(245, 158, 11, 0.78)', duration: 0.20 }, 10.00)
+      .to('#cmd-box', { borderColor: 'rgba(245, 158, 11, 0.72)', duration: 0.20 }, 10.00)
+      .to('#seg-2', { scaleX: 1, duration: 0.26, ease: 'power3.out' }, 10.00)
+      .to('#cmd-1', { autoAlpha: 0, duration: 0.12 }, 9.95)
+      .to('#cmd-2', { autoAlpha: 1, y: 0, duration: 0.20, ease: 'expo.out' }, 10.10)
+      .to('#cap-2', { autoAlpha: 0, duration: 0.12 }, 9.95)
+      .to('#cap-3', { autoAlpha: 1, y: 0, duration: 0.18, ease: 'expo.out' }, 10.10)
+
+      // Exact Command in VS Code (16.8s)
+      .to('#stage-frame', { borderColor: 'rgba(34, 211, 238, 0.80)', duration: 0.20 }, 16.80)
+      .to('#cmd-box', { borderColor: 'rgba(34, 211, 238, 0.78)', duration: 0.20 }, 16.80)
+      .to('#seg-3', { scaleX: 1, duration: 0.26, ease: 'power3.out' }, 16.80)
+      .to('#cmd-2', { autoAlpha: 0, duration: 0.12 }, 16.75)
+      .to('#cmd-3', { autoAlpha: 1, y: 0, duration: 0.20, ease: 'expo.out' }, 16.90)
+      .to('#cap-3', { autoAlpha: 0, duration: 0.12 }, 16.75)
+      .to('#cap-4', { autoAlpha: 1, y: 0, duration: 0.18, ease: 'expo.out' }, 16.90)
+
+      // Enter -> Unlocked (25.0s)
+      .to('#cap-4', { autoAlpha: 0, duration: 0.12 }, 24.90)
+      .to('#cap-5', { autoAlpha: 1, y: 0, duration: 0.18, ease: 'expo.out' }, 25.05)
+
+      // npm install + npm start -> React Live (29.0s -> 37.8s)
+      .to('#stage-frame', { borderColor: 'rgba(16, 185, 129, 0.85)', duration: 0.22 }, 29.00)
+      .to('#seg-4', { scaleX: 1, duration: 0.26, ease: 'power3.out' }, 29.00)
+      .to('#cap-5', { autoAlpha: 0, duration: 0.12 }, 28.95)
+      .to('#cap-6', { autoAlpha: 1, y: 0, duration: 0.18, ease: 'expo.out' }, 29.10)
+
+      .to('#cmd-box', { borderColor: 'rgba(16, 185, 129, 0.78)', duration: 0.22 }, 32.30)
+      .to('#cmd-3', { autoAlpha: 0, duration: 0.12 }, 32.25)
+      .to('#cmd-4', { autoAlpha: 1, y: 0, duration: 0.20, ease: 'expo.out' }, 32.40)
+      .to('#cap-6', { autoAlpha: 0, duration: 0.12 }, 32.25)
+      .to('#cap-7', { autoAlpha: 1, y: 0, duration: 0.18, ease: 'expo.out' }, 32.40)
+
+      // Full-Guide Bridge CTA (37.80s -> 43.60s)
+      .to('#stage-frame', { borderColor: 'rgba(59, 130, 246, 0.85)', duration: 0.20 }, 37.80)
+      .to('#stage-cta', { autoAlpha: 1, duration: 0.24, ease: 'expo.out' }, 37.80)
+      .to('#cmd-4', { autoAlpha: 0, duration: 0.12 }, 37.75)
+      .to('#cmd-5', { autoAlpha: 1, y: 0, duration: 0.20, ease: 'expo.out' }, 37.90)
+      .to('#cap-7', { autoAlpha: 0, duration: 0.12 }, 37.75)
+      .to('#cap-8', { autoAlpha: 1, y: 0, duration: 0.18, ease: 'expo.out' }, 37.90);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines['short_main'] = tl;
+  </script>
+</template>

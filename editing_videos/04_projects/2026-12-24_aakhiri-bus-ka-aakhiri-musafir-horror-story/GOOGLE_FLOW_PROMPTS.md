@@ -117,3 +117,60 @@ Keep text out of Veo prompts so Hindi Devanagari stays razor-sharp. I will anima
 1. **15-year-old newspaper front page** (`भयानक बस हादसे में ड्राइवर समेत सात लोगों की मौत` + Rajesh's crash photo & silver wristwatch zoom)
 2. **Burnt paper bus ticket reveals** (`राजेश – आखिरी सफर` and final twist `अगला सफर – अमित`)
 3. **Chapter title cards, Hindi suspense subtitles, lightning strobe hits, rain/fog overlays, and bass-drop transitions**
+
+---
+
+## STEP 4 — Story-Sync 5-Second Google Flow Prompts (Fixes Every Visual Mismatch After 01:32!)
+
+Generate these **10 exact 5-second clips** at **16:9 Landscape, no dialogue / no speech**, attaching the listed character sheets from `04_graphics/characters/`. Drop them into `02_footage/google_flow/` and I will immediately replace every repeated/placeholder shot so **every single line of voiceover matches the screen 100%**!
+
+### 11. `flow_11_rajesh_wife_parting.mp4` *(Act 2 · `01:54–02:26` — Rajesh, Wife & Small Daughter Before Night Duty)*
+- **Attach Ingredients:** `Rajesh.jpg`
+- **Prompt:**
+  > 16:9 2D hand-drawn dark horror graphic novel animation, crisp bold black ink outlines, muted atmospheric cel shading, Scary Pumpkin Indian horror comic style, no text, no watermarks, no speech. Warm lantern-lit doorway of a small rustic Uttarakhand mountain house at night with light mist outside. Rajesh (35-year-old Indian bus driver, faded dusty-khaki short-sleeve driver shirt, trimmed dark mustache, vintage silver wristwatch on left wrist) stands at the doorstep smiling gently to reassure his worried Indian wife (modest dark cotton saree) who holds the hand of their small 5-year-old daughter. She speaks anxiously while touching his arm, and he nods warmly before turning toward the dark misty road. Subtle swaying warm porch lantern light, atmospheric 2D animation.
+
+### 12. `flow_12_five_passengers_bus.mp4` *(Act 2 · `02:40–03:03` — Five Quiet Passengers Under Dim Yellow Bulb)*
+- **Attach Ingredients:** `Devgarh_Bus.jpg`, `Elderly_woman_character.jpg`
+- **Prompt:**
+  > 16:9 2D hand-drawn dark horror graphic novel animation, crisp bold black ink outlines, muted atmospheric cel shading, Scary Pumpkin Indian horror comic style, no text, no watermarks, no speech. Interior view looking down the dim warm yellow-lit aisle of the moving rusty ochre-and-navy Indian mountain bus during heavy night rain. Exactly five quiet Indian passengers sit silently on the worn faded blue vinyl seats: two tired rural men, the frail 70-year-old grandmother (dark maroon saree and brown wool shawl), a small young boy, and a college-aged Indian girl in a kurta holding a backpack. They sway gently with the motion of the bus while heavy rain streaks down the pitch-black windows outside and the dim yellow ceiling bulb flickers softly. Atmospheric nocturnal 2D animation.
+
+### 13. `flow_13_woman_walks_to_last_seat.mp4` *(Act 2 · `03:25–03:38` — White-Saree Woman Silently Walks Past Rajesh to Last Seat)*
+- **Attach Ingredients:** `Rajesh.jpg`, `Ghostly_woman_holding_burnt_ticket.jpg`, `Devgarh_Bus.jpg`
+- **Prompt:**
+  > 16:9 2D hand-drawn dark horror graphic novel animation, crisp bold black ink outlines, muted atmospheric cel shading, Scary Pumpkin Indian horror comic style, no text, no watermarks, no speech. Inside the dim yellow-lit old Uttarakhand bus at night: Rajesh (faded khaki driver shirt, mustache) turns slightly from the driver's seat speaking politely as the pale 32-year-old ghostly woman (rain-drenched tattered off-white saree, wet tangled black hair hiding half her face, small cloth bag) walks silently past him without answering or looking at him, gliding slowly down the narrow blue-seat aisle toward the shadowed very last seat at the back. Eerie slow 2D horror animation.
+
+### 14. `flow_14_rajesh_mohan_arguing.mp4` *(Act 3 · `06:04–06:26` — Rajesh & Mohan Argue Inside Empty Bus After Blackout)*
+- **Attach Ingredients:** `Rajesh.jpg`, `Mohan_bus_conductor.jpg`, `Devgarh_Bus.jpg`
+- **Prompt:**
+  > 16:9 2D hand-drawn dark horror graphic novel animation, crisp bold black ink outlines, muted atmospheric cel shading, Scary Pumpkin Indian horror comic style, no text, no watermarks, no speech. Tense medium interior two-shot inside the flickering yellow-lit old Indian bus at night: panicked Rajesh (faded khaki driver shirt, mustache) turns sharply around from the steering wheel gesturing urgently toward the empty faded blue vinyl seats behind them, while bewildered conductor Mohan (40-year-old, faded navy-blue utility shirt, brown leather ticket pouch strap) shakes his head in quiet confusion staring back at Rajesh. Rain lashes the dark windows outside. Tense dramatic 2D horror animation.
+
+### 15. `flow_15_woman_child_lap_laughing.mp4` *(Act 3 · `06:26–06:47` — Ghostly Woman Cradling Laughing Child on Last Seat)*
+- **Attach Ingredients:** `Ghostly_woman_holding_burnt_ticket.jpg`, `Ghost_boy.jpg`, `Devgarh_Bus.jpg`
+- **Prompt:**
+  > 16:9 2D hand-drawn dark horror graphic novel animation, crisp bold black ink outlines, muted atmospheric cel shading, Scary Pumpkin Indian horror comic style, no text, no watermarks, no speech. Chilling slow push-in toward the far back faded blue vinyl seat of the dark flickering yellow-lit mountain bus at night: the pale ghostly woman in a soaked tattered white saree sits motionless cradling the frail 6-year-old ghostly boy (damp faded mustard-yellow sweater, wet matted black hair) who hides his face in her lap while his small shoulders shake in eerie silent giggles. Cold mist curls along the floor, flickering dim ceiling bulb. Creepy 2D horror animation.
+
+### 16. `flow_16_burnt_face_black_tears.mp4` *(Act 3 · `06:47–07:09` — Woman Raises Burnt Face With Black Liquid Streaming From Eyes)*
+- **Attach Ingredients:** `Ghostly_woman_holding_burnt_ticket.jpg`
+- **Prompt:**
+  > 16:9 2D hand-drawn dark horror graphic novel animation, crisp bold black ink outlines, muted atmospheric cel shading, Scary Pumpkin Indian horror comic style, no text, no watermarks, no speech. Terrifying tight horror close-up inside the dim flickering yellow-lit bus: the pale ghostly woman in a soaked tattered white saree slowly lifts her head directly toward the camera, parting her wet tangled black hair to reveal deep dark scorched burn scars across her ash-pale face as thick glossy black liquid slowly oozes and trickles down from her hollow sunken eyes. Flickering harsh yellow light and jagged blue lightning flash behind her. Peak 2D horror reveal animation.
+
+### 17. `flow_17_rajesh_trembling_wristwatch.mp4` *(Act 4 · `08:57–09:11` — Rajesh's Trembling Hand & Matching Silver Wristwatch)*
+- **Attach Ingredients:** `Rajesh.jpg`
+- **Prompt:**
+  > 16:9 2D hand-drawn dark horror graphic novel animation, crisp bold black ink outlines, muted atmospheric cel shading, Scary Pumpkin Indian horror comic style, no text, no watermarks, no speech. Dramatic moody close-up inside a dimly warm lantern-lit wooden Himalayan police checkpost cabin at night: Rajesh's rain-wet left hand trembles visibly in the foreground, showcasing his distinctive vintage round silver-metal wristwatch with worn brown leather strap, while in the shadowed soft-focus background his shocked pale face (trimmed dark mustache, faded khaki shirt) stares down at his wrist in utter disbelief. Warm flickering lantern glow, intense dramatic 2D animation.
+
+### 18. `flow_18_rajesh_confronts_empty_bus.mp4` *(Act 4 · `09:40–10:04` — Rajesh Runs Back to Empty Bus & Faces Lone Woman)*
+- **Attach Ingredients:** `Rajesh.jpg`, `Ghostly_woman_holding_burnt_ticket.jpg`, `Devgarh_Bus.jpg`
+- **Prompt:**
+  > 16:9 2D hand-drawn dark horror graphic novel animation, crisp bold black ink outlines, muted atmospheric cel shading, Scary Pumpkin Indian horror comic style, no text, no watermarks, no speech. High-tension wide interior shot inside the completely silent, empty rusty mountain bus at night: breathless Rajesh (faded khaki shirt, rain-soaked hair) sits frozen at the driver's seat twisting around to stare down the completely deserted faded blue vinyl aisle — Mohan is gone, every single seat is empty except the very last seat at the far back where the pale white-saree ghostly woman sits alone staring directly at him under a flickering dim yellow bulb. Atmospheric 2D horror animation.
+
+### 19. `flow_19_flashback_mother_pleading.mp4` *(Act 4 · `10:29–11:11` — 15-Year Flashback: Living Mother With Sick Child Begging Speeding Rajesh)*
+- **Attach Ingredients:** `Rajesh.jpg`, `Ghost_boy.jpg`, `Devgarh_Bus.jpg`
+- **Prompt:**
+  > 16:9 2D hand-drawn dark horror graphic novel animation, crisp bold black ink outlines, muted warm-sepia storm cel shading, Scary Pumpkin Indian horror comic style, no text, no watermarks, no speech. Dramatic 15-years-ago stormy night flashback inside the speeding old mountain bus: a LIVING healthy Indian mother in a clean white cotton saree cradling her feverish sick 6-year-old boy (faded mustard-yellow sweater) leans desperately right behind Rajesh's driver seat pleading urgently with him to slow down, while Rajesh (faded khaki driver shirt) grips the steering wheel tightly staring forward through pouring rain and swiping windshield wipers, refusing to slow down. High-tension emotional 2D flashback animation.
+
+### 20. `flow_20_ghost_hand_shoulder_whisper.mp4` *(Act 5 Climax · `12:55–13:15` — Pale Charred Hand on Rajesh's Shoulder & Whisper in Ear)*
+- **Attach Ingredients:** `Rajesh.jpg`, `Ghostly_woman_holding_burnt_ticket.jpg`
+- **Prompt:**
+  > 16:9 2D hand-drawn dark horror graphic novel animation, crisp bold black ink outlines, muted atmospheric cel shading, Scary Pumpkin Indian horror comic style, no text, no watermarks, no speech. Bone-chilling climax close-up inside the rattling dark bus cab during jagged blue lightning flashes outside: a deathly pale soot-smudged female hand slowly descends from behind and grips Rajesh's khaki-shirted shoulder tightly as the burnt-faced ghostly woman (wet tangled black hair, scorched cheek) leans in close right next to his ear whispering menacingly, while terrified Rajesh squeezes his eyes shut in sheer horror. Peak 2D horror climax animation.
+

@@ -126,3 +126,36 @@ A clean, ultra-sharp 16:9 YouTube tech tutorial thumbnail in a Modern Dev Docs d
 ```text
 A high-contrast 16:9 YouTube tutorial thumbnail for developers, dark obsidian studio background (#09090B) with electric blue (#3B82F6) and emerald green (#10B981) accents. Left side features giant bold white and cyan text "RUN PYTHON" with "IN VS CODE" underneath and a sleek "2026" badge. Right side shows a crisp, angled dark-mode VS Code terminal card with a glowing 3D Python emblem and VS Code emblem floating above it; a small red error toast "Read-Only Error ✗" is crossed out and replaced by a bright emerald green checkmark badge "✓ FIXED". Clean minimalist modern software documentation aesthetic, ultra-legible at small mobile sizes, crisp vector edges, dramatic soft blue glow, no human face, no clutter.
 ```
+
+---
+
+## 6. Companion YouTube Shorts (9:16 · `05_exports/9x16_shorts/`)
+
+Upload the main 16:9 video on **Day 1**, then publish these two Shorts on **Day 2** and **Day 4**—linking each one to the main video via YouTube Studio's **Related Video** picker.
+
+### Short #1 — Day 2 (`short_01_fix-readonly-editor-vscode-python_1080x1920.mp4`, `36.5s`)
+- **Title:** `Fix "Cannot edit in read-only editor" in VS Code Python (2026) #shorts`
+- **Related Video:** Link your main `How to Run Python in VS Code on Windows 11 (2026)` tutorial
+- **Description:**
+  ```text
+  Hitting "Cannot edit in read-only editor" when using input() in VS Code Python? Enable Code-runner: Run In Terminal in 20 seconds and run interactive scripts cleanly.
+
+  Watch the full 3-minute Python + VS Code setup via the Related Video link!
+
+  #Python #VSCode #Shorts #PythonTutorial #CodingTips #SazidHabib
+  ```
+
+### Short #2 — Day 4 (`short_02_2-vscode-python-traps-fixed_1080x1920.mp4`, `39.0s`)
+- **Title:** `2 VS Code Traps Breaking Your Python Code (Quick Fix!) #shorts`
+- **Related Video:** Link your main `How to Run Python in VS Code on Windows 11 (2026)` tutorial
+- **Description:**
+  ```text
+  Two hidden VS Code traps that catch Python beginners:
+  1. Restricted Mode blocking Python extensions (Manage → Trust)
+  2. "Code is already running!" stuck input() (Right-click Output → Stop Code Run / Ctrl+Alt+M)
+  Plus: why Microsoft's native "Run Python File" runner is best for interactive scripts.
+
+  Watch the full 3-minute Python + VS Code setup via the Related Video link!
+
+  #Python #VSCode #Shorts #VisualStudioCode #Programming #SazidHabib
+  ```

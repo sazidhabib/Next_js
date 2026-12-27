@@ -1,0 +1,85 @@
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[
+    {"id":"channelName","type":"string","label":"Channel Name","default":"Sazid Habib"},
+    {"id":"channelHandle","type":"string","label":"Channel Handle","default":"@sazidhabib"},
+    {"id":"yearBadge","type":"string","label":"Year Badge","default":"2026"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>5 VS Code Setup Checkboxes You MUST Check — Sazid Habib</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body, #root {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #09090B;
+        position: relative;
+      }
+      .scene-host {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 1920px;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="34.5"
+      data-width="1080"
+      data-height="1920"
+      data-fps="30"
+    >
+      <div
+        id="scene_01_tasks_short"
+        class="clip scene-host"
+        data-composition-id="scene_01_tasks_short"
+        data-composition-src="compositions/scene_01_tasks_short.html"
+        data-track-kind="graphics"
+        data-track-index="0"
+        data-start="0"
+        data-duration="32.00"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 1;"
+      ></div>
+
+      <div
+        id="scene_02_outro_short"
+        class="clip scene-host"
+        data-composition-id="scene_02_outro_short"
+        data-composition-src="compositions/scene_02_outro_short.html"
+        data-track-kind="graphics"
+        data-track-index="0"
+        data-start="32.00"
+        data-duration="2.50"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 2;"
+      ></div>
+
+      <audio id="vo-s1" class="clip" src="assets/audio/vo_short1.wav" data-start="0" data-duration="32.00" data-volume="1" data-track-index="1"></audio>
+      <audio id="bgm-s1" class="clip" src="assets/audio/ambient_bed.wav" data-start="0" data-duration="34.50" data-volume="0.06" data-fade-in="0.6" data-fade-out="1.2" data-track-index="2"></audio>
+
+      <audio id="sfx-1" class="clip" src="assets/audio/sfx_keycap.wav" data-start="5.75" data-duration="0.09" data-volume="0.26" data-track-index="3"></audio>
+      <audio id="sfx-2" class="clip" src="assets/audio/sfx_keycap.wav" data-start="10.10" data-duration="0.09" data-volume="0.26" data-track-index="3"></audio>
+      <audio id="sfx-3" class="clip" src="assets/audio/sfx_step_tick.wav" data-start="19.80" data-duration="0.14" data-volume="0.24" data-track-index="3"></audio>
+      <audio id="sfx-4" class="clip" src="assets/audio/sfx_warn_ping.wav" data-start="22.20" data-duration="0.38" data-volume="0.26" data-track-index="3"></audio>
+      <audio id="sfx-5" class="clip" src="assets/audio/sfx_success_chime.wav" data-start="29.65" data-duration="0.70" data-volume="0.26" data-track-index="3"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines['main'] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

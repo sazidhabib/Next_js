@@ -1,0 +1,468 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Noto Serif Devanagari";
+      src: url("assets/fonts/NotoSerifDevanagari.ttf") format("truetype");
+      font-weight: 100 900;
+    }
+    @font-face {
+      font-family: "Noto Sans Devanagari";
+      src: url("assets/fonts/NotoSansDevanagari.ttf") format("truetype");
+      font-weight: 100 900;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #07090c;
+    }
+    .a4-shot {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #a4-shot2,
+    #a4-shot3,
+    #a4-shot4,
+    #a4-shot5,
+    #a4-shot6,
+    #a4-shot7,
+    #a4-shot8,
+    #a4-shot9,
+    #a4-shot10 {
+      opacity: 0;
+    }
+    .a4-bg-wrap {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+    }
+    .a4-bg {
+      width: 1920px;
+      height: 1080px;
+      object-fit: cover;
+      display: block;
+    }
+    #a4-fx-canvas {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      pointer-events: none;
+      z-index: 9;
+    }
+    .a4-chap-stage {
+      position: absolute;
+      left: 192px;
+      right: 192px;
+      top: 226px;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 11;
+    }
+    .a4-chap-card {
+      opacity: 0;
+      padding: 22px 48px 26px;
+      text-align: center;
+      background: rgba(7, 8, 12, 0.88);
+      border-top: 3px solid #b81d24;
+      border-bottom: 1px solid rgba(239, 234, 226, 0.18);
+    }
+    .a4-chap-num {
+      font-family: "Noto Sans Devanagari", sans-serif;
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: #cf232b;
+      margin-bottom: 8px;
+    }
+    .a4-chap-title {
+      font-family: "Noto Serif Devanagari", serif;
+      font-size: 58px;
+      font-weight: 800;
+      color: #f2ece2;
+    }
+    /* Custom 15-Year-Old Yellowed Hindi Newspaper Overlay */
+    .a4-paper-stage {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .a4-newspaper {
+      opacity: 0;
+      width: 1120px;
+      padding: 34px 44px 36px;
+      background: linear-gradient(155deg, #dfd0b0 0%, #c8b288 58%, #b3986a 100%);
+      border: 2px solid #4a3a22;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.90), inset 0 0 60px rgba(58, 38, 14, 0.35);
+      color: #1b1610;
+    }
+    .a4-paper-mast {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 3px double #2a2014;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+      font-family: "Noto Sans Devanagari", sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: #3a2d1d;
+    }
+    .a4-paper-tag {
+      color: #8f1419;
+      letter-spacing: 0.08em;
+    }
+    .a4-paper-head {
+      font-family: "Noto Serif Devanagari", serif;
+      font-size: 46px;
+      font-weight: 800;
+      line-height: 1.2;
+      text-align: center;
+      color: #16110c;
+      margin-bottom: 18px;
+    }
+    .a4-paper-body {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+    }
+    .a4-paper-photo-frame {
+      flex: 0 0 520px;
+      border: 4px solid #2b2116;
+      background: #1a1510;
+      overflow: hidden;
+    }
+    .a4-paper-photo {
+      width: 100%;
+      height: 294px;
+      object-fit: cover;
+      display: block;
+    }
+    .a4-paper-copy {
+      flex: 1;
+      font-family: "Noto Sans Devanagari", sans-serif;
+      font-size: 28px;
+      font-weight: 500;
+      line-height: 1.48;
+      color: #241c13;
+    }
+    .a4-paper-stamp {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 6px 14px;
+      border: 2px solid #8f1419;
+      color: #8f1419;
+      font-size: 24px;
+      font-weight: 700;
+    }
+    .a4-flashback-tag {
+      position: absolute;
+      left: 200px;
+      top: 168px;
+      padding: 8px 22px;
+      background: rgba(18, 12, 8, 0.86);
+      border-left: 4px solid #d49442;
+      color: #f3e4c8;
+      font-family: "Noto Sans Devanagari", sans-serif;
+      font-size: 26px;
+      font-weight: 700;
+      opacity: 0;
+      z-index: 11;
+    }
+    .a4-sepia-wash {
+      position: absolute;
+      inset: 0;
+      background: rgba(92, 58, 22, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 8;
+    }
+    .a4-dip {
+      position: absolute;
+      inset: 0;
+      background: #040507;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 15;
+    }
+  </style>
+
+  <div id="root" data-composition-id="act4-truth" data-width="1920" data-height="1080">
+    <!-- SHOT 1 (0 - 44.0s): Police Checkpost in Pouring Rain + Chapter 4 Card (Flow 06) -->
+    <div id="a4-shot1" class="a4-shot" data-layout-allow-overflow>
+      <div id="a4-bg1" class="a4-bg-wrap">
+        <video id="a4-vid1a" class="clip a4-bg" src="assets/video/flow_06_police_ext.mp4" data-start="0" data-duration="11.0" data-hf-media-start-basis="local" muted playsinline></video>
+        <video id="a4-vid1b" class="clip a4-bg" src="assets/video/flow_06_police_ext.mp4" data-start="11.0" data-duration="11.0" data-hf-media-start-basis="local" muted playsinline></video>
+        <video id="a4-vid1c" class="clip a4-bg" src="assets/video/flow_06_police_ext.mp4" data-start="22.0" data-duration="11.0" data-hf-media-start-basis="local" muted playsinline></video>
+        <video id="a4-vid1d" class="clip a4-bg" src="assets/video/flow_06_police_ext.mp4" data-start="33.0" data-duration="11.0" data-hf-media-start-basis="local" muted playsinline></video>
+      </div>
+    </div>
+
+    <!-- SHOT 2 (44.0 - 94.0s): Checkpost Desk Lantern + Animated 15-Year-Old Hindi Newspaper Reveal! -->
+    <div id="a4-shot2" class="a4-shot" data-layout-allow-overflow>
+      <div id="a4-bg2" class="a4-bg-wrap">
+        <img id="a4-img2" class="a4-bg" src="assets/images/scene_13_checkpost_desk_lantern.jpg" alt="Himalayan police checkpost wooden desk under swaying warm lantern" />
+      </div>
+    </div>
+
+    <!-- SHOT 3 (94.0 - 122.0s): Zoom Into Archival Crash Photograph — Rajesh's Own Corpse & Silver Wristwatch! -->
+    <div id="a4-shot3" class="a4-shot" data-layout-allow-overflow>
+      <div id="a4-bg3" class="a4-bg-wrap">
+        <img id="a4-img3" class="a4-bg" src="assets/images/scene_14_crash_corpse_photo.jpg" alt="Archival newspaper crash photo showing Rajesh's body and silver wristwatch" />
+      </div>
+    </div>
+
+    <!-- SHOT 4 (122.0 - 150.0s): Constable's Chilling Truth ("वही लोग... जो उस रात मर गए थे") -->
+    <div id="a4-shot4" class="a4-shot" data-layout-allow-overflow>
+      <div id="a4-bg4" class="a4-bg-wrap">
+        <video id="a4-vid4a" class="clip a4-bg" src="assets/video/flow_06_police_ext.mp4" data-start="122.0" data-duration="11.0" data-hf-media-start-basis="local" muted playsinline></video>
+        <video id="a4-vid4b" class="clip a4-bg" src="assets/video/flow_02_road_ext.mp4" data-start="133.0" data-duration="10.0" data-hf-media-start-basis="local" muted playsinline></video>
+        <img id="a4-img4c" class="a4-bg" src="assets/images/scene_02_driver_silhouette_fog.jpg" alt="Ghostly driver behind wheel in mist" style="position:absolute;inset:0;opacity:0;" />
+      </div>
+    </div>
+
+    <!-- SHOT 5 (150.0 - 174.0s): Chapter 5 — Rajesh Runs Back to Empty Bus, Mohan Gone -->
+    <div id="a4-shot5" class="a4-shot" data-layout-allow-overflow>
+      <div id="a4-bg5" class="a4-bg-wrap">
+        <video id="a4-vid5a" class="clip a4-bg" src="assets/video/flow_05_aisle_ext.mp4" data-start="150.0" data-duration="11.0" data-hf-media-start-basis="local" muted playsinline></video>
+        <video id="a4-vid5b" class="clip a4-bg" src="assets/video/flow_01_mirror_ext.mp4" data-start="161.0" data-duration="11.0" data-hf-media-start-basis="local" muted playsinline></video>
+        <img id="a4-img5c" class="a4-bg" src="assets/images/scene_01_burnt_face_ticket.jpg" alt="Ghostly woman raising her burnt face" style="position:absolute;inset:0;opacity:0;" />
+      </div>
+    </div>
+
+    <!-- SHOT 6 (174.0 - 199.0s): "मुझे पहचानते नहीं राजेश?" — Laugh Turns Into Horrifying Shriek! -->
+    <div id="a4-shot6" class="a4-shot" data-layout-allow-overflow>
+      <div id="a4-bg6" class="a4-bg-wrap">
+        <img id="a4-img6" class="a4-bg" src="assets/images/scene_01_burnt_face_ticket.jpg" alt="Ghostly woman laughing and shrieking on the last seat" />
+      </div>
+    </div>
+
+    <!-- SHOT 7 (199.0 - 241.0s): 15-Year-Old Flashback — Stormy Night, Mother With Sick Child, Speeding Bus -->
+    <div id="a4-shot7" class="a4-shot" data-layout-allow-overflow>
+      <div id="a4-bg7" class="a4-bg-wrap">
+        <video id="a4-vid7a" class="clip a4-bg" src="assets/video/flow_03_boarding_ext.mp4" data-start="199.0" data-duration="11.0" data-hf-media-start-basis="local" muted playsinline></video>
+        <video id="a4-vid7b" class="clip a4-bg" src="assets/video/flow_02b_cliff_ext.mp4" data-start="210.0" data-duration="11.0" data-hf-media-start-basis="local" muted playsinline></video>
+        <video id="a4-vid7c" class="clip a4-bg" src="assets/video/flow_02_road_ext.mp4" data-start="221.0" data-duration="11.0" data-hf-media-start-basis="local" muted playsinline></video>
+        <img id="a4-img7d" class="a4-bg" src="assets/images/scene_09_old_stone_bridge_storm.jpg" alt="Speeding bus on storm cliff road" style="position:absolute;inset:0;opacity:0;" />
+      </div>
+    </div>
+
+    <!-- SHOT 8 (241.0 - 262.0s): CRASH CLIMAX FLASHBACK — Boulder Falls & Bus Plunges Off Cliff! (Flow 07) -->
+    <div id="a4-shot8" class="a4-shot" data-layout-allow-overflow>
+      <div id="a4-bg8" class="a4-bg-wrap">
+        <video id="a4-vid8a" class="clip a4-bg" src="assets/video/flow_07_crash_ext.mp4" data-start="241.0" data-duration="11.0" data-hf-media-start-basis="local" muted playsinline></video>
+        <img id="a4-img8b" class="a4-bg" src="assets/images/scene_14_crash_corpse_photo.jpg" alt="Overturned wreckage of the bus in the deep gorge" style="position:absolute;inset:0;opacity:0;" />
+      </div>
+    </div>
+
+    <!-- SHOT 9 (262.0 - 294.0s): Tragic Realization — Rajesh Weeping in Guilt ("मुझे माफ कर दो...") -->
+    <div id="a4-shot9" class="a4-shot" data-layout-allow-overflow>
+      <div id="a4-bg9" class="a4-bg-wrap">
+        <img id="a4-img9" class="a4-bg" src="assets/images/scene_19_rajesh_crying_guilt.jpg" alt="Rajesh weeping at the steering wheel realizing he died 15 years ago" />
+      </div>
+    </div>
+
+    <!-- SHOT 10 (294.0 - 307.0s): Woman Extends the Charred Burnt Ticket Toward Rajesh -->
+    <div id="a4-shot10" class="a4-shot" data-layout-allow-overflow>
+      <div id="a4-bg10" class="a4-bg-wrap">
+        <img id="a4-img10" class="a4-bg" src="assets/images/scene_07_burnt_ticket_hand_closeup.jpg" alt="Ghostly woman extending the ancient charred bus ticket" />
+      </div>
+    </div>
+
+    <div id="a4-sepia" class="a4-sepia-wash" data-layout-ignore></div>
+    <canvas id="a4-fx-canvas" width="1920" height="1080" data-layout-ignore></canvas>
+
+    <!-- Bespoke 15-Year-Old Hindi Newspaper Insert (47.5 - 93.2s) -->
+    <div class="a4-paper-stage">
+      <div id="a4-newspaper" class="a4-newspaper">
+        <div class="a4-paper-mast">
+          <span>उत्तराखंड दैनिक समाचार</span>
+          <span class="a4-paper-tag">15 साल पुराना अंक · देवगढ़ घाटी</span>
+        </div>
+        <h3 class="a4-paper-head">भयानक बस हादसे में ड्राइवर समेत सात लोगों की मौत</h3>
+        <div class="a4-paper-body">
+          <div class="a4-paper-photo-frame">
+            <img class="a4-paper-photo" src="assets/images/scene_14_crash_corpse_photo.jpg" alt="Newspaper archival photograph of the bus crash" />
+          </div>
+          <div class="a4-paper-copy">
+            देवगढ़-शहर पहाड़ी मार्ग पर भारी बारिश के बीच रात्रि 10 बजे की आखिरी यात्री बस अनियंत्रित होकर गहरी खाई में गिर गई। दुर्घटना में ड्राइवर राजेश सहित सभी यात्रियों की मौके पर ही मौत हो गई।
+            <div><span class="a4-paper-stamp">मृतक: ड्राइवर राजेश · 7 यात्री</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chapter 4 Card (0.8 - 6.0s) -->
+    <div class="a4-chap-stage">
+      <div id="a4-chap4" class="a4-chap-card">
+        <div class="a4-chap-num">अध्याय ४</div>
+        <h2 class="a4-chap-title">15 साल पुराना रहस्य</h2>
+      </div>
+    </div>
+
+    <!-- Chapter 5 Card (150.6 - 155.8s) -->
+    <div class="a4-chap-stage">
+      <div id="a4-chap5" class="a4-chap-card">
+        <div class="a4-chap-num">अध्याय ५</div>
+        <h2 class="a4-chap-title">औरत की असली पहचान</h2>
+      </div>
+    </div>
+
+    <!-- Flashback Badge (199.5 - 208.0s) -->
+    <div id="a4-fb-tag" class="a4-flashback-tag">15 साल पहले · उसी रात का हादसा</div>
+
+    <div id="a4-dip" class="a4-dip" data-layout-ignore></div>
+  </div>
+
+  <script>
+    const fxCanvas = document.getElementById("a4-fx-canvas");
+    const fxCtx = fxCanvas.getContext("2d");
+
+    function drawAct4FX(t) {
+      fxCtx.clearRect(0, 0, 1920, 1080);
+
+      // Rain streaks (stronger outdoors & during cliff crash flashback)
+      const isOut = t < 44.0 || (t >= 122.0 && t < 150.0) || (t >= 199.0 && t < 262.0);
+      const count = isOut ? 66 : 24;
+      fxCtx.strokeStyle = isOut ? "rgba(182, 212, 236, 0.28)" : "rgba(182, 212, 236, 0.12)";
+      fxCtx.lineWidth = isOut ? 1.65 : 1.1;
+      for (let i = 0; i < count; i++) {
+        const x = (((i * 63 - t * 160) % 1920) + 1920) % 1920;
+        const y = 128 + ((i * 83 + t * 590) % 824);
+        fxCtx.beginPath();
+        fxCtx.moveTo(x, y);
+        fxCtx.lineTo(x - 12, y + 38);
+        fxCtx.stroke();
+      }
+
+      // Subtle warm lantern dust motes inside police cabin (44 - 122s)
+      if (t >= 44.0 && t < 122.0) {
+        for (let d = 0; d < 28; d++) {
+          const dx = 220 + ((d * 97 + t * (14 + (d % 4) * 4)) % 1480);
+          const dy = 180 + ((d * 71 + Math.sin(t * 0.9 + d) * 32) % 720);
+          fxCtx.fillStyle = "rgba(248, 214, 152, 0.28)";
+          fxCtx.beginPath();
+          fxCtx.arc(dx, dy, 1.5 + (d % 3), 0, Math.PI * 2);
+          fxCtx.fill();
+        }
+      }
+
+      // Crimson highlight pulse on crash photo watch beat (106 - 115s)
+      if (t >= 106.0 && t < 115.0) {
+        const p = 0.5 + 0.5 * Math.sin((t - 106.0) * 6.5);
+        fxCtx.strokeStyle = `rgba(207, 35, 43, ${(0.45 + p * 0.45).toFixed(3)})`;
+        fxCtx.lineWidth = 4;
+        fxCtx.beginPath();
+        fxCtx.arc(960, 560, 145 + p * 18, 0, Math.PI * 2);
+        fxCtx.stroke();
+      }
+
+      // Storm lightning strikes
+      [53.0, 108.0, 190.0, 245.5, 253.0].forEach((lt) => {
+        if (t >= lt && t < lt + 0.24) {
+          const a = (1 - (t - lt) / 0.24) * 0.40;
+          fxCtx.fillStyle = `rgba(208, 230, 255, ${a.toFixed(3)})`;
+          fxCtx.fillRect(0, 128, 1920, 824);
+        }
+      });
+    }
+
+    const tl = gsap.timeline({ paused: true });
+    const proxy = { t: 0 };
+    tl.to(proxy, { t: 307.0, duration: 307.0, ease: "none", onUpdate: () => drawAct4FX(proxy.t) }, 0);
+
+    tl.fromTo("#a4-dip", { opacity: 1 }, { opacity: 0, duration: 0.6 }, 0);
+
+    // Shot 1 (0 - 44.0s): Police checkpost in rain + Chapter 4 card
+    tl.fromTo("#a4-bg1", { scale: 1.02, x: -12 }, { scale: 1.13, x: 18, duration: 44.0, ease: "none" }, 0);
+    tl.fromTo("#a4-chap4", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.8);
+    tl.to("#a4-chap4", { opacity: 0, duration: 0.55, ease: "power2.in" }, 5.8);
+
+    // Shot 2 (44.0 - 94.0s): Checkpost desk + 15-Year-Old Newspaper Overlay!
+    tl.set("#a4-shot1", { opacity: 0 }, 44.0);
+    tl.set("#a4-shot2", { opacity: 1 }, 44.0);
+    tl.fromTo("#a4-bg2", { scale: 1.02, x: 10 }, { scale: 1.12, x: -12, duration: 50.0, ease: "none" }, 44.0);
+    tl.fromTo("#a4-newspaper", { opacity: 0, y: 42, scale: 0.94, rotation: -1.5 }, { opacity: 1, y: 0, scale: 1.0, rotation: -0.6, duration: 0.85, ease: "power3.out" }, 47.5);
+    tl.to("#a4-newspaper", { scale: 1.04, rotation: 0.4, duration: 44.0, ease: "none" }, 48.5);
+    tl.to("#a4-newspaper", { opacity: 0, scale: 1.08, duration: 0.55, ease: "power2.in" }, 93.4);
+
+    // Shot 3 (94.0 - 122.0s): Crash photo close-up — Rajesh's own corpse & watch!
+    tl.set("#a4-shot2", { opacity: 0 }, 94.0);
+    tl.set("#a4-shot3", { opacity: 1 }, 94.0);
+    tl.fromTo("#a4-bg3", { scale: 1.03, x: 0, y: 0 }, { scale: 1.24, x: 14, y: -16, duration: 28.0, ease: "none" }, 94.0);
+    tl.to("#a4-shot3", { x: -8, duration: 0.05 }, 107.0);
+    tl.to("#a4-shot3", { x: 7, duration: 0.05 }, 107.05);
+    tl.to("#a4-shot3", { x: 0, duration: 0.08 }, 107.1);
+
+    // Shot 4 (122.0 - 150.0s): Constable reveals truth ("वही लोग... जो उस रात मर गए थे")
+    tl.set("#a4-shot3", { opacity: 0 }, 122.0);
+    tl.set("#a4-shot4", { opacity: 1 }, 122.0);
+    tl.fromTo("#a4-bg4", { scale: 1.03, x: 12 }, { scale: 1.15, x: -14, duration: 28.0, ease: "none" }, 122.0);
+    tl.to("#a4-img4c", { opacity: 1, duration: 0.7 }, 142.5);
+
+    // Shot 5 (150.0 - 174.0s): Chapter 5 — Rajesh runs back to empty bus
+    tl.to("#a4-dip", { opacity: 0.92, duration: 0.35 }, 149.4);
+    tl.set("#a4-shot4", { opacity: 0 }, 150.0);
+    tl.set("#a4-shot5", { opacity: 1 }, 150.0);
+    tl.to("#a4-dip", { opacity: 0, duration: 0.5 }, 150.1);
+    tl.fromTo("#a4-bg5", { scale: 1.03, y: 6 }, { scale: 1.16, y: -8, duration: 24.0, ease: "none" }, 150.0);
+    tl.to("#a4-img5c", { opacity: 1, duration: 0.6 }, 171.5);
+    tl.fromTo("#a4-chap5", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 150.6);
+    tl.to("#a4-chap5", { opacity: 0, duration: 0.55, ease: "power2.in" }, 155.8);
+
+    // Shot 6 (174.0 - 199.0s): Woman's laugh morphs into shriek!
+    tl.set("#a4-shot5", { opacity: 0 }, 174.0);
+    tl.set("#a4-shot6", { opacity: 1 }, 174.0);
+    tl.fromTo("#a4-bg6", { scale: 1.04, y: 8 }, { scale: 1.26, y: -18, duration: 25.0, ease: "none" }, 174.0);
+    for (let k = 0; k < 12; k++) {
+      tl.to("#a4-shot6", { x: k % 2 === 0 ? -11 : 11, y: k % 2 === 0 ? 4 : -4, duration: 0.045 }, 190.0 + k * 0.045);
+    }
+    tl.to("#a4-shot6", { x: 0, y: 0, duration: 0.1 }, 190.6);
+
+    // Shot 7 (199.0 - 241.0s): 15-Year-Old Accident Flashback (Sepia storm tint!)
+    tl.to("#a4-dip", { opacity: 0.85, duration: 0.3 }, 198.7);
+    tl.set("#a4-shot6", { opacity: 0 }, 199.0);
+    tl.set("#a4-shot7", { opacity: 1 }, 199.0);
+    tl.to("#a4-sepia", { opacity: 1, duration: 0.5 }, 199.0);
+    tl.to("#a4-dip", { opacity: 0, duration: 0.5 }, 199.05);
+    tl.fromTo("#a4-bg7", { scale: 1.03, x: -14 }, { scale: 1.16, x: 16, duration: 42.0, ease: "none" }, 199.0);
+    tl.to("#a4-img7d", { opacity: 1, duration: 0.6 }, 231.5);
+    tl.fromTo("#a4-fb-tag", { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.45 }, 199.5);
+    tl.to("#a4-fb-tag", { opacity: 0, duration: 0.45 }, 207.8);
+
+    // Shot 8 (241.0 - 262.0s): Boulder crashes & bus plunges off cliff! (Flow 07)
+    tl.set("#a4-shot7", { opacity: 0 }, 241.0);
+    tl.set("#a4-shot8", { opacity: 1 }, 241.0);
+    tl.fromTo("#a4-bg8", { scale: 1.02, y: 0 }, { scale: 1.18, y: -14, duration: 21.0, ease: "none" }, 241.0);
+    for (let k = 0; k < 14; k++) {
+      tl.to("#a4-shot8", { x: k % 2 === 0 ? -14 : 14, y: k % 2 === 0 ? 7 : -7, duration: 0.045 }, 252.5 + k * 0.045);
+    }
+    tl.to("#a4-shot8", { x: 0, y: 0, duration: 0.1 }, 253.2);
+    tl.to("#a4-img8b", { opacity: 1, duration: 0.7 }, 251.8);
+    tl.to("#a4-sepia", { opacity: 0, duration: 0.8 }, 261.2);
+
+    // Shot 9 (262.0 - 294.0s): Rajesh weeping in tragic guilt
+    tl.set("#a4-shot8", { opacity: 0 }, 262.0);
+    tl.set("#a4-shot9", { opacity: 1 }, 262.0);
+    tl.fromTo("#a4-bg9", { scale: 1.03, x: -10, y: 4 }, { scale: 1.18, x: 12, y: -10, duration: 32.0, ease: "none" }, 262.0);
+
+    // Shot 10 (294.0 - 307.0s): Woman extends burnt ticket
+    tl.set("#a4-shot9", { opacity: 0 }, 294.0);
+    tl.set("#a4-shot10", { opacity: 1 }, 294.0);
+    tl.fromTo("#a4-bg10", { scale: 1.04, y: 8 }, { scale: 1.20, y: -12, duration: 13.0, ease: "none" }, 294.0);
+
+    tl.to("#a4-dip", { opacity: 1, duration: 0.65 }, 306.2);
+
+    window.addEventListener("hf-seek", (e) => drawAct4FX(e.detail.time));
+    drawAct4FX(0);
+    window.__timelines["act4-truth"] = tl;
+  </script>
+</template>

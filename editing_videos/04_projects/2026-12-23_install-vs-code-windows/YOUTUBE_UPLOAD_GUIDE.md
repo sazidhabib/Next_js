@@ -102,3 +102,15 @@ how to install vs code on windows 11,install visual studio code windows 11,vs co
 - [ ] Description pasted & clickable chapters (`00:00` through `03:09`) verified
 - [ ] End screen element aligned cleanly on the `NEXT VIDEO` slot (`03:17–03:28`)
 - [ ] Pinned comment posted right after going Public
+
+---
+
+## 7. Companion YouTube Shorts (`05_exports/9x16_shorts/`)
+
+### Short 1: `short-01_vs-code-5-checkboxes_9x16.mp4` (`34.5s`)
+- **Title:** `5 VS Code Setup Checkboxes Most Beginners Miss! #shorts #vscode`
+- **Related Video Link (Shorts Player):** Link to your full *How to Install VS Code on Windows 11 (2026)* video!
+
+### Short 2: `short-02_vs-code-path-fix-open-with-code_9x16.mp4` (`33.5s`)
+- **Title:** `Fix "code is not recognized" + Open Any Folder in VS Code! #shorts #windows11`
+- **Related Video Link (Shorts Player):** Link to your full *How to Install VS Code on Windows 11 (2026)* video!

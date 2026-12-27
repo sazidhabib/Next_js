@@ -1,0 +1,180 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #09090B;
+      font-family: 'Inter', sans-serif;
+    }
+    .cam {
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 50%;
+    }
+    .cam video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .focus-box {
+      position: absolute;
+      border: 4px solid #3B82F6;
+      border-radius: 12px;
+      background: rgba(59, 130, 246, 0.14);
+      box-shadow: 0 0 32px rgba(59, 130, 246, 0.52);
+      pointer-events: none;
+    }
+    .focus-tag {
+      position: absolute;
+      right: -4px;
+      top: -38px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #3B82F6;
+      color: #FAFAFA;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 15px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .f-addr { left: 260px; top: 82px; width: 820px; height: 52px; }
+    .f-env  { left: 655px; top: 210px; width: 610px; height: 615px; }
+    .f-env .focus-tag { right: auto; left: -4px; }
+
+    .path-card {
+      position: absolute;
+      left: 64px;
+      bottom: 68px;
+      padding: 18px 26px;
+      border-radius: 16px;
+      background: rgba(17, 17, 20, 0.95);
+      border: 1.5px solid rgba(59, 130, 246, 0.62);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.54);
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .path-card.green { border-color: rgba(16, 185, 129, 0.65); }
+    .pill {
+      padding: 7px 14px;
+      border-radius: 8px;
+      background: rgba(59, 130, 246, 0.22);
+      color: #60A5FA;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .pill.green { background: rgba(16, 185, 129, 0.22); color: #34D399; }
+    .c-text { font-size: 22px; font-weight: 700; color: #FAFAFA; }
+    .c-mono { font-family: 'JetBrains Mono', monospace; color: #22D3EE; font-size: 24px; }
+
+    .keycap-badge {
+      position: absolute;
+      right: 72px;
+      bottom: 68px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 22px;
+      border-radius: 16px;
+      background: rgba(17, 17, 20, 0.95);
+      border: 1.5px solid rgba(34, 211, 238, 0.55);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.52);
+    }
+    .kbd {
+      padding: 8px 16px;
+      border-radius: 10px;
+      background: #18181B;
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      border-bottom: 4px solid rgba(59, 130, 246, 0.72);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 22px;
+      font-weight: 700;
+      color: #FAFAFA;
+    }
+    .kbd-plus { font-family: 'JetBrains Mono', monospace; font-size: 20px; color: #A1A1AA; font-weight: 700; }
+    .kbd-lbl { font-size: 18px; font-weight: 700; color: #22D3EE; margin-left: 6px; }
+  </style>
+
+  <div id="root" data-composition-id="scene_04_step2_path" data-width="1920" data-height="1080">
+    <div class="cam" id="s2-cam" data-layout-allow-overflow="true">
+      <video id="s2-v1" class="clip" src="assets/footage/clip_02a_explorer_copy.mp4" muted playsinline data-start="0" data-duration="24.00"></video>
+      <video id="s2-v2" class="clip" src="assets/footage/clip_02b_env_dialog.mp4" muted playsinline data-start="24.00" data-duration="26.20" data-hf-media-start-basis="local"></video>
+
+      <div class="focus-box f-addr" id="f-addr" data-layout-ignore="true">
+        <div class="focus-tag">COPY EXACT FOLDER PATH</div>
+      </div>
+      <div class="focus-box f-env" id="f-env" data-layout-ignore="true">
+        <div class="focus-tag">SYSTEM VARIABLES → PATH → NEW</div>
+      </div>
+    </div>
+
+    <div class="path-card" id="c-copy">
+      <div class="pill">COPY PATH</div>
+      <div class="c-mono" data-var-text="nodePath">C:\Program Files\nodejs</div>
+    </div>
+
+    <div class="path-card" id="c-env">
+      <div class="pill">SYSTEM VARIABLES</div>
+      <div class="c-text">Start → <span class="c-mono">env</span> → Environment Variables → <span class="c-mono">Path</span> → Edit</div>
+    </div>
+
+    <div class="path-card green" id="c-save">
+      <div class="pill green">✓ SAVE PATH</div>
+      <div class="c-text">Click <span class="c-mono">New</span> → Paste <span class="c-mono">C:\Program Files\nodejs</span> → Press <span class="c-mono">OK</span> ×3</div>
+    </div>
+
+    <div class="keycap-badge" id="k-copy">
+      <span class="kbd">Ctrl</span><span class="kbd-plus">+</span><span class="kbd">C</span>
+      <span class="kbd-lbl">Copy Path</span>
+    </div>
+
+    <div class="keycap-badge" id="k-paste">
+      <span class="kbd">Ctrl</span><span class="kbd-plus">+</span><span class="kbd">V</span>
+      <span class="kbd-lbl">Paste into Path</span>
+    </div>
+  </div>
+
+  <script>
+    // Local 0.00s = global 65.40s | duration = 50.20s
+    // 0.00-22.50s: File Explorer -> C:\Program Files\nodejs -> Copy address bar
+    // 22.50-50.20s: Start -> env -> Environment Variables -> System Path -> New -> Paste -> OK x3
+    const tl = gsap.timeline({ paused: true });
+
+    gsap.set(['#f-addr', '#f-env'], { autoAlpha: 0, scale: 0.94 });
+    gsap.set(['#c-copy', '#c-env', '#c-save', '#k-copy', '#k-paste'], { autoAlpha: 0, y: 20 });
+
+    // Show exact path card as user enters nodejs folder (11.5s) & copies address bar (14.5s)
+    tl.fromTo('#c-copy', { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.26, ease: 'expo.out' }, 11.50)
+      .to('#s2-cam', { scale: 1.32, x: 160, y: 150, duration: 0.30, ease: 'power2.inOut' }, 14.40)
+      .fromTo('#f-addr', { autoAlpha: 0, scale: 0.94 }, { autoAlpha: 1, scale: 1, duration: 0.24, ease: 'expo.out' }, 14.65)
+      .fromTo('#k-copy', { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.24, ease: 'expo.out' }, 16.00)
+
+      // Reset cleanly for Start -> env -> Environment Variables at 24.00s
+      .to(['#f-addr', '#c-copy', '#k-copy'], { autoAlpha: 0, duration: 0.15, ease: 'power3.in' }, 23.60)
+      .to('#s2-cam', { scale: 1, x: 0, y: 0, duration: 0.24, ease: 'power2.inOut' }, 23.75)
+
+      // Environment Variables step card right as VO says "open Start, type env" (25.0s)
+      .fromTo('#c-env', { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.26, ease: 'expo.out' }, 25.00)
+
+      // Punch into System Variables -> Path -> Edit dialog cleanly right as dialog opens (36.8s)
+      .to('#s2-cam', { scale: 1.32, x: 0, y: 15, duration: 0.32, ease: 'power2.inOut' }, 36.80)
+      .fromTo('#f-env', { autoAlpha: 0, scale: 0.94 }, { autoAlpha: 1, scale: 1, duration: 0.24, ease: 'expo.out' }, 42.30)
+
+      // Swap to New -> Paste -> OK x3 card + Ctrl+V keycap right as VO says "Click New, paste" (42.8s)
+      .to('#c-env', { autoAlpha: 0, duration: 0.14, ease: 'power3.in' }, 42.60)
+      .fromTo('#c-save', { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.26, ease: 'expo.out' }, 42.85)
+      .fromTo('#k-paste', { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.24, ease: 'expo.out' }, 44.30)
+
+      // Clean exit
+      .to(['#f-env', '#c-save', '#k-paste'], { autoAlpha: 0, duration: 0.15, ease: 'power3.in' }, 49.85)
+      .to('#s2-cam', { scale: 1, x: 0, y: 0, duration: 0.24, ease: 'power2.inOut' }, 49.85);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines['scene_04_step2_path'] = tl;
+  </script>
+</template>

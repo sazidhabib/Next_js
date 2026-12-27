@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 1280px;
+      height: 720px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 78% 36%, rgba(59, 130, 246, 0.42), transparent 52%),
+        radial-gradient(circle at 18% 85%, rgba(16, 185, 129, 0.20), transparent 46%),
+        linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        #09090B;
+      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px, 100% 100%;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: #FAFAFA;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      padding: 48px 56px;
+      gap: 36px;
+      align-items: center;
+    }
+    .left {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .top-pill {
+      display: inline-flex;
+      width: fit-content;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.22);
+      border: 2px solid rgba(59, 130, 246, 0.62);
+      font-family: 'Cascadia Code', Consolas, monospace;
+      font-size: 22px;
+      font-weight: 800;
+      color: #22D3EE;
+      letter-spacing: 0.06em;
+    }
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #10B981;
+    }
+    .hero {
+      font-size: 96px;
+      font-weight: 900;
+      line-height: 0.96;
+      letter-spacing: -0.04em;
+    }
+    .hero .cyan {
+      background: linear-gradient(90deg, #3B82F6, #22D3EE);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: block;
+    }
+    .hero .sub-hero {
+      font-size: 82px;
+      display: block;
+      color: #FB7185;
+      margin-top: 6px;
+    }
+    .proof-pill {
+      display: inline-flex;
+      width: fit-content;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 24px;
+      border-radius: 14px;
+      background: rgba(17, 17, 20, 0.94);
+      border: 2px solid rgba(16, 185, 129, 0.72);
+      font-family: 'Cascadia Code', Consolas, monospace;
+      font-size: 23px;
+      font-weight: 800;
+      color: #FAFAFA;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+    .ok { color: #10B981; }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 4px;
+      font-family: 'Cascadia Code', Consolas, monospace;
+      font-size: 20px;
+      font-weight: 700;
+      color: #A1A1AA;
+    }
+    .brand-row img {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 2px solid rgba(59, 130, 246, 0.65);
+    }
+    .right {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .card {
+      width: 470px;
+      height: 560px;
+      border-radius: 28px;
+      background: rgba(17, 17, 20, 0.95);
+      border: 2.5px solid rgba(59, 130, 246, 0.70);
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.65), 0 0 60px rgba(59, 130, 246, 0.30);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 34px 30px;
+    }
+    .logos-pair {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      margin-top: 8px;
+    }
+    .plus {
+      font-family: 'Cascadia Code', Consolas, monospace;
+      font-size: 46px;
+      font-weight: 900;
+      color: #22D3EE;
+    }
+    .logo-svg {
+      width: 146px;
+      height: 146px;
+      filter: drop-shadow(0 12px 28px rgba(16, 185, 129, 0.30));
+    }
+    .npm-badge {
+      width: 148px;
+      height: 100px;
+      border-radius: 16px;
+      background: #CB3837;
+      border: 2px solid rgba(255, 255, 255, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cascadia Code', Consolas, monospace;
+      font-size: 56px;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      color: #FAFAFA;
+      box-shadow: 0 12px 28px rgba(203, 56, 55, 0.42);
+    }
+    .err-stack {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .err-badge {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 12px;
+      background: rgba(244, 63, 94, 0.16);
+      border: 1.5px solid rgba(244, 63, 94, 0.68);
+      font-family: 'Cascadia Code', Consolas, monospace;
+      font-size: 18px;
+      font-weight: 800;
+      color: #FB7185;
+      text-align: center;
+    }
+    .err-badge.amber {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(245, 158, 11, 0.68);
+      color: #FBBF24;
+    }
+    .card-code {
+      width: 100%;
+      padding: 18px 20px;
+      border-radius: 16px;
+      background: #09090B;
+      border: 1.5px solid rgba(16, 185, 129, 0.50);
+      font-family: 'Cascadia Code', Consolas, monospace;
+      font-size: 19px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .line1 { color: #22D3EE; }
+    .line2 { color: #FAFAFA; }
+    .line3 { color: #34D399; }
+  </style>
+</head>
+<body>
+  <div class="left">
+    <div class="top-pill"><span class="dot"></span> 2026 · WINDOWS 11</div>
+    <div class="hero">
+      FIX
+      <span class="cyan">NODE &amp; NPM</span>
+      <span class="sub-hero">ERRORS</span>
+    </div>
+    <div class="proof-pill"><span class="ok">✓</span> PATH + npm.ps1 Fixed in 3 Mins</div>
+    <div class="brand-row">
+      <img src="../../01_project/hyperframes/assets/images/sazidhabib_logo.png" alt="Sazid Habib" />
+      <span>Sazid Habib · @sazidhabib</span>
+    </div>
+  </div>
+  <div class="right">
+    <div class="card">
+      <div class="logos-pair">
+        <!-- Node.js Hexagon Emblem -->
+        <svg class="logo-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M60 8L106 34.5V87.5L60 114L14 87.5V34.5L60 8Z" fill="#18181B" stroke="#10B981" stroke-width="6"/>
+          <path d="M60 22L94 41.5V80.5L60 100L26 80.5V41.5L60 22Z" fill="#10B981" fill-opacity="0.18"/>
+          <text x="60" y="72" text-anchor="middle" fill="#34D399" font-family="Cascadia Code, Consolas, monospace" font-size="38" font-weight="900">JS</text>
+        </svg>
+        <div class="plus">+</div>
+        <div class="npm-badge">npm</div>
+      </div>
+      <div class="err-stack">
+        <div class="err-badge">✗ 'node' / 'npm' not recognized</div>
+        <div class="err-badge amber">✗ npm.ps1 scripts disabled</div>
+      </div>
+      <div class="card-code">
+        <div class="line1">&gt; node -v → v22.14.0</div>
+        <div class="line2">&gt; npm -v  → 10.9.2</div>
+        <div class="line3">✓ PowerShell &amp; React Live</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

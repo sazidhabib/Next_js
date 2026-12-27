@@ -1,0 +1,7 @@
+{
+  "assertions": [
+    { "kind": "appearsBy", "selector": "#rc-title", "bySec": 0.5 },
+    { "kind": "staysInFrame", "selector": "#vc-1" },
+    { "kind": "staysInFrame", "selector": "#ec-slot" }
+  ]
+}

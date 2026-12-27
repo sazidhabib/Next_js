@@ -1,0 +1,308 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #09090B;
+      font-family: 'Inter', sans-serif;
+      color: #FAFAFA;
+    }
+    .bg-grid {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 25% 18%, rgba(59, 130, 246, 0.28), transparent 48%),
+        radial-gradient(circle at 75% 78%, rgba(34, 211, 238, 0.16), transparent 44%),
+        linear-gradient(rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+        #09090B;
+      background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px, 100% 100%;
+    }
+    /* Strict 9:16 Safe Box: left 64px, width 866px (leaves 150px right rail clear), top 200px -> bottom 430px */
+    .safe-col {
+      position: absolute;
+      left: 64px;
+      top: 200px;
+      width: 866px;
+      height: 1290px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .top-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: rgba(244, 63, 94, 0.20);
+      border: 2px solid rgba(244, 63, 94, 0.65);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 22px;
+      font-weight: 700;
+      color: #FB7185;
+    }
+    .brand-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 18px 8px 10px;
+      border-radius: 999px;
+      background: rgba(17, 17, 20, 0.92);
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 20px;
+      font-weight: 700;
+      color: #E4E4E7;
+    }
+    .brand-tag img { width: 32px; height: 32px; border-radius: 50%; display: block; }
+
+    .hero-title {
+      font-size: 62px;
+      font-weight: 900;
+      letter-spacing: -0.035em;
+      line-height: 1.05;
+      color: #FAFAFA;
+    }
+    .hero-title .cyan { color: #22D3EE; }
+    .hero-title .rose { color: #FB7185; }
+
+    .step-track {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      height: 10px;
+    }
+    .seg {
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .seg-fill {
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+      transform-origin: left center;
+      background: linear-gradient(90deg, #3B82F6, #22D3EE);
+    }
+    .seg-fill.rose { background: linear-gradient(90deg, #F43F5E, #FB7185); }
+    .seg-fill.green { background: linear-gradient(90deg, #10B981, #34D399); }
+
+    /* Middle Focal Stage (866 x 578 crisp zoomed footage window) */
+    .stage-frame {
+      position: relative;
+      width: 866px;
+      height: 578px;
+      border-radius: 26px;
+      overflow: hidden;
+      background: #111114;
+      border: 3px solid rgba(244, 63, 94, 0.72);
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.60);
+      flex-shrink: 0;
+    }
+    .stage-frame video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .stage-cta {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(59, 130, 246, 0.30), transparent 62%),
+        #111114;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      padding: 40px;
+      text-align: center;
+    }
+    .cta-logo { width: 88px; height: 88px; border-radius: 50%; border: 3px solid #3B82F6; }
+    .cta-big { font-size: 46px; font-weight: 900; line-height: 1.12; color: #FAFAFA; letter-spacing: -0.03em; }
+    .cta-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 26px;
+      font-weight: 700;
+      color: #09090B;
+      background: #22D3EE;
+      padding: 12px 26px;
+      border-radius: 999px;
+    }
+
+    /* Key Action / Path Box */
+    .cmd-box {
+      position: relative;
+      height: 112px;
+      border-radius: 20px;
+      background: rgba(17, 17, 20, 0.96);
+      border: 2px solid rgba(59, 130, 246, 0.58);
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cmd-slot {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 0 24px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 31px;
+      font-weight: 700;
+      color: #22D3EE;
+      text-align: center;
+    }
+    .cmd-slot.rose { color: #FB7185; }
+    .cmd-slot.green { color: #34D399; }
+
+    /* Burned-in Bold Captions (Mobile-First 44px) */
+    .cap-box {
+      position: relative;
+      height: 152px;
+      border-radius: 22px;
+      background: rgba(17, 17, 20, 0.92);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      padding: 0 28px;
+    }
+    .cap {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 28px;
+      font-size: 40px;
+      font-weight: 800;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+      color: #FAFAFA;
+    }
+    .cap .hl { color: #22D3EE; }
+    .cap .ok { color: #34D399; }
+    .cap .err { color: #FB7185; }
+  </style>
+
+  <div id="root" data-composition-id="short_main" data-width="1080" data-height="1920">
+    <div class="bg-grid" data-layout-ignore="true"></div>
+
+    <div class="safe-col" id="safe-col">
+      <div class="top-bar">
+        <div class="top-pill" id="status-pill">WINDOWS QUICK FIX · 30 SEC</div>
+        <div class="brand-tag">
+          <img src="assets/images/sazidhabib_logo.png" alt="Sazid Habib" />
+          <span data-var-text="channelHandle">@sazidhabib</span>
+        </div>
+      </div>
+
+      <h1 class="hero-title" id="short-title">
+        Fix <span class="rose">'node'</span> &amp; <span class="cyan">'npm'</span> Not Recognized
+      </h1>
+
+      <div class="step-track">
+        <div class="seg"><div class="seg-fill rose" id="seg-1"></div></div>
+        <div class="seg"><div class="seg-fill" id="seg-2"></div></div>
+        <div class="seg"><div class="seg-fill" id="seg-3"></div></div>
+        <div class="seg"><div class="seg-fill green" id="seg-4"></div></div>
+      </div>
+
+      <div class="stage-frame" id="stage-frame" data-layout-allow-overlap="true">
+        <video id="v-err" class="clip" src="assets/footage/s1_cmd_err.mp4" muted playsinline data-start="0" data-duration="6.80"></video>
+        <video id="v-exp" class="clip" src="assets/footage/s1_explorer.mp4" muted playsinline data-start="6.80" data-duration="7.20" data-hf-media-start-basis="local"></video>
+        <video id="v-env" class="clip" src="assets/footage/s1_env_path.mp4" muted playsinline data-start="14.00" data-duration="12.00" data-hf-media-start-basis="local"></video>
+        <video id="v-ok"  class="clip" src="assets/footage/s1_cmd_ok.mp4" muted playsinline data-start="26.00" data-duration="9.20" data-hf-media-start-basis="local"></video>
+
+        <div class="stage-cta" id="stage-cta">
+          <img class="cta-logo" src="assets/images/sazidhabib_logo.png" alt="Sazid Habib" />
+          <div class="cta-big">Also getting the red<br/>npm.ps1 error in VS Code?</div>
+          <div class="cta-sub">FULL FIX LINKED BELOW ↓</div>
+        </div>
+      </div>
+
+      <div class="cmd-box" id="cmd-box" data-layout-allow-overlap="true">
+        <div class="cmd-slot rose" id="cmd-1">✗ 'node' is not recognized</div>
+        <div class="cmd-slot" id="cmd-2" data-var-text="nodePath">C:\Program Files\nodejs</div>
+        <div class="cmd-slot" id="cmd-3">System Variables → Path → New → Paste</div>
+        <div class="cmd-slot green" id="cmd-4">✓ Node v22.14.0 · npm 10.9.2</div>
+        <div class="cmd-slot" id="cmd-5">Watch Full 2-Error Guide ↓</div>
+      </div>
+
+      <div class="cap-box" id="cap-box" data-layout-allow-overlap="true">
+        <div class="cap" id="cap-1"><span><span class="err">node / npm</span> not recognized on Windows?</span></div>
+        <div class="cap" id="cap-2"><span>Don't reinstall Node.js — <span class="ok">fix it in 30s!</span></span></div>
+        <div class="cap" id="cap-3"><span>Open <span class="hl">C:\Program Files\nodejs</span> &amp; copy path</span></div>
+        <div class="cap" id="cap-4"><span>Start → type <span class="hl">env</span> → System Environment Variables</span></div>
+        <div class="cap" id="cap-5"><span>System Variables → <span class="hl">Path</span> → New → Paste → OK ×3</span></div>
+        <div class="cap" id="cap-6"><span>Open a <span class="hl">brand-new CMD</span> → <span class="hl">node --version</span></span></div>
+        <div class="cap" id="cap-7"><span><span class="ok">Boom!</span> Node v22.14.0 &amp; npm 10.9.2 are live!</span></div>
+        <div class="cap" id="cap-8"><span>Red <span class="err">npm.ps1</span> error too? Full fix below ↓</span></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Total 41.50s | VO 0.15s -> 40.27s
+    const tl = gsap.timeline({ paused: true });
+
+    gsap.set('#stage-cta', { autoAlpha: 0 });
+    gsap.set(['#seg-2', '#seg-3', '#seg-4'], { scaleX: 0 });
+    gsap.set(['#cmd-2', '#cmd-3', '#cmd-4', '#cmd-5'], { autoAlpha: 0, y: 12 });
+    gsap.set(['#cap-2', '#cap-3', '#cap-4', '#cap-5', '#cap-6', '#cap-7', '#cap-8'], { autoAlpha: 0, y: 10 });
+
+    // Frame 0 already shows Hook (#cap-1, #cmd-1, #v-err)
+    tl.to('#cap-1', { autoAlpha: 0, duration: 0.12 }, 3.85)
+      .to('#cap-2', { autoAlpha: 1, y: 0, duration: 0.18, ease: 'expo.out' }, 4.00)
+
+      // Step 1: Copy Path (6.80s)
+      .to('#stage-frame', { borderColor: 'rgba(59, 130, 246, 0.78)', duration: 0.20 }, 6.80)
+      .to('#seg-2', { scaleX: 1, duration: 0.26, ease: 'power3.out' }, 6.80)
+      .to('#cmd-1', { autoAlpha: 0, duration: 0.12 }, 6.75)
+      .to('#cmd-2', { autoAlpha: 1, y: 0, duration: 0.20, ease: 'expo.out' }, 6.90)
+      .to('#cap-2', { autoAlpha: 0, duration: 0.12 }, 6.75)
+      .to('#cap-3', { autoAlpha: 1, y: 0, duration: 0.18, ease: 'expo.out' }, 6.90)
+
+      // Step 2: System Variables -> Path (14.00s)
+      .to('#seg-3', { scaleX: 1, duration: 0.26, ease: 'power3.out' }, 14.00)
+      .to('#cmd-2', { autoAlpha: 0, duration: 0.12 }, 13.95)
+      .to('#cmd-3', { autoAlpha: 1, y: 0, duration: 0.20, ease: 'expo.out' }, 14.10)
+      .to('#cap-3', { autoAlpha: 0, duration: 0.12 }, 13.95)
+      .to('#cap-4', { autoAlpha: 1, y: 0, duration: 0.18, ease: 'expo.out' }, 14.10)
+      .to('#cap-4', { autoAlpha: 0, duration: 0.12 }, 19.00)
+      .to('#cap-5', { autoAlpha: 1, y: 0, duration: 0.18, ease: 'expo.out' }, 19.15)
+
+      // Step 3: Verify Fresh CMD (26.00s)
+      .to('#stage-frame', { borderColor: 'rgba(16, 185, 129, 0.85)', duration: 0.22 }, 26.00)
+      .to('#cmd-box', { borderColor: 'rgba(16, 185, 129, 0.78)', duration: 0.22 }, 29.80)
+      .to('#seg-4', { scaleX: 1, duration: 0.26, ease: 'power3.out' }, 26.00)
+      .to('#cap-5', { autoAlpha: 0, duration: 0.12 }, 25.95)
+      .to('#cap-6', { autoAlpha: 1, y: 0, duration: 0.18, ease: 'expo.out' }, 26.10)
+      .to('#cmd-3', { autoAlpha: 0, duration: 0.12 }, 29.75)
+      .to('#cmd-4', { autoAlpha: 1, y: 0, duration: 0.22, ease: 'expo.out' }, 29.90)
+      .to('#cap-6', { autoAlpha: 0, duration: 0.12 }, 29.75)
+      .to('#cap-7', { autoAlpha: 1, y: 0, duration: 0.18, ease: 'expo.out' }, 29.90)
+
+      // Full-Guide Bridge CTA (35.20s -> 41.50s)
+      .to('#stage-frame', { borderColor: 'rgba(59, 130, 246, 0.85)', duration: 0.20 }, 35.20)
+      .to('#stage-cta', { autoAlpha: 1, duration: 0.24, ease: 'expo.out' }, 35.20)
+      .to('#cmd-4', { autoAlpha: 0, duration: 0.12 }, 35.15)
+      .to('#cmd-5', { autoAlpha: 1, y: 0, duration: 0.20, ease: 'expo.out' }, 35.30)
+      .to('#cap-7', { autoAlpha: 0, duration: 0.12 }, 35.15)
+      .to('#cap-8', { autoAlpha: 1, y: 0, duration: 0.18, ease: 'expo.out' }, 35.30);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines['short_main'] = tl;
+  </script>
+</template>

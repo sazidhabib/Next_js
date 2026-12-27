@@ -1,0 +1,337 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Noto Serif Devanagari";
+      src: url("assets/fonts/NotoSerifDevanagari.ttf") format("truetype");
+      font-weight: 100 900;
+    }
+    @font-face {
+      font-family: "Noto Sans Devanagari";
+      src: url("assets/fonts/NotoSansDevanagari.ttf") format("truetype");
+      font-weight: 100 900;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #07090c;
+    }
+    .a3-shot {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #a3-shot2,
+    #a3-shot3,
+    #a3-shot4,
+    #a3-shot5,
+    #a3-shot6,
+    #a3-shot7,
+    #a3-shot8,
+    #a3-shot9 {
+      opacity: 0;
+    }
+    .a3-bg-wrap {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+    }
+    .a3-bg {
+      width: 1920px;
+      height: 1080px;
+      object-fit: cover;
+      display: block;
+    }
+    #a3-fx-canvas {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      pointer-events: none;
+      z-index: 8;
+    }
+    .a3-chap-stage {
+      position: absolute;
+      left: 192px;
+      right: 192px;
+      top: 230px;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .a3-chap-card {
+      opacity: 0;
+      padding: 22px 48px 26px;
+      text-align: center;
+      background: rgba(7, 8, 12, 0.88);
+      border-top: 3px solid #b81d24;
+      border-bottom: 1px solid rgba(239, 234, 226, 0.18);
+    }
+    .a3-chap-num {
+      font-family: "Noto Sans Devanagari", sans-serif;
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: #cf232b;
+      margin-bottom: 8px;
+    }
+    .a3-chap-title {
+      font-family: "Noto Serif Devanagari", serif;
+      font-size: 60px;
+      font-weight: 800;
+      color: #f2ece2;
+    }
+    .a3-blackout {
+      position: absolute;
+      inset: 0;
+      background: #020305;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 12;
+    }
+    .a3-dip {
+      position: absolute;
+      inset: 0;
+      background: #040507;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 15;
+    }
+  </style>
+
+  <div id="root" data-composition-id="act3-incidents" data-width="1920" data-height="1080">
+    <!-- SHOT 1 (0 - 15.0s): Bus Deep in Storm Forest + Chapter 2 Card -->
+    <div id="a3-shot1" class="a3-shot" data-layout-allow-overflow>
+      <div id="a3-bg1" class="a3-bg-wrap">
+        <video id="a3-vid1" class="clip a3-bg" src="assets/video/flow_02b_cliff_ext.mp4" data-start="0" data-duration="11.0" data-hf-media-start-basis="local" muted playsinline></video>
+        <img id="a3-img1b" class="a3-bg" src="assets/images/scene_08_amma_terrified_bus.jpg" alt="Elderly woman frightened inside bus" style="position:absolute;inset:0;opacity:0;" />
+      </div>
+    </div>
+
+    <!-- SHOT 2 (15.0 - 44.5s): Elderly Amma Begs Rajesh to Stop ("उसके साथ इस बस में नहीं बैठ सकती") -->
+    <div id="a3-shot2" class="a3-shot" data-layout-allow-overflow>
+      <div id="a3-bg2" class="a3-bg-wrap">
+        <img id="a3-img2a" class="a3-bg" src="assets/images/scene_08_amma_terrified_bus.jpg" alt="Terrified elderly woman looking back in the bus" />
+        <img id="a3-img2b" class="a3-bg" src="assets/images/scene_06_mohan_asking_ticket.jpg" alt="Shadowed woman in the rear seat" style="position:absolute;inset:0;opacity:0;" />
+      </div>
+    </div>
+
+    <!-- SHOT 3 (44.5 - 64.5s): Amma Steps Out Into Dark Pine Forest & Vanishes Into Fog (Flow 04 Clean) -->
+    <div id="a3-shot3" class="a3-shot" data-layout-allow-overflow>
+      <div id="a3-bg3" class="a3-bg-wrap">
+        <video id="a3-vid3a" class="clip a3-bg" src="assets/video/flow_04_vanish_ext.mp4" data-start="44.5" data-duration="10.5" data-hf-media-start-basis="local" muted playsinline></video>
+        <video id="a3-vid3b" class="clip a3-bg" src="assets/video/flow_04_vanish_ext.mp4" data-start="55.0" data-duration="9.5" data-hf-media-start-basis="local" muted playsinline></video>
+      </div>
+    </div>
+
+    <!-- SHOT 4 (64.5 - 85.5s): Mohan Panics — Rajesh Looks in Mirror & Sees Her Eerie Smile -->
+    <div id="a3-shot4" class="a3-shot" data-layout-allow-overflow>
+      <div id="a3-bg4" class="a3-bg-wrap">
+        <video id="a3-vid4a" class="clip a3-bg" src="assets/video/flow_01_mirror_ext.mp4" data-start="64.5" data-duration="11.0" data-hf-media-start-basis="local" muted playsinline></video>
+        <img id="a3-img4b" class="a3-bg" src="assets/images/scene_01_burnt_face_ticket.jpg" alt="Eerie smile of the ghostly woman on the last seat" style="position:absolute;inset:0;opacity:0;" />
+      </div>
+    </div>
+
+    <!-- SHOT 5 (85.5 - 97.5s): 11:30 PM Old Mossy Stone Bridge + Chapter 3 Card -->
+    <div id="a3-shot5" class="a3-shot" data-layout-allow-overflow>
+      <div id="a3-bg5" class="a3-bg-wrap">
+        <img id="a3-img5" class="a3-bg" src="assets/images/scene_09_old_stone_bridge_storm.jpg" alt="Haunted bus crossing old stone bridge at 11:30 PM in storm" />
+      </div>
+    </div>
+
+    <!-- SHOT 6 (97.5 - 118.5s): Lights Flicker Back On — Empty Seats! (Flow 05 Aisle) -->
+    <div id="a3-shot6" class="a3-shot" data-layout-allow-overflow>
+      <div id="a3-bg6" class="a3-bg-wrap">
+        <video id="a3-vid6a" class="clip a3-bg" src="assets/video/flow_05_aisle_ext.mp4" data-start="97.5" data-duration="11.0" data-hf-media-start-basis="local" muted playsinline></video>
+        <video id="a3-vid6b" class="clip a3-bg" src="assets/video/flow_05_aisle_ext.mp4" data-start="108.5" data-duration="10.0" data-hf-media-start-basis="local" muted playsinline></video>
+      </div>
+    </div>
+
+    <!-- SHOT 7 (118.5 - 140.0s): Rajesh & Mohan Argue ("बस में तो सिर्फ हम दोनों और वो औरत थी!") -->
+    <div id="a3-shot7" class="a3-shot" data-layout-allow-overflow>
+      <div id="a3-bg7" class="a3-bg-wrap">
+        <img id="a3-img7a" class="a3-bg" src="assets/images/scene_02_driver_silhouette_fog.jpg" alt="Rajesh stunned behind the wheel" />
+        <img id="a3-img7b" class="a3-bg" src="assets/images/scene_06_mohan_asking_ticket.jpg" alt="Confused Mohan standing in the empty aisle" style="position:absolute;inset:0;opacity:0;" />
+      </div>
+    </div>
+
+    <!-- SHOT 8 (140.0 - 161.0s): Child's Eerie Laugh From Last Seat — Woman & Ghost Boy -->
+    <div id="a3-shot8" class="a3-shot" data-layout-allow-overflow>
+      <div id="a3-bg8" class="a3-bg-wrap">
+        <video id="a3-vid8a" class="clip a3-bg" src="assets/video/flow_08_climax_ext.mp4" data-start="140.0" data-duration="11.0" data-hf-media-start-basis="local" muted playsinline></video>
+        <video id="a3-vid8b" class="clip a3-bg" src="assets/video/flow_05_aisle_ext.mp4" data-start="151.0" data-duration="10.0" data-hf-media-start-basis="local" muted playsinline></video>
+      </div>
+    </div>
+
+    <!-- SHOT 9 (161.0 - 183.5s): HORROR REVEAL — Burnt Face & Black Tears + Bus Speeds Away! -->
+    <div id="a3-shot9" class="a3-shot" data-layout-allow-overflow>
+      <div id="a3-bg9" class="a3-bg-wrap">
+        <img id="a3-img9a" class="a3-bg" src="assets/images/scene_01_burnt_face_ticket.jpg" alt="Horrifying burnt face of the ghostly woman" />
+        <video id="a3-vid9b" class="clip a3-bg" src="assets/video/flow_02_road_ext.mp4" data-start="174.5" data-duration="9.0" data-hf-media-start-basis="local" muted playsinline style="position:absolute;inset:0;"></video>
+      </div>
+    </div>
+
+    <canvas id="a3-fx-canvas" width="1920" height="1080" data-layout-ignore></canvas>
+
+    <!-- Chapter 2 Card (0.6 - 5.8s) -->
+    <div class="a3-chap-stage">
+      <div id="a3-chap2" class="a3-chap-card">
+        <div class="a3-chap-num">अध्याय २</div>
+        <h2 class="a3-chap-title">पहली डरावनी घटना</h2>
+      </div>
+    </div>
+
+    <!-- Chapter 3 Card (86.0 - 91.2s) -->
+    <div class="a3-chap-stage">
+      <div id="a3-chap3" class="a3-chap-card">
+        <div class="a3-chap-num">अध्याय ३ · रात 11:30</div>
+        <h2 class="a3-chap-title">यात्री गायब होने लगे</h2>
+      </div>
+    </div>
+
+    <div id="a3-blackout" class="a3-blackout" data-layout-ignore></div>
+    <div id="a3-dip" class="a3-dip" data-layout-ignore></div>
+  </div>
+
+  <script>
+    const fxCanvas = document.getElementById("a3-fx-canvas");
+    const fxCtx = fxCanvas.getContext("2d");
+
+    function drawAct3FX(t) {
+      fxCtx.clearRect(0, 0, 1920, 1080);
+
+      // Heavy monsoon rain
+      fxCtx.strokeStyle = "rgba(182, 212, 236, 0.28)";
+      fxCtx.lineWidth = 1.65;
+      for (let i = 0; i < 68; i++) {
+        const x = (((i * 61 - t * 170) % 1920) + 1920) % 1920;
+        const y = 128 + ((i * 79 + t * 620) % 824);
+        fxCtx.beginPath();
+        fxCtx.moveTo(x, y);
+        fxCtx.lineTo(x - 13, y + 40);
+        fxCtx.stroke();
+      }
+
+      // Cold ghostly fog during forest vanish & backseat reveal
+      if ((t >= 44.5 && t < 65.0) || (t >= 138.0 && t < 175.0)) {
+        for (let m = 0; m < 6; m++) {
+          const mx = ((m * 350 + t * (32 + (m % 3) * 12)) % 2200) - 140;
+          const my = 845 + Math.sin(t * 1.1 + m) * 28;
+          const mg = fxCtx.createRadialGradient(mx, my, 18, mx, my, 240);
+          mg.addColorStop(0, "rgba(150, 188, 216, 0.24)");
+          mg.addColorStop(1, "rgba(150, 188, 216, 0)");
+          fxCtx.fillStyle = mg;
+          fxCtx.fillRect(mx - 240, my - 120, 480, 240);
+        }
+      }
+
+      // Crimson terror vignette on burnt-face reveal (161 - 175s)
+      if (t >= 161.0 && t < 175.0) {
+        const p = 0.5 + 0.5 * Math.sin((t - 161.0) * 9.0);
+        const g = fxCtx.createRadialGradient(960, 540, 220, 960, 540, 980);
+        g.addColorStop(0, "rgba(184, 29, 36, 0)");
+        g.addColorStop(1, `rgba(184, 29, 36, ${(0.20 + p * 0.24).toFixed(3)})`);
+        fxCtx.fillStyle = g;
+        fxCtx.fillRect(0, 128, 1920, 824);
+      }
+
+      // Storm lightning flashes
+      [54.6, 87.2, 91.8, 141.5, 168.0].forEach((lt) => {
+        if (t >= lt && t < lt + 0.22) {
+          const a = (1 - (t - lt) / 0.22) * 0.38;
+          fxCtx.fillStyle = `rgba(205, 228, 255, ${a.toFixed(3)})`;
+          fxCtx.fillRect(0, 128, 1920, 824);
+        }
+      });
+    }
+
+    const tl = gsap.timeline({ paused: true });
+    const proxy = { t: 0 };
+    tl.to(proxy, { t: 183.5, duration: 183.5, ease: "none", onUpdate: () => drawAct3FX(proxy.t) }, 0);
+
+    tl.fromTo("#a3-dip", { opacity: 1 }, { opacity: 0, duration: 0.55 }, 0);
+
+    // Shot 1 (0 - 15.0s)
+    tl.fromTo("#a3-bg1", { scale: 1.02, x: 10 }, { scale: 1.12, x: -12, duration: 15.0, ease: "none" }, 0);
+    tl.to("#a3-img1b", { opacity: 1, duration: 0.5 }, 10.6);
+    tl.fromTo("#a3-chap2", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.6);
+    tl.to("#a3-chap2", { opacity: 0, duration: 0.55, ease: "power2.in" }, 5.5);
+
+    // Shot 2 (15.0 - 44.5s): Elderly woman panics & looks back
+    tl.set("#a3-shot1", { opacity: 0 }, 15.0);
+    tl.set("#a3-shot2", { opacity: 1 }, 15.0);
+    tl.fromTo("#a3-bg2", { scale: 1.03, x: -12, y: 6 }, { scale: 1.16, x: 18, y: -8, duration: 29.5, ease: "none" }, 15.0);
+    tl.to("#a3-img2b", { opacity: 1, duration: 0.7 }, 31.0);
+    tl.to("#a3-img2b", { opacity: 0, duration: 0.7 }, 37.5);
+
+    // Shot 3 (44.5 - 64.5s): Amma walks into fog and vanishes
+    tl.set("#a3-shot2", { opacity: 0 }, 44.5);
+    tl.set("#a3-shot3", { opacity: 1 }, 44.5);
+    tl.fromTo("#a3-bg3", { scale: 1.02, x: 0 }, { scale: 1.14, x: -16, duration: 20.0, ease: "none" }, 44.5);
+    tl.to("#a3-shot3", { x: -9, duration: 0.05 }, 54.5);
+    tl.to("#a3-shot3", { x: 8, duration: 0.05 }, 54.55);
+    tl.to("#a3-shot3", { x: 0, duration: 0.08 }, 54.6);
+
+    // Shot 4 (64.5 - 85.5s): Rearview mirror eerie smile
+    tl.set("#a3-shot3", { opacity: 0 }, 64.5);
+    tl.set("#a3-shot4", { opacity: 1 }, 64.5);
+    tl.fromTo("#a3-bg4", { scale: 1.08, x: 24, y: 12 }, { scale: 1.24, x: 56, y: 28, duration: 21.0, ease: "none" }, 64.5);
+    tl.to("#a3-img4b", { opacity: 1, duration: 0.7 }, 75.2);
+
+    // Shot 5 (85.5 - 97.5s): 11:30 PM Old Stone Bridge + Blackout!
+    tl.to("#a3-dip", { opacity: 0.9, duration: 0.3 }, 85.2);
+    tl.set("#a3-shot4", { opacity: 0 }, 85.5);
+    tl.set("#a3-shot5", { opacity: 1 }, 85.5);
+    tl.to("#a3-dip", { opacity: 0, duration: 0.45 }, 85.55);
+    tl.fromTo("#a3-bg5", { scale: 1.03, x: -16 }, { scale: 1.15, x: 16, duration: 12.0, ease: "none" }, 85.5);
+    tl.fromTo("#a3-chap3", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 86.0);
+    tl.to("#a3-chap3", { opacity: 0, duration: 0.5, ease: "power2.in" }, 90.8);
+
+    // Bus lights SNAP OUT (91.6 - 97.5s) — erratic switch clicks before buzzing back on!
+    tl.to("#a3-blackout", { opacity: 0.96, duration: 0.08 }, 91.5);
+    tl.to("#a3-blackout", { opacity: 0.45, duration: 0.06 }, 94.8);
+    tl.to("#a3-blackout", { opacity: 0.95, duration: 0.07 }, 94.86);
+    tl.to("#a3-blackout", { opacity: 0.35, duration: 0.06 }, 96.4);
+    tl.to("#a3-blackout", { opacity: 0.92, duration: 0.08 }, 96.46);
+    tl.to("#a3-blackout", { opacity: 0, duration: 0.25 }, 97.5);
+
+    // Shot 6 (97.5 - 118.5s): Empty bus aisle — passengers vanished!
+    tl.set("#a3-shot5", { opacity: 0 }, 97.5);
+    tl.set("#a3-shot6", { opacity: 1 }, 97.5);
+    tl.fromTo("#a3-bg6", { scale: 1.02, y: 4 }, { scale: 1.14, y: -8, duration: 21.0, ease: "none" }, 97.5);
+
+    // Shot 7 (118.5 - 140.0s): Rajesh & Mohan argue
+    tl.set("#a3-shot6", { opacity: 0 }, 118.5);
+    tl.set("#a3-shot7", { opacity: 1 }, 118.5);
+    tl.fromTo("#a3-bg7", { scale: 1.04, x: 14 }, { scale: 1.16, x: -14, duration: 21.5, ease: "none" }, 118.5);
+    tl.to("#a3-img7b", { opacity: 1, duration: 0.6 }, 122.0);
+    tl.to("#a3-img7b", { opacity: 0, duration: 0.5 }, 130.0);
+
+    // Shot 8 (140.0 - 161.0s): Child giggles from back seat!
+    tl.set("#a3-shot7", { opacity: 0 }, 140.0);
+    tl.set("#a3-shot8", { opacity: 1 }, 140.0);
+    tl.fromTo("#a3-bg8", { scale: 1.05, y: 8 }, { scale: 1.18, y: -10, duration: 21.0, ease: "none" }, 140.0);
+
+    // Shot 9 (161.0 - 183.5s): Burnt face & black tears horror punch-in -> Rajesh floors the bus!
+    tl.set("#a3-shot8", { opacity: 0 }, 161.0);
+    tl.set("#a3-shot9", { opacity: 1 }, 161.0);
+    tl.fromTo("#a3-bg9", { scale: 1.06, y: 12 }, { scale: 1.32, y: -22, duration: 13.5, ease: "power1.in" }, 161.0);
+    // Violent horror shake at 168.0s ("उसके चेहरे पर गहरी जली हुई त्वचा थी")
+    for (let k = 0; k < 10; k++) {
+      tl.to("#a3-shot9", { x: k % 2 === 0 ? -12 : 12, y: k % 2 === 0 ? 5 : -5, duration: 0.04 }, 168.0 + k * 0.04);
+    }
+    tl.to("#a3-shot9", { x: 0, y: 0, duration: 0.1 }, 168.42);
+    // Reset zoom when Flow 02 bus speeds away (174.5 - 183.5s)
+    tl.set("#a3-bg9", { scale: 1.03, y: 0 }, 174.5);
+    tl.to("#a3-bg9", { scale: 1.14, x: -18, duration: 9.0, ease: "none" }, 174.5);
+
+    tl.to("#a3-dip", { opacity: 1, duration: 0.65 }, 182.7);
+
+    window.addEventListener("hf-seek", (e) => drawAct3FX(e.detail.time));
+    drawAct3FX(0);
+    window.__timelines["act3-incidents"] = tl;
+  </script>
+</template>

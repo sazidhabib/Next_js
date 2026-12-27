@@ -1,0 +1,141 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #09090B;
+      font-family: 'Inter', sans-serif;
+    }
+    .cam {
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 50%;
+    }
+    .cam video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .focus-box {
+      position: absolute;
+      border: 4px solid #F43F5E;
+      border-radius: 12px;
+      background: rgba(244, 63, 94, 0.14);
+      box-shadow: 0 0 32px rgba(244, 63, 94, 0.48);
+      pointer-events: none;
+    }
+    .focus-tag {
+      position: absolute;
+      right: -4px;
+      top: -38px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #F43F5E;
+      color: #FAFAFA;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 15px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .f-cmd-err { left: 224px; top: 340px; width: 920px; height: 96px; }
+    .f-vs-err  { left: 370px; top: 750px; width: 1120px; height: 140px; }
+
+    .info-card {
+      position: absolute;
+      left: 64px;
+      bottom: 68px;
+      max-width: 1180px;
+      padding: 18px 26px;
+      border-radius: 16px;
+      background: rgba(17, 17, 20, 0.95);
+      border: 1.5px solid rgba(244, 63, 94, 0.60);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.54);
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .info-card.cobalt { border-color: rgba(59, 130, 246, 0.62); }
+    .pill {
+      padding: 7px 14px;
+      border-radius: 8px;
+      background: rgba(244, 63, 94, 0.22);
+      color: #FB7185;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .pill.cobalt { background: rgba(59, 130, 246, 0.22); color: #60A5FA; }
+    .c-text { font-size: 22px; font-weight: 700; color: #FAFAFA; }
+    .c-mono { font-family: 'JetBrains Mono', monospace; color: #22D3EE; }
+  </style>
+
+  <div id="root" data-composition-id="scene_03_step1_error" data-width="1920" data-height="1080">
+    <div class="cam" id="s1-cam" data-layout-allow-overflow="true">
+      <video id="s1-v1" class="clip" src="assets/footage/clip_01a_cmd_err.mp4" muted playsinline data-start="0" data-duration="13.00"></video>
+      <video id="s1-v2" class="clip" src="assets/footage/clip_01b_vscode_node_err.mp4" muted playsinline data-start="13.00" data-duration="4.00" data-hf-media-start-basis="local"></video>
+      <video id="s1-v3" class="clip" src="assets/footage/clip_01c_vscode_npm_err.mp4" muted playsinline data-start="17.00" data-duration="14.60" data-hf-media-start-basis="local"></video>
+
+      <div class="focus-box f-cmd-err" id="f-cmd-err" data-layout-ignore="true">
+        <div class="focus-tag">✗ 'node' IS NOT RECOGNIZED</div>
+      </div>
+      <div class="focus-box f-vs-err" id="f-vs-err" data-layout-ignore="true">
+        <div class="focus-tag">✗ SAME ERROR IN VS CODE</div>
+      </div>
+    </div>
+
+    <div class="info-card" id="c-cmd-err">
+      <div class="pill">ERROR #1</div>
+      <div class="c-text"><span class="c-mono">node --version</span> fails even though Node.js is already installed</div>
+    </div>
+
+    <div class="info-card" id="c-vs-err">
+      <div class="pill">VS CODE TERMINAL</div>
+      <div class="c-text"><span class="c-mono">node hello.js</span> &amp; <span class="c-mono">npm install</span> hit the exact same red wall</div>
+    </div>
+
+    <div class="info-card cobalt" id="c-why">
+      <div class="pill cobalt">WHY IT HAPPENS</div>
+      <div class="c-text">Windows doesn't know Node's folder yet → Add it to <span class="c-mono">System PATH</span></div>
+    </div>
+  </div>
+
+  <script>
+    // Local 0.00s = global 33.80s | duration = 31.60s
+    // 0.00-13.00s: CMD node --version error (error appears ~6.4s)
+    // 13.00-22.50s: VS Code node hello.js error
+    // 22.50-31.60s: VS Code React npm install error + why explanation
+    const tl = gsap.timeline({ paused: true });
+
+    gsap.set(['#f-cmd-err', '#f-vs-err'], { autoAlpha: 0, scale: 0.94 });
+    gsap.set(['#c-cmd-err', '#c-vs-err', '#c-why'], { autoAlpha: 0, y: 20 });
+
+    tl.to('#s1-cam', { scale: 1.38, x: 240, y: 95, duration: 0.30, ease: 'power2.inOut' }, 6.35)
+      .fromTo('#f-cmd-err', { autoAlpha: 0, scale: 0.94 }, { autoAlpha: 1, scale: 1, duration: 0.24, ease: 'expo.out' }, 6.60)
+      .fromTo('#c-cmd-err', { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.26, ease: 'expo.out' }, 6.75)
+
+      // Reset cleanly for VS Code clip at 13.00s
+      .to(['#f-cmd-err', '#c-cmd-err'], { autoAlpha: 0, duration: 0.14, ease: 'power3.in' }, 12.60)
+      .to('#s1-cam', { scale: 1, x: 0, y: 0, duration: 0.24, ease: 'power2.inOut' }, 12.70)
+
+      // Zoom into VS Code red terminal error right as node hello.js & npm install hit red wall (15.2s -> 20.5s)
+      .to('#s1-cam', { scale: 1.32, x: 40, y: -160, duration: 0.28, ease: 'power2.inOut' }, 15.10)
+      .fromTo('#f-vs-err', { autoAlpha: 0, scale: 0.94 }, { autoAlpha: 1, scale: 1, duration: 0.22, ease: 'expo.out' }, 15.35)
+      .fromTo('#c-vs-err', { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.24, ease: 'expo.out' }, 15.40)
+
+      // Swap cleanly to root-cause explanation right as VO asks "Why?" (20.8s)
+      .to(['#f-vs-err', '#c-vs-err'], { autoAlpha: 0, duration: 0.14, ease: 'power3.in' }, 20.60)
+      .to('#s1-cam', { scale: 1.22, x: 20, y: -120, duration: 0.28, ease: 'power2.inOut' }, 20.80)
+      .fromTo('#c-why', { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.26, ease: 'expo.out' }, 21.10)
+
+      // Clean exit
+      .to('#c-why', { autoAlpha: 0, y: 12, duration: 0.14, ease: 'power3.in' }, 31.25)
+      .to('#s1-cam', { scale: 1, x: 0, y: 0, duration: 0.22, ease: 'power2.inOut' }, 31.25);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines['scene_03_step1_error'] = tl;
+  </script>
+</template>

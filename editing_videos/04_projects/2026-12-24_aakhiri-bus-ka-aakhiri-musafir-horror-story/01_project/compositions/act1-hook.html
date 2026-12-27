@@ -1,0 +1,341 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Noto Serif Devanagari";
+      src: url("assets/fonts/NotoSerifDevanagari.ttf") format("truetype");
+      font-weight: 100 900;
+    }
+    @font-face {
+      font-family: "Noto Sans Devanagari";
+      src: url("assets/fonts/NotoSansDevanagari.ttf") format("truetype");
+      font-weight: 100 900;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #07090c;
+    }
+    .a1-shot {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #a1-shot2,
+    #a1-shot3,
+    #a1-shot4,
+    #a1-shot5,
+    #a1-shot6,
+    #a1-shot7 {
+      opacity: 0;
+    }
+    .a1-bg-wrap {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+    }
+    .a1-bg {
+      width: 1920px;
+      height: 1080px;
+      object-fit: cover;
+      display: block;
+    }
+    #a1-fx-canvas {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      pointer-events: none;
+      z-index: 8;
+    }
+    .a1-title-stage {
+      position: absolute;
+      left: 192px;
+      right: 192px;
+      top: 215px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .a1-title-inner {
+      opacity: 0;
+      padding: 30px 58px 34px;
+      background: linear-gradient(180deg, rgba(6, 7, 10, 0.80) 0%, rgba(6, 7, 10, 0.93) 100%);
+      border-top: 3px solid #b81d24;
+      border-bottom: 1px solid rgba(239, 234, 226, 0.22);
+    }
+    .a1-eyebrow {
+      font-family: "Noto Sans Devanagari", sans-serif;
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: #c9bfb0;
+      margin-bottom: 12px;
+    }
+    .a1-main-title {
+      font-family: "Noto Serif Devanagari", serif;
+      font-size: 76px;
+      font-weight: 800;
+      line-height: 1.18;
+      color: #f3eee6;
+      text-shadow: 0 6px 26px rgba(0, 0, 0, 0.95);
+    }
+    .a1-accent {
+      color: #cf232b;
+    }
+    .a1-rule {
+      width: 260px;
+      height: 3px;
+      background: #b81d24;
+      margin: 18px auto;
+    }
+    .a1-subtitle {
+      font-family: "Noto Sans Devanagari", sans-serif;
+      font-size: 34px;
+      font-weight: 500;
+      color: #dfd7cb;
+    }
+    .a1-clock-badge {
+      position: absolute;
+      left: 200px;
+      top: 170px;
+      padding: 10px 24px;
+      background: rgba(8, 9, 13, 0.86);
+      border-left: 4px solid #cf232b;
+      color: #f2ece2;
+      font-family: "Noto Sans Devanagari", sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      opacity: 0;
+      z-index: 10;
+    }
+    .a1-sub-banner {
+      position: absolute;
+      left: 192px;
+      right: 192px;
+      top: 176px;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .a1-sub-inner {
+      opacity: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 34px;
+      background: rgba(10, 11, 15, 0.90);
+      border-left: 4px solid #b81d24;
+      color: #f3eee6;
+      font-family: "Noto Sans Devanagari", sans-serif;
+      font-size: 30px;
+      font-weight: 600;
+    }
+    .a1-dip {
+      position: absolute;
+      inset: 0;
+      background: #040507;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 15;
+    }
+  </style>
+
+  <div id="root" data-composition-id="act1-hook" data-width="1920" data-height="1080">
+    <!-- SHOT 1 (0 - 11.0s): Midnight Empty Bus & Rearview Mirror Reveal (Flow 01) -->
+    <div id="a1-shot1" class="a1-shot" data-layout-allow-overflow>
+      <div id="a1-bg1" class="a1-bg-wrap">
+        <video id="a1-vid1" class="clip a1-bg" src="assets/video/flow_01_mirror_ext.mp4" data-start="0" data-duration="11.0" data-hf-media-start-basis="local" muted playsinline></video>
+      </div>
+    </div>
+
+    <!-- SHOT 2 (11.0 - 17.5s): Tighter Mirror Zoom — Woman Seated on Last Seat (Flow 01 Second Beat) -->
+    <div id="a1-shot2" class="a1-shot" data-layout-allow-overflow>
+      <div id="a1-bg2" class="a1-bg-wrap">
+        <video id="a1-vid2" class="clip a1-bg" src="assets/video/flow_01_mirror_ext.mp4" data-start="11.0" data-duration="6.5" data-hf-media-start-basis="local" muted playsinline></video>
+      </div>
+    </div>
+
+    <!-- SHOT 3 (17.5 - 27.5s): Burnt Face & Charred Bus Ticket Close-Up -->
+    <div id="a1-shot3" class="a1-shot" data-layout-allow-overflow>
+      <div id="a1-bg3" class="a1-bg-wrap">
+        <img id="a1-img3" class="a1-bg" src="assets/images/scene_01_burnt_face_ticket.jpg" alt="Burnt-faced ghostly woman holding an old charred bus ticket" />
+      </div>
+    </div>
+
+    <!-- SHOT 4 (27.5 - 38.0s): Eerie Whisper "राजेश... तुम मुझे फिर से अकेला छोड़कर कहां जा रहे हो?" -->
+    <div id="a1-shot4" class="a1-shot" data-layout-allow-overflow>
+      <div id="a1-bg4" class="a1-bg-wrap">
+        <video id="a1-vid4" class="clip a1-bg" src="assets/video/flow_01_mirror_ext.mp4" data-start="27.5" data-duration="10.5" data-hf-media-start-basis="local" muted playsinline></video>
+      </div>
+    </div>
+
+    <!-- SHOT 5 (38.0 - 58.5s): Intro + Main Theatrical Title Card Over Stormy Mountain Bus -->
+    <div id="a1-shot5" class="a1-shot" data-layout-allow-overflow>
+      <div id="a1-bg5" class="a1-bg-wrap">
+        <video id="a1-vid5a" class="clip a1-bg" src="assets/video/flow_02_road_ext.mp4" data-start="38.0" data-duration="10.5" data-hf-media-start-basis="local" muted playsinline></video>
+        <video id="a1-vid5b" class="clip a1-bg" src="assets/video/flow_02b_cliff_ext.mp4" data-start="48.5" data-duration="10.0" data-hf-media-start-basis="local" muted playsinline></video>
+      </div>
+    </div>
+
+    <!-- SHOT 6 (58.5 - 75.5s): Driver Behind Steering Wheel in Midnight Fog — Alive or Dead? -->
+    <div id="a1-shot6" class="a1-shot" data-layout-allow-overflow>
+      <div id="a1-bg6" class="a1-bg-wrap">
+        <img id="a1-img6" class="a1-bg" src="assets/images/scene_02_driver_silhouette_fog.jpg" alt="Rajesh seated alone behind the steering wheel in eerie midnight fog" />
+      </div>
+    </div>
+
+    <!-- SHOT 7 (75.5 - 90.0s): Subscribe CTA & Story Beginning Over Haunted Cliff Bus -->
+    <div id="a1-shot7" class="a1-shot" data-layout-allow-overflow>
+      <div id="a1-bg7" class="a1-bg-wrap">
+        <video id="a1-vid7a" class="clip a1-bg" src="assets/video/flow_02b_cliff_ext.mp4" data-start="75.5" data-duration="10.5" data-hf-media-start-basis="local" muted playsinline></video>
+        <img id="a1-img7b" class="a1-bg" src="assets/images/scene_03_devgarh_village_night.jpg" alt="Misty Uttarakhand mountain village at night" style="position:absolute;inset:0;opacity:0;" />
+      </div>
+    </div>
+
+    <!-- Deterministic Canvas2D Living Atmosphere (Storm Rain, Lightning, Fog, Mirror Crimson Pulse) -->
+    <canvas id="a1-fx-canvas" width="1920" height="1080" data-layout-ignore></canvas>
+
+    <!-- Timestamp Badge (0.5 - 6.8s) -->
+    <div id="a1-clock" class="a1-clock-badge">रात · 12:00 AM</div>
+
+    <!-- Main Theatrical Title Card (39.0 - 57.2s) -->
+    <div class="a1-title-stage">
+      <div id="a1-title-inner" class="a1-title-inner">
+        <div class="a1-eyebrow">देवगढ़ · उत्तराखंड · 15 साल पुराना रहस्य</div>
+        <h1 class="a1-main-title">आखिरी बस का <span class="a1-accent">आखिरी मुसाफिर</span></h1>
+        <div id="a1-rule" class="a1-rule" data-layout-ignore></div>
+        <p class="a1-subtitle" data-var-text="filmSubtitle">एक ऐसी बस जो 15 साल से चल रही है</p>
+      </div>
+    </div>
+
+    <!-- Subscribe Prompt (75.8 - 84.5s) -->
+    <div class="a1-sub-banner">
+      <div id="a1-sub-inner" class="a1-sub-inner">
+        <span data-var-text="channelPrompt">चैनल को सब्सक्राइब करें</span>
+      </div>
+    </div>
+
+    <div id="a1-dip" class="a1-dip" data-layout-ignore></div>
+  </div>
+
+  <script>
+    const fxCanvas = document.getElementById("a1-fx-canvas");
+    const fxCtx = fxCanvas.getContext("2d");
+
+    function drawAct1FX(t) {
+      fxCtx.clearRect(0, 0, 1920, 1080);
+
+      // Slanted monsoon rain streaks across frame
+      fxCtx.strokeStyle = "rgba(182, 212, 236, 0.22)";
+      fxCtx.lineWidth = 1.5;
+      for (let i = 0; i < 58; i++) {
+        const x = (((i * 67 - t * 140) % 1920) + 1920) % 1920;
+        const y = 128 + ((i * 89 + t * 560) % 824);
+        fxCtx.beginPath();
+        fxCtx.moveTo(x, y);
+        fxCtx.lineTo(x - 11, y + 36);
+        fxCtx.stroke();
+      }
+
+      // Crimson heartbeat vignette during whispered hook (28 - 37.5s)
+      if (t >= 27.5 && t < 38.0) {
+        const pulse = 0.5 + 0.5 * Math.sin((t - 27.5) * Math.PI * 2.2);
+        const g = fxCtx.createRadialGradient(960, 540, 260, 960, 540, 1020);
+        g.addColorStop(0, "rgba(184, 29, 36, 0)");
+        g.addColorStop(1, `rgba(184, 29, 36, ${(0.12 + pulse * 0.18).toFixed(3)})`);
+        fxCtx.fillStyle = g;
+        fxCtx.fillRect(0, 128, 1920, 824);
+      }
+
+      // Drifting low mist along the bottom third during intro & driver shot (38 - 90s)
+      if (t >= 38.0) {
+        const dt = t - 38.0;
+        for (let m = 0; m < 6; m++) {
+          const mx = ((m * 360 + dt * (28 + (m % 3) * 10)) % 2200) - 140;
+          const my = 860 + Math.sin(dt * 0.9 + m) * 26;
+          const mg = fxCtx.createRadialGradient(mx, my, 20, mx, my, 260);
+          mg.addColorStop(0, "rgba(155, 186, 212, 0.20)");
+          mg.addColorStop(1, "rgba(155, 186, 212, 0)");
+          fxCtx.fillStyle = mg;
+          fxCtx.fillRect(mx - 260, my - 130, 520, 260);
+        }
+      }
+
+      // Timed storm lightning flashes
+      [13.3, 36.3, 49.2, 68.5, 81.2].forEach((lt) => {
+        if (t >= lt && t < lt + 0.22) {
+          const a = (1 - (t - lt) / 0.22) * 0.34;
+          fxCtx.fillStyle = `rgba(205, 228, 255, ${a.toFixed(3)})`;
+          fxCtx.fillRect(0, 128, 1920, 824);
+        }
+      });
+    }
+
+    const tl = gsap.timeline({ paused: true });
+    const proxy = { t: 0 };
+    tl.to(proxy, { t: 90.0, duration: 90.0, ease: "none", onUpdate: () => drawAct1FX(proxy.t) }, 0);
+
+    // Shot 1 (0 - 11.0s)
+    tl.fromTo("#a1-bg1", { scale: 1.02, x: 0, y: 0 }, { scale: 1.12, x: -16, y: -6, duration: 11.0, ease: "none" }, 0);
+    tl.fromTo("#a1-clock", { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.45, ease: "power2.out" }, 0.4);
+    tl.to("#a1-clock", { opacity: 0, duration: 0.45, ease: "power2.in" }, 6.8);
+
+    // Shot 2 (11.0 - 17.5s): Punch-in on rearview mirror
+    tl.set("#a1-shot1", { opacity: 0 }, 11.0);
+    tl.set("#a1-shot2", { opacity: 1 }, 11.0);
+    tl.fromTo("#a1-bg2", { scale: 1.16, x: 40, y: 24 }, { scale: 1.28, x: 75, y: 42, duration: 6.5, ease: "none" }, 11.0);
+    tl.to("#a1-shot2", { x: -8, duration: 0.05 }, 13.2);
+    tl.to("#a1-shot2", { x: 7, duration: 0.05 }, 13.25);
+    tl.to("#a1-shot2", { x: 0, duration: 0.08 }, 13.3);
+
+    // Shot 3 (17.5 - 27.5s): Burnt face & charred ticket close-up
+    tl.set("#a1-shot2", { opacity: 0 }, 17.5);
+    tl.set("#a1-shot3", { opacity: 1 }, 17.5);
+    tl.fromTo("#a1-bg3", { scale: 1.03, x: -12, y: 6 }, { scale: 1.15, x: 14, y: -10, duration: 10.0, ease: "none" }, 17.5);
+
+    // Shot 4 (27.5 - 38.0s): Whispered hook punch-in + hard blackout dip
+    tl.set("#a1-shot3", { opacity: 0 }, 27.5);
+    tl.set("#a1-shot4", { opacity: 1 }, 27.5);
+    tl.fromTo("#a1-bg4", { scale: 1.18, x: 48, y: 28 }, { scale: 1.34, x: 86, y: 48, duration: 10.5, ease: "none" }, 27.5);
+    tl.to("#a1-dip", { opacity: 1, duration: 0.45 }, 37.35);
+
+    // Shot 5 (38.0 - 58.5s): Stormy bus + Theatrical Main Title Card
+    tl.set("#a1-shot4", { opacity: 0 }, 38.0);
+    tl.set("#a1-shot5", { opacity: 1 }, 38.0);
+    tl.to("#a1-dip", { opacity: 0, duration: 0.65 }, 38.05);
+    tl.fromTo("#a1-bg5", { scale: 1.02, x: 12 }, { scale: 1.11, x: -18, duration: 20.5, ease: "none" }, 38.0);
+
+    tl.fromTo("#a1-title-inner", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.75, ease: "power3.out" }, 39.0);
+    tl.fromTo("#a1-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.65, ease: "power3.out" }, 39.4);
+    tl.to("#a1-title-inner", { opacity: 0, duration: 0.65, ease: "power2.in" }, 56.8);
+
+    // Shot 6 (58.5 - 75.5s): Rajesh behind steering wheel in midnight fog
+    tl.to("#a1-dip", { opacity: 0.85, duration: 0.25 }, 58.25);
+    tl.set("#a1-shot5", { opacity: 0 }, 58.5);
+    tl.set("#a1-shot6", { opacity: 1 }, 58.5);
+    tl.to("#a1-dip", { opacity: 0, duration: 0.45 }, 58.55);
+    tl.fromTo("#a1-bg6", { scale: 1.03, x: -14, y: 6 }, { scale: 1.16, x: 16, y: -10, duration: 17.0, ease: "none" }, 58.5);
+
+    // Shot 7 (75.5 - 90.0s): Subscribe CTA & cliff bus leading to Devgarh
+    tl.set("#a1-shot6", { opacity: 0 }, 75.5);
+    tl.set("#a1-shot7", { opacity: 1 }, 75.5);
+    tl.fromTo("#a1-bg7", { scale: 1.03, x: 10 }, { scale: 1.13, x: -12, duration: 14.5, ease: "none" }, 75.5);
+    tl.to("#a1-img7b", { opacity: 1, duration: 0.8, ease: "power1.inOut" }, 85.4);
+    tl.fromTo("#a1-sub-inner", { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 75.8);
+    tl.to("#a1-sub-inner", { opacity: 0, duration: 0.45, ease: "power2.in" }, 84.5);
+
+    tl.to("#a1-dip", { opacity: 1, duration: 0.7 }, 89.2);
+
+    window.addEventListener("hf-seek", (e) => drawAct1FX(e.detail.time));
+    drawAct1FX(0);
+    window.__timelines["act1-hook"] = tl;
+  </script>
+</template>

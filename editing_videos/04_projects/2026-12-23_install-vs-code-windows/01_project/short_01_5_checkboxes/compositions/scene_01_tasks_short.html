@@ -1,0 +1,237 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #09090B;
+      font-family: 'Inter', sans-serif;
+      color: #FAFAFA;
+    }
+    .bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 20%, rgba(59, 130, 246, 0.30), transparent 52%),
+        radial-gradient(circle at 80% 78%, rgba(34, 211, 238, 0.16), transparent 46%),
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        #09090B;
+      background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px, 100% 100%;
+    }
+    /* Strict 9:16 Safe Box: top 180px, right 150px, bottom 420px, left 64px */
+    .safe-col {
+      position: absolute;
+      left: 64px;
+      top: 184px;
+      width: 866px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1.5px solid rgba(245, 158, 11, 0.58);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 20px;
+      font-weight: 700;
+      color: #FBBF24;
+    }
+    .brand-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px 8px 10px;
+      border-radius: 999px;
+      background: rgba(17, 17, 20, 0.90);
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 18px;
+      font-weight: 700;
+      color: #E4E4E7;
+    }
+    .brand-chip img { width: 30px; height: 30px; border-radius: 50%; display: block; }
+    .headline {
+      font-size: 62px;
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.035em;
+      color: #FAFAFA;
+    }
+    .headline .cyan { color: #22D3EE; }
+
+    /* Reframed Screen Window centered on Select Additional Tasks */
+    .screen-frame {
+      position: relative;
+      width: 866px;
+      height: 590px;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #111114;
+      border: 2.5px solid rgba(59, 130, 246, 0.65);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.65), 0 0 36px rgba(59, 130, 246, 0.24);
+    }
+    .screen-cam {
+      position: absolute;
+      left: -527px;
+      top: -210px;
+      width: 1920px;
+      height: 1080px;
+      transform-origin: 50% 50%;
+    }
+    .screen-cam video {
+      width: 1920px;
+      height: 1080px;
+      object-fit: cover;
+      display: block;
+    }
+    .stage-pill {
+      position: absolute;
+      right: 18px;
+      top: 18px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(17, 17, 20, 0.94);
+      border: 1.5px solid rgba(34, 211, 238, 0.65);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 18px;
+      font-weight: 700;
+      color: #22D3EE;
+    }
+
+    /* Interactive 5-Checkbox Checklist inside Bottom Safe Zone (above bottom 420px) */
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .chk-row {
+      padding: 18px 22px;
+      border-radius: 16px;
+      background: rgba(17, 17, 20, 0.92);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .chk-row.active-cobalt { border-color: rgba(59, 130, 246, 0.72); background: rgba(59, 130, 246, 0.14); }
+    .chk-row.active-cyan   { border-color: rgba(34, 211, 238, 0.72); background: rgba(34, 211, 238, 0.14); }
+    .chk-row.active-amber  { border-color: rgba(245, 158, 11, 0.85); background: rgba(245, 158, 11, 0.16); }
+    .chk-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 22px;
+      font-weight: 800;
+      flex-shrink: 0;
+      background: rgba(16, 185, 129, 0.22);
+      color: #34D399;
+      border: 1.5px solid rgba(16, 185, 129, 0.55);
+    }
+    .chk-box.amber {
+      background: #F59E0B;
+      color: #09090B;
+      border-color: #F59E0B;
+    }
+    .chk-title { font-size: 28px; font-weight: 800; color: #FAFAFA; letter-spacing: -0.02em; }
+    .chk-sub   { font-family: 'JetBrains Mono', monospace; font-size: 19px; color: #D4D4D8; margin-top: 2px; }
+  </style>
+
+  <div id="root" data-composition-id="scene_01_tasks_short" data-width="1080" data-height="1920">
+    <div class="bg" data-layout-ignore="true"></div>
+
+    <div class="safe-col">
+      <div class="top-bar" id="s1-top">
+        <div class="kicker">VS CODE · DON'T SKIP</div>
+        <div class="brand-chip">
+          <img src="assets/images/sazidhabib_logo.png" alt="Sazid Habib" />
+          <span data-var-text="channelHandle">@sazidhabib</span>
+        </div>
+      </div>
+
+      <h1 class="headline" id="s1-head">
+        5 Checkboxes You<br /><span class="cyan">MUST Check!</span>
+      </h1>
+
+      <div class="screen-frame" id="s1-frame" data-layout-allow-overflow="true">
+        <div class="screen-cam" id="s1-cam">
+          <video id="s1-vid" class="clip" src="assets/footage/clip_tasks.mp4" muted playsinline data-start="0" data-duration="32.00"></video>
+        </div>
+        <div class="stage-pill" id="s1-pill" data-layout-ignore="true">SELECT ADDITIONAL TASKS</div>
+      </div>
+
+      <div class="checklist">
+        <div class="chk-row active-cobalt" id="row-1">
+          <div class="chk-box">✓</div>
+          <div>
+            <div class="chk-title">1 · Desktop Icon</div>
+            <div class="chk-sub">Instant 1-click launch</div>
+          </div>
+        </div>
+
+        <div class="chk-row active-cyan" id="row-2">
+          <div class="chk-box">✓</div>
+          <div>
+            <div class="chk-title">2 &amp; 3 · Open with Code</div>
+            <div class="chk-sub">Right-click any file or folder</div>
+          </div>
+        </div>
+
+        <div class="chk-row active-cobalt" id="row-3">
+          <div class="chk-box">✓</div>
+          <div>
+            <div class="chk-title">4 · Register as Editor</div>
+            <div class="chk-sub">Opens code files natively</div>
+          </div>
+        </div>
+
+        <div class="chk-row active-amber" id="row-4">
+          <div class="chk-box amber">★</div>
+          <div>
+            <div class="chk-title">5 · Add to PATH (CRITICAL)</div>
+            <div class="chk-sub">Unlocks code . in PowerShell</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Local 0.00s = global 76.00s; duration = 32.00s
+    // 5.75s: Create desktop icon
+    // 10.10s: Both Open with Code options
+    // 19.80s: Register Code as editor
+    // 22.20s: Add to PATH
+    // 29.65s: All five checked -> click Next
+    const tl = gsap.timeline({ paused: true });
+
+    gsap.set(['#s1-top', '#s1-head', '#s1-frame'], { autoAlpha: 1 });
+    gsap.set('#s1-cam', { scale: 1.12 });
+    gsap.set(['#row-1', '#row-2', '#row-3', '#row-4'], { autoAlpha: 0, y: 22, scale: 0.96 });
+
+    tl.to('#s1-cam', { scale: 1.24, y: 18, duration: 0.35, ease: 'power2.inOut' }, 0.30)
+      .to('#row-1', { autoAlpha: 1, y: 0, scale: 1, duration: 0.26, ease: 'expo.out' }, 5.75)
+      .to('#row-2', { autoAlpha: 1, y: 0, scale: 1, duration: 0.26, ease: 'expo.out' }, 10.10)
+      .to('#row-3', { autoAlpha: 1, y: 0, scale: 1, duration: 0.26, ease: 'expo.out' }, 19.80)
+      .to('#row-4', { autoAlpha: 1, y: 0, scale: 1, duration: 0.28, ease: 'expo.out' }, 22.20)
+      .to('#s1-cam', { scale: 1.14, y: -12, duration: 0.28, ease: 'power2.inOut' }, 29.65)
+      .to('.safe-col', { autoAlpha: 0, filter: 'blur(8px)', duration: 0.18, ease: 'power3.in' }, 31.75);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines['scene_01_tasks_short'] = tl;
+  </script>
+</template>

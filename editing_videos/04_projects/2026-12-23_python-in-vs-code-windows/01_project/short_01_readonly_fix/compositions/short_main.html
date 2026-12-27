@@ -1,0 +1,283 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #09090B;
+      font-family: 'Inter', sans-serif;
+      color: #FAFAFA;
+    }
+    .bg-grid {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 22%, rgba(59, 130, 246, 0.28), transparent 52%),
+        radial-gradient(circle at 30% 78%, rgba(244, 63, 94, 0.14), transparent 46%),
+        linear-gradient(rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+        #09090B;
+      background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px, 100% 100%;
+    }
+    /* Strict 9:16 Safe Box: top >= 180px, left >= 64px, right >= 150px (w=866px), bottom >= 420px (y <= 1500px) */
+    .safe-header {
+      position: absolute;
+      left: 64px;
+      top: 184px;
+      width: 866px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .pill-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(244, 63, 94, 0.20);
+      border: 1.5px solid rgba(244, 63, 94, 0.62);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 20px;
+      font-weight: 700;
+      color: #FB7185;
+    }
+    .brand-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px 6px 8px;
+      border-radius: 999px;
+      background: rgba(17, 17, 20, 0.90);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 18px;
+      font-weight: 700;
+      color: #E4E4E7;
+    }
+    .brand-tag img { width: 28px; height: 28px; border-radius: 50%; display: block; }
+    .headline {
+      font-size: 56px;
+      font-weight: 900;
+      letter-spacing: -0.035em;
+      line-height: 1.06;
+      color: #FAFAFA;
+    }
+    .headline .cyan { color: #22D3EE; }
+    .headline .rose { color: #FB7185; }
+
+    /* Center Vertical Screen Viewport (866 x 760, inside safe box!) */
+    .viewport {
+      position: absolute;
+      left: 64px;
+      top: 416px;
+      width: 866px;
+      height: 760px;
+      border-radius: 24px;
+      overflow: hidden;
+      background: #111114;
+      border: 2.5px solid rgba(59, 130, 246, 0.55);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+    .cam {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      transform-origin: 0 0;
+    }
+    .cam video {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      object-fit: cover;
+    }
+    .vp-badge {
+      position: absolute;
+      left: 20px;
+      top: 20px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 18px;
+      font-weight: 700;
+      z-index: 5;
+    }
+    .vp-badge.rose  { background: #F43F5E; color: #FFFFFF; }
+    .vp-badge.amber { background: #F59E0B; color: #09090B; }
+    .vp-badge.green { background: #10B981; color: #09090B; }
+
+    /* Progress bar under viewport */
+    .step-bar {
+      position: absolute;
+      left: 64px;
+      top: 1196px;
+      width: 866px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      height: 8px;
+    }
+    .seg { background: rgba(255, 255, 255, 0.14); border-radius: 999px; overflow: hidden; }
+    .seg-fill { width: 100%; height: 100%; transform-origin: left center; border-radius: 999px; }
+    .seg-fill.rose  { background: #F43F5E; }
+    .seg-fill.amber { background: #F59E0B; }
+    .seg-fill.green { background: #10B981; }
+
+    /* Lower-Middle Safe Caption / Action Card Zone (y = 1226..1470px, strictly above 1500px safe floor!) */
+    .caption-slot {
+      position: absolute;
+      left: 64px;
+      top: 1226px;
+      width: 866px;
+      height: 240px;
+    }
+    .cap-card {
+      position: absolute;
+      inset: 0;
+      border-radius: 22px;
+      background: rgba(17, 17, 20, 0.96);
+      border: 2px solid rgba(59, 130, 246, 0.55);
+      padding: 26px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+    }
+    .cap-card.rose  { border-color: rgba(244, 63, 94, 0.72); }
+    .cap-card.amber { border-color: rgba(245, 158, 11, 0.72); }
+    .cap-card.green { border-color: rgba(16, 185, 129, 0.75); }
+    .cap-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 22px;
+      font-weight: 700;
+      color: #22D3EE;
+      letter-spacing: 0.04em;
+    }
+    .cap-card.rose .cap-kicker  { color: #FB7185; }
+    .cap-card.amber .cap-kicker { color: #FBBF24; }
+    .cap-card.green .cap-kicker { color: #34D399; }
+    .cap-main {
+      font-size: 40px;
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      color: #FAFAFA;
+    }
+    .cap-mono {
+      font-family: 'JetBrains Mono', monospace;
+      color: #22D3EE;
+      font-size: 34px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="short_main" data-width="1080" data-height="1920">
+    <div class="bg-grid" data-layout-ignore="true"></div>
+
+    <!-- Top Safe Header -->
+    <div class="safe-header" id="s-header">
+      <div class="top-row">
+        <div class="pill-top" id="top-pill"><span data-var-text="yearBadge">2026</span> · VS CODE PYTHON FIX</div>
+        <div class="brand-tag">
+          <img src="assets/images/sazidhabib_logo.png" alt="Sazid Habib" />
+          <span data-var-text="channelHandle">@sazidhabib</span>
+        </div>
+      </div>
+      <h1 class="headline">Fix <span class="rose">Read-Only</span> <span class="cyan">input()</span> Error</h1>
+    </div>
+
+    <!-- Center Reframed Screen Viewport -->
+    <div class="viewport" id="viewport" data-layout-allow-overflow="true">
+      <div class="cam" id="s1-cam" data-layout-allow-overflow="true">
+        <video id="v-err" class="clip" src="assets/footage/clip_s1_err.mp4" muted playsinline data-start="0" data-duration="14.80"></video>
+        <video id="v-fix" class="clip" src="assets/footage/clip_04c_settings.mp4" muted playsinline data-start="14.80" data-duration="11.00" data-hf-media-start-basis="local"></video>
+        <video id="v-ok"  class="clip" src="assets/footage/clip_s1_ok.mp4" muted playsinline data-start="25.80" data-duration="10.70" data-hf-media-start-basis="local"></video>
+      </div>
+      <div class="vp-badge rose"  id="b-err" data-layout-ignore="true">✗ PROBLEM · OUTPUT TAB</div>
+      <div class="vp-badge amber" id="b-fix" data-layout-ignore="true">⚡ FIX · RUN IN TERMINAL</div>
+      <div class="vp-badge green" id="b-ok"  data-layout-ignore="true">✓ VERIFIED · LIVE INPUT()</div>
+    </div>
+
+    <!-- 3-Beat Progress Bar -->
+    <div class="step-bar">
+      <div class="seg"><div class="seg-fill rose"  id="seg-1"></div></div>
+      <div class="seg"><div class="seg-fill amber" id="seg-2"></div></div>
+      <div class="seg"><div class="seg-fill green" id="seg-3"></div></div>
+    </div>
+
+    <!-- Safe Lower-Middle Action Cards (Strict y <= 1470px) -->
+    <div class="caption-slot" data-layout-allow-overlap="true">
+      <div class="cap-card rose" id="cap-1">
+        <div class="cap-kicker">01 · THE ERROR</div>
+        <div class="cap-main"><span class="cap-mono">Output</span> tab is read-only — it blocks keyboard <span class="cap-mono">input()</span></div>
+      </div>
+
+      <div class="cap-card amber" id="cap-2">
+        <div class="cap-kicker">02 · PERMANENT FIX (CTRL + ,)</div>
+        <div class="cap-main">Settings → <span class="cap-mono">run in terminal</span> → Check <span class="cap-mono">Run In Terminal</span></div>
+      </div>
+
+      <div class="cap-card green" id="cap-3">
+        <div class="cap-kicker">03 · VERIFIED LIVE ✓</div>
+        <div class="cap-main">Interactive <span class="cap-mono">input()</span> runs cleanly with zero errors</div>
+      </div>
+
+      <div class="cap-card" id="cap-cta">
+        <div class="cap-kicker">FULL 3-MIN PYTHON + VS CODE GUIDE</div>
+        <div class="cap-main">Watch the complete setup linked right below ↓</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Duration = 36.50s
+    // 0.00-14.80s: Error ("Cannot edit in read-only editor") -> pan onto Output panel (x=450..1200, y=640..1020)
+    // 14.80-25.80s: Settings -> Gear (14.8-18.6s) -> search "run in terminal" (19.5-23.5s) -> tick [✓] Run In Terminal (23.8-25.8s)
+    // 25.80-36.50s: Live Terminal payoff (Hello, World! -> sazid -> Enter) -> 33.8-36.5s Full Guide Bridge CTA
+    const tl = gsap.timeline({ paused: true });
+
+    gsap.set(['#b-fix', '#b-ok', '#cap-1', '#cap-2', '#cap-3', '#cap-cta'], { autoAlpha: 0 });
+    gsap.set(['#seg-2', '#seg-3'], { scaleX: 0 });
+
+    // Beat 1: Output panel read-only error zoomed tightly into 866x760 viewport
+    // Video is 1920x1080; at scale 1.12, x=-420, y=-420 shows x_orig 375..1148, y_orig 375..1053 cleanly!
+    gsap.set('#s1-cam', { scale: 1.12, x: -420, y: -400 });
+    tl.fromTo('#seg-1', { scaleX: 0 }, { scaleX: 1, duration: 0.30, ease: 'power3.out' }, 0.05)
+      .fromTo('#cap-1', { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.26, ease: 'expo.out' }, 0.12)
+      .to('#s1-cam', { scale: 1.24, x: -530, y: -510, duration: 0.36, ease: 'power2.inOut' }, 1.20)
+
+      // Beat 2: Settings -> Gear (bottom-left) -> Run In Terminal checkbox (x=450..960, y=160..420)
+      .to(['#b-err', '#cap-1'], { autoAlpha: 0, duration: 0.14, ease: 'power3.in' }, 14.65)
+      .fromTo('#b-fix', { autoAlpha: 0, y: -10 }, { autoAlpha: 1, y: 0, duration: 0.22, ease: 'expo.out' }, 14.85)
+      .fromTo('#cap-2', { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.26, ease: 'expo.out' }, 14.90)
+      .to('#seg-2', { scaleX: 1, duration: 0.28, ease: 'power3.out' }, 14.85)
+      // 14.8-18.6s: show bottom-left Gear icon menu cleanly
+      .set('#s1-cam', { scale: 1.05, x: 0, y: -340 }, 14.80)
+      // 19.6-23.6s: glide to Settings search bar ("run in terminal")
+      .to('#s1-cam', { scale: 1.18, x: -240, y: -120, duration: 0.34, ease: 'power2.inOut' }, 19.60)
+      // 23.8-25.8s: punch tightly onto [✓] Code-runner: Run In Terminal as it ticks ON!
+      .to('#s1-cam', { scale: 1.52, x: -640, y: -220, duration: 0.30, ease: 'power2.inOut' }, 23.80)
+
+      // Beat 3: Verified Payoff in Integrated Terminal (x=440..1350, y=640..980)
+      .to(['#b-fix', '#cap-2'], { autoAlpha: 0, duration: 0.14, ease: 'power3.in' }, 25.65)
+      .fromTo('#b-ok', { autoAlpha: 0, y: -10 }, { autoAlpha: 1, y: 0, duration: 0.22, ease: 'expo.out' }, 25.85)
+      .fromTo('#cap-3', { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.26, ease: 'expo.out' }, 25.90)
+      .to('#seg-3', { scaleX: 1, duration: 0.28, ease: 'power3.out' }, 25.85)
+      .set('#s1-cam', { scale: 1.05, x: -420, y: -360 }, 25.80)
+      .to('#s1-cam', { scale: 1.16, x: -480, y: -440, duration: 0.34, ease: 'power2.inOut' }, 29.00)
+
+      // Final 2.8s Bridge CTA Card ("Full 3-Min Setup Linked Below ↓")
+      .to('#cap-3', { autoAlpha: 0, y: -12, duration: 0.14, ease: 'power3.in' }, 33.70)
+      .fromTo('#cap-cta', { autoAlpha: 0, y: 20, scale: 0.97 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.28, ease: 'expo.out' }, 33.85);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines['short_main'] = tl;
+  </script>
+</template>

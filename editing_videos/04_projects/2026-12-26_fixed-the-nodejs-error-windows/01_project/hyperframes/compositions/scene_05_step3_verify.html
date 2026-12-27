@@ -1,0 +1,139 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #09090B;
+      font-family: 'Inter', sans-serif;
+    }
+    .cam {
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 50%;
+    }
+    .cam video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .focus-box {
+      position: absolute;
+      border: 4px solid #10B981;
+      border-radius: 12px;
+      background: rgba(16, 185, 129, 0.14);
+      box-shadow: 0 0 32px rgba(16, 185, 129, 0.54);
+      pointer-events: none;
+    }
+    .focus-tag {
+      position: absolute;
+      right: -4px;
+      top: -38px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #10B981;
+      color: #09090B;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 15px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .f-cmd-ok { left: 196px; top: 310px; width: 515px; height: 158px; }
+    .f-js-ok  { left: 370px; top: 750px; width: 640px; height: 145px; }
+
+    .toast {
+      position: absolute;
+      left: 64px;
+      bottom: 68px;
+      max-width: 1240px;
+      padding: 18px 26px;
+      border-radius: 16px;
+      background: rgba(17, 17, 20, 0.95);
+      border: 1.5px solid rgba(245, 158, 11, 0.68);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.54);
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .toast.green { border-color: rgba(16, 185, 129, 0.68); }
+    .pill {
+      padding: 7px 14px;
+      border-radius: 8px;
+      background: rgba(245, 158, 11, 0.22);
+      color: #FBBF24;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .pill.green { background: rgba(16, 185, 129, 0.22); color: #34D399; }
+    .c-text { font-size: 22px; font-weight: 700; color: #FAFAFA; }
+    .c-mono { font-family: 'JetBrains Mono', monospace; color: #22D3EE; }
+  </style>
+
+  <div id="root" data-composition-id="scene_05_step3_verify" data-width="1920" data-height="1080">
+    <div class="cam" id="s3-cam" data-layout-allow-overflow="true">
+      <video id="s3-v1" class="clip" src="assets/footage/clip_03a_cmd_verify.mp4" muted playsinline data-start="0" data-duration="26.00"></video>
+      <video id="s3-v2" class="clip" src="assets/footage/clip_03b_vscode_hello_ok.mp4" muted playsinline data-start="26.00" data-duration="10.00" data-hf-media-start-basis="local"></video>
+
+      <div class="focus-box f-cmd-ok" id="f-cmd-ok" data-layout-ignore="true">
+        <div class="focus-tag">✓ NODE v22.14.0 · NPM 10.9.2</div>
+      </div>
+      <div class="focus-box f-js-ok" id="f-js-ok" data-layout-ignore="true">
+        <div class="focus-tag">✓ hello.js OUTPUT LIVE</div>
+      </div>
+    </div>
+
+    <div class="toast" id="c-reopen">
+      <div class="pill">PRO TIP</div>
+      <div class="c-text">Always open a <span class="c-mono">brand-new terminal</span> so Windows loads your updated PATH</div>
+    </div>
+
+    <div class="toast green" id="c-cmd-ok">
+      <div class="pill green">✓ PATH VERIFIED</div>
+      <div class="c-text"><span class="c-mono">node --version</span> → <span class="c-mono" data-var-text="nodeVersion">v22.14.0</span> · <span class="c-mono">npm --version</span> → <span class="c-mono" data-var-text="npmVersion">10.9.2</span></div>
+    </div>
+
+    <div class="toast green" id="c-js-ok">
+      <div class="pill green">✓ VS CODE WORKING</div>
+      <div class="c-text"><span class="c-mono">node hello.js</span> runs cleanly inside VS Code terminal!</div>
+    </div>
+  </div>
+
+  <script>
+    // Local 0.00s = global 115.60s | duration = 34.80s
+    // 0.00-20.80s: Fresh CMD -> node --version (v22.10.0) & npm --version (10.9.2)
+    // 20.80-34.80s: VS Code hello.js -> fresh terminal -> node hello.js prints cleanly
+    const tl = gsap.timeline({ paused: true });
+
+    gsap.set(['#f-cmd-ok', '#f-js-ok'], { autoAlpha: 0, scale: 0.94 });
+    gsap.set(['#c-reopen', '#c-cmd-ok', '#c-js-ok'], { autoAlpha: 0, y: 20 });
+
+    // Beginner tip: always reopen terminal (0 -> 11.5s)
+    tl.fromTo('#c-reopen', { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.26, ease: 'expo.out' }, 2.40)
+      .to('#c-reopen', { autoAlpha: 0, duration: 0.14, ease: 'power3.in' }, 11.50)
+
+      // Punch in on CMD right as v22.14.0 prints (17.0s) and hold through npm 10.9.2 (25.6s)
+      .to('#s3-cam', { scale: 1.44, x: 260, y: 110, duration: 0.30, ease: 'power2.inOut' }, 16.80)
+      .fromTo('#f-cmd-ok', { autoAlpha: 0, scale: 0.94 }, { autoAlpha: 1, scale: 1, duration: 0.24, ease: 'expo.out' }, 17.05)
+      .fromTo('#c-cmd-ok', { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.26, ease: 'expo.out' }, 17.20)
+
+      // Reset cleanly for VS Code hello.js clip right at 26.00s ("Back inside VS Code")
+      .to(['#f-cmd-ok', '#c-cmd-ok'], { autoAlpha: 0, duration: 0.14, ease: 'power3.in' }, 25.65)
+      .to('#s3-cam', { scale: 1, x: 0, y: 0, duration: 0.24, ease: 'power2.inOut' }, 25.75)
+
+      // Zoom into VS Code terminal output right as "Boom!" hits (31.8s)
+      .to('#s3-cam', { scale: 1.38, x: 140, y: -185, duration: 0.28, ease: 'power2.inOut' }, 31.65)
+      .fromTo('#f-js-ok', { autoAlpha: 0, scale: 0.94 }, { autoAlpha: 1, scale: 1, duration: 0.22, ease: 'expo.out' }, 31.85)
+      .fromTo('#c-js-ok', { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.24, ease: 'expo.out' }, 31.95)
+
+      // Clean exit
+      .to(['#f-js-ok', '#c-js-ok'], { autoAlpha: 0, duration: 0.15, ease: 'power3.in' }, 35.65)
+      .to('#s3-cam', { scale: 1, x: 0, y: 0, duration: 0.22, ease: 'power2.inOut' }, 35.65);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines['scene_05_step3_verify'] = tl;
+  </script>
+</template>

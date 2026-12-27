@@ -1,0 +1,340 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #09090B;
+      font-family: 'Inter', sans-serif;
+      color: #FAFAFA;
+    }
+    .bg-grid {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 22%, rgba(245, 158, 11, 0.22), transparent 52%),
+        radial-gradient(circle at 75% 78%, rgba(59, 130, 246, 0.22), transparent 46%),
+        linear-gradient(rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+        #09090B;
+      background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px, 100% 100%;
+    }
+    /* Strict 9:16 Safe Box: top >= 180px, left >= 64px, right >= 150px (w=866px), bottom >= 420px (y <= 1500px) */
+    .safe-header {
+      position: absolute;
+      left: 64px;
+      top: 184px;
+      width: 866px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .pill-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.20);
+      border: 1.5px solid rgba(245, 158, 11, 0.65);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 20px;
+      font-weight: 700;
+      color: #FBBF24;
+    }
+    .brand-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px 6px 8px;
+      border-radius: 999px;
+      background: rgba(17, 17, 20, 0.90);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 18px;
+      font-weight: 700;
+      color: #E4E4E7;
+    }
+    .brand-tag img { width: 28px; height: 28px; border-radius: 50%; display: block; }
+    .headline {
+      font-size: 54px;
+      font-weight: 900;
+      letter-spacing: -0.035em;
+      line-height: 1.06;
+      color: #FAFAFA;
+    }
+    .headline .amber { color: #FBBF24; }
+    .headline .cyan  { color: #22D3EE; }
+
+    /* Center Vertical Screen Viewport */
+    .viewport {
+      position: absolute;
+      left: 64px;
+      top: 416px;
+      width: 866px;
+      height: 760px;
+      border-radius: 24px;
+      overflow: hidden;
+      background: #111114;
+      border: 2.5px solid rgba(59, 130, 246, 0.55);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+    .cam {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      transform-origin: 0 0;
+    }
+    .cam video {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      object-fit: cover;
+    }
+    .vp-badge {
+      position: absolute;
+      left: 20px;
+      top: 20px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 18px;
+      font-weight: 700;
+      z-index: 5;
+    }
+    .vp-badge.amber { background: #F59E0B; color: #09090B; }
+    .vp-badge.rose  { background: #F43F5E; color: #FFFFFF; }
+    .vp-badge.green { background: #10B981; color: #09090B; }
+
+    /* Stop Code Run Context Menu Overlay inside viewport */
+    .stop-menu-card {
+      position: absolute;
+      left: 213px;
+      top: 260px;
+      width: 440px;
+      border-radius: 16px;
+      background: rgba(17, 17, 20, 0.97);
+      border: 2px solid rgba(245, 158, 11, 0.78);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.78);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 6;
+    }
+    .sm-head {
+      padding: 6px 14px 8px 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      font-weight: 700;
+      color: #FBBF24;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+    }
+    .sm-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 19px;
+      font-weight: 600;
+      color: #A1A1AA;
+    }
+    .sm-item.active {
+      background: rgba(245, 158, 11, 0.22);
+      border: 1.5px solid #F59E0B;
+      color: #FAFAFA;
+      font-weight: 800;
+    }
+    .sm-stop-dot {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      background: #F43F5E;
+      margin-right: 10px;
+    }
+    .sm-key { font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 700; color: #FBBF24; }
+
+    /* 3-Beat Progress Bar */
+    .step-bar {
+      position: absolute;
+      left: 64px;
+      top: 1196px;
+      width: 866px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      height: 8px;
+    }
+    .seg { background: rgba(255, 255, 255, 0.14); border-radius: 999px; overflow: hidden; }
+    .seg-fill { width: 100%; height: 100%; transform-origin: left center; border-radius: 999px; }
+    .seg-fill.amber { background: #F59E0B; }
+    .seg-fill.rose  { background: #F43F5E; }
+    .seg-fill.green { background: #10B981; }
+
+    /* Lower-Middle Safe Action Cards (y = 1226..1470px, strictly above 1500px safe floor!) */
+    .caption-slot {
+      position: absolute;
+      left: 64px;
+      top: 1226px;
+      width: 866px;
+      height: 240px;
+    }
+    .cap-card {
+      position: absolute;
+      inset: 0;
+      border-radius: 22px;
+      background: rgba(17, 17, 20, 0.96);
+      border: 2px solid rgba(59, 130, 246, 0.58);
+      padding: 26px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+    }
+    .cap-card.amber { border-color: rgba(245, 158, 11, 0.72); }
+    .cap-card.rose  { border-color: rgba(244, 63, 94, 0.72); }
+    .cap-card.green { border-color: rgba(16, 185, 129, 0.75); }
+    .cap-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 22px;
+      font-weight: 700;
+      color: #22D3EE;
+      letter-spacing: 0.04em;
+    }
+    .cap-card.amber .cap-kicker { color: #FBBF24; }
+    .cap-card.rose  .cap-kicker { color: #FB7185; }
+    .cap-card.green .cap-kicker { color: #34D399; }
+    .cap-main {
+      font-size: 38px;
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      color: #FAFAFA;
+    }
+    .cap-mono {
+      font-family: 'JetBrains Mono', monospace;
+      color: #22D3EE;
+      font-size: 32px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="short_main" data-width="1080" data-height="1920">
+    <div class="bg-grid" data-layout-ignore="true"></div>
+
+    <!-- Top Safe Header -->
+    <div class="safe-header" id="s-header">
+      <div class="top-row">
+        <div class="pill-top"><span data-var-text="yearBadge">2026</span> · PYTHON IN VS CODE</div>
+        <div class="brand-tag">
+          <img src="assets/images/sazidhabib_logo.png" alt="Sazid Habib" />
+          <span data-var-text="channelHandle">@sazidhabib</span>
+        </div>
+      </div>
+      <h1 class="headline"><span class="amber">2 Traps</span> Breaking <span class="cyan">Python</span> in VS Code</h1>
+    </div>
+
+    <!-- Center Reframed Screen Viewport -->
+    <div class="viewport" id="viewport" data-layout-allow-overflow="true">
+      <div class="cam" id="s2-cam" data-layout-allow-overflow="true">
+        <video id="v-trap1"  class="clip" src="assets/footage/clip_03c_trust.mp4" muted playsinline data-start="0" data-duration="15.50"></video>
+        <video id="v-trap2"  class="clip" src="assets/footage/clip_04d_already.mp4" muted playsinline data-start="15.50" data-duration="11.30" data-hf-media-start-basis="local"></video>
+        <video id="v-runner" class="clip" src="assets/footage/clip_05_payoff.mp4" muted playsinline data-start="26.80" data-duration="12.20" data-hf-media-start-basis="local"></video>
+      </div>
+      <div class="vp-badge amber" id="b-1" data-layout-ignore="true">TRAP #1 · RESTRICTED MODE</div>
+      <div class="vp-badge rose"  id="b-2" data-layout-ignore="true">TRAP #2 · ALREADY RUNNING</div>
+      <div class="vp-badge green" id="b-3" data-layout-ignore="true">PRO FIX · RUN PYTHON FILE</div>
+
+      <div class="stop-menu-card" id="stop-menu">
+        <div class="sm-head">OUTPUT CONTEXT MENU · STOP STUCK RUN</div>
+        <div class="sm-item"><span>Copy</span><span class="sm-key">Ctrl+C</span></div>
+        <div class="sm-item active"><span><span class="sm-stop-dot"></span>Stop Code Run</span><span class="sm-key">Ctrl+Alt+M</span></div>
+        <div class="sm-item"><span>Clear Output</span><span class="sm-key"></span></div>
+      </div>
+    </div>
+
+    <!-- 3-Beat Progress Bar -->
+    <div class="step-bar">
+      <div class="seg"><div class="seg-fill amber" id="seg-1"></div></div>
+      <div class="seg"><div class="seg-fill rose"  id="seg-2"></div></div>
+      <div class="seg"><div class="seg-fill green" id="seg-3"></div></div>
+    </div>
+
+    <!-- Safe Lower-Middle Action Cards (Strict y <= 1470px) -->
+    <div class="caption-slot" data-layout-allow-overlap="true">
+      <div class="cap-card amber" id="cap-1">
+        <div class="cap-kicker">TRAP #1 · WORKSPACE TRUST</div>
+        <div class="cap-main">Restricted Mode blocks Python → Click <span class="cap-mono">Manage → Trust</span></div>
+      </div>
+
+      <div class="cap-card rose" id="cap-2">
+        <div class="cap-kicker">TRAP #2 · STUCK INPUT()</div>
+        <div class="cap-main">Already running? Right-click Output → <span class="cap-mono">Stop Code Run</span></div>
+      </div>
+
+      <div class="cap-card green" id="cap-3">
+        <div class="cap-kicker">BEST PRACTICE ✓</div>
+        <div class="cap-main">Play Dropdown → <span class="cap-mono">Run Python File</span> (Integrated Terminal)</div>
+      </div>
+
+      <div class="cap-card" id="cap-cta">
+        <div class="cap-kicker">FULL 3-MIN PYTHON + VS CODE GUIDE</div>
+        <div class="cap-main">Watch the complete setup linked right below ↓</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Duration = 39.00s
+    // 0.00-15.50s: Trap #1 Restricted Mode -> Manage (0-6s) -> Trust modal (6-15.5s)
+    // 15.50-26.80s: Trap #2 Code is already running! (15.5-22.7s) -> Stop Code Run menu (22.7-26.8s)
+    // 26.80-39.00s: Pro Fix Play Dropdown -> Run Python File (26.8-36.2s) -> Bridge CTA (36.2-39.0s)
+    const tl = gsap.timeline({ paused: true });
+
+    gsap.set(['#b-2', '#b-3', '#cap-1', '#cap-2', '#cap-3', '#cap-cta', '#stop-menu'], { autoAlpha: 0 });
+    gsap.set(['#seg-2', '#seg-3'], { scaleX: 0 });
+
+    // Beat 1: Restricted Mode banner ("Manage") -> Trust modal centered
+    gsap.set('#s2-cam', { scale: 1.16, x: -160, y: 120 });
+    tl.fromTo('#seg-1', { scaleX: 0 }, { scaleX: 1, duration: 0.30, ease: 'power3.out' }, 0.05)
+      .fromTo('#cap-1', { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.26, ease: 'expo.out' }, 0.12)
+      // At 6.0s Trust dialog opens centered (x=540..1380, y=220..760)
+      .to('#s2-cam', { scale: 0.96, x: -490, y: -110, duration: 0.34, ease: 'power2.inOut' }, 6.00)
+
+      // Beat 2: Code is already running! (bottom-right toast x=1340..1900, y=920..985) -> Output + Stop Code Run card
+      .to(['#b-1', '#cap-1'], { autoAlpha: 0, duration: 0.14, ease: 'power3.in' }, 15.35)
+      .fromTo('#b-2', { autoAlpha: 0, y: -10 }, { autoAlpha: 1, y: 0, duration: 0.22, ease: 'expo.out' }, 15.55)
+      .fromTo('#cap-2', { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.26, ease: 'expo.out' }, 15.60)
+      .to('#seg-2', { scaleX: 1, duration: 0.28, ease: 'power3.out' }, 15.55)
+      .set('#s2-cam', { scale: 1.15, x: -1330, y: -520 }, 15.50)
+      // At 22.7s switch to Output + pop up Stop Code Run menu
+      .to('#s2-cam', { scale: 0.92, x: -340, y: -260, duration: 0.30, ease: 'power2.inOut' }, 22.70)
+      .fromTo('#stop-menu', { autoAlpha: 0, y: 18, scale: 0.95 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.26, ease: 'expo.out' }, 22.90)
+      .to('#stop-menu', { autoAlpha: 0, duration: 0.14, ease: 'power3.in' }, 26.60)
+
+      // Beat 3: Play Dropdown -> Run Python File (top-right x=1280..1760, y=40..320) -> Integrated Terminal
+      .to(['#b-2', '#cap-2'], { autoAlpha: 0, duration: 0.14, ease: 'power3.in' }, 26.65)
+      .fromTo('#b-3', { autoAlpha: 0, y: -10 }, { autoAlpha: 1, y: 0, duration: 0.22, ease: 'expo.out' }, 26.85)
+      .fromTo('#cap-3', { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.26, ease: 'expo.out' }, 26.90)
+      .to('#seg-3', { scaleX: 1, duration: 0.28, ease: 'power3.out' }, 26.85)
+      .set('#s2-cam', { scale: 1.28, x: -1460, y: 40 }, 26.80)
+      // At 32.8s glide smoothly to Integrated Terminal launching cleanly
+      .to('#s2-cam', { scale: 1.04, x: -420, y: -350, duration: 0.36, ease: 'power2.inOut' }, 32.80)
+
+      // Final 2.8s Bridge CTA Card ("Full 3-Min Setup Linked Below ↓")
+      .to('#cap-3', { autoAlpha: 0, y: -12, duration: 0.14, ease: 'power3.in' }, 36.20)
+      .fromTo('#cap-cta', { autoAlpha: 0, y: 20, scale: 0.97 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.28, ease: 'expo.out' }, 36.35);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines['short_main'] = tl;
+  </script>
+</template>

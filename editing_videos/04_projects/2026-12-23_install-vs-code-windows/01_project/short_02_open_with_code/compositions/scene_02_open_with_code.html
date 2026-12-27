@@ -1,0 +1,181 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #09090B;
+      font-family: 'Inter', sans-serif;
+      color: #FAFAFA;
+    }
+    .bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 22%, rgba(59, 130, 246, 0.30), transparent 52%),
+        radial-gradient(circle at 80% 78%, rgba(16, 185, 129, 0.16), transparent 46%),
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        #09090B;
+      background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px, 100% 100%;
+    }
+    .safe-col {
+      position: absolute;
+      left: 64px;
+      top: 184px;
+      width: 866px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .top-bar { display: flex; align-items: center; justify-content: space-between; }
+    .kicker {
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: rgba(34, 211, 238, 0.18);
+      border: 1.5px solid rgba(34, 211, 238, 0.58);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 20px;
+      font-weight: 700;
+      color: #22D3EE;
+    }
+    .brand-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px 8px 10px;
+      border-radius: 999px;
+      background: rgba(17, 17, 20, 0.90);
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 18px;
+      font-weight: 700;
+      color: #E4E4E7;
+    }
+    .brand-chip img { width: 30px; height: 30px; border-radius: 50%; display: block; }
+    .headline {
+      font-size: 60px;
+      font-weight: 900;
+      line-height: 1.06;
+      letter-spacing: -0.035em;
+    }
+    .headline .cyan { color: #22D3EE; }
+
+    .screen-frame {
+      position: relative;
+      width: 866px;
+      height: 660px;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #111114;
+      border: 2.5px solid rgba(59, 130, 246, 0.65);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.65), 0 0 36px rgba(59, 130, 246, 0.24);
+    }
+    .screen-cam {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      transform-origin: 0% 0%;
+    }
+    .screen-cam video {
+      width: 1920px;
+      height: 1080px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .steps-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .s-card {
+      padding: 20px 24px;
+      border-radius: 16px;
+      background: rgba(17, 17, 20, 0.94);
+      border: 1.5px solid rgba(59, 130, 246, 0.55);
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .s-card.cyan  { border-color: rgba(34, 211, 238, 0.65); }
+    .s-card.green { border-color: rgba(16, 185, 129, 0.72); }
+    .s-num {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: rgba(59, 130, 246, 0.22);
+      color: #60A5FA;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 22px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .s-card.cyan .s-num  { background: rgba(34, 211, 238, 0.20); color: #22D3EE; }
+    .s-card.green .s-num { background: #10B981; color: #09090B; }
+    .s-text { font-size: 28px; font-weight: 800; color: #FAFAFA; }
+    .s-mono { font-family: 'JetBrains Mono', monospace; color: #22D3EE; }
+  </style>
+
+  <div id="root" data-composition-id="scene_02_open_with_code" data-width="1080" data-height="1920">
+    <div class="bg" data-layout-ignore="true"></div>
+    <div class="safe-col" id="ow-col">
+      <div class="top-bar">
+        <div class="kicker">PRO WORKFLOW</div>
+        <div class="brand-chip">
+          <img src="assets/images/sazidhabib_logo.png" alt="Sazid Habib" />
+          <span data-var-text="channelHandle">@sazidhabib</span>
+        </div>
+      </div>
+
+      <h1 class="headline">Open Any Folder<br />in <span class="cyan">1 Right-Click</span></h1>
+
+      <div class="screen-frame" data-layout-allow-overflow="true">
+        <div class="screen-cam" id="ow-cam">
+          <video id="ow-vid" class="clip" src="assets/footage/clip_verify.mp4" muted playsinline data-start="0" data-duration="16.70"></video>
+        </div>
+      </div>
+
+      <div class="steps-stack">
+        <div class="s-card" id="ow-1">
+          <div class="s-num">01</div>
+          <div class="s-text">Right-Click Folder → <span class="s-mono">Open with Code</span></div>
+        </div>
+        <div class="s-card cyan" id="ow-2">
+          <div class="s-num">02</div>
+          <div class="s-text">VS Code opens straight inside your folder</div>
+        </div>
+        <div class="s-card green" id="ow-3">
+          <div class="s-num">✓</div>
+          <div class="s-text">Create <span class="s-mono">index.htm</span> &amp; press <span class="s-mono">Enter</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Local 0.00s = global 14.30s; clip_verify.mp4 duration = 16.70s (starts at clip_05_verify 3.70s)
+    // 0.0-7.8s: Desktop New folder -> Right-click -> App extensions -> Open with Code (bottom-left x:0..720, y:420..1020)
+    // 7.8-16.7s: VS Code opens inside New folder -> New File -> index.htm (x:310..1120, y:120..760)
+    const tl = gsap.timeline({ paused: true });
+
+    // Frame bottom-left desktop & context menu cleanly (scale 1.05, x: 0, y: -380 -> shows x:0..825, y:362..990!)
+    gsap.set('#ow-cam', { scale: 1.05, x: 0, y: -380 });
+    gsap.set(['#ow-1', '#ow-2', '#ow-3'], { autoAlpha: 0, y: 20, scale: 0.96 });
+
+    tl.to('#ow-1', { autoAlpha: 1, y: 0, scale: 1, duration: 0.26, ease: 'expo.out' }, 0.40)
+      // Pan smoothly to VS Code sidebar + editor tab when VS Code opens at local 7.8s
+      .to('#ow-cam', { scale: 1.05, x: -300, y: -120, duration: 0.38, ease: 'power2.inOut' }, 7.80)
+      .to('#ow-2', { autoAlpha: 1, y: 0, scale: 1, duration: 0.26, ease: 'expo.out' }, 8.00)
+      .to('#ow-3', { autoAlpha: 1, y: 0, scale: 1, duration: 0.26, ease: 'expo.out' }, 11.40)
+      .to('#ow-col', { autoAlpha: 0, filter: 'blur(8px)', duration: 0.18, ease: 'power3.in' }, 16.45);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines['scene_02_open_with_code'] = tl;
+  </script>
+</template>

@@ -1,0 +1,180 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #09090B;
+      font-family: 'Inter', sans-serif;
+    }
+    .cam {
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 50%;
+    }
+    .cam video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .focus-box {
+      position: absolute;
+      border: 4px solid #F59E0B;
+      border-radius: 12px;
+      background: rgba(245, 158, 11, 0.14);
+      box-shadow: 0 0 32px rgba(245, 158, 11, 0.50);
+      pointer-events: none;
+    }
+    .focus-box.rose {
+      border-color: #F43F5E;
+      background: rgba(244, 63, 94, 0.14);
+      box-shadow: 0 0 32px rgba(244, 63, 94, 0.50);
+    }
+    .focus-tag {
+      position: absolute;
+      right: -4px;
+      top: -38px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #F59E0B;
+      color: #09090B;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 15px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .focus-box.rose .focus-tag { background: #F43F5E; color: #FAFAFA; }
+    .f-ps1-err { left: 370px; top: 735px; width: 1220px; height: 175px; }
+
+    .gotcha-card {
+      position: absolute;
+      left: 64px;
+      top: 365px;
+      max-width: 1320px;
+      padding: 20px 28px;
+      border-radius: 18px;
+      background: rgba(17, 17, 20, 0.96);
+      border: 1.5px solid rgba(245, 158, 11, 0.72);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.58);
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .gotcha-card.cobalt { border-color: rgba(34, 211, 238, 0.72); }
+    .gotcha-card.green { border-color: rgba(16, 185, 129, 0.72); }
+    .pill {
+      padding: 8px 15px;
+      border-radius: 8px;
+      background: rgba(245, 158, 11, 0.22);
+      color: #FBBF24;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .pill.cyan { background: rgba(34, 211, 238, 0.20); color: #22D3EE; }
+    .pill.green { background: rgba(16, 185, 129, 0.22); color: #34D399; }
+    .c-text { font-size: 22px; font-weight: 700; color: #FAFAFA; line-height: 1.3; }
+    .c-cmd {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 28px;
+      font-weight: 700;
+      color: #22D3EE;
+      letter-spacing: -0.01em;
+    }
+
+    .keycap-badge {
+      position: absolute;
+      right: 72px;
+      top: 365px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 22px;
+      border-radius: 16px;
+      background: rgba(17, 17, 20, 0.95);
+      border: 1.5px solid rgba(16, 185, 129, 0.62);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.52);
+    }
+    .kbd {
+      padding: 8px 18px;
+      border-radius: 10px;
+      background: #18181B;
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      border-bottom: 4px solid rgba(16, 185, 129, 0.75);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 22px;
+      font-weight: 700;
+      color: #FAFAFA;
+    }
+    .kbd-lbl { font-size: 18px; font-weight: 700; color: #34D399; }
+  </style>
+
+  <div id="root" data-composition-id="scene_06_step4_policy" data-width="1920" data-height="1080">
+    <div class="cam" id="s4-cam" data-layout-allow-overflow="true">
+      <video id="s4-v1" class="clip" src="assets/footage/clip_04a_ps1_vs_cmd.mp4" muted playsinline data-start="0" data-duration="31.00"></video>
+      <video id="s4-v2" class="clip" src="assets/footage/clip_04b_set_exec_policy.mp4" muted playsinline data-start="31.00" data-duration="17.30" data-hf-media-start-basis="local"></video>
+
+      <div class="focus-box rose f-ps1-err" id="f-ps1-err" data-layout-ignore="true">
+        <div class="focus-tag">✗ npm.ps1 BLOCKED BY POWERSHELL</div>
+      </div>
+    </div>
+
+    <div class="gotcha-card" id="c-trap">
+      <div class="pill">ERROR #2 · GOTCHA</div>
+      <div class="c-text">VS Code uses <span style="color:#22D3EE;font-family:'JetBrains Mono',monospace;">PowerShell</span> — Windows blocks <span style="color:#FB7185;font-family:'JetBrains Mono',monospace;">npm.ps1</span> scripts by default!</div>
+    </div>
+
+    <div class="gotcha-card cobalt" id="c-policy">
+      <div class="pill cyan">EXACT FIX COMMAND</div>
+      <div class="c-cmd" data-var-text="policyCmd">Set-ExecutionPolicy -Scope CurrentUser Unrestricted</div>
+    </div>
+
+    <div class="gotcha-card green" id="c-unlocked">
+      <div class="pill green">✓ UNLOCKED</div>
+      <div class="c-text">Zero red text = PowerShell scripts are now unlocked for your user account!</div>
+    </div>
+
+    <div class="keycap-badge" id="k-enter">
+      <span class="kbd">Enter ↵</span>
+      <span class="kbd-lbl">Run Fix</span>
+    </div>
+  </div>
+
+  <script>
+    // Local 0.00s = global 150.40s | duration = 48.30s
+    // 0.00-25.80s: VS Code node works, npm fails -> CMD works -> VS Code npm install red npm.ps1 error
+    // 25.80-48.30s: Notepad shows command -> copy -> paste in VS Code terminal -> Enter -> unlocked!
+    const tl = gsap.timeline({ paused: true });
+
+    gsap.set('#f-ps1-err', { autoAlpha: 0, scale: 0.94 });
+    gsap.set(['#c-trap', '#c-policy', '#c-unlocked', '#k-enter'], { autoAlpha: 0, y: 22 });
+
+    // Highlight the npm.ps1 security error + Amber Gotcha explanation right after Enter prints red npm.ps1 text (18.1s)
+    tl.to('#s4-cam', { scale: 1.30, x: 40, y: -155, duration: 0.30, ease: 'power2.inOut' }, 17.85)
+      .fromTo('#f-ps1-err', { autoAlpha: 0, scale: 0.94 }, { autoAlpha: 1, scale: 1, duration: 0.24, ease: 'expo.out' }, 18.15)
+      .fromTo('#c-trap', { autoAlpha: 0, y: 22 }, { autoAlpha: 1, y: 0, duration: 0.26, ease: 'expo.out' }, 24.40)
+
+      // Reset cleanly for Notepad / command paste clip at 31.00s ("To unlock it cleanly")
+      .to(['#f-ps1-err', '#c-trap'], { autoAlpha: 0, duration: 0.15, ease: 'power3.in' }, 30.65)
+      .to('#s4-cam', { scale: 1, x: 0, y: 0, duration: 0.24, ease: 'power2.inOut' }, 30.80)
+
+      // Show crystal-clear floating JetBrains Mono command card while Notepad (31-38s) + VS Code paste (38-44s) runs
+      .fromTo('#c-policy', { autoAlpha: 0, y: 22 }, { autoAlpha: 1, y: 0, duration: 0.28, ease: 'expo.out' }, 33.80)
+      .to('#s4-cam', { scale: 1.32, x: 50, y: -160, duration: 0.30, ease: 'power2.inOut' }, 39.20)
+      .fromTo('#k-enter', { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.24, ease: 'expo.out' }, 42.90)
+
+      // Swap to Emerald Unlocked confirmation right as VO says "No red text means PowerShell is now unlocked" (44.6s)
+      .to(['#c-policy', '#k-enter'], { autoAlpha: 0, duration: 0.14, ease: 'power3.in' }, 44.50)
+      .fromTo('#c-unlocked', { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.26, ease: 'expo.out' }, 44.75)
+
+      // Clean exit
+      .to('#c-unlocked', { autoAlpha: 0, y: 12, duration: 0.15, ease: 'power3.in' }, 47.95)
+      .to('#s4-cam', { scale: 1, x: 0, y: 0, duration: 0.24, ease: 'power2.inOut' }, 47.95);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines['scene_06_step4_policy'] = tl;
+  </script>
+</template>

@@ -1,0 +1,221 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #09090B;
+      font-family: 'Inter', sans-serif;
+      color: #FAFAFA;
+    }
+    .intro-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 22% 28%, rgba(59, 130, 246, 0.26), transparent 52%),
+        radial-gradient(circle at 82% 76%, rgba(34, 211, 238, 0.16), transparent 46%),
+        linear-gradient(rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+        #09090B;
+      background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px, 100% 100%;
+    }
+    .stage {
+      position: absolute;
+      inset: 68px 90px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 30px;
+    }
+    .top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 21px;
+      font-weight: 700;
+      color: #22D3EE;
+      letter-spacing: 0.08em;
+    }
+    .brand-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 18px 8px 10px;
+      border-radius: 999px;
+      background: rgba(17, 17, 20, 0.90);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 18px;
+      font-weight: 700;
+      color: #E4E4E7;
+    }
+    .brand-chip img {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: block;
+    }
+    .heading {
+      font-size: 62px;
+      font-weight: 900;
+      letter-spacing: -0.035em;
+      color: #FAFAFA;
+      line-height: 1.08;
+    }
+    .sub-pill-row {
+      display: flex;
+      gap: 16px;
+    }
+    .aud-pill {
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: rgba(17, 17, 20, 0.92);
+      border: 1.5px solid rgba(59, 130, 246, 0.45);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 18px;
+      font-weight: 700;
+      color: #E4E4E7;
+    }
+    .aud-pill.cyan { border-color: rgba(34, 211, 238, 0.48); color: #22D3EE; }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.10);
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #F43F5E, #3B82F6, #F59E0B, #10B981);
+      transform-origin: left center;
+    }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .step-card {
+      background: rgba(17, 17, 20, 0.94);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      border-radius: 20px;
+      padding: 26px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .step-card.s1 { border-color: rgba(244, 63, 94, 0.58); }
+    .step-card.s2 { border-color: rgba(59, 130, 246, 0.58); }
+    .step-card.s3 { border-color: rgba(245, 158, 11, 0.62); }
+    .step-card.s4 { border-color: rgba(16, 185, 129, 0.60); }
+    .step-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 19px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+    .s1 .step-num { background: rgba(244, 63, 94, 0.22); color: #FB7185; }
+    .s2 .step-num { background: rgba(59, 130, 246, 0.22); color: #60A5FA; }
+    .s3 .step-num { background: rgba(245, 158, 11, 0.22); color: #FBBF24; }
+    .s4 .step-num { background: rgba(16, 185, 129, 0.22); color: #34D399; }
+    .step-name {
+      font-size: 28px;
+      font-weight: 800;
+      color: #FAFAFA;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+    .step-desc {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16px;
+      color: #D4D4D8;
+      line-height: 1.45;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene_02_intro" data-width="1920" data-height="1080">
+    <div class="intro-bg" data-layout-ignore="true"></div>
+    <div class="stage" id="intro-stage">
+      <div class="top-meta" id="intro-meta">
+        <div class="kicker">STEP-BY-STEP FIX ROADMAP · PLAIN ENGLISH</div>
+        <div class="brand-chip">
+          <img src="assets/images/sazidhabib_logo.png" alt="Sazid Habib" />
+          <span data-var-text="channelHandle">@sazidhabib</span>
+        </div>
+      </div>
+
+      <h2 class="heading" id="intro-heading">How We'll Fix Both Node.js Errors Cleanly</h2>
+
+      <div class="sub-pill-row" id="intro-pills">
+        <div class="aud-pill">BEGINNER FRIENDLY</div>
+        <div class="aud-pill cyan">WINDOWS 10 / 11 + VS CODE</div>
+      </div>
+
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="rm-bar"></div>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card s1" id="rm-1">
+          <div class="step-num">01 · DIAGNOSE</div>
+          <div class="step-name">Why It Fails</div>
+          <div class="step-desc">See why Windows can't find node or npm yet</div>
+        </div>
+        <div class="step-card s2" id="rm-2">
+          <div class="step-num">02 · FIX PATH</div>
+          <div class="step-name">System PATH</div>
+          <div class="step-desc">Add C:\Program Files\nodejs to Windows PATH</div>
+        </div>
+        <div class="step-card s3" id="rm-3">
+          <div class="step-num">03 · UNLOCK PS</div>
+          <div class="step-name">PowerShell Fix</div>
+          <div class="step-desc">Allow npm.ps1 scripts in VS Code terminal</div>
+        </div>
+        <div class="step-card s4" id="rm-4">
+          <div class="step-num">04 · VERIFY</div>
+          <div class="step-name">Run Live App</div>
+          <div class="step-desc">Verify node, npm install &amp; React live on 3000</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Local 0.00s = global 14.00s | duration = 19.80s
+    // VO 0.15-7.40s: Plain English beginner promise
+    // VO 7.90s: Why Windows can't find Node | 10.20s: Add to System PATH | 12.80s: Verify | 15.40s: Unlock PowerShell
+    const tl = gsap.timeline({ paused: true });
+
+    gsap.set('#rm-bar', { scaleX: 0 });
+    gsap.set(['#rm-1', '#rm-2', '#rm-3', '#rm-4'], { autoAlpha: 0, y: 24, scale: 0.96 });
+
+    tl.fromTo('#intro-meta', { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.24, ease: 'expo.out' }, 0.05)
+      .fromTo('#intro-heading', { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.22, ease: 'power3.out' }, 0.16)
+      .fromTo('#intro-pills', { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.24, ease: 'expo.out' }, 0.55)
+
+      .to('#rm-1', { autoAlpha: 1, y: 0, scale: 1, duration: 0.26, ease: 'expo.out' }, 7.90)
+      .to('#rm-bar', { scaleX: 0.25, duration: 0.28, ease: 'power3.out' }, 7.90)
+
+      .to('#rm-2', { autoAlpha: 1, y: 0, scale: 1, duration: 0.26, ease: 'expo.out' }, 10.20)
+      .to('#rm-bar', { scaleX: 0.50, duration: 0.28, ease: 'power3.out' }, 10.20)
+
+      .to('#rm-3', { autoAlpha: 1, y: 0, scale: 1, duration: 0.26, ease: 'expo.out' }, 12.80)
+      .to('#rm-bar', { scaleX: 0.75, duration: 0.28, ease: 'power3.out' }, 12.80)
+
+      .to('#rm-4', { autoAlpha: 1, y: 0, scale: 1, duration: 0.26, ease: 'expo.out' }, 15.40)
+      .to('#rm-bar', { scaleX: 1.00, duration: 0.30, ease: 'power3.out' }, 15.40)
+
+      // Clean exit before Step 1
+      .to('#intro-stage', { autoAlpha: 0, filter: 'blur(8px)', duration: 0.18, ease: 'power3.in' }, 19.55);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines['scene_02_intro'] = tl;
+  </script>
+</template>
