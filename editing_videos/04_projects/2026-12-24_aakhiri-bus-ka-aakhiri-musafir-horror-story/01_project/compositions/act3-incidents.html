@@ -100,6 +100,32 @@
       pointer-events: none;
       z-index: 15;
     }
+    .a3-gfx-svg {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      pointer-events: none;
+      z-index: 7;
+    }
+    .a3-actor {
+      position: absolute;
+      width: 560px;
+      height: 680px;
+      bottom: 118px;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 9;
+    }
+    .a3-actor-left { left: 85px; }
+    .a3-actor-right { right: 85px; }
+    .a3-actor-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      filter: contrast(1.06) brightness(0.92) drop-shadow(0px 10px 24px rgba(0, 0, 0, 0.85));
+    }
   </style>
 
   <div id="root" data-composition-id="act3-incidents" data-width="1920" data-height="1080">
@@ -175,6 +201,29 @@
     </div>
 
     <canvas id="a3-fx-canvas" width="1920" height="1080" data-layout-ignore></canvas>
+
+    <!-- Animated Horror SVG Graphics: Child Giggle Ripples & Burnt Face Terror Shockwaves -->
+    <svg class="a3-gfx-svg" viewBox="0 0 1920 1080" data-layout-ignore>
+      <g id="a3-giggle-wave" opacity="0">
+        <circle cx="960" cy="520" r="85" fill="none" stroke="#efe6d8" stroke-width="3.5" stroke-dasharray="14 10" />
+        <circle cx="960" cy="520" r="165" fill="none" stroke="#cf232b" stroke-width="3" opacity="0.7" />
+      </g>
+      <g id="a3-terror-ring" opacity="0">
+        <circle cx="960" cy="490" r="120" fill="none" stroke="#cf232b" stroke-width="5" />
+        <circle cx="960" cy="490" r="220" fill="none" stroke="#cf232b" stroke-width="3" stroke-dasharray="26 16" />
+      </g>
+    </svg>
+
+    <!-- Rhubarb Lip-Synced Character Portrait Panels (strictly synced to quoted speech) -->
+    <div id="a3-actor-amma" class="a3-actor a3-actor-left" data-layout-ignore>
+      <img class="a3-actor-img" src="assets/characters/amma.png" alt="Elderly woman speaking" />
+    </div>
+    <div id="a3-actor-rajesh" class="a3-actor a3-actor-right" data-layout-ignore>
+      <img class="a3-actor-img" src="assets/characters/rajesh.png" alt="Rajesh speaking" />
+    </div>
+    <div id="a3-actor-mohan" class="a3-actor a3-actor-left" data-layout-ignore>
+      <img class="a3-actor-img" src="assets/characters/mohan.png" alt="Conductor Mohan speaking" />
+    </div>
 
     <!-- Chapter 2 Card (0.6 - 5.8s) -->
     <div class="a3-chap-stage">
@@ -329,6 +378,20 @@
     tl.to("#a3-bg9", { scale: 1.14, x: -18, duration: 9.0, ease: "none" }, 174.5);
 
     tl.to("#a3-dip", { opacity: 1, duration: 0.65 }, 182.7);
+
+    // Animated SVG Graphics: Child Giggle Ripples & Burnt Face Terror Rings
+    [138.0, 140.2, 142.4].forEach((gt) => {
+      tl.fromTo("#a3-giggle-wave", { opacity: 0.9, scale: 0.55, transformOrigin: "960px 520px" }, { opacity: 0, scale: 1.9, duration: 1.3, ease: "power2.out", immediateRender: false }, gt);
+    });
+    [168.0, 170.5].forEach((tt) => {
+      tl.fromTo("#a3-terror-ring", { opacity: 0.95, scale: 0.6, transformOrigin: "960px 490px" }, { opacity: 0, scale: 2.0, duration: 1.2, ease: "power3.out", immediateRender: false }, tt);
+    });
+
+    if (window.attachComicLipSync) {
+      window.attachComicLipSync(tl, { actorSelector: "#a3-actor-amma", character: "amma", cueKey: "act3_amma", side: "left" });
+      window.attachComicLipSync(tl, { actorSelector: "#a3-actor-rajesh", character: "rajesh", cueKey: "act3_rajesh", side: "right" });
+      window.attachComicLipSync(tl, { actorSelector: "#a3-actor-mohan", character: "mohan", cueKey: "act3_mohan", side: "left" });
+    }
 
     window.addEventListener("hf-seek", (e) => drawAct3FX(e.detail.time));
     drawAct3FX(0);

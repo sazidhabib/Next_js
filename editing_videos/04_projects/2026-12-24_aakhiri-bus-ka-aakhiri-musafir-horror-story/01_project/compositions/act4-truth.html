@@ -193,6 +193,32 @@
       pointer-events: none;
       z-index: 15;
     }
+    .a4-gfx-svg {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .a4-actor {
+      position: absolute;
+      width: 560px;
+      height: 680px;
+      bottom: 118px;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 9;
+    }
+    .a4-actor-left { left: 85px; }
+    .a4-actor-right { right: 85px; }
+    .a4-actor-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      filter: contrast(1.06) brightness(0.92) drop-shadow(0px 10px 24px rgba(0, 0, 0, 0.85));
+    }
   </style>
 
   <div id="root" data-composition-id="act4-truth" data-width="1920" data-height="1080">
@@ -279,6 +305,32 @@
 
     <div id="a4-sepia" class="a4-sepia-wash" data-layout-ignore></div>
     <canvas id="a4-fx-canvas" width="1920" height="1080" data-layout-ignore></canvas>
+
+    <!-- Animated SVG Horror Graphics: Forensic Reticle & Ghost Shriek Shockwaves -->
+    <svg class="a4-gfx-svg" viewBox="0 0 1920 1080" data-layout-ignore>
+      <g id="a4-watch-reticle" opacity="0">
+        <circle cx="1185" cy="765" r="125" fill="none" stroke="#cf232b" stroke-width="4.5" stroke-dasharray="24 12" />
+        <line x1="1025" y1="765" x2="1070" y2="765" stroke="#cf232b" stroke-width="4.5" />
+        <line x1="1300" y1="765" x2="1345" y2="765" stroke="#cf232b" stroke-width="4.5" />
+        <line x1="1185" y1="605" x2="1185" y2="650" stroke="#cf232b" stroke-width="4.5" />
+        <line x1="1185" y1="880" x2="1185" y2="925" stroke="#cf232b" stroke-width="4.5" />
+      </g>
+      <g id="a4-shriek-wave" opacity="0">
+        <circle cx="1555" cy="468" r="95" fill="none" stroke="#cf232b" stroke-width="6" />
+        <circle cx="1555" cy="468" r="190" fill="none" stroke="#efe6d8" stroke-width="3.5" stroke-dasharray="22 14" />
+      </g>
+    </svg>
+
+    <!-- Rhubarb Lip-Synced Character Portrait Panels (strictly synced to quoted speech) -->
+    <div id="a4-actor-rajesh" class="a4-actor a4-actor-left" data-layout-ignore>
+      <img class="a4-actor-img" src="assets/characters/rajesh.png" alt="Rajesh speaking" />
+    </div>
+    <div id="a4-actor-constable" class="a4-actor a4-actor-right" data-layout-ignore>
+      <img class="a4-actor-img" src="assets/characters/constable.png" alt="Police constable speaking" />
+    </div>
+    <div id="a4-actor-ghost" class="a4-actor a4-actor-right" data-layout-ignore>
+      <img class="a4-actor-img" src="assets/characters/ghost_woman.png" alt="Ghostly woman speaking" />
+    </div>
 
     <!-- Bespoke 15-Year-Old Hindi Newspaper Insert (47.5 - 93.2s) -->
     <div class="a4-paper-stage">
@@ -460,6 +512,20 @@
     tl.fromTo("#a4-bg10", { scale: 1.04, y: 8 }, { scale: 1.20, y: -12, duration: 13.0, ease: "none" }, 294.0);
 
     tl.to("#a4-dip", { opacity: 1, duration: 0.65 }, 306.2);
+
+    // Animated Forensic Reticle Rotation on Crash Photo & Shriek Shockwaves
+    tl.to("#a4-watch-reticle", { opacity: 0.92, duration: 0.45 }, 104.0);
+    tl.to("#a4-watch-reticle", { rotation: 90, transformOrigin: "1185px 765px", duration: 11.5, ease: "none" }, 104.0);
+    tl.to("#a4-watch-reticle", { opacity: 0, duration: 0.45 }, 115.5);
+    [186.5, 189.0, 191.2].forEach((st) => {
+      tl.fromTo("#a4-shriek-wave", { opacity: 0.95, scale: 0.5, transformOrigin: "1555px 468px" }, { opacity: 0, scale: 2.2, duration: 1.15, ease: "power3.out", immediateRender: false }, st);
+    });
+
+    if (window.attachComicLipSync) {
+      window.attachComicLipSync(tl, { actorSelector: "#a4-actor-rajesh", character: "rajesh", cueKey: "act4_rajesh", side: "left" });
+      window.attachComicLipSync(tl, { actorSelector: "#a4-actor-constable", character: "constable", cueKey: "act4_constable", side: "right" });
+      window.attachComicLipSync(tl, { actorSelector: "#a4-actor-ghost", character: "ghost_woman", cueKey: "act4_ghost", side: "right" });
+    }
 
     window.addEventListener("hf-seek", (e) => drawAct4FX(e.detail.time));
     drawAct4FX(0);

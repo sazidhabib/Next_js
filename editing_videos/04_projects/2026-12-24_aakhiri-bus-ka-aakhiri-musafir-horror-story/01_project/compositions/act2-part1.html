@@ -105,6 +105,32 @@
       pointer-events: none;
       z-index: 15;
     }
+    .a2-gfx-svg {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      pointer-events: none;
+      z-index: 7;
+    }
+    .a2-actor {
+      position: absolute;
+      width: 560px;
+      height: 680px;
+      bottom: 118px;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 9;
+    }
+    .a2-actor-left { left: 85px; }
+    .a2-actor-right { right: 85px; }
+    .a2-actor-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      filter: contrast(1.06) brightness(0.92) drop-shadow(0px 10px 24px rgba(0, 0, 0, 0.85));
+    }
   </style>
 
   <div id="root" data-composition-id="act2-part1" data-width="1920" data-height="1080">
@@ -170,6 +196,34 @@
     </div>
 
     <canvas id="a2-fx-canvas" width="1920" height="1080" data-layout-ignore></canvas>
+
+    <!-- Animated SVG Graphics: Swinging Bus Bulb Cone & Burnt Ticket Ember Halo -->
+    <svg class="a2-gfx-svg" viewBox="0 0 1920 1080" data-layout-ignore>
+      <defs>
+        <linearGradient id="a2-bulb-cone" x1="50%" y1="0%" x2="50%" y2="100%">
+          <stop offset="0%" stop-color="#ffd585" stop-opacity="0.28" />
+          <stop offset="100%" stop-color="#ffd585" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <g id="a2-bulb-swing" opacity="0">
+        <polygon points="945,128 975,128 1360,952 560,952" fill="url(#a2-bulb-cone)" />
+      </g>
+      <g id="a2-ticket-halo" opacity="0">
+        <circle cx="960" cy="540" r="170" fill="none" stroke="#cf232b" stroke-width="4" stroke-dasharray="22 14" opacity="0.8" />
+        <circle cx="960" cy="540" r="240" fill="none" stroke="#ff9a3c" stroke-width="2.5" opacity="0.5" />
+      </g>
+    </svg>
+
+    <!-- Rhubarb Lip-Synced Character Portrait Panels (strictly synced to quoted speech) -->
+    <div id="a2-actor-rajesh" class="a2-actor a2-actor-left" data-layout-ignore>
+      <img class="a2-actor-img" src="assets/characters/rajesh.png" alt="Rajesh speaking" />
+    </div>
+    <div id="a2-actor-ghost" class="a2-actor a2-actor-right" data-layout-ignore>
+      <img class="a2-actor-img" src="assets/characters/ghost_woman.png" alt="Ghostly woman whispering" />
+    </div>
+    <div id="a2-actor-mohan" class="a2-actor a2-actor-left" data-layout-ignore>
+      <img class="a2-actor-img" src="assets/characters/mohan.png" alt="Conductor Mohan speaking" />
+    </div>
 
     <!-- Chapter 1 Title Card (0.8 - 6.8s) -->
     <div class="a2-chap-stage">
@@ -282,6 +336,23 @@
     tl.to("#a2-shot8", { x: 0, duration: 0.08 }, 141.1);
 
     tl.to("#a2-dip", { opacity: 1, duration: 0.65 }, 155.2);
+
+    // Animated Swinging Bus Bulb Cone & Burnt Ticket Ember Halo
+    tl.to("#a2-bulb-swing", { opacity: 1, duration: 0.5 }, 77.0);
+    for (let st = 77.0; st < 140.0; st += 3.4) {
+      tl.to("#a2-bulb-swing", { rotation: 5.5, transformOrigin: "960px 128px", duration: 1.7, ease: "sine.inOut" }, st);
+      tl.to("#a2-bulb-swing", { rotation: -5.5, transformOrigin: "960px 128px", duration: 1.7, ease: "sine.inOut" }, st + 1.7);
+    }
+    tl.to("#a2-bulb-swing", { opacity: 0, duration: 0.4 }, 140.5);
+    [141.2, 144.2, 147.2].forEach((ht) => {
+      tl.fromTo("#a2-ticket-halo", { opacity: 0.9, scale: 0.72, transformOrigin: "960px 540px" }, { opacity: 0, scale: 1.45, duration: 1.8, ease: "power2.out", immediateRender: false }, ht);
+    });
+
+    if (window.attachComicLipSync) {
+      window.attachComicLipSync(tl, { actorSelector: "#a2-actor-rajesh", character: "rajesh", cueKey: "act2_rajesh", side: "left" });
+      window.attachComicLipSync(tl, { actorSelector: "#a2-actor-ghost", character: "ghost_woman", cueKey: "act2_ghost", side: "right" });
+      window.attachComicLipSync(tl, { actorSelector: "#a2-actor-mohan", character: "mohan", cueKey: "act2_mohan", side: "left" });
+    }
 
     window.addEventListener("hf-seek", (e) => drawAct2FX(e.detail.time));
     drawAct2FX(0);

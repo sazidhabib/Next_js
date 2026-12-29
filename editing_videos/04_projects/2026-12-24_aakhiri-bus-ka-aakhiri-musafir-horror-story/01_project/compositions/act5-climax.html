@@ -197,6 +197,32 @@
       pointer-events: none;
       z-index: 15;
     }
+    .a5-gfx-svg {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .a5-actor {
+      position: absolute;
+      width: 560px;
+      height: 680px;
+      bottom: 118px;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 9;
+    }
+    .a5-actor-left { left: 85px; }
+    .a5-actor-right { right: 85px; }
+    .a5-actor-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      filter: contrast(1.06) brightness(0.92) drop-shadow(0px 10px 24px rgba(0, 0, 0, 0.85));
+    }
   </style>
 
   <div id="root" data-composition-id="act5-climax" data-width="1920" data-height="1080">
@@ -284,6 +310,29 @@
     </div>
 
     <canvas id="a5-fx-canvas" width="1920" height="1080" data-layout-ignore></canvas>
+
+    <!-- Animated SVG Horror Graphics: Door-Bang Impact Arcs & Spectral Whisper Waves -->
+    <svg class="a5-gfx-svg" viewBox="0 0 1920 1080" data-layout-ignore>
+      <g id="a5-door-bang" opacity="0">
+        <circle cx="960" cy="540" r="95" fill="none" stroke="#efe6d8" stroke-width="5" stroke-dasharray="22 14" />
+        <circle cx="960" cy="540" r="185" fill="none" stroke="#cf232b" stroke-width="3.5" />
+      </g>
+      <g id="a5-whisper-aura" opacity="0">
+        <circle cx="1555" cy="468" r="90" fill="none" stroke="#cf232b" stroke-width="4" />
+        <circle cx="1555" cy="468" r="175" fill="none" stroke="#cf232b" stroke-width="2.5" stroke-dasharray="18 14" />
+      </g>
+    </svg>
+
+    <!-- Rhubarb Lip-Synced Character Portrait Panels (strictly synced to quoted speech) -->
+    <div id="a5-actor-rajesh" class="a5-actor a5-actor-left" data-layout-ignore>
+      <img class="a5-actor-img" src="assets/characters/rajesh.png" alt="Rajesh speaking" />
+    </div>
+    <div id="a5-actor-ghost" class="a5-actor a5-actor-right" data-layout-ignore>
+      <img class="a5-actor-img" src="assets/characters/ghost_woman.png" alt="Ghostly woman speaking" />
+    </div>
+    <div id="a5-actor-amit" class="a5-actor a5-actor-right" data-layout-ignore>
+      <img class="a5-actor-img" src="assets/characters/amit.png" alt="Amit speaking" />
+    </div>
 
     <!-- Chapter 6 Card (0.6 - 5.2s) -->
     <div class="a5-chap-stage">
@@ -489,6 +538,20 @@
 
     // Final slow cinema fade to black
     tl.to("#a5-dip", { opacity: 1, duration: 2.2, ease: "power2.inOut" }, 268.1);
+
+    // Animated Door-Bang Shockwaves & Climax Whisper Aura
+    [25.5, 28.2, 29.8].forEach((dt) => {
+      tl.fromTo("#a5-door-bang", { opacity: 0.95, scale: 0.55, transformOrigin: "960px 540px" }, { opacity: 0, scale: 1.8, duration: 0.55, ease: "power2.out", immediateRender: false }, dt);
+    });
+    [46.5, 49.5, 52.5].forEach((wt) => {
+      tl.fromTo("#a5-whisper-aura", { opacity: 0.9, scale: 0.5, transformOrigin: "1555px 468px" }, { opacity: 0, scale: 1.9, duration: 1.5, ease: "power2.out", immediateRender: false }, wt);
+    });
+
+    if (window.attachComicLipSync) {
+      window.attachComicLipSync(tl, { actorSelector: "#a5-actor-rajesh", character: "rajesh", cueKey: "act5_rajesh", side: "left" });
+      window.attachComicLipSync(tl, { actorSelector: "#a5-actor-ghost", character: "ghost_woman", cueKey: "act5_ghost", side: "right" });
+      window.attachComicLipSync(tl, { actorSelector: "#a5-actor-amit", character: "amit", cueKey: "act5_amit", side: "right" });
+    }
 
     window.addEventListener("hf-seek", (e) => drawAct5FX(e.detail.time));
     drawAct5FX(0);

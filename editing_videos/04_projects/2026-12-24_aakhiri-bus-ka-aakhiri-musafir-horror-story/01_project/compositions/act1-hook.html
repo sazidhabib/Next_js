@@ -146,6 +146,33 @@
       pointer-events: none;
       z-index: 15;
     }
+    .a1-gfx-svg {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      pointer-events: none;
+      z-index: 7;
+    }
+    .a1-actor {
+      position: absolute;
+      width: 560px;
+      height: 680px;
+      bottom: 118px;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 9;
+    }
+    .a1-actor-right {
+      right: 90px;
+    }
+    .a1-actor-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      filter: contrast(1.06) brightness(0.90) drop-shadow(-14px 10px 24px rgba(0, 0, 0, 0.85));
+    }
   </style>
 
   <div id="root" data-composition-id="act1-hook" data-width="1920" data-height="1080">
@@ -202,6 +229,32 @@
 
     <!-- Deterministic Canvas2D Living Atmosphere (Storm Rain, Lightning, Fog, Mirror Crimson Pulse) -->
     <canvas id="a1-fx-canvas" width="1920" height="1080" data-layout-ignore></canvas>
+
+    <!-- Animated Horror SVG Graphics: Whisper Waves, Swinging Bus Bulb Cone & Glowing Mist Eyes -->
+    <svg class="a1-gfx-svg" viewBox="0 0 1920 1080" data-layout-ignore>
+      <defs>
+        <linearGradient id="a1-bulb-cone" x1="50%" y1="0%" x2="50%" y2="100%">
+          <stop offset="0%" stop-color="#ffd585" stop-opacity="0.34" />
+          <stop offset="100%" stop-color="#ffd585" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <g id="a1-whisper-wave" opacity="0">
+        <circle cx="1555" cy="468" r="88" fill="none" stroke="#cf232b" stroke-width="4" opacity="0.82" />
+        <circle cx="1555" cy="468" r="162" fill="none" stroke="#cf232b" stroke-width="2.5" stroke-dasharray="18 14" opacity="0.52" />
+      </g>
+      <g id="a1-bulb-swing" opacity="0">
+        <polygon points="940,128 980,128 1420,952 500,952" fill="url(#a1-bulb-cone)" />
+      </g>
+      <g id="a1-fog-eyes" opacity="0">
+        <ellipse cx="932" cy="488" rx="7" ry="3.2" fill="#e6f2ff" />
+        <ellipse cx="972" cy="488" rx="7" ry="3.2" fill="#e6f2ff" />
+      </g>
+    </svg>
+
+    <!-- Rhubarb Lip-Synced Ghostly Woman Puppet (Hook Whisper 27.8 - 37.4s) -->
+    <div id="a1-actor-ghost" class="a1-actor a1-actor-right" data-layout-ignore>
+      <img class="a1-actor-img" src="assets/characters/ghost_woman.png" alt="Ghostly woman whispering" />
+    </div>
 
     <!-- Timestamp Badge (0.5 - 6.8s) -->
     <div id="a1-clock" class="a1-clock-badge">रात · 12:00 AM</div>
@@ -333,6 +386,23 @@
     tl.to("#a1-sub-inner", { opacity: 0, duration: 0.45, ease: "power2.in" }, 84.5);
 
     tl.to("#a1-dip", { opacity: 1, duration: 0.7 }, 89.2);
+
+    // Graphical Animations: Whisper sound-waves, swinging title light cone, eerie glowing mist eyes
+    [29.2, 31.6, 34.0].forEach((wt) => {
+      tl.fromTo("#a1-whisper-wave", { opacity: 0.9, scale: 0.5, transformOrigin: "1555px 468px" }, { opacity: 0, scale: 1.85, duration: 1.45, ease: "power2.out", immediateRender: false }, wt);
+    });
+    tl.to("#a1-bulb-swing", { opacity: 1, duration: 0.6 }, 38.6);
+    for (let st = 38.6; st < 57.5; st += 3.2) {
+      tl.to("#a1-bulb-swing", { rotation: 6, transformOrigin: "960px 128px", duration: 1.6, ease: "sine.inOut" }, st);
+      tl.to("#a1-bulb-swing", { rotation: -6, transformOrigin: "960px 128px", duration: 1.6, ease: "sine.inOut" }, st + 1.6);
+    }
+    tl.to("#a1-bulb-swing", { opacity: 0, duration: 0.5 }, 58.0);
+    tl.to("#a1-fog-eyes", { opacity: 0.75, duration: 0.7 }, 65.5);
+    tl.to("#a1-fog-eyes", { opacity: 0, duration: 0.5 }, 73.5);
+
+    if (window.attachComicLipSync) {
+      window.attachComicLipSync(tl, { actorSelector: "#a1-actor-ghost", character: "ghost_woman", cueKey: "act1_ghost", side: "right" });
+    }
 
     window.addEventListener("hf-seek", (e) => drawAct1FX(e.detail.time));
     drawAct1FX(0);
