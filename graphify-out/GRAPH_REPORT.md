@@ -1,18 +1,18 @@
-# Graph Report - Github  (2026-12-26)
+# Graph Report - Github  (2026-12-29)
 
 ## Corpus Check
-- 5544 files · ~9,049,354 words
+- 5588 files · ~9,141,110 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 24195 file(s) not represented in the graph (top: .mo 7854, .ui 2450, .properties 1924)
-- WARNING: 24195 of 53443 files seen (45%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
+- Unclassified: 24197 file(s) not represented in the graph (top: .mo 7854, .ui 2450, .properties 1924)
+- WARNING: 24197 of 53552 files seen (45%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
 
 ## Summary
-- 81331 nodes · 136531 edges · 4071 communities (2149 shown, 1922 thin omitted)
+- 81334 nodes · 136532 edges · 4132 communities (2162 shown, 1970 thin omitted)
 - Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 2718 edges (avg confidence: 0.86)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `77bd8d78`
+- Built from commit: `750014c6`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -23,14 +23,14 @@
 - ref_lucide_react
 - ref_axios
 - pathokbonddho -next_original_DPL - Copy/db/database.js
-- Kamrul_Hasan_MERN_PROJECT - pathokbonddho -next/models/index.js
+- Kamrul_Hasan_MERN_PROJECT - pathokbonddho -next/server.js
 - ref_react_bootstrap
 - useAuth
 - ref_dotenv
 - ref_framer_motion
 - Kamrul_Hasan_MERN_PROJECT - pathokbonddho -next/app/lib/api.js
 - tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/multiprocessing/context.py
-- UnoDialog2
+- WizardDialog
 - ref_node_fs
 - tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/multiprocessing/util.py
 - tools_next/bin/libreoffice/program/python-core-3.8.19/lib/importlib/_bootstrap_external.py
@@ -48,7 +48,7 @@
 - Pool
 - get_cfws
 - tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/inspect.py
-- sys
+- tools_next/bin/libreoffice/program/python-core-3.8.19/lib/multiprocessing/util.py
 - tools_next/bin/libreoffice/program/python-core-3.8.19/lib/multiprocessing/managers.py
 - tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/multiprocessing/managers.py
 - tools_next/bin/libreoffice/program/python-core-3.8.19/lib/importlib/abc.py
@@ -81,12 +81,12 @@
 - .cursor/skills/impeccable/scripts/detector/rules/checks.mjs
 - useAuth
 - ref_bcryptjs
-- pathokbonddho -next_original_DPL/lib/models/index.js
+- debug
 - deploy_package/server-api/config/db.js
 - realsteat_next - javascript/server-api/config/db.js
 - get_event_loop
 - ref_react_toastify
-- Kamrul_Hasan_MERN_PROJECT - pathokbonddho -next/server.js
+- tools_next/bin/libreoffice/program/python-core-3.8.19/lib/multiprocessing/context.py
 - tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/tasks.py
 - TestCase
 - tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/subprocess.py
@@ -104,7 +104,7 @@
 - tools_next/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/unix_events.py
 - ref_react_router_dom
 - tools_next/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/tasks.py
-- .gemini/skills/impeccable/scripts/detector/detect-antipatterns.mjs
+- .gemini/skills/impeccable/scripts/detector/engines/regex/detect-text.mjs
 - _ProactorBasePipeTransport
 - tools_next/bin/libreoffice/program/unohelper.py
 - ref_react_icons
@@ -112,19 +112,19 @@
 - .ExecMethod
 - tools_next/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/windows_events.py
 - .cursor/skills/impeccable/scripts/detector/detect-antipatterns.mjs
-- tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/base_events.py
+- TextDocument
 - tools_next/bin/libreoffice/program/python-core-3.8.19/lib/inspect.py
-- AgendaWizardDialogImpl
+- FileAccess
 - tools-next-old/bin/libreoffice/program/uno.py
 - getcontext
 - getcontext
-- TimerHandle
+- tools_next/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/format_helpers.py
 - itertools
 - Name
 - AgendaDocument
 - Name
 - tools_next/bin/libreoffice/program/python-core-3.8.19/lib/multiprocessing/connection.py
-- .agents/skills/impeccable/scripts/detector/engines/regex/detect-text.mjs
+- .agents/skills/impeccable/scripts/detector/detect-antipatterns.mjs
 - TopicsControl
 - TextDocument
 - tools_next/bin/libreoffice/share/Scripts/python/LibreLogo/LibreLogo.py
@@ -146,12 +146,12 @@
 - tools_next/bin/libreoffice/program/python-core-3.8.19/lib/shutil.py
 - tools_next/bin/libreoffice/program/uno.py
 - tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/shutil.py
-- client/src/config.js
+- ref_react
 - tools_next/bin/libreoffice/program/python-core-3.8.19/lib/ctypes/__init__.py
 - tools_next/bin/libreoffice/program/python-core-3.8.19/lib/concurrent/futures/process.py
 - tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/ctypes/__init__.py
 - tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/concurrent/futures/process.py
-- AgendaWizardDialogImpl
+- useMenu
 - TNavigator
 - TarFile
 - TarFile
@@ -174,7 +174,7 @@
 - tools_next/bin/libreoffice/program/python-core-3.8.19/lib/operator.py
 - tools_next/bin/libreoffice/share/Scripts/java/MemoryUsage/MemoryUsage.java
 - deploy_package/models/index.js
-- e_comarce_hullo_tech/src/app/service-center/page.jsx
+- Finalize
 - DashboardSection.tsx
 - tools_next/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/transports.py
 - tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/site.py
@@ -205,7 +205,7 @@
 - resumeSession
 - setLiveState
 - resumeSession
-- Kamrul_Hasan_MERN_PROJECT - pathokbonddho -next/client/src/admin/PageLayoutDashboardRND.jsx
+- FrozenImporter
 - tools_next/bin/libreoffice/program/python-core-3.8.19/lib/tracemalloc.py
 - POP3
 - epaper-service.js
@@ -269,7 +269,7 @@
 - Mailbox
 - TarInfo
 - .agents/skills/impeccable/scripts/lib/impeccable-paths.mjs
-- tools_next/bin/libreoffice/program/python-core-3.8.19/lib/wsgiref/handlers.py
+- app/components/ui/carousel.tsx
 - tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/pathlib.py
 - tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/msilib/__init__.py
 - .cursor/skills/impeccable/scripts/lib/impeccable-paths.mjs
@@ -289,12 +289,12 @@
 - NonCallableMock
 - .agents/skills/impeccable/scripts/live-inject.mjs
 - tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/contextlib.py
-- AbstractEventLoopPolicy
+- tools_next/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/events.py
 - tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/pkgutil.py
 - tools_next/bin/libreoffice/program/python-core-3.8.19/lib/pkgutil.py
 - tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/turtle.py
 - tools_next/bin/libreoffice/program/python-core-3.8.19/lib/unittest/__init__.py
-- tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/events.py
+- AbstractEventLoopPolicy
 - tools_next/bin/libreoffice/program/python-core-3.8.19/lib/contextlib.py
 - .cursor/skills/impeccable/scripts/live-inject.mjs
 - telemetry.mjs
@@ -366,7 +366,7 @@
 - el
 - el
 - sazidhabib_javascript_mordern/components/Skills.jsx
-- ._register
+- IocpProactor
 - TPen
 - .agents/skills/impeccable/scripts/live-server.mjs
 - PullDOM
@@ -426,14 +426,14 @@
 - tools_next/bin/libreoffice/program/python-core-3.8.19/lib/distutils/util.py
 - tools_next/bin/libreoffice/program/python-core-3.8.19/lib/_osx_support.py
 - tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/_osx_support.py
-- tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/format_helpers.py
+- tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/coroutines.py
 - tools_next/bin/libreoffice/program/python-core-3.8.19/lib/imaplib.py
 - tools_next/bin/libreoffice/program/python-core-3.8.19/lib/sre_parse.py
 - tools_next/bin/libreoffice/program/python-core-3.8.19/lib/logging/__init__.py
 - tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/imaplib.py
 - tools-next-old/bin/libreoffice/share/Scripts/python/ScriptForgeHelper.py
 - tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/sre_parse.py
-- db/index.js
+- initDB
 - automated_social media/next.config.mjs
 - .cursor/skills/impeccable/scripts/context.mjs
 - thread
@@ -442,7 +442,7 @@
 - ._unsupported
 - editor/page.tsx
 - tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/lib2to3/refactor.py
-- tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/wsgiref/handlers.py
+- StringIO
 - tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/ntpath.py
 - tools_next/bin/libreoffice/program/python-core-3.8.19/lib/lib2to3/refactor.py
 - tools_next/bin/libreoffice/program/python-core-3.8.19/lib/ntpath.py
@@ -479,7 +479,7 @@
 - tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/doctest.py
 - LZMAFile
 - TestResult
-- tools-next-old/bin/libreoffice/program/unohelper.py
+- WizardDialog
 - Lambda rendering on AWS
 - transcript-cut.mjs
 - videoeiditor/package.json
@@ -501,7 +501,7 @@
 - tools_next/bin/libreoffice/program/python-core-3.8.19/lib/lib2to3/fixer_util.py
 - SSLObject
 - Message
-- tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/lib2to3/fixer_util.py
+- .get_code
 - SSLObject
 - initGlobalBar
 - tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/lib2to3/btm_matcher.py
@@ -509,7 +509,7 @@
 - tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/unittest/mock.py
 - build_py
 - tools_next/bin/libreoffice/program/python-core-3.8.19/lib/_strptime.py
-- LazyLoader
+- tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/importlib/util.py
 - tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/_strptime.py
 - ConfigGroup
 - tools_next/bin/libreoffice/program/python-core-3.8.19/lib/lib2to3/btm_matcher.py
@@ -539,8 +539,8 @@
 - tools_next/bin/libreoffice/program/python-core-3.8.19/lib/lib2to3/pytree.py
 - environment
 - e_paper_next/package.json
-- InspectLoader
-- .agents/skills/impeccable/scripts/detector/engines/static-html/detect-html.mjs
+- tools_next/bin/libreoffice/program/python-core-3.8.19/lib/importlib/abc.py
+- realsteat_next/app/page.tsx
 - Random
 - ZipFile
 - tools-next-old/lib/conversions.js
@@ -569,7 +569,7 @@
 - DefaultCookiePolicy
 - HTMLDoc
 - NormalDist
-- ScriptBrowseNode
+- FileIO
 - .GetProperty
 - BaseProtocol
 - _SelectorSocketTransport
@@ -583,11 +583,12 @@
 - tools_next/bin/libreoffice/program/python-core-3.8.19/lib/csv.py
 - Shelf
 - Cmd
-- monthrange
+- deploy_package/src/app/service-center/page.jsx
 - Cmd
 - autopost/package.json
 - .cursor/skills/impeccable/reference/adapt.md
-- deploy_package/router/index.js
+- .gemini/skills/impeccable/scripts/detector/engines/static-html/detect-html.mjs
+- hrms/lib/db/models/index.js
 - GSAP Plugins
 - 📁 COMPLETE FILE TREE WITH PURPOSE
 - TextCalendar
@@ -601,8 +602,8 @@
 - renderManager.ts
 - tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/mimetypes.py
 - tools_next/bin/libreoffice/program/python-core-3.8.19/lib/mimetypes.py
-- x-ai/components/ui/context-menu.tsx
-- glossory_type/app/api/media/upload/route.ts
+- x-ai/components/ui/dropdown-menu.tsx
+- ExtensionFileLoader
 - nextidea-typescript/app/page.tsx
 - Leaf
 - Logger
@@ -661,7 +662,7 @@
 - tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/plistlib.py
 - tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/ctypes/util.py
 - tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/mailbox.py
-- TestProgram
+- sys
 - FileList
 - tools_next/bin/libreoffice/program/python-core-3.8.19/lib/plistlib.py
 - tools_next/bin/libreoffice/program/python-core-3.8.19/lib/ctypes/util.py
@@ -673,7 +674,7 @@
 - Captions
 - Media treatment recipes
 - .gemini/skills/impeccable/scripts/lib/design-parser.mjs
-- ProviderContext
+- _ConnectionBase
 - AbstractEventLoop
 - singledispatch
 - _signature_from_callable
@@ -713,7 +714,7 @@
 - next-idea-solution/package.json
 - next_typescript_tailwind_demo/package.json
 - nextstarter/package.json
-- pathokbonddho -next_original_DPL/router/ad-router.js
+- .get_code
 - x-ai/components/ui/form.tsx
 - HelpFormatter
 - Base
@@ -778,7 +779,7 @@
 - _Recordset
 - Distribution
 - TokenList
-- ScriptBrowseNode
+- Future
 - ShareableList
 - Profile
 - _Recordset
@@ -867,10 +868,10 @@
 - Element
 - ContentHandler
 - SF_Dataset
-- .stat
+- banglafont_next/app/page.js
 - Application
 - _ActionsContainer
-- SSLProtocol
+- _BufferedIOMixin
 - HTTPConnection
 - BaseRotatingHandler
 - Complex
@@ -896,12 +897,12 @@
 - tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/difflib.py
 - Formatter
 - dircmp
-- $
+- audio-carve.mjs
 - Admin Authentication & Route Protection - Implementation Complete ✅
 - Placeholder material
-- decryptSession
-- .agents/skills/impeccable/scripts/detector/detect-antipatterns.mjs
-- tools_next/lib/db.js
+- .stat
+- .gemini/skills/impeccable/scripts/detector/detect-antipatterns.mjs
+- _SSLProtocolTransport
 - DoCmd
 - config
 - MIMEPart
@@ -1014,7 +1015,7 @@
 - tools_next/bin/libreoffice/program/python-core-3.8.19/lib/encodings/gbk.py
 - tools-next-old/bin/libreoffice/share/extensions/dict-hu/pythonpath/lightproof_impl_hu_HU.py
 - tools_next/bin/libreoffice/share/extensions/dict-hu/pythonpath/lightproof_impl_hu_HU.py
-- .cursor/skills/impeccable/scripts/live/manual-edits-buffer.mjs
+- .run
 - tools_next/bin/libreoffice/program/python-core-3.8.19/lib/encodings/cp949.py
 - tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/email/contentmanager.py
 - tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/tabnanny.py
@@ -1057,7 +1058,7 @@
 - SocketHandler
 - _releaseLock
 - OptionContainer
-- Kamrul_Hasan_MERN_PROJECT - pathokbonddho -next/models/user-model.js
+- tools_next/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/__main__.py
 - Entity
 - ExpatParser
 - dependencies
@@ -1083,8 +1084,8 @@
 - tools_next/bin/libreoffice/program/python-core-3.8.19/lib/encodings/utf_16.py
 - Icons.js
 - .cursor/skills/impeccable/reference/typeset.md
-- .cursor/skills/impeccable/SKILL.md
-- .gemini/skills/impeccable/reference/typeset.md
+- .cursor/skills/impeccable/reference/quieter.md
+- .gemini/skills/impeccable/reference/bolder.md
 - .gemini/skills/impeccable/SKILL.md
 - MERN to Next.js Migration - Documentation
 - pathokbonddho -next_original_DPL - Copy/client/src/admin/AdsDashboard.jsx
@@ -1119,7 +1120,7 @@
 - Option
 - SMTP
 - _FileInFile
-- tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/timeit.py
+- .formatyear
 - object
 - _NetlocResultMixinBase
 - WeakValueDictionary
@@ -1145,7 +1146,7 @@
 - tools_next/bin/libreoffice/program/python-core-3.8.19/lib/distutils/archive_util.py
 - LightproofOptionsEventHandler
 - DecompressReader
-- BaseProactorEventLoop
+- _SharedMemoryTracker
 - Nielsen's 10 Heuristics
 - .cursor/skills/impeccable/reference/onboard.md
 - Blocks
@@ -1162,7 +1163,7 @@
 - x-ai/components/ui/select.tsx
 - x-ai/components/ui/chart.tsx
 - x-ai/components/ui/drawer.tsx
-- ref_react
+- Button
 - CalledProcessError
 - DocTestParser
 - AbstractFormatter
@@ -1252,7 +1253,7 @@
 - foodordering_system/.jetro/lib/jet/geo.py
 - banglafont_next/.jetro/lib/jet/geo.py
 - ParserBase
-- pathokbonddho -next_original_DPL - Copy/.jetro/lib/jet/geo.py
+- parseRgb
 - tools_next/.jetro/lib/jet/geo.py
 - tools_next/bin/libreoffice/program/python-core-3.8.19/lib/sre_compile.py
 - glossory_type/.jetro/lib/jet/geo.py
@@ -1266,7 +1267,7 @@
 - foodordering_system_old/.jetro/lib/jet/geo.py
 - The Toolkit
 - createLiveBrowserDomHelpers
-- e_comarce_hullo_tech/models/User.js
+- sazidhabib_javascript_mordern/components/admin/AdminPanel.jsx
 - verify-motion.mjs
 - GSAP Core
 - Implementation Plan: GloriaFood-Inspired Online Restaurant Food Ordering System
@@ -1343,7 +1344,7 @@
 - MSVCCompiler
 - DocTestCase
 - .voidcmd
-- .run_cgi
+- _SSLPipe
 - _PlistParser
 - Queue
 - SSLContext
@@ -1373,7 +1374,7 @@
 - StatisticsError
 - tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/stringprep.py
 - Condition
-- pathokbonddho -next_original_DPL/client/src/admin/AdsDashboard.jsx
+- ExtensionFileLoader
 - ScrolledCanvas
 - URLopener
 - FragmentBuilder
@@ -1407,7 +1408,7 @@
 - IsolatedAsyncioTestCase
 - Profile
 - compilerOptions
-- parseRgb
+- DarkFontDetailPage.js
 - Delight Techniques
 - StaticElement
 - _SimpleCData
@@ -1422,7 +1423,7 @@
 - compilerOptions
 - compilerOptions
 - devDependencies
-- MsgBox
+- tools_next/bin/libreoffice/program/msgbox.py
 - _AttributeHolder
 - .read_dict
 - ._read
@@ -1433,7 +1434,7 @@
 - QueueListener
 - Request
 - Transport
-- MsgBox
+- BuiltinImporter
 - _AttributeHolder
 - .read_dict
 - ._read
@@ -1463,7 +1464,7 @@
 - 🚀 NextType — Google Ranking & SEO Master Plan
 - Story
 - Text To Speech
-- pathokbonddho -next_original_DPL/middlewares/multer-config.js
+- hrms - Copy/.jetro/lib/jet/geo.py
 - main.js
 - tools_next/app/layout.js
 - 1. Deep Technical Teardown: Why NOT Next.js for This Project?
@@ -1482,7 +1483,7 @@
 - .sendmail
 - TCPServer
 - Event
-- Trace
+- tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/importlib/machinery.py
 - _type_check
 - _SubTest
 - _coerce_args
@@ -1491,7 +1492,7 @@
 - SF_DialogControl
 - Lightproof
 - Lightproof
-- _SimpleCData
+- DashboardPage
 - error
 - tools-next-old/bin/libreoffice/help/help2.js
 - Set
@@ -1508,7 +1509,7 @@
 - .sendmail
 - TCPServer
 - Event
-- Trace
+- hrms/lib/auth/rbac.js
 - _type_check
 - _SubTest
 - _coerce_args
@@ -1516,14 +1517,14 @@
 - Childless
 - SF_DialogControl
 - Lightproof
-- Repr
+- TimerHandle
 - Interaction Design
 - onAnnotDown
 - createLiveBrowserSessionState
 - tools_next/bin/libreoffice/program/python-core-3.8.19/lib/smtplib.py
 - JSONDecodeError
 - tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/encodings/idna.py
-- babu_project/.jetro/lib/jet/geo.py
+- .run
 - sazidhabib_javascript/.jetro/lib/jet/credentials.py
 - hrms - Copy/.jetro/lib/jet/credentials.py
 - hrms/.jetro/lib/jet/credentials.py
@@ -1552,7 +1553,7 @@
 - tools_next/bin/libreoffice/program/python-core-3.8.19/lib/compileall.py
 - Restaurant
 - tools_next/bin/libreoffice/program/python-core-3.8.19/lib/traceback.py
-- _Root
+- tools_next/bin/libreoffice/program/pythonloader.py
 - tools_next/bin/libreoffice/program/python-core-3.8.19/lib/weakref.py
 - tools_next/bin/libreoffice/program/python-core-3.8.19/lib/encodings/big5hkscs.py
 - pathokbonddho -next_original_DPL/.jetro/lib/jet/credentials.py
@@ -1642,7 +1643,7 @@
 - tools_next/bin/libreoffice/program/python-core-3.8.19/lib/distutils/versionpredicate.py
 - tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/distutils/versionpredicate.py
 - tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/signal.py
-- build
+- hrms/app/api/users/route.js
 - tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/encodings/uu_codec.py
 - tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/ftplib.py
 - tools_next/bin/libreoffice/program/python-core-3.8.19/lib/getopt.py
@@ -1666,7 +1667,7 @@
 - Phase 1: Discovery Interview
 - Typography
 - environment
-- WindowListenerProcAdapter
+- tools_next/bin/libreoffice/program/wizards/agenda/AgendaWizardDialogImpl.py
 - Kamrul_Hasan_MERN_PROJECT - pathokbonddho -next/update-image-paths.js
 - Header
 - pathokbonddho -next_original_DPL - Copy/client/src/admin/TagDashboard.jsx
@@ -1682,7 +1683,7 @@
 - NullWriter
 - devDependencies
 - PercentStyle
-- Kamrul_Hasan_MERN_PROJECT - pathokbonddho -next/router/design-router.js
+- StatisticsError
 - NNTPDataError
 - _Environ
 - _sys_version
@@ -1694,10 +1695,10 @@
 - DOMInputSource
 - C14NWriterTarget
 - Path
-- SF_Session
+- _Root
 - _A2B
 - ._write_header
-- CoroWrapper
+- tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/zipapp.py
 - AbstractServer
 - SectionProxy
 - .get_command_class
@@ -1717,7 +1718,7 @@
 - DOMBuilder
 - DOMInputSource
 - Path
-- IocpProactor
+- tools_next/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/queues.py
 - workspace.ts
 - Generate Report
 - Brand register
@@ -1733,7 +1734,7 @@
 - tools_next/bin/libreoffice/program/python-core-3.8.19/lib/encodings/hex_codec.py
 - tools_next/bin/libreoffice/program/python-core-3.8.19/lib/distutils/file_util.py
 - tools_next/bin/libreoffice/program/python-core-3.8.19/lib/fnmatch.py
-- tools_next/bin/libreoffice/program/officehelper.py
+- foodordering_system_old/app/menu/[slug]/page.js
 - ListModelBinder
 - ListModelBinder
 - marshal
@@ -1776,7 +1777,7 @@
 - Fault
 - SimpleXMLRPCRequestHandler
 - CompleteDirs
-- Tbuffer
+- _sum
 - MutableSet
 - .compile
 - MessageDefect
@@ -1821,7 +1822,7 @@
 - tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/distutils/command/bdist_dumb.py
 - tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/hashlib.py
 - tools_next/bin/libreoffice/program/python-core-3.8.19/lib/webbrowser.py
-- tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/profile.py
+- FrozenImporter
 - tools_next/bin/libreoffice/program/python-core-3.8.19/lib/lib2to3/pygram.py
 - tools_next/bin/libreoffice/program/python-core-3.8.19/lib/encodings/rot_13.py
 - tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/encodings/rot_13.py
@@ -1833,7 +1834,7 @@
 - sampleCssBackground
 - eval.mjs
 - foodordering_system/app/api/admin/restaurants/route.js
-- .gemini/skills/impeccable/reference/layout.md
+- db/index.js
 - .gemini/skills/impeccable/reference/optimize.md
 - scheduleLazyVisualContrast
 - sampleCssBackground
@@ -1846,7 +1847,7 @@
 - Compat32
 - Policy
 - .send
-- SimpleHTTPRequestHandler
+- Lightproof
 - BoundArguments
 - IPv4Interface
 - tools_next/bin/libreoffice/program/python-core-3.8.19/lib/lib2to3/fixes/fix_metaclass.py
@@ -1860,7 +1861,7 @@
 - DocumentType
 - ReadOnlySequentialNamedNodeMap
 - Marshaller
-- tools_next/bin/libreoffice/program/python-core-3.8.19/lib/modulefinder.py
+- Lightproof
 - tools-next-old/bin/libreoffice/help/help.js
 - tools-next-old/bin/libreoffice/help/prism.js
 - Server
@@ -1871,7 +1872,7 @@
 - .send
 - BoundArguments
 - IPv4Interface
-- tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/lib2to3/fixes/fix_metaclass.py
+- _UnixWritePipeTransport
 - Driver
 - MHMessage
 - attrgetter
@@ -1881,7 +1882,7 @@
 - build
 - DocumentType
 - ReadOnlySequentialNamedNodeMap
-- tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/modulefinder.py
+- _Printer
 - Marshaller
 - tools_next/bin/libreoffice/program/python-core-3.8.19/lib/encodings/undefined.py
 - tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/distutils/command/bdist.py
@@ -2077,12 +2078,12 @@
 - ForkingMixIn
 - _TemporaryFileWrapper
 - Semaphore
-- CoverageResults
+- Lightproof
 - InternalSubsetExtractor
 - XMLPullParser
 - tools_next/bin/libreoffice/program/python-core-3.8.19/lib/xml/sax/handler.py
 - .open
-- register_after_fork
+- current_process
 - SF_Form
 - _Form
 - IncrementalDecoder
@@ -2099,7 +2100,7 @@
 - ForkingMixIn
 - _TemporaryFileWrapper
 - Semaphore
-- CoverageResults
+- Lightproof
 - Signature
 - Traceback
 - InternalSubsetExtractor
@@ -2194,7 +2195,7 @@
 - _ZipWriteFile
 - SF_Exception
 - .agents/skills/impeccable/reference/quieter.md
-- .gemini/skills/impeccable/scripts/pin.mjs
+- .agents/skills/impeccable/scripts/detect-csp.mjs
 - analyzeVisualContrastCandidate
 - .agents/skills/impeccable/scripts/pin.mjs
 - tools_next/bin/libreoffice/program/python-core-3.8.19/lib/encodings/unicode_escape.py
@@ -2221,8 +2222,8 @@
 - .cursor/skills/impeccable/scripts/detect-csp.mjs
 - analyzeVisualContrastCandidate
 - .cursor/skills/impeccable/scripts/pin.mjs
-- ComingSoon
-- update_portfolio_work.cjs
+- automated_social media/.jetro/lib/jet/credentials.py
+- sazidhabib_javascript_mordern/.jetro/lib/jet/credentials.py
 - preview, play, render, share, publish
 - info, upgrade, compositions, timeline, docs, benchmark, telemetry, asset preprocessing
 - Background Removal
@@ -2230,14 +2231,14 @@
 - Sequencing translation: Sequence, Series, Composition root
 - .gemini/skills/impeccable/scripts/detect-csp.mjs
 - analyzeVisualContrastCandidate
-- PyMailMessage
+- background_remover/.jetro/lib/jet/credentials.py
 - SAXParseException
 - validation.js
 - scripts
 - 📚 INTERVIEW TALKING POINTS
 - Jetro — Reference Guide
 - Jetro — Reference Guide
-- PyMailMessage
+- PathFinder
 - x-ai/components/ui/navigation-menu.tsx
 - x-ai/components/ui/popover.tsx
 - Error
@@ -2262,7 +2263,7 @@
 - read_stringnl
 - scripts
 - _SocketWriter
-- _SafeQueue
+- PathFinder
 - _patch_dict
 - Quoter
 - AbstractBasicAuthHandler
@@ -2307,7 +2308,7 @@
 - syncEditBadgeHitProxies
 - .cursor/skills/impeccable/scripts/live/ui-core.mjs
 - _SafeQueue
-- CDLL
+- Common Cognitive Load Violations
 - e_comarce_hullo_tech/deploy_package/package.json
 - e_comarce_hullo_tech/package.json
 - hyperframes.json
@@ -2377,7 +2378,7 @@
 - BufferingFormatter
 - Filterer
 - read_uint1
-- TextTestResult
+- pathokbonddho -next_original_DPL/client/src/admin/TagDashboard.jsx
 - _intenum_converter
 - BaseRequestHandler
 - _ASN1Object
@@ -2412,7 +2413,7 @@
 - db
 - deploy_package/app/layout.jsx
 - x-ai/components/ui/hover-card.tsx
-- ref_class_variance_authority
+- x-ai/components/ui/toggle-group.tsx
 - devDependencies
 - tools_next/app/pricing/page.js
 - iter_child_nodes
@@ -2514,7 +2515,7 @@
 - MIMEMultipart
 - social-hub-mcp.js
 - ScraperTab
-- OfficeDocument
+- AgendaWizardDialogImpl
 - HyperFrames Composition Project
 - HyperFrames Composition Project
 - Films from a source: measured facts
@@ -2528,14 +2529,14 @@
 - 🚀 Getting Started
 - foodordering_system/public/widget.js
 - 🚀 Getting Started
-- Kamrul_Hasan_MERN_PROJECT - pathokbonddho -next/app/admin/menu/MenuListClient.jsx
+- Header.js
 - cPanel Deployment Guide 🚀
 - 🔧 CORE SYSTEMS & FEATURES
 - 9. AI TELLS (Forbidden Patterns)
-- _is_dataclass_instance
+- SF_Base
 - 9. AI TELLS (Forbidden Patterns)
 - pathokbonddho -next_original_DPL - Copy/app/admin/menu/MenuListClient.jsx
-- pathokbonddho -next_original_DPL - Copy/app/components/ConfettiFireworks.jsx
+- tools_next/bin/libreoffice/program/python-core-3.8.19/lib/unittest/util.py
 - cPanel Deployment Guide 🚀
 - cPanel Deployment Guide 🚀
 - get_address_list
@@ -2552,6 +2553,7 @@
 - _TestClass
 - MessageError
 - Group
+- driveClient.js
 - FastPath
 - MetadataPathFinder
 - HTTPHandler
@@ -2577,7 +2579,7 @@
 - _Dialog
 - _Field
 - literal_eval
-- tools_next/bin/libreoffice/program/python-core-3.8.19/lib/email/iterators.py
+- Properties
 - BufferedIncrementalDecoder
 - BufferedIncrementalEncoder
 - _mdiff
@@ -2618,7 +2620,7 @@
 - babu_project/.jetro/lib/jet/api.py
 - foodordering_system_old/.jetro/lib/jet/api.py
 - static-photocard/.jetro/lib/jet/api.py
-- x-ai/components/ui/accordion.tsx
+- tools_next/bin/libreoffice/program/python-core-3.8.19/lib/unittest/signals.py
 - e_paper_next/.jetro/lib/jet/api.py
 - banglafont_next/.jetro/lib/jet/api.py
 - background_remover/.jetro/lib/jet/api.py
@@ -2642,7 +2644,7 @@
 - checkElementGptBorderShadowDOM
 - isCardLike
 - resolveLiveInjectionAnchor
-- Coroutine
+- Event
 - scripts
 - scripts
 - DaVinci Resolve Setup & Power Bin Guide
@@ -2671,18 +2673,18 @@
 - glossory_type/app/layout.tsx
 - services
 - healthcheck
-- TimeRE
+- SF_Datasheet
 - YouTube Upload Guide — How to Run Python in VS Code on Windows (2026)
 - isDbConnected
 - _Authenticator
-- ResourceReader
+- .gemini/skills/impeccable/scripts/pin.mjs
 - jetro
 - jetro
 - APPENDICES - Real Source-Backed Reference Material
 - 11. REDESIGN PROTOCOL
 - 3. DEFAULT ARCHITECTURE & CONVENTIONS
 - 6. PERFORMANCE & ACCESSIBILITY GUARDRAILS
-- Completer
+- ReadError
 - APPENDICES - Real Source-Backed Reference Material
 - 11. REDESIGN PROTOCOL
 - 3. DEFAULT ARCHITECTURE & CONVENTIONS
@@ -2691,11 +2693,11 @@
 - jetro
 - jetro
 - 🚀 cPanel Deployment Guide — presidentpropertiesltd.com
-- LocaleTime
+- DummyProgressHandler
 - sync-live-data.mjs
 - initlog
 - parse_header
-- ManifestHandler
+- ReadError
 - ContextDecorator
 - AbstractContextManager
 - _check_utc_offset
@@ -2718,7 +2720,7 @@
 - parse_header
 - SF_TextStream
 - ContextDecorator
-- AbstractContextManager
+- ExitStack
 - _check_utc_offset
 - _HashedSeq
 - get_type_hints
@@ -2729,10 +2731,10 @@
 - ._getresp
 - genops
 - UID
-- _check_unpack_options
+- DummyProgressHandler
 - Function
 - check_colors.mjs
-- _ProactorDatagramTransport
+- banglafont_next/.jetro/lib/jet/credentials.py
 - _AsyncIterator
 - urlsplit
 - urlunsplit
@@ -2770,18 +2772,19 @@
 - tools_next/bin/libreoffice/program/python-core-3.8.19/lib/lib2to3/fixes/fix_set_literal.py
 - tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/lib2to3/fixes/fix_reduce.py
 - HTTPStatus
+- Craft Flow
 - jetro
 - jetro
 - jetro
 - jetro
-- autonomous-agent-runner.js
+- _SendfileFallbackProtocol
 - jetro
 - jetro
 - banglafont_next/app/contact/page.js
 - jetro
 - jetro
 - isScreenReaderOnlyTextStyle
-- downloader_tools_next/app/layout.js
+- fmean
 - jetro
 - jetro
 - Krita + Rhubarb Lip Sync -> HyperFrames 2D Character Rig Guide (*Scary Pumpkin* Style)
@@ -2851,7 +2854,7 @@
 - ._read_status
 - PathDistribution
 - ._discover_resolvers
-- tools_next/bin/libreoffice/program/python-core-3.8.19/lib/importlib/util.py
+- LazyLoader
 - BlockFinder
 - Table
 - tools_next/bin/libreoffice/program/python-core-3.8.19/lib/nturl2path.py
@@ -2914,7 +2917,7 @@
 - Jetro Agent Context
 - Jetro Agent Context
 - Jetro Agent Context
-- .mkdir
+- _ModuleLock
 - Jetro Agent Context
 - resolveVarRefs
 - compilerOptions
@@ -2948,13 +2951,13 @@
 - Jetro Agent Context
 - Jetro Agent Context
 - Jetro Agent Context
-- SF_FormDocument
+- RawIOBase
 - Jetro Agent Context
 - Jetro Agent Context
 - resolveVarRefs
 - Single-VPS Deployment & Operations Runbook
-- _OverlappedFuture
-- hrms/middleware.js
+- SF_TextStream
+- RawIOBase
 - scripts
 - Voice of Memories — Daily Global News Briefing (2026-12-16)
 - compilerOptions
@@ -2997,10 +3000,10 @@
 - tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/xml/etree/ElementInclude.py
 - tools_next/components/dashboard/DashboardNav.jsx
 - _check_tzname
-- bo
+- NumberFormatter
 - PathLike
 - .fileno
-- _Ignore
+- ModuleSpec
 - no_type_check
 - DOMBuilderFilter
 - foodordering_system/app/api/admin/login/route.js
@@ -3011,7 +3014,7 @@
 - PathLike
 - .fileno
 - .inv_cdf
-- _Ignore
+- Configuration
 - no_type_check
 - _get_method
 - DOMBuilderFilter
@@ -3072,7 +3075,7 @@
 - realsteat_next/README.md
 - initDotRipple
 - tools_next/app/security/page.js
-- _Singleton
+- addsitedir
 - ContentTransferEncodingHeader
 - user_domain_match
 - NullImporter
@@ -3151,7 +3154,7 @@
 - compilerOptions
 - overrides
 - overrides
-- LibraryLoader
+- LinkedInAdapter
 - compilerOptions
 - compilerOptions
 - tools_next/app/dashboard/team/page.js
@@ -3256,33 +3259,34 @@
 - @tiptap/extension-placeholder@^3.8.0
 - @tiptap/extension-text-align@^3.8.0
 - @tiptap/starter-kit@^3.8.0
-- eo
-- foodordering_system_old/app/api/admin/restaurants/route.js
-- nextstarter/app/layout.tsx
-- x-ai/app/layout.tsx
+- hrms/app/api/settings/route.js
+- pathokbonddho -next_original_DPL/app/components/ConfettiFireworks.jsx
+- file_wrapper
+- SF_Dictionary
 - @dnd-kit/sortable@^10.0.0
 - @dnd-kit/utilities@^3.2.2
 - dotenv-cli@^10.0.0
 - InitVar
 - IMAP4_SSL
-- InitVar
+- SF_PopupMenu
 - get_domain_literal
 - jstoxml@^3.2.9
 - moment@^2.30.1
 - Mailbox
 - NameAddr
 - react-datepicker@^8.4.0
-- _LazyModule
+- file_wrapper
 - react-helmet-async@^3.0.0
 - react-hook-form@^7.56.3
 - hrms - Copy/middleware.js
 - react-router-dom@^7.4.0
 - react-router-hash-link@^2.4.3
-- IndentedHelpFormatter
+- .mkdir
 - sharp@^0.34.2
 - foodordering_system/app/api/restaurant/route.js
-- eslint@^9
-- @playwright/test
+- callback/route.js
+- TwitterAdapter
+- Amplify the Design
 - @tiptap/react@^3.8.0
 - zod@^3.24.2
 - next-idea-solution/postcss.config.mjs
@@ -3586,18 +3590,18 @@
 - hrms - Copy/next.config.mjs
 - hrms/next.config.mjs
 - Kamrul_Hasan_MERN_PROJECT - pathokbonddho -next/next.config.mjs
-- animate.css@^4.1.1
-- cross-env@^10.1.0
-- date-fns@^4.1.0
-- @date-io/date-fns@^3.2.1
-- dotenv@^17.3.1
-- express-validator@^7.2.1
-- jwt-decode@^4.0.0
-- mysql2@^2.3.3
-- react-bootstrap@^2.10.9
-- react-icons@^5.5.0
-- @tiptap/starter-kit@^3.8.0
-- uuid@^13.0.0
+- hrms/app/api/rota/shifts/[id]/route.js
+- hrms/app/api/rota/shifts/route.js
+- hrms/app/api/rota/timesheets/[id]/route.js
+- hrms/app/api/rota/timesheets/route.js
+- pathokbonddho -next_original_DPL/app/components/ConfettiSideCannons.jsx
+- x-ai/components/ui/scroll-area.tsx
+- _check_unpack_options
+- AbstractAsyncContextManager
+- automated_social media/app/layout.js
+- background_remover/app/layout.js
+- opengraph-image.js
+- first_project/app/layout.js
 - nextstarter_javascript/next.config.mjs
 - pathokbonddho -next_original_DPL - Copy/next.config.mjs
 - pathokbonddho -next_original_DPL/next.config.mjs
@@ -3609,11 +3613,54 @@
 - string_at
 - wstring_at
 - tools_next/next.config.mjs
-- CFUNCTYPE
-- create_unicode_buffer
-- string_at
-- wstring_at
+- next_typescript_tailwind_demo/app/layout.tsx
+- nextstarter_javascript/app/layout.js
+- videoeiditor/app/layout.tsx
+- _LazyModule
 - tools-next-old/next.config.mjs
+- ScriptContext
+- ScriptContext
+- foodordering_system/app/admin/users/page.js
+- foodordering_system_old/app/admin/users/page.js
+- sazidhabib_javascript/app/layout.js
+- sazidhabib_javascript_mordern/app/layout.js
+- x-ai/components/ui/slider.tsx
+- x-ai/components/ui/switch.tsx
+- tools_next/app/contact/page.js
+- dataclass
+- Field
+- IndentedHelpFormatter
+- TitledHelpFormatter
+- .inv_cdf
+- tools-next-old/app/about/page.js
+- designer/fonts/route.js
+- profile/route.js
+- tsx@^4.23.15
+- harmonic_mean
+- _Singleton
+- Kamrul_Hasan_MERN_PROJECT - pathokbonddho -next/lib/validators/auth-validator.js
+- pathokbonddho -next_original_DPL/lib/validators/auth-validator.js
+- _FIELD_BASE
+- ignore_patterns
+- @tailwindcss/postcss@^4
+- typescript@^5
+- bcryptjs@^2.4.3
+- bootstrap@^5.3.3
+- cors@^2.8.6
+- @dnd-kit/core@^6.3.1
+- express@^4.21.2
+- @fortawesome/fontawesome-free@^6.7.2
+- jodit-react@^5.2.31
+- jsonwebtoken@^8.5.1
+- mongodb@^6.15.0
+- react@^19.0.0
+- react-helmet@^6.1.0
+- react-lazy-load-image-component@^1.6.3
+- react-youtube@^10.1.0
+- swiper@^11.2.6
+- swr@^2.4.1
+- @syncfusion/ej2-react-richtexteditor@^31.2.3
+- @tiptap/extension-image@^3.8.0
 
 ## God Nodes (most connected - your core abstractions)
 1. `cn()` - 223 edges
@@ -3625,25 +3672,26 @@
 7. `LetterWizardDialogImpl` - 91 edges
 8. `LetterWizardDialogImpl` - 91 edges
 9. `initDb()` - 86 edges
-10. `initDb()` - 86 edges
+10. `getDb()` - 86 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `2. Clean Architecture (Service Layer Pattern):` --references--> `AppError`  [INFERRED]
   sazidhabib_javascript_mordern/careerplan.md → glossory_type/lib/api-error.ts
 - `Safe Areas: Handle the Notch` --references--> `env()`  [INFERRED]
-  .gemini/skills/impeccable/reference/adapt.md → editing_videos/.agents/skills/media-use/audio/scripts/lib/gemini-auth.test.mjs
-- `Safe Areas: Handle the Notch` --references--> `env()`  [INFERRED]
   .agents/skills/impeccable/reference/adapt.md → editing_videos/.agents/skills/media-use/audio/scripts/lib/gemini-auth.test.mjs
 - `Safe Areas: Handle the Notch` --references--> `env()`  [INFERRED]
   .cursor/skills/impeccable/reference/adapt.md → editing_videos/.agents/skills/media-use/audio/scripts/lib/gemini-auth.test.mjs
+- `Safe Areas: Handle the Notch` --references--> `env()`  [INFERRED]
+  .gemini/skills/impeccable/reference/adapt.md → editing_videos/.agents/skills/media-use/audio/scripts/lib/gemini-auth.test.mjs
 - `2. Authentication & Security` --references--> `adminMiddleware()`  [INFERRED]
   nextidea-javascript/PROJECT_BLUEPRINT.md → nextidea-javascript/middlewares/auth-middleware.js
 
 ## Import Cycles
-- 2-file cycle: `tools_next/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/__init__.py -> tools_next/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/coroutines.py -> tools_next/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/__init__.py`
-- 2-file cycle: `tools_next/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/__init__.py -> tools_next/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/futures.py -> tools_next/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/__init__.py`
+- 2-file cycle: `tools_next/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/base_events.py -> tools_next/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/sslproto.py -> tools_next/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/base_events.py`
 - 2-file cycle: `tools_next/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/__init__.py -> tools_next/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/base_events.py -> tools_next/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/__init__.py`
+- 2-file cycle: `tools_next/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/__init__.py -> tools_next/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/coroutines.py -> tools_next/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/__init__.py`
 - 2-file cycle: `tools_next/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/__init__.py -> tools_next/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/events.py -> tools_next/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/__init__.py`
+- 2-file cycle: `tools_next/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/__init__.py -> tools_next/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/futures.py -> tools_next/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/__init__.py`
 - 2-file cycle: `tools_next/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/__init__.py -> tools_next/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/locks.py -> tools_next/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/__init__.py`
 - 2-file cycle: `tools_next/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/__init__.py -> tools_next/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/queues.py -> tools_next/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/__init__.py`
 - 2-file cycle: `tools_next/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/__init__.py -> tools_next/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/runners.py -> tools_next/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/__init__.py`
@@ -3651,125 +3699,124 @@
 - 2-file cycle: `tools_next/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/__init__.py -> tools_next/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/subprocess.py -> tools_next/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/__init__.py`
 - 2-file cycle: `tools_next/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/__init__.py -> tools_next/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/unix_events.py -> tools_next/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/__init__.py`
 - 2-file cycle: `tools_next/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/__init__.py -> tools_next/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/windows_events.py -> tools_next/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/__init__.py`
-- 2-file cycle: `tools_next/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/base_events.py -> tools_next/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/sslproto.py -> tools_next/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/base_events.py`
 - 2-file cycle: `tools_next/bin/libreoffice/program/python-core-3.8.19/lib/multiprocessing/connection.py -> tools_next/bin/libreoffice/program/python-core-3.8.19/lib/multiprocessing/context.py -> tools_next/bin/libreoffice/program/python-core-3.8.19/lib/multiprocessing/connection.py`
 - 2-file cycle: `tools_next/bin/libreoffice/program/python-core-3.8.19/lib/multiprocessing/context.py -> tools_next/bin/libreoffice/program/python-core-3.8.19/lib/multiprocessing/reduction.py -> tools_next/bin/libreoffice/program/python-core-3.8.19/lib/multiprocessing/context.py`
 - 2-file cycle: `tools_next/bin/libreoffice/program/python-core-3.8.19/lib/multiprocessing/context.py -> tools_next/bin/libreoffice/program/python-core-3.8.19/lib/multiprocessing/process.py -> tools_next/bin/libreoffice/program/python-core-3.8.19/lib/multiprocessing/context.py`
 - 2-file cycle: `tools_next/bin/libreoffice/program/python-core-3.8.19/lib/multiprocessing/__init__.py -> tools_next/bin/libreoffice/program/python-core-3.8.19/lib/multiprocessing/context.py -> tools_next/bin/libreoffice/program/python-core-3.8.19/lib/multiprocessing/__init__.py`
-- 2-file cycle: `tools_next/bin/libreoffice/program/python-core-3.8.19/lib/multiprocessing/process.py -> tools_next/bin/libreoffice/program/python-core-3.8.19/lib/multiprocessing/util.py -> tools_next/bin/libreoffice/program/python-core-3.8.19/lib/multiprocessing/process.py`
-- 2-file cycle: `tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/multiprocessing/connection.py -> tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/multiprocessing/context.py -> tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/multiprocessing/connection.py`
-- 2-file cycle: `tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/multiprocessing/context.py -> tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/multiprocessing/process.py -> tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/multiprocessing/context.py`
-- 2-file cycle: `tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/multiprocessing/context.py -> tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/multiprocessing/reduction.py -> tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/multiprocessing/context.py`
+- 2-file cycle: `tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/base_events.py -> tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/sslproto.py -> tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/base_events.py`
+- 2-file cycle: `tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/__init__.py -> tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/futures.py -> tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/__init__.py`
+- 2-file cycle: `tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/__init__.py -> tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/windows_events.py -> tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/__init__.py`
+- 2-file cycle: `tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/__init__.py -> tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/queues.py -> tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/__init__.py`
 
-## Communities (4071 total, 1922 thin omitted)
+## Communities (4132 total, 1970 thin omitted)
 
 ### Community 0 - "ref_next"
 Cohesion: 0.01
-Nodes (125): geistMono, geistSans, metadata, nextConfig, geistMono, geistSans, metadata, geistMono (+117 more)
+Nodes (146): nextConfig, geistMono, geistSans, metadata, metadata, AdminLoginPage(), CheckoutForm(), CheckoutPage() (+138 more)
 
 ### Community 1 - "ref_fs"
 Cohesion: 0.01
-Nodes (253): fs, path, sample, store, storePath, { chromium }, fs, path (+245 more)
+Nodes (297): callLocalHub(), fs, main(), MODEL_LIST, parseFlags(), path, playwright@^1.63.0, { chromium } (+289 more)
 
 ### Community 2 - "pathokbonddho -next_original_DPL/models/index.js"
-Cohesion: 0.02
-Nodes (80): { Op }, fs, path, upsertAbout(), bcrypt, dedupeCleanup(), deleteImage(), { Op } (+72 more)
+Cohesion: 0.01
+Nodes (212): { Op }, { Op }, fs, getAbout(), path, upsertAbout(), bulkDeleteAds(), createAd() (+204 more)
 
 ### Community 3 - "ref_lucide_react"
 Cohesion: 0.02
-Nodes (91): MockAdminLogin(), MockAdminCatalog(), ServiceCenterPage(), ServiceCenterHero(), ServiceCenterNavbar(), ServiceContactForm(), faqs, ServiceFAQs() (+83 more)
+Nodes (83): MockAdminLogin(), MockAdminCatalog(), ServiceCenterPage(), containerVariants, iconMap, itemVariants, Footer(), ServiceCenterHero() (+75 more)
 
 ### Community 4 - "ref_axios"
-Cohesion: 0.03
-Nodes (89): AdminDashboard(), AdminNavbar(), AdminSidebar(), AdminTable(), AlbumDashboard(), AlbumFormModal(), ArticleDashboard(), AuthorDashboard() (+81 more)
+Cohesion: 0.05
+Nodes (70): AdminDashboard(), AdminNavbar(), AdminSidebar(), AdminTable(), AlbumDashboard(), AlbumFormModal(), ArticleDashboard(), AuthorDashboard() (+62 more)
 
 ### Community 5 - "pathokbonddho -next_original_DPL - Copy/db/database.js"
 Cohesion: 0.01
 Nodes (189): { Op }, { Op }, fs, getAbout(), path, upsertAbout(), bulkDeleteAds(), createAd() (+181 more)
 
-### Community 6 - "Kamrul_Hasan_MERN_PROJECT - pathokbonddho -next/models/index.js"
-Cohesion: 0.03
-Nodes (75): { Op }, deleteImage(), createPage(), deletePage(), getAllPages(), getPageLayout(), updatePageLayout(), buildMenuTree() (+67 more)
+### Community 6 - "Kamrul_Hasan_MERN_PROJECT - pathokbonddho -next/server.js"
+Cohesion: 0.01
+Nodes (189): { Op }, fs, getAbout(), path, upsertAbout(), bulkDeleteAds(), createAd(), deleteAd() (+181 more)
 
 ### Community 7 - "ref_react_bootstrap"
 Cohesion: 0.03
-Nodes (135): AboutListClient(), AboutDashboardPage(), getInitialAbout(), AdminDashboardClient(), AdFilters(), AdForm(), AdsListClient(), AdsDashboardPage() (+127 more)
+Nodes (145): AboutListClient(), AboutDashboardPage(), getInitialAbout(), AdminDashboardClient(), AdFilters(), AdForm(), AdsListClient(), AdsDashboardPage() (+137 more)
 
 ### Community 8 - "useAuth"
 Cohesion: 0.05
-Nodes (72): DashboardAliasPage(), DepartmentsPage(), EmployeesPage(), ImmigrationPage(), geistMono, geistSans, metadata, RootLayout() (+64 more)
+Nodes (73): DashboardAliasPage(), DepartmentsPage(), EmployeesPage(), ImmigrationPage(), geistMono, geistSans, metadata, RootLayout() (+65 more)
 
 ### Community 9 - "ref_dotenv"
 Cohesion: 0.01
-Nodes (103): mysql, s, { Sequelize }, tablesToDrop, fs, path, { Sequelize }, { Sequelize } (+95 more)
+Nodes (108): mysql, s, { Sequelize }, tablesToDrop, fs, path, { Sequelize }, { Sequelize } (+100 more)
 
 ### Community 10 - "ref_framer_motion"
-Cohesion: 0.04
-Nodes (115): AboutPage(), CaseStudiesClient(), MostofaPipeCaseStudy(), CaseStudiesPage(), metadata, UrbanImperialsCaseStudy(), WesternConsultingCaseStudy(), blogs (+107 more)
+Cohesion: 0.03
+Nodes (122): AboutPage(), BlogPage(), CareerPage(), CaseStudiesClient(), MostofaPipeCaseStudy(), CaseStudiesPage(), metadata, UrbanImperialsCaseStudy() (+114 more)
 
 ### Community 11 - "Kamrul_Hasan_MERN_PROJECT - pathokbonddho -next/app/lib/api.js"
-Cohesion: 0.03
-Nodes (119): AboutUsRoute(), getAboutData(), AboutListClient(), AboutDashboardPage(), getInitialAbout(), AdminDashboardClient(), AdFilters(), AdForm() (+111 more)
+Cohesion: 0.02
+Nodes (156): AboutUsRoute(), getAboutData(), AboutListClient(), AboutDashboardPage(), getInitialAbout(), AdminDashboardClient(), AdFilters(), AdForm() (+148 more)
 
 ### Community 12 - "tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/multiprocessing/context.py"
-Cohesion: 0.02
-Nodes (17): BaseContext, DefaultContext, ForkContext, ForkServerContext, SpawnContext, BufferWrapper, SyncManager, SimpleQueue (+9 more)
+Cohesion: 0.03
+Nodes (14): BaseContext, DefaultContext, ForkContext, ForkServerContext, SpawnContext, SyncManager, SimpleQueue, set_executable() (+6 more)
 
-### Community 13 - "UnoDialog2"
-Cohesion: 0.02
-Nodes (25): AgendaWizardDialog, AgendaWizardDialogConst, AgendaWizardDialogResources, TemplateConsts, Configuration, Desktop, HelpIds, NoValidPathException (+17 more)
+### Community 13 - "WizardDialog"
+Cohesion: 0.04
+Nodes (13): AgendaWizardDialog, AgendaWizardDialogConst, AgendaWizardDialogResources, HelpIds, FaxWizardDialog, FaxWizardDialogConst, FaxWizardDialogResources, LetterWizardDialog (+5 more)
 
 ### Community 14 - "ref_node_fs"
 Cohesion: 0.02
-Nodes (96): candidates, detectorPath, __dirname, candidates, detectorPath, __dirname, CENTER, COUNTRIES (+88 more)
+Nodes (91): candidates, detectorPath, __dirname, candidates, detectorPath, __dirname, globalCopy, npmSkip (+83 more)
 
 ### Community 15 - "tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/multiprocessing/util.py"
 Cohesion: 0.02
-Nodes (41): _force_start_method(), set_spawning_popen(), DummyProcess, main(), read_signed(), _serve_one(), write_signed(), Popen (+33 more)
+Nodes (39): _force_start_method(), set_spawning_popen(), main(), read_signed(), _serve_one(), write_signed(), Popen, _DupFd (+31 more)
 
 ### Community 16 - "tools_next/bin/libreoffice/program/python-core-3.8.19/lib/importlib/_bootstrap_external.py"
-Cohesion: 0.02
-Nodes (42): cache_from_source(), _calc_mode(), _check_name(), _classify_pyc(), _code_to_hash_pyc(), _code_to_timestamp_pyc(), _compile_bytecode(), decode_source() (+34 more)
+Cohesion: 0.03
+Nodes (29): cache_from_source(), _calc_mode(), FileFinder, path_hook_for_FileFinder(), FileLoader, _find_module_shim(), _fix_up_module(), _get_cached() (+21 more)
 
 ### Community 17 - "tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/importlib/_bootstrap_external.py"
-Cohesion: 0.02
-Nodes (42): cache_from_source(), _calc_mode(), _check_name(), _classify_pyc(), _code_to_hash_pyc(), _code_to_timestamp_pyc(), _compile_bytecode(), decode_source() (+34 more)
+Cohesion: 0.03
+Nodes (28): cache_from_source(), _calc_mode(), _check_name(), _compile_bytecode(), FileFinder, path_hook_for_FileFinder(), FileLoader, _find_module_shim() (+20 more)
 
 ### Community 18 - "ref_express"
 Cohesion: 0.02
 Nodes (122): convertToWebp(), sanitizeFilename(), storage, upload, fs, multer, path, storage (+114 more)
 
 ### Community 19 - "cn"
-Cohesion: 0.02
-Nodes (113): AlertDialogAction(), AlertDialogCancel(), AlertDialogContent(), AlertDialogDescription(), AlertDialogFooter(), AlertDialogHeader(), AlertDialogOverlay(), AlertDialogPortal() (+105 more)
+Cohesion: 0.03
+Nodes (115): AccordionContent(), AccordionItem(), AccordionTrigger(), Alert(), AlertDescription(), AlertTitle(), alertVariants, AlertDialogAction() (+107 more)
 
 ### Community 22 - "initDb"
 Cohesion: 0.04
 Nodes (108): POST(), GET(), GET(), DELETE(), GET(), PUT(), GET(), POST() (+100 more)
 
 ### Community 23 - "tools-next-old/bin/libreoffice/program/pythonscript.py"
-Cohesion: 0.03
-Nodes (28): CommandEnvironment, DummyInteractionHandler, DummyProgressHandler, expandUri(), getLogTarget(), getModelFromDocUrl(), getPackageName2PathMap(), getPathsFromPackage() (+20 more)
+Cohesion: 0.02
+Nodes (34): checkForPythonPathBesideScript(), CommandEnvironment, DirBrowseNode, encfile(), ensureSourceState(), expandUri(), FileBrowseNode, getLogTarget() (+26 more)
 
 ### Community 24 - "cn"
 Cohesion: 0.03
-Nodes (123): AlertDialogAction(), AlertDialogCancel(), AlertDialogContent(), AlertDialogDescription(), AlertDialogFooter(), AlertDialogHeader(), AlertDialogOverlay(), AlertDialogPortal() (+115 more)
+Nodes (113): AccordionContent(), AccordionItem(), AccordionTrigger(), Alert(), AlertDescription(), AlertTitle(), alertVariants, Avatar() (+105 more)
 
 ### Community 25 - "CasinoApp.js"
 Cohesion: 0.02
-Nodes (84): $a, Al, Bi, bl, Bo, Cl, Cs, Dl (+76 more)
+Nodes (107): $, A, C, ce, D, de, ie, j (+99 more)
 
 ### Community 26 - "pathokbonddho -next_original_DPL/client/src/routes.jsx"
-Cohesion: 0.06
-Nodes (54): AdminDashboard(), AdminNavbar(), AdminSidebar(), AdminTable(), AlbumDashboard(), AlbumFormModal(), ArticleDashboard(), AuthorDashboard() (+46 more)
+Cohesion: 0.04
+Nodes (75): AdFilters(), AdForm(), AdList(), AdminDashboard(), AdminNavbar(), AdminSidebar(), AdminTable(), AdsDashboard() (+67 more)
 
 ### Community 27 - "tools-next-old/bin/libreoffice/program/wizards/fax/FaxWizardDialogImpl.py"
 Cohesion: 0.02
-Nodes (16): PlaceholderTextElement, Topics, TemplateConsts, Configuration, Desktop, NoValidPathException, PropertyNames, SystemDialog (+8 more)
+Nodes (16): Desktop, AgendaWizardDialogConst, TemplateConsts, Configuration, Desktop, HelpIds, NoValidPathException, PropertyNames (+8 more)
 
 ### Community 28 - "Pool"
 Cohesion: 0.02
-Nodes (17): ApplyResult, ExceptionWithTraceback, _helper_reraises_exception(), IMapIterator, IMapUnorderedIterator, MapResult, mapstar(), MaybeEncodingError (+9 more)
+Nodes (18): ApplyResult, ExceptionWithTraceback, _helper_reraises_exception(), IMapIterator, IMapUnorderedIterator, MapResult, mapstar(), MaybeEncodingError (+10 more)
 
 ### Community 29 - "get_cfws"
 Cohesion: 0.09
@@ -3779,45 +3826,45 @@ Nodes (17): Atom, DotAtom, get_addr_spec(), get_angle_addr(), get_atom(), get_cf
 Cohesion: 0.03
 Nodes (38): _check_class(), _check_instance(), classify_class_attrs(), cleandoc(), currentframe(), _empty, EndOfBlock, formatargvalues() (+30 more)
 
-### Community 31 - "sys"
-Cohesion: 0.01
-Nodes (57): _force_start_method(), set_spawning_popen(), DummyProcess, ForkServer, main(), read_signed(), _serve_one(), write_signed() (+49 more)
+### Community 31 - "tools_next/bin/libreoffice/program/python-core-3.8.19/lib/multiprocessing/util.py"
+Cohesion: 0.03
+Nodes (32): _force_start_method(), active_children(), DummyProcess, main(), _serve_one(), write_signed(), _DupFd, _DupFd (+24 more)
 
 ### Community 32 - "tools_next/bin/libreoffice/program/python-core-3.8.19/lib/multiprocessing/managers.py"
 Cohesion: 0.02
-Nodes (29): AcquirerProxy, all_methods(), AutoProxy(), BarrierProxy, BaseManager, temp(), BaseProxy, ConditionProxy (+21 more)
+Nodes (26): AcquirerProxy, all_methods(), AutoProxy(), BarrierProxy, BaseManager, temp(), BaseProxy, ConditionProxy (+18 more)
 
 ### Community 33 - "tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/multiprocessing/managers.py"
 Cohesion: 0.02
 Nodes (24): AcquirerProxy, all_methods(), AutoProxy(), BarrierProxy, BaseManager, temp(), BaseProxy, ConditionProxy (+16 more)
 
 ### Community 34 - "tools_next/bin/libreoffice/program/python-core-3.8.19/lib/importlib/abc.py"
-Cohesion: 0.02
-Nodes (18): Finder, MetaPathFinder, PathEntryFinder, find_loader(), import_module(), invalidate_caches(), ExecutionLoader, FileLoader (+10 more)
+Cohesion: 0.04
+Nodes (9): ExecutionLoader, FileLoader, Finder, InspectLoader, Loader, MetaPathFinder, PathEntryFinder, ResourceLoader (+1 more)
 
 ### Community 35 - "getDb"
 Cohesion: 0.02
-Nodes (289): AdminCategoriesPage(), dynamic, AdminOrderDetailPage(), dynamic, AdminEditProductPage(), dynamic, AdminNewProductPage(), dynamic (+281 more)
+Nodes (312): AdminCategoriesPage(), dynamic, AdminOrderDetailPage(), dynamic, AdminOrdersPage(), dynamic, AdminEditProductPage(), dynamic (+304 more)
 
 ### Community 36 - "ref_sequelize"
-Cohesion: 0.03
-Nodes (50): getSequelizeInstance(), Ad, sequelize, Album, sequelize, Article, sequelize, Author (+42 more)
+Cohesion: 0.02
+Nodes (94): { Sequelize }, dynamic, getSequelizeInstance(), Ad, sequelize, Album, sequelize, Article (+86 more)
 
 ### Community 37 - "heygen.mjs"
 Cohesion: 0.03
-Nodes (113): die(), dur, flagsEnd, given, opts, output, SWITCHES, texts (+105 more)
+Nodes (109): die(), dur, flagsEnd, given, opts, output, SWITCHES, texts (+101 more)
 
 ### Community 38 - "tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/importlib/_bootstrap.py"
-Cohesion: 0.02
-Nodes (49): _builtin_from_name(), BuiltinImporter, _call_with_frames_removed(), _DeadlockError, _DummyModuleLock, _exec(), _find_and_load(), _find_and_load_unlocked() (+41 more)
+Cohesion: 0.03
+Nodes (37): _builtin_from_name(), _call_with_frames_removed(), _DeadlockError, _DummyModuleLock, _exec(), _find_and_load(), _find_and_load_unlocked(), _find_spec() (+29 more)
 
 ### Community 39 - "product-editor.tsx"
 Cohesion: 0.04
-Nodes (125): AdminAttributesPage(), dynamic, AdminLayout(), dynamic, AdminOrdersPage(), dynamic, AdminOverviewPage(), dynamic (+117 more)
+Nodes (118): AdminAttributesPage(), dynamic, AdminLayout(), dynamic, AdminOverviewPage(), dynamic, AdminLoginPage(), dynamic (+110 more)
 
 ### Community 40 - "tools_next/bin/libreoffice/program/pythonscript.py"
-Cohesion: 0.03
-Nodes (33): checkForPythonPathBesideScript(), CommandEnvironment, DummyInteractionHandler, DummyProgressHandler, encfile(), ensureSourceState(), expandUri(), getLogTarget() (+25 more)
+Cohesion: 0.02
+Nodes (34): checkForPythonPathBesideScript(), CommandEnvironment, DirBrowseNode, encfile(), ensureSourceState(), expandUri(), FileBrowseNode, getLogTarget() (+26 more)
 
 ### Community 42 - "IMAP4"
 Cohesion: 0.03
@@ -3829,27 +3876,27 @@ Nodes (50): getSequelizeInstance(), Ad, sequelize, Album, sequelize, Article, se
 
 ### Community 44 - "hrms - Copy/scripts/prepare-deploy.mjs"
 Cohesion: 0.02
-Nodes (97): app, { createServer }, handle, next, { parse }, port, app, { createServer } (+89 more)
+Nodes (94): app, { createServer }, handle, next, { parse }, port, app, { createServer } (+86 more)
 
 ### Community 45 - "WizardDialog"
-Cohesion: 0.03
-Nodes (16): AgendaWizardDialog, AgendaWizardDialogConst, AgendaWizardDialogResources, HelpIds, FaxWizardDialog, FaxWizardDialogConst, FaxWizardDialogResources, LetterWizardDialog (+8 more)
+Cohesion: 0.04
+Nodes (14): SourceFileLoader, AgendaWizardDialog, AgendaWizardDialogResources, FaxWizardDialog, FaxWizardDialogResources, LetterWizardDialog, LetterWizardDialogResources, ActionListenerProcAdapter (+6 more)
 
 ### Community 46 - "BaseEventLoop"
-Cohesion: 0.02
-Nodes (10): BaseEventLoop, _format_handle(), _format_pipe(), _ipaddr_info(), _run_until_complete_cb(), _SendfileFallbackProtocol, _set_reuseport(), _is_debug_mode() (+2 more)
-
-### Community 47 - "BaseEventLoop"
 Cohesion: 0.03
 Nodes (9): BaseEventLoop, _format_handle(), _format_pipe(), _ipaddr_info(), _run_until_complete_cb(), _set_reuseport(), _is_debug_mode(), iscoroutinefunction() (+1 more)
 
+### Community 47 - "BaseEventLoop"
+Cohesion: 0.02
+Nodes (11): BaseEventLoop, _format_handle(), _format_pipe(), _interleave_addrinfos(), _ipaddr_info(), _run_until_complete_cb(), _SendfileFallbackProtocol, _set_reuseport() (+3 more)
+
 ### Community 48 - "get_event_loop"
 Cohesion: 0.03
-Nodes (17): get_event_loop(), IncompleteReadError, extract_stack(), FlowControlMixin, open_connection(), open_unix_connection(), start_server(), factory() (+9 more)
+Nodes (19): get_event_loop(), IncompleteReadError, extract_stack(), FlowControlMixin, open_connection(), open_unix_connection(), start_server(), factory() (+11 more)
 
 ### Community 49 - "tools_next/bin/libreoffice/program/python-core-3.8.19/lib/importlib/_bootstrap.py"
-Cohesion: 0.02
-Nodes (40): _builtin_from_name(), BuiltinImporter, _call_with_frames_removed(), _DeadlockError, _DummyModuleLock, _exec(), _find_and_load(), _find_and_load_unlocked() (+32 more)
+Cohesion: 0.03
+Nodes (45): DllCanUnloadNow(), DllGetClassObject(), _builtin_from_name(), _calc___package__(), _DummyModuleLock, _exec(), _find_and_load(), _find_and_load_unlocked() (+37 more)
 
 ### Community 50 - "AuthRequest"
 Cohesion: 0.04
@@ -3857,19 +3904,19 @@ Nodes (43): MockProvider, connectDB(), sequelize, AdminController, announcements
 
 ### Community 51 - "audio.mjs"
 Cohesion: 0.03
-Nodes (106): anomalies, argv, bgmFields, bgmModeOverride, die(), HERE, hyperframesDir, langOverride (+98 more)
+Nodes (82): anomalies, argv, bgmFields, bgmModeOverride, die(), HERE, hyperframesDir, langOverride (+74 more)
 
 ### Community 52 - "Button"
-Cohesion: 0.02
-Nodes (64): CategoriesList(), fetchCategories(), handleCloseModal(), handleDeleteCategory(), handleSaveCategory(), Category, AdminLayout(), AdminLogin() (+56 more)
+Cohesion: 0.03
+Nodes (40): CategoriesList(), fetchCategories(), handleCloseModal(), handleDeleteCategory(), handleSaveCategory(), Category, AdminLayout(), AdminLogin() (+32 more)
 
 ### Community 53 - ".agents/skills/impeccable/scripts/live-browser.js"
 Cohesion: 0.04
 Nodes (109): acceptedDomAlreadyClean(), applyPlaceholderSizingStyles(), averageRgb01(), bufferToBase64(), buildCollapsible(), buildColorModels(), buildListHtml(), buildPlaceholderResizeHandles() (+101 more)
 
 ### Community 54 - "TestCase"
-Cohesion: 0.04
-Nodes (4): _Outcome, TestCase, _common_shorten_repr(), safe_repr()
+Cohesion: 0.05
+Nodes (3): TestCase, _common_shorten_repr(), safe_repr()
 
 ### Community 55 - ".cursor/skills/impeccable/scripts/live-browser.js"
 Cohesion: 0.04
@@ -3880,24 +3927,24 @@ Cohesion: 0.04
 Nodes (109): acceptedDomAlreadyClean(), applyPlaceholderSizingStyles(), averageRgb01(), bufferToBase64(), buildCollapsible(), buildColorModels(), buildListHtml(), buildPlaceholderResizeHandles() (+101 more)
 
 ### Community 57 - "tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/multiprocessing/connection.py"
-Cohesion: 0.03
-Nodes (35): address_type(), answer_challenge(), arbitrary_address(), _check_timeout(), Client(), Connection, ConnectionWrapper, deliver_challenge() (+27 more)
+Cohesion: 0.04
+Nodes (29): address_type(), answer_challenge(), arbitrary_address(), _check_timeout(), Client(), Connection, ConnectionWrapper, deliver_challenge() (+21 more)
 
 ### Community 58 - ".gemini/skills/impeccable/scripts/detector/rules/checks.mjs"
-Cohesion: 0.04
-Nodes (106): borderColorsFromStyle(), borderWidthsFromStyle(), checkBorders(), checkClippedOverflow(), checkColors(), checkCreamPalette(), checkElementAIPaletteDOM(), checkElementBorders() (+98 more)
-
-### Community 59 - ".agents/skills/impeccable/scripts/detector/rules/checks.mjs"
 Cohesion: 0.05
 Nodes (82): borderColorsFromStyle(), borderWidthsFromStyle(), checkBorders(), checkClippedOverflow(), checkCreamPalette(), checkElementBorders(), checkElementBordersDOM(), checkElementClippedOverflow() (+74 more)
+
+### Community 59 - ".agents/skills/impeccable/scripts/detector/rules/checks.mjs"
+Cohesion: 0.04
+Nodes (106): borderColorsFromStyle(), borderWidthsFromStyle(), checkBorders(), checkClippedOverflow(), checkColors(), checkCreamPalette(), checkElementAIPaletteDOM(), checkElementBorders() (+98 more)
 
 ### Community 60 - "WindowListenerProcAdapter"
 Cohesion: 0.14
 Nodes (4): WindowListenerProcAdapter, PeerConfig, ImageUrlTask, PeerTask
 
 ### Community 61 - "tools_next/bin/libreoffice/program/python-core-3.8.19/lib/multiprocessing/context.py"
-Cohesion: 0.02
-Nodes (42): assert_spawning(), AuthenticationError, BaseContext, BufferTooShort, DefaultContext, ForkContext, ForkProcess, ForkServerContext (+34 more)
+Cohesion: 0.03
+Nodes (13): BaseContext, DefaultContext, ForkContext, ForkServerContext, SpawnContext, SyncManager, BoundedSemaphore, Condition (+5 more)
 
 ### Community 62 - ".cursor/skills/impeccable/scripts/detector/rules/checks.mjs"
 Cohesion: 0.04
@@ -3909,11 +3956,11 @@ Nodes (72): DashboardAliasPage(), DepartmentsPage(), EmployeesPage(), Immigratio
 
 ### Community 64 - "ref_bcryptjs"
 Cohesion: 0.04
-Nodes (32): GET(), getDesignerFromRequest(), POST(), GET(), getDesignerFromRequest(), PUT(), formatFont(), GET() (+24 more)
+Nodes (22): formatFont(), GET(), dynamic, DesignerDetailPage(), dynamic, dynamic, DeveloperDetailPage(), dynamic (+14 more)
 
-### Community 65 - "pathokbonddho -next_original_DPL/lib/models/index.js"
+### Community 65 - "debug"
 Cohesion: 0.03
-Nodes (44): { Sequelize }, dynamic, { Sequelize }, getSequelizeInstance(), Ad, sequelize, Album, sequelize (+36 more)
+Nodes (9): Server, SharedMemoryManager, SharedMemoryServer, _SharedMemoryTracker, JoinableQueue, Queue, SimpleQueue, debug() (+1 more)
 
 ### Community 66 - "deploy_package/server-api/config/db.js"
 Cohesion: 0.02
@@ -3925,35 +3972,31 @@ Nodes (41): dbConfig, mysql, path, pool, bcrypt, fs, initDb(), path (+33 more)
 
 ### Community 68 - "get_event_loop"
 Cohesion: 0.03
-Nodes (17): get_event_loop(), IncompleteReadError, extract_stack(), FlowControlMixin, open_connection(), open_unix_connection(), start_server(), factory() (+9 more)
+Nodes (16): get_event_loop(), IncompleteReadError, FlowControlMixin, open_connection(), open_unix_connection(), start_server(), factory(), start_unix_server() (+8 more)
 
 ### Community 69 - "ref_react_toastify"
 Cohesion: 0.04
-Nodes (63): EditDesignerPage(), NewDesignerPage(), AdminDesignersPage(), EditDeveloperPage(), NewDeveloperPage(), AdminDevelopersPage(), EditFontPage(), NewFontPage() (+55 more)
+Nodes (67): AdminDashboard(), AdminNavbar(), AdminSidebar(), AdminTable(), AlbumDashboard(), AlbumFormModal(), ArticleDashboard(), AuthorDashboard() (+59 more)
 
-### Community 70 - "Kamrul_Hasan_MERN_PROJECT - pathokbonddho -next/server.js"
+### Community 70 - "tools_next/bin/libreoffice/program/python-core-3.8.19/lib/multiprocessing/context.py"
 Cohesion: 0.03
-Nodes (91): fs, getAbout(), path, upsertAbout(), bulkDeleteAds(), createAd(), deleteAd(), fs (+83 more)
+Nodes (30): assert_spawning(), AuthenticationError, BufferTooShort, ForkProcess, ForkServerProcess, get_spawning_popen(), Process, ProcessError (+22 more)
 
 ### Community 71 - "tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/tasks.py"
 Cohesion: 0.03
-Nodes (34): _task_get_stack(), _task_print_stack(), iscoroutine(), get_running_loop(), _get_loop(), staggered_race(), run_one_coro(), all_tasks() (+26 more)
+Nodes (30): iscoroutine(), get_running_loop(), _get_loop(), staggered_race(), run_one_coro(), all_tasks(), _all_tasks_compat(), as_completed() (+22 more)
 
 ### Community 72 - "TestCase"
-Cohesion: 0.04
-Nodes (4): _Outcome, TestCase, _common_shorten_repr(), safe_repr()
+Cohesion: 0.05
+Nodes (3): TestCase, _common_shorten_repr(), safe_repr()
 
 ### Community 73 - "tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/subprocess.py"
 Cohesion: 0.06
 Nodes (18): _args_from_interpreter_flags(), _cleanup(), _execute_child(), _filter_handle_list(), _get_handles(), Handle, _handle_exitstatus(), _internal_poll() (+10 more)
 
-### Community 74 - "SSLProtocol"
-Cohesion: 0.03
-Nodes (4): _create_transport_context(), _SSLPipe, SSLProtocol, _SSLProtocolTransport
-
 ### Community 75 - "LetterWizardDialogImpl"
-Cohesion: 0.03
-Nodes (5): CallWizard, BusinessPaperObject, LetterWizardDialogImpl, TextFieldHandler, WizardDialog
+Cohesion: 0.04
+Nodes (4): CallWizard, BusinessPaperObject, LetterWizardDialogImpl, TextFieldHandler
 
 ### Community 78 - "LetterWizardDialogImpl"
 Cohesion: 0.04
@@ -3976,8 +4019,8 @@ Cohesion: 0.03
 Nodes (36): Clamped, _ContextManager, ConversionSyntax, _decimal_lshift_exact(), DecimalException, _dexp(), _div_nearest(), DivisionByZero (+28 more)
 
 ### Community 83 - "Pool"
-Cohesion: 0.02
-Nodes (21): Server, SharedMemoryServer, _SharedMemoryTracker, ApplyResult, ExceptionWithTraceback, _helper_reraises_exception(), IMapIterator, IMapUnorderedIterator (+13 more)
+Cohesion: 0.03
+Nodes (14): ApplyResult, ExceptionWithTraceback, _helper_reraises_exception(), IMapIterator, IMapUnorderedIterator, MapResult, mapstar(), MaybeEncodingError (+6 more)
 
 ### Community 84 - "useAdmin"
 Cohesion: 0.08
@@ -3988,52 +4031,52 @@ Cohesion: 0.03
 Nodes (8): AbstractChildWatcher, BaseChildWatcher, _compute_returncode(), FastChildWatcher, MultiLoopChildWatcher, SafeChildWatcher, ThreadedChildWatcher, _UnixDefaultEventLoopPolicy
 
 ### Community 86 - "ref_react_router_dom"
-Cohesion: 0.07
-Nodes (41): AboutUsPage(), Footer(), AdWidget, GridCell(), ImageWidget, NewsWidget, VideoWidget, GridSection() (+33 more)
+Cohesion: 0.12
+Nodes (27): App(), Footer(), FrameCard(), Modal(), Navbar(), ProtectedRoute(), SectionHeader(), API_URL (+19 more)
 
 ### Community 87 - "tools_next/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/tasks.py"
-Cohesion: 0.02
-Nodes (41): Server, _task_get_stack(), _task_print_stack(), _task_repr_info(), iscoroutine(), get_running_loop(), CancelledError, _get_loop() (+33 more)
+Cohesion: 0.03
+Nodes (38): _task_get_stack(), _task_print_stack(), iscoroutine(), get_running_loop(), CancelledError, _get_loop(), _cancel_all_tasks(), run() (+30 more)
 
-### Community 88 - ".gemini/skills/impeccable/scripts/detector/detect-antipatterns.mjs"
-Cohesion: 0.06
-Nodes (66): confirm(), detectCli(), formatFindings(), handleStdin(), printUsage(), createBrowserDetector(), detectUrl(), runVisualContrastFallback() (+58 more)
+### Community 88 - ".gemini/skills/impeccable/scripts/detector/engines/regex/detect-text.mjs"
+Cohesion: 0.12
+Nodes (24): detectUrl(), runVisualContrastFallback(), CSS_IN_JS_EXTENSIONS, REGEX_ANALYZERS, REGEX_MATCHERS, runRegexMatchers(), TEXT_CONTENT_ANALYZER_IDS, captureVisualContrastCandidate() (+16 more)
 
 ### Community 89 - "_ProactorBasePipeTransport"
-Cohesion: 0.07
-Nodes (5): _ProactorBasePipeTransport, _ProactorBaseWritePipeTransport, _ProactorDuplexPipeTransport, _ProactorReadPipeTransport, _ProactorWritePipeTransport
+Cohesion: 0.04
+Nodes (10): BaseProactorEventLoop, loop(), _ProactorBasePipeTransport, _ProactorBaseWritePipeTransport, _ProactorDatagramTransport, _ProactorDuplexPipeTransport, _ProactorReadPipeTransport, _ProactorSocketTransport (+2 more)
 
 ### Community 90 - "tools_next/bin/libreoffice/program/unohelper.py"
-Cohesion: 0.04
-Nodes (19): checkForPythonPathBesideComponent(), encfile(), Loader, splitUrl(), absolutize(), Base, createSingleServiceFactory(), CurrentContext (+11 more)
+Cohesion: 0.03
+Nodes (29): absolutize(), Base, createSingleServiceFactory(), CurrentContext, _FactoryHelper_, getComponentFactoryHelper(), ImplementationEntry, ImplementationHelper (+21 more)
 
 ### Community 91 - "ref_react_icons"
-Cohesion: 0.06
-Nodes (43): extractVideoId(), ListeningMusicSection(), PhotoGallery(), PhotoSkeleton(), PhotoModal(), ResponsivePagination(), App(), About() (+35 more)
+Cohesion: 0.05
+Nodes (50): About(), AboutUsPage(), Asarernoy(), Story(), truncateByChars(), BookReadingModal(), BookReadingSection(), DetailModal() (+42 more)
 
 ### Community 94 - "tools_next/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/windows_events.py"
-Cohesion: 0.05
-Nodes (7): _BaseWaitHandleFuture, IocpProactor, finish_recv(), finish_send(), _OverlappedFuture, _WaitCancelFuture, _WaitHandleFuture
+Cohesion: 0.07
+Nodes (4): IocpProactor, finish_recv(), finish_send(), _OverlappedFuture
 
 ### Community 95 - ".cursor/skills/impeccable/scripts/detector/detect-antipatterns.mjs"
 Cohesion: 0.06
-Nodes (63): confirm(), detectCli(), formatFindings(), handleStdin(), printUsage(), createBrowserDetector(), detectUrl(), runVisualContrastFallback() (+55 more)
+Nodes (66): confirm(), detectCli(), formatFindings(), handleStdin(), printUsage(), createBrowserDetector(), detectUrl(), runVisualContrastFallback() (+58 more)
 
-### Community 96 - "tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/base_events.py"
-Cohesion: 0.03
-Nodes (3): _interleave_addrinfos(), _SendfileFallbackProtocol, _SendfileMode
+### Community 96 - "TextDocument"
+Cohesion: 0.04
+Nodes (10): NumberFormatter, FaxDocument, LetterDocument, TextDocument, DateUtils, TextSectionHandler, createTable(), insertTextIntoCell() (+2 more)
 
 ### Community 97 - "tools_next/bin/libreoffice/program/python-core-3.8.19/lib/inspect.py"
 Cohesion: 0.03
 Nodes (38): _check_class(), _check_instance(), classify_class_attrs(), cleandoc(), currentframe(), _empty, EndOfBlock, formatargvalues() (+30 more)
 
-### Community 98 - "AgendaWizardDialogImpl"
-Cohesion: 0.03
-Nodes (9): AgendaWizardDialogImpl, CallWizard, FileAccess, UCB, Verifier, TerminateListenerProcAdapter, PathSelection, DialogTypes (+1 more)
+### Community 98 - "FileAccess"
+Cohesion: 0.05
+Nodes (6): FileAccess, UCB, Verifier, PathSelection, DialogTypes, TransferMode
 
 ### Community 99 - "tools-next-old/bin/libreoffice/program/uno.py"
 Cohesion: 0.03
-Nodes (22): Any, Bool, Char, _ConstantGroup, Enum, generateUuid(), getConstantByName(), getCurrentContext() (+14 more)
+Nodes (25): absolutize(), Any, Bool, ByteSequence, Char, _ConstantGroup, Enum, generateUuid() (+17 more)
 
 ### Community 100 - "getcontext"
 Cohesion: 0.05
@@ -4043,37 +4086,41 @@ Nodes (3): _dec_from_triple(), getcontext(), _WorkRep
 Cohesion: 0.05
 Nodes (3): _dec_from_triple(), getcontext(), _WorkRep
 
+### Community 102 - "tools_next/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/format_helpers.py"
+Cohesion: 0.04
+Nodes (17): _format_callbacks(), format_cb(), _future_repr_info(), _task_repr_info(), coroutine(), coro(), wrapper(), CoroWrapper (+9 more)
+
 ### Community 103 - "itertools"
-Cohesion: 0.01
-Nodes (43): _interleave_addrinfos(), _format_callbacks(), format_cb(), _future_repr_info(), isfuture(), _SendfileMode, coroutine(), coro() (+35 more)
+Cohesion: 0.03
+Nodes (11): _interleave_addrinfos(), _SendfileMode, TimeoutError, _convert_future_exc(), _copy_future_state(), _set_concurrent_future_state(), _set_result_unless_cancelled(), _feed_data_to_buffered_proto() (+3 more)
 
 ### Community 104 - "Name"
 Cohesion: 0.05
 Nodes (26): ArgList(), Attr(), Call(), Dot(), in_special_context(), is_tuple(), ListComp(), LParen() (+18 more)
 
 ### Community 105 - "AgendaDocument"
-Cohesion: 0.03
-Nodes (13): AgendaDocument, AgendaItem, ItemsTable, PlaceholderElement, PlaceholderTextElement, Topics, NumberFormatter, FaxDocument (+5 more)
+Cohesion: 0.06
+Nodes (7): AgendaDocument, AgendaItem, ItemsTable, PlaceholderElement, PlaceholderTextElement, Topics, TextElement
 
 ### Community 106 - "Name"
 Cohesion: 0.05
-Nodes (26): ArgList(), Attr(), Call(), Dot(), in_special_context(), is_tuple(), ListComp(), LParen() (+18 more)
+Nodes (25): ArgList(), Assign(), Attr(), Call(), ImportAndCall(), in_special_context(), is_list(), is_tuple() (+17 more)
 
 ### Community 107 - "tools_next/bin/libreoffice/program/python-core-3.8.19/lib/multiprocessing/connection.py"
-Cohesion: 0.03
-Nodes (30): address_type(), answer_challenge(), arbitrary_address(), _check_timeout(), Client(), _close(), Connection, _ConnectionBase (+22 more)
+Cohesion: 0.04
+Nodes (29): address_type(), answer_challenge(), arbitrary_address(), _check_timeout(), Client(), Connection, ConnectionWrapper, deliver_challenge() (+21 more)
 
-### Community 108 - ".agents/skills/impeccable/scripts/detector/engines/regex/detect-text.mjs"
-Cohesion: 0.12
-Nodes (24): detectUrl(), runVisualContrastFallback(), CSS_IN_JS_EXTENSIONS, REGEX_ANALYZERS, REGEX_MATCHERS, runRegexMatchers(), TEXT_CONTENT_ANALYZER_IDS, captureVisualContrastCandidate() (+16 more)
+### Community 108 - ".agents/skills/impeccable/scripts/detector/detect-antipatterns.mjs"
+Cohesion: 0.06
+Nodes (63): confirm(), detectCli(), formatFindings(), handleStdin(), printUsage(), createBrowserDetector(), detectUrl(), runVisualContrastFallback() (+55 more)
 
 ### Community 109 - "TopicsControl"
-Cohesion: 0.05
-Nodes (7): ControlRow, TopicsControl, Properties, ControlScroller, DocumentPreview, FocusListenerProcAdapter, KeyListenerProcAdapter
+Cohesion: 0.06
+Nodes (5): ControlRow, TopicsControl, AdjustmentListenerProcAdapter, FocusListenerProcAdapter, KeyListenerProcAdapter
 
 ### Community 110 - "TextDocument"
 Cohesion: 0.03
-Nodes (13): createTable(), insertTextIntoCell(), AgendaDocument, AgendaItem, ItemsTable, PlaceholderElement, FaxDocument, LetterDocument (+5 more)
+Nodes (12): AgendaDocument, AgendaItem, ItemsTable, PlaceholderElement, PlaceholderTextElement, Topics, FaxDocument, LetterDocument (+4 more)
 
 ### Community 111 - "tools_next/bin/libreoffice/share/Scripts/python/LibreLogo/LibreLogo.py"
 Cohesion: 0.06
@@ -4095,61 +4142,65 @@ Nodes (10): BaseProactorEventLoop, loop(), _ProactorBasePipeTransport, _Proactor
 Cohesion: 0.03
 Nodes (8): AbstractChildWatcher, BaseChildWatcher, _compute_returncode(), FastChildWatcher, MultiLoopChildWatcher, SafeChildWatcher, ThreadedChildWatcher, _UnixDefaultEventLoopPolicy
 
-### Community 118 - "com_sun_star_lang"
-Cohesion: 0.01
-Nodes (5): Lightproof, Lightproof, NumberFormatter, Lightproof, Lightproof
-
 ### Community 119 - "tools_next/bin/libreoffice/program/python-core-3.8.19/lib/multiprocessing/reduction.py"
-Cohesion: 0.04
+Cohesion: 0.03
 Nodes (24): AbstractReducer, _C, dump(), DupFd(), DupHandle, duplicate(), ForkingPickler, _rebuild_partial() (+16 more)
 
 ### Community 120 - "tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/futures.py"
 Cohesion: 0.03
-Nodes (18): isfuture(), CancelledError, InvalidStateError, LimitOverrunError, TimeoutError, _chain_future(), _call_set_state(), _set_state() (+10 more)
+Nodes (30): isfuture(), coroutine(), coro(), wrapper(), get_child_watcher(), get_event_loop_policy(), _init_event_loop_policy(), new_event_loop() (+22 more)
 
 ### Community 122 - "tools-next-old/bin/libreoffice/share/Scripts/python/LibreLogo/LibreLogo.py"
 Cohesion: 0.07
 Nodes (56): __angle__(), backward(), __boxshape__(), __checkhalt__(), __color__(), __componentcolor__(), create_svg_animation(), create_valid_svg_file() (+48 more)
+
+### Community 123 - "TurtleScreen"
+Cohesion: 0.04
+Nodes (4): Shape, TurtleGraphicsError, _TurtleImage, TurtleScreen
 
 ### Community 124 - "tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/email/iterators.py"
 Cohesion: 0.18
 Nodes (4): body_line_iterator(), _structure(), typed_subpart_iterator(), walk()
 
 ### Community 125 - "tools_next/bin/libreoffice/program/python-core-3.8.19/lib/statistics.py"
-Cohesion: 0.04
-Nodes (25): _coerce(), _convert(), _exact_ratio(), _fail_neg(), _find_lteq(), _find_rteq(), fmean(), geometric_mean() (+17 more)
+Cohesion: 0.09
+Nodes (4): _find_lteq(), _find_rteq(), median_grouped(), multimode()
 
 ### Community 126 - "Icons.jsx"
 Cohesion: 0.07
 Nodes (52): AdminLoginPage(), AdminDashboardPage(), Home(), AuthModal(), CategoryTabs(), DailyCheckinModal(), GameCard(), GameModal() (+44 more)
 
 ### Community 127 - "tools_next/bin/libreoffice/program/python-core-3.8.19/lib/shutil.py"
-Cohesion: 0.03
-Nodes (51): _access_check(), _basename(), _check_unpack_options(), copy(), copy2(), copyfile(), copyfileobj(), _copyfileobj_readinto() (+43 more)
+Cohesion: 0.04
+Nodes (42): _access_check(), _basename(), copy(), copy2(), copyfile(), copyfileobj(), _copyfileobj_readinto(), copymode() (+34 more)
 
 ### Community 128 - "tools_next/bin/libreoffice/program/uno.py"
 Cohesion: 0.03
-Nodes (27): absolutize(), Any, Bool, ByteSequence, Char, _ConstantGroup, Enum, generateUuid() (+19 more)
+Nodes (26): absolutize(), Any, Bool, ByteSequence, Char, _ConstantGroup, Enum, generateUuid() (+18 more)
 
 ### Community 129 - "tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/shutil.py"
 Cohesion: 0.03
-Nodes (48): _access_check(), _basename(), copy(), copy2(), copyfile(), copyfileobj(), _copyfileobj_readinto(), copymode() (+40 more)
+Nodes (44): _access_check(), _basename(), _check_unpack_options(), copy(), copy2(), copyfile(), copyfileobj(), _copyfileobj_readinto() (+36 more)
 
-### Community 130 - "client/src/config.js"
-Cohesion: 0.07
-Nodes (33): AddFrameContent(), AddFramePage(), CategoriesPage(), FramesPage(), AdminDashboardLayout(), MenuPage(), UsersPage(), AllFramesPage() (+25 more)
+### Community 130 - "ref_react"
+Cohesion: 0.02
+Nodes (54): EditDesignerPage(), NewDesignerPage(), AdminDesignersPage(), EditDeveloperPage(), NewDeveloperPage(), AdminDevelopersPage(), EditFontPage(), NewFontPage() (+46 more)
 
 ### Community 132 - "tools_next/bin/libreoffice/program/python-core-3.8.19/lib/concurrent/futures/process.py"
-Cohesion: 0.05
-Nodes (16): __getattr__(), _add_call_item_to_queue(), BrokenProcessPool, _CallItem, _chain_from_iterable_of_lists(), _ExceptionWithTraceback, _get_chunks(), _process_chunk() (+8 more)
+Cohesion: 0.04
+Nodes (19): __getattr__(), _add_call_item_to_queue(), BrokenProcessPool, _CallItem, _chain_from_iterable_of_lists(), _check_system_limits(), _ExceptionWithTraceback, _get_chunks() (+11 more)
+
+### Community 133 - "tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/ctypes/__init__.py"
+Cohesion: 0.03
+Nodes (32): c_bool, c_buffer(), c_byte, c_char, c_char_p, c_double, c_float, c_int (+24 more)
 
 ### Community 134 - "tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/concurrent/futures/process.py"
 Cohesion: 0.05
 Nodes (14): _add_call_item_to_queue(), BrokenProcessPool, _CallItem, _chain_from_iterable_of_lists(), _ExceptionWithTraceback, _get_chunks(), _process_chunk(), _process_worker() (+6 more)
 
-### Community 136 - "TNavigator"
-Cohesion: 0.04
-Nodes (3): demo1(), TNavigator, Vec2D
+### Community 135 - "useMenu"
+Cohesion: 0.07
+Nodes (34): About(), AboutUsPage(), Asarernoy(), Story(), truncateByChars(), BookReadingModal(), BookReadingSection(), DetailModal() (+26 more)
 
 ### Community 137 - "TarFile"
 Cohesion: 0.05
@@ -4164,44 +4215,48 @@ Cohesion: 0.04
 Nodes (16): BlankLine(), FixBasestring, FixBuffer, FixFuncattrs, FixFuture, FixGetcwdu, FixIsinstance, FixItertools (+8 more)
 
 ### Community 140 - "tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/lib2to3/fixer_base.py"
-Cohesion: 0.04
-Nodes (16): BlankLine(), FixBasestring, FixBuffer, FixFuncattrs, FixFuture, FixGetcwdu, FixIsinstance, FixItertools (+8 more)
+Cohesion: 0.03
+Nodes (30): BlankLine(), does_tree_import(), _find(), find_binding(), find_indentation(), find_root(), FromImport(), is_import() (+22 more)
 
 ### Community 141 - "tools_next/bin/libreoffice/program/mailmerge.py"
-Cohesion: 0.04
-Nodes (5): prepareTLSContext(), PyMailIMAPService, PyMailPOP3Service, PyMailServiceProvider, PyMailSMTPService
+Cohesion: 0.03
+Nodes (6): prepareTLSContext(), PyMailIMAPService, PyMailMessage, PyMailPOP3Service, PyMailServiceProvider, PyMailSMTPService
 
 ### Community 142 - "tools-next-old/bin/libreoffice/program/mailmerge.py"
+Cohesion: 0.03
+Nodes (6): prepareTLSContext(), PyMailIMAPService, PyMailMessage, PyMailPOP3Service, PyMailServiceProvider, PyMailSMTPService
+
+### Community 143 - "BaseHandler"
 Cohesion: 0.04
-Nodes (5): prepareTLSContext(), PyMailIMAPService, PyMailPOP3Service, PyMailServiceProvider, PyMailSMTPService
+Nodes (8): BaseHandler, application_uri(), FileWrapper, guess_scheme(), is_hop_by_hop(), request_uri(), setup_testing_defaults(), shift_path_info()
+
+### Community 144 - "TurtleScreen"
+Cohesion: 0.04
+Nodes (5): Shape, Tbuffer, TurtleGraphicsError, _TurtleImage, TurtleScreen
 
 ### Community 145 - "tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/dataclasses.py"
-Cohesion: 0.06
-Nodes (29): _cmp_fn(), _create_fn(), dataclass(), wrap(), _DataclassParams, field(), _field_assign(), _FIELD_BASE (+21 more)
+Cohesion: 0.04
+Nodes (38): asdict(), _asdict_inner(), astuple(), _astuple_inner(), _cmp_fn(), _create_fn(), dataclass(), wrap() (+30 more)
 
 ### Community 146 - "tools_next/bin/libreoffice/program/python-core-3.8.19/lib/dataclasses.py"
-Cohesion: 0.06
-Nodes (29): _cmp_fn(), _create_fn(), dataclass(), wrap(), _DataclassParams, field(), _field_assign(), _FIELD_BASE (+21 more)
+Cohesion: 0.08
+Nodes (23): _cmp_fn(), _create_fn(), _DataclassParams, _field_assign(), _field_init(), _frozen_get_del_attr(), FrozenInstanceError, _get_field() (+15 more)
 
 ### Community 147 - "TopicsControl"
 Cohesion: 0.05
 Nodes (7): ControlRow, TopicsControl, Properties, ControlScroller, DocumentPreview, FocusListenerProcAdapter, KeyListenerProcAdapter
 
-### Community 148 - "pathokbonddho -next_original_DPL - Copy/lib/validators/auth-validator.js"
-Cohesion: 0.27
-Nodes (4): loginSchema, signUpSchema, loginSchema, signUpSchema
-
 ### Community 151 - "tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/operator.py"
 Cohesion: 0.03
-Nodes (9): concat(), contains(), countOf(), iconcat(), index(), indexOf(), length_hint(), methodcaller (+1 more)
+Nodes (10): concat(), contains(), countOf(), iconcat(), index(), indexOf(), length_hint(), lt() (+2 more)
 
 ### Community 152 - "manifest.mjs"
 Cohesion: 0.06
-Nodes (71): isPlainFileName(), recordInManifest(), SFX_SOURCES, noBgm, voicePaths(), writtenAssets(), cell(), formatDims() (+63 more)
+Nodes (70): isPlainFileName(), recordInManifest(), SFX_SOURCES, noBgm, voicePaths(), writtenAssets(), cell(), formatDims() (+62 more)
 
 ### Community 153 - ".gemini/skills/impeccable/scripts/lib/impeccable-paths.mjs"
-Cohesion: 0.06
-Nodes (58): kebab(), listSnapshotsForSlug(), main(), nowFilenameStamp(), parseFrontmatter(), readLatestSnapshot(), readTrend(), serializeFrontmatter() (+50 more)
+Cohesion: 0.07
+Nodes (47): CRITIQUE_DIR, firstExisting(), getDesignSidecarCandidates(), getDesignSidecarPath(), getImpeccableDir(), getLegacyLiveConfigPath(), getLegacyLiveServerPath(), getLegacyLiveSessionsDir() (+39 more)
 
 ### Community 154 - "tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/unittest/case.py"
 Cohesion: 0.06
@@ -4216,12 +4271,12 @@ Cohesion: 0.06
 Nodes (6): HelloWorld, HighlightText, MemoryUsage, HelloWorld, HighlightText, MemoryUsage
 
 ### Community 157 - "deploy_package/models/index.js"
-Cohesion: 0.04
-Nodes (66): { Sequelize }, { DataTypes }, { DataTypes }, { DataTypes }, { DataTypes }, { DataTypes }, crypto, { DataTypes } (+58 more)
+Cohesion: 0.03
+Nodes (115): generateToken(), getProfile(), loginUser(), createCategory(), deleteCategory(), fallbackCategories, getCategories(), updateCategory() (+107 more)
 
-### Community 158 - "e_comarce_hullo_tech/src/app/service-center/page.jsx"
-Cohesion: 0.05
-Nodes (42): CartPage(), CheckoutPage(), inter, metadata, RootLayout(), defaultBanners, defaultSideBottom, defaultSideTop (+34 more)
+### Community 158 - "Finalize"
+Cohesion: 0.04
+Nodes (14): set_spawning_popen(), ForkServer, read_signed(), Popen, Popen, Popen, _close_handles(), _path_eq() (+6 more)
 
 ### Community 159 - "DashboardSection.tsx"
 Cohesion: 0.06
@@ -4232,8 +4287,8 @@ Cohesion: 0.03
 Nodes (7): BaseTransport, DatagramTransport, _FlowControlMixin, ReadTransport, SubprocessTransport, Transport, WriteTransport
 
 ### Community 161 - "tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/site.py"
-Cohesion: 0.05
-Nodes (27): abs_paths(), addpackage(), addsitedir(), addsitepackages(), addusersitepackages(), check_enableusersite(), enablerlcompleter(), register_readline() (+19 more)
+Cohesion: 0.08
+Nodes (18): abs_paths(), addsitepackages(), addusersitepackages(), check_enableusersite(), enablerlcompleter(), register_readline(), execsitecustomize(), execusercustomize() (+10 more)
 
 ### Community 162 - "tools_next/bin/libreoffice/program/python-core-3.8.19/lib/site.py"
 Cohesion: 0.05
@@ -4244,15 +4299,15 @@ Cohesion: 0.06
 Nodes (7): _AssertLogsContext, _AssertRaisesBaseContext, _AssertRaisesContext, _AssertWarnsContext, _BaseTestCaseContext, _CapturingHandler, _is_subtype()
 
 ### Community 165 - "tools_next/bin/libreoffice/program/python-core-3.8.19/lib/os.py"
-Cohesion: 0.05
-Nodes (26): execl(), execle(), execlp(), execlpe(), execvp(), execvpe(), _execvpe(), _fscodec() (+18 more)
+Cohesion: 0.04
+Nodes (29): execl(), execle(), execlp(), execlpe(), execvp(), execvpe(), _execvpe(), _fscodec() (+21 more)
 
 ### Community 166 - "useMenu"
-Cohesion: 0.07
-Nodes (35): About(), AboutUsPage(), Asarernoy(), Story(), truncateByChars(), BookReadingModal(), BookReadingSection(), DetailModal() (+27 more)
+Cohesion: 0.08
+Nodes (28): About(), Asarernoy(), Story(), truncateByChars(), BookReadingModal(), BookReadingSection(), DetailModal(), formatDateBangla() (+20 more)
 
 ### Community 167 - "BaseTransport"
-Cohesion: 0.03
+Cohesion: 0.04
 Nodes (7): BaseTransport, DatagramTransport, _FlowControlMixin, ReadTransport, SubprocessTransport, Transport, WriteTransport
 
 ### Community 168 - "tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/urllib/request.py"
@@ -4272,20 +4327,16 @@ Cohesion: 0.14
 Nodes (19): dependencies, @aws-sdk/client-s3@^3.1185.0, drizzle-orm@^0.45.4, lucide-react@^1.88.0, next@16.2.9, postgres@^4.2.0, react@19.2.4, react-dom@19.2.4 (+11 more)
 
 ### Community 173 - "_UnixSelectorEventLoop"
-Cohesion: 0.04
-Nodes (7): SendfileNotAvailableError, _test_selector_event(), _sighandler_noop(), _UnixReadPipeTransport, _UnixSelectorEventLoop, _UnixSubprocessTransport, _UnixWritePipeTransport
+Cohesion: 0.06
+Nodes (5): SendfileNotAvailableError, _sighandler_noop(), _UnixReadPipeTransport, _UnixSelectorEventLoop, _UnixSubprocessTransport
 
 ### Community 175 - "tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/windows_events.py"
-Cohesion: 0.05
-Nodes (10): PipeServer, ProactorEventLoop, WindowsProactorEventLoopPolicy, _WindowsSelectorEventLoop, WindowsSelectorEventLoopPolicy, _WindowsSubprocessTransport, callback(), pipe() (+2 more)
-
-### Community 176 - "FaxWizardDialogImpl"
 Cohesion: 0.04
-Nodes (3): CallWizard, FaxWizardDialogImpl, UnoDialog
+Nodes (13): _BaseWaitHandleFuture, PipeServer, ProactorEventLoop, _WaitCancelFuture, _WaitHandleFuture, WindowsProactorEventLoopPolicy, _WindowsSelectorEventLoop, WindowsSelectorEventLoopPolicy (+5 more)
 
 ### Community 177 - "tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/multiprocessing/context.py"
-Cohesion: 0.05
-Nodes (25): assert_spawning(), AuthenticationError, BufferTooShort, ForkProcess, ForkServerProcess, get_spawning_popen(), Process, ProcessError (+17 more)
+Cohesion: 0.04
+Nodes (26): assert_spawning(), AuthenticationError, BufferTooShort, ForkProcess, ForkServerProcess, get_spawning_popen(), Process, ProcessError (+18 more)
 
 ### Community 178 - "NonCallableMock"
 Cohesion: 0.07
@@ -4301,7 +4352,7 @@ Nodes (62): applyOriginalAttrsToSvelteAnchor(), applyParamDefaults(), applyPlace
 
 ### Community 181 - "builtins"
 Cohesion: 0.04
-Nodes (10): main(), BadGzipFile, compress(), decompress(), GzipFile, _GzipReader, main(), open() (+2 more)
+Nodes (8): BadGzipFile, compress(), decompress(), GzipFile, _GzipReader, open(), _PaddedFile, write32u()
 
 ### Community 185 - "setLiveState"
 Cohesion: 0.10
@@ -4319,9 +4370,9 @@ Nodes (62): abortSvelteComponentInjection(), applyEditing(), buildInsertPlacehol
 Cohesion: 0.08
 Nodes (62): applyOriginalAttrsToSvelteAnchor(), applyParamDefaults(), applyPlaceholderDimensions(), applySavedSessionMeta(), clampVariantIndex(), closedClipPath(), closeTunePopover(), commitAcceptedSvelteComponentToDom() (+54 more)
 
-### Community 189 - "Kamrul_Hasan_MERN_PROJECT - pathokbonddho -next/client/src/admin/PageLayoutDashboardRND.jsx"
-Cohesion: 0.06
-Nodes (43): AdSelectionModal(), ExcelGridSection(), GridCell(), PageLayoutDashboard(), createNewSection(), ExcelGridSection(), GridCell(), ImageSelectionModal() (+35 more)
+### Community 189 - "FrozenImporter"
+Cohesion: 0.05
+Nodes (6): BuiltinImporter, _call_with_frames_removed(), FrozenImporter, _requires_builtin(), _requires_frozen(), _wrap()
 
 ### Community 190 - "tools_next/bin/libreoffice/program/python-core-3.8.19/lib/tracemalloc.py"
 Cohesion: 0.04
@@ -4336,8 +4387,8 @@ Cohesion: 0.08
 Nodes (43): DELETE(), GET(), PUT(), GET(), POST(), DELETE(), GET(), GET() (+35 more)
 
 ### Community 194 - "_BufferedIOMixin"
-Cohesion: 0.06
-Nodes (5): _BufferedIOMixin, BufferedRandom, BufferedReader, BufferedWriter, open()
+Cohesion: 0.09
+Nodes (3): BufferedRandom, BufferedReader, open()
 
 ### Community 196 - "_BufferedIOMixin"
 Cohesion: 0.06
@@ -4352,8 +4403,8 @@ Cohesion: 0.04
 Nodes (3): Fraction, gcd(), _gcd()
 
 ### Community 199 - "filter-logic.ts"
-Cohesion: 0.05
-Nodes (77): dynamic, GET(), dynamic, generateMetadata(), StorefrontCategoryPage(), dynamic, StorefrontLayout(), dynamic (+69 more)
+Cohesion: 0.07
+Nodes (60): dynamic, GET(), dynamic, generateMetadata(), StorefrontCategoryPage(), dynamic, StorefrontLayout(), dynamic (+52 more)
 
 ### Community 201 - "tools_next/bin/libreoffice/help/flexsearch.debug.js"
 Cohesion: 0.07
@@ -4380,8 +4431,8 @@ Cohesion: 0.04
 Nodes (23): _allow_reckless_class_cheks(), cast(), final(), get_args(), get_origin(), _get_protocol_attrs(), io, _is_callable_members_only() (+15 more)
 
 ### Community 208 - "tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/os.py"
-Cohesion: 0.04
-Nodes (29): execl(), execle(), execlp(), execlpe(), execvp(), execvpe(), _execvpe(), _fscodec() (+21 more)
+Cohesion: 0.05
+Nodes (26): execl(), execle(), execlp(), execlpe(), execvp(), execvpe(), _execvpe(), _fscodec() (+18 more)
 
 ### Community 209 - "Queue"
 Cohesion: 0.05
@@ -4389,11 +4440,11 @@ Nodes (6): Event, LifoQueue, PriorityQueue, Queue, QueueEmpty, QueueFull
 
 ### Community 210 - "GzipFile"
 Cohesion: 0.04
-Nodes (8): BadGzipFile, compress(), decompress(), GzipFile, _GzipReader, open(), _PaddedFile, write32u()
+Nodes (10): BadGzipFile, compress(), decompress(), GzipFile, _GzipReader, main(), open(), _PaddedFile (+2 more)
 
-### Community 211 - "Queue"
-Cohesion: 0.05
-Nodes (6): Event, LifoQueue, PriorityQueue, Queue, QueueEmpty, QueueFull
+### Community 212 - "TNavigator"
+Cohesion: 0.04
+Nodes (3): demo1(), TNavigator, Vec2D
 
 ### Community 213 - ".agents/skills/impeccable/scripts/detector/browser/injected/index.mjs"
 Cohesion: 0.08
@@ -4404,15 +4455,15 @@ Cohesion: 0.05
 Nodes (22): Bytecode, code_info(), dis(), disassemble(), _disassemble_bytes(), _disassemble_recursive(), _disassemble_str(), distb() (+14 more)
 
 ### Community 215 - "FileAccess"
-Cohesion: 0.05
-Nodes (6): FileAccess, UCB, Verifier, PathSelection, DialogTypes, TransferMode
+Cohesion: 0.03
+Nodes (8): AgendaWizardDialogImpl, CallWizard, FileAccess, UCB, Verifier, PathSelection, DialogTypes, TransferMode
 
 ### Community 216 - "tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/dis.py"
 Cohesion: 0.05
 Nodes (22): Bytecode, code_info(), dis(), disassemble(), _disassemble_bytes(), _disassemble_recursive(), _disassemble_str(), distb() (+14 more)
 
 ### Community 217 - "tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/locks.py"
-Cohesion: 0.04
+Cohesion: 0.05
 Nodes (6): BoundedSemaphore, Condition, _ContextManager, _ContextManagerMixin, Lock, Semaphore
 
 ### Community 218 - "tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/selectors.py"
@@ -4432,8 +4483,8 @@ Cohesion: 0.08
 Nodes (54): addBrowserFindings(), addVisualContrastFindings(), addVisualContrastResult(), analyzeVisualContrast(), analyzeVisualContrastCandidate(), blendRgba(), browserFindingsFromMap(), buildSelectorSegment() (+46 more)
 
 ### Community 223 - ".agents/skills/impeccable/scripts/detector/engines/static-html/css-cascade.mjs"
-Cohesion: 0.11
-Nodes (31): applyStaticDeclaration(), buildBorderOverrideMap(), parseShorthand(), resolveVar(), buildStaticStyleMap(), collectStaticCssRules(), compareStaticPriority(), cssPropToCamel() (+23 more)
+Cohesion: 0.10
+Nodes (35): applyStaticDeclaration(), buildBorderOverrideMap(), parseShorthand(), resolveVar(), buildStaticStyleMap(), collectStaticCssRules(), compareStaticPriority(), cssPropToCamel() (+27 more)
 
 ### Community 224 - ".agents/skills/impeccable/scripts/modern-screenshot.umd.js"
 Cohesion: 0.09
@@ -4472,16 +4523,16 @@ Cohesion: 0.06
 Nodes (6): Au_read, Au_write, Error, open(), _read_u32(), _write_u32()
 
 ### Community 233 - ".cursor/skills/impeccable/scripts/detector/engines/static-html/css-cascade.mjs"
-Cohesion: 0.10
-Nodes (35): applyStaticDeclaration(), buildBorderOverrideMap(), parseShorthand(), resolveVar(), buildStaticStyleMap(), collectStaticCssRules(), compareStaticPriority(), cssPropToCamel() (+27 more)
+Cohesion: 0.11
+Nodes (33): applyStaticDeclaration(), buildBorderOverrideMap(), parseShorthand(), resolveVar(), buildStaticStyleMap(), collectStaticCssRules(), compareStaticPriority(), cssPropToCamel() (+25 more)
 
 ### Community 234 - ".cursor/skills/impeccable/scripts/modern-screenshot.umd.js"
 Cohesion: 0.09
 Nodes (53): ae(), be(), bt(), Ce(), Ct(), de(), dt(), _e() (+45 more)
 
 ### Community 235 - "literal-media-paths.test.mjs"
-Cohesion: 0.08
-Nodes (19): assertLiteralMediaPath(), SELF_CONTAINED_FORMATS, selfContainedInput(), clipElsewhere(), listNamedAsMedia(), python, repo, runAsync() (+11 more)
+Cohesion: 0.06
+Nodes (34): CENTER, COUNTRIES, framesDir, MARGIN, N, puppeteerEntry, HOLD_BACKOFF_MS, ownFolder() (+26 more)
 
 ### Community 236 - ".gemini/skills/impeccable/scripts/modern-screenshot.umd.js"
 Cohesion: 0.09
@@ -4496,8 +4547,8 @@ Cohesion: 0.05
 Nodes (23): _c3_merge(), _c3_mro(), cmp_to_key(), __ge__(), __gt__(), __le__(), __lt__(), _compose_mro() (+15 more)
 
 ### Community 240 - "tools_next/bin/libreoffice/program/python-core-3.8.19/lib/pathlib.py"
-Cohesion: 0.05
-Nodes (12): _Accessor, _is_wildcard_pattern(), _make_selector(), _NormalAccessor, PosixPath, _PreciseSelector, PurePosixPath, PureWindowsPath (+4 more)
+Cohesion: 0.04
+Nodes (13): _Accessor, _is_wildcard_pattern(), _make_selector(), _NormalAccessor, PosixPath, _PreciseSelector, PurePosixPath, PureWindowsPath (+5 more)
 
 ### Community 241 - "tools_next/bin/libreoffice/program/python-core-3.8.19/lib/functools.py"
 Cohesion: 0.05
@@ -4516,12 +4567,12 @@ Cohesion: 0.06
 Nodes (26): _append_modifier(), atof(), atoi(), _build_localename(), currency(), delocalize(), format(), _format() (+18 more)
 
 ### Community 245 - "media-record.mjs"
-Cohesion: 0.07
-Nodes (35): HERE, sfxLibDir, downloadTo(), playableSoundRows(), agentWritePath(), httpsUrl(), oneLine(), OPENVERSE_SFX_LICENSES (+27 more)
+Cohesion: 0.09
+Nodes (28): HERE, sfxLibDir, downloadTo(), agentWritePath(), httpsUrl(), oneLine(), OPENVERSE_SFX_LICENSES, OpenverseUnavailableError (+20 more)
 
 ### Community 246 - ".gemini/skills/impeccable/scripts/detector/engines/static-html/css-cascade.mjs"
 Cohesion: 0.11
-Nodes (33): applyStaticDeclaration(), buildBorderOverrideMap(), parseShorthand(), resolveVar(), buildStaticStyleMap(), collectStaticCssRules(), compareStaticPriority(), cssPropToCamel() (+25 more)
+Nodes (31): applyStaticDeclaration(), buildBorderOverrideMap(), parseShorthand(), resolveVar(), buildStaticStyleMap(), collectStaticCssRules(), compareStaticPriority(), cssPropToCamel() (+23 more)
 
 ### Community 247 - "nextidea-javascript/package.json"
 Cohesion: 0.05
@@ -4532,28 +4583,28 @@ Cohesion: 0.07
 Nodes (51): DELETE(), GET(), POST(), PUT(), DELETE(), GET(), POST(), scanLocalAssets() (+43 more)
 
 ### Community 250 - "POP3"
-Cohesion: 0.06
+Cohesion: 0.05
 Nodes (3): error_proto, POP3, POP3_SSL
 
 ### Community 254 - ".agents/skills/impeccable/scripts/lib/impeccable-paths.mjs"
 Cohesion: 0.07
 Nodes (47): CRITIQUE_DIR, firstExisting(), getDesignSidecarCandidates(), getDesignSidecarPath(), getImpeccableDir(), getLegacyLiveConfigPath(), getLegacyLiveServerPath(), getLegacyLiveSessionsDir() (+39 more)
 
-### Community 255 - "tools_next/bin/libreoffice/program/python-core-3.8.19/lib/wsgiref/handlers.py"
-Cohesion: 0.06
-Nodes (14): BaseCGIHandler, CGIHandler, format_date_time(), IISCGIHandler, _needs_transcode(), read_environ(), SimpleHandler, application_uri() (+6 more)
+### Community 255 - "app/components/ui/carousel.tsx"
+Cohesion: 0.07
+Nodes (32): AlertDialogAction(), AlertDialogCancel(), AlertDialogContent(), AlertDialogDescription(), AlertDialogFooter(), AlertDialogHeader(), AlertDialogOverlay(), AlertDialogPortal() (+24 more)
 
 ### Community 256 - "tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/pathlib.py"
-Cohesion: 0.04
-Nodes (13): _Accessor, _is_wildcard_pattern(), _make_selector(), _NormalAccessor, PosixPath, _PreciseSelector, PurePosixPath, PureWindowsPath (+5 more)
+Cohesion: 0.05
+Nodes (12): _Accessor, _is_wildcard_pattern(), _make_selector(), _NormalAccessor, PosixPath, _PreciseSelector, PurePosixPath, PureWindowsPath (+4 more)
 
 ### Community 257 - "tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/msilib/__init__.py"
 Cohesion: 0.06
 Nodes (15): add_data(), add_stream(), add_tables(), Binary, CAB, change_sequence(), Control, Dialog (+7 more)
 
 ### Community 258 - ".cursor/skills/impeccable/scripts/lib/impeccable-paths.mjs"
-Cohesion: 0.07
-Nodes (47): CRITIQUE_DIR, firstExisting(), getDesignSidecarCandidates(), getDesignSidecarPath(), getImpeccableDir(), getLegacyLiveConfigPath(), getLegacyLiveServerPath(), getLegacyLiveSessionsDir() (+39 more)
+Cohesion: 0.06
+Nodes (58): kebab(), listSnapshotsForSlug(), main(), nowFilenameStamp(), parseFrontmatter(), readLatestSnapshot(), readTrend(), serializeFrontmatter() (+50 more)
 
 ### Community 259 - "tools_next/bin/libreoffice/program/python-core-3.8.19/lib/enum.py"
 Cohesion: 0.05
@@ -4580,24 +4631,24 @@ Cohesion: 0.06
 Nodes (15): classify_class_attrs(), classname(), Doc, getdoc(), spill(), spilldata(), spilldescriptors(), sort_attributes() (+7 more)
 
 ### Community 266 - "SFServices"
-Cohesion: 0.05
-Nodes (7): SFServices, SFWidgets, SF_Menu, SF_PopupMenu, SF_Toolbar, SF_ToolbarButton, _Singleton
+Cohesion: 0.04
+Nodes (11): SFDocuments, SF_CalcReference, SF_Chart, SF_FormControl, SF_Writer, SFServices, SFWidgets, SF_Menu (+3 more)
 
 ### Community 267 - "BaseProcess"
-Cohesion: 0.04
-Nodes (9): active_children(), AuthenticationString, BaseProcess, _cleanup(), _MainProcess, parent_process(), _ParentProcess, _cleanup_tests() (+1 more)
+Cohesion: 0.05
+Nodes (7): active_children(), AuthenticationString, BaseProcess, _cleanup(), _MainProcess, parent_process(), _ParentProcess
 
 ### Community 268 - "tools_next/bin/libreoffice/program/python-core-3.8.19/lib/turtle.py"
 Cohesion: 0.05
-Nodes (16): config_dict(), __forwardmethods(), getmethparlist(), _make_global_funcs(), __methodDict(), __methods(), readconfig(), Screen() (+8 more)
+Nodes (17): config_dict(), baba(), __forwardmethods(), getmethparlist(), _make_global_funcs(), __methodDict(), __methods(), readconfig() (+9 more)
 
 ### Community 269 - "tools_next/bin/libreoffice/program/python-core-3.8.19/lib/argparse.py"
 Cohesion: 0.06
 Nodes (15): Action, _AppendAction, _AppendConstAction, _copy_items(), _CountAction, _ExtendAction, _HelpAction, MetavarTypeHelpFormatter (+7 more)
 
 ### Community 270 - "BaseProcess"
-Cohesion: 0.07
-Nodes (3): AuthenticationString, BaseProcess, _MainProcess
+Cohesion: 0.05
+Nodes (8): State, active_children(), AuthenticationString, BaseProcess, _cleanup(), _MainProcess, parent_process(), _ParentProcess
 
 ### Community 271 - "received-env.mjs"
 Cohesion: 0.08
@@ -4612,12 +4663,12 @@ Cohesion: 0.07
 Nodes (50): __dirname, ensureServerRunning(), globToRegex(), appendOriginToDirective(), buildTagBlock(), commentClose(), commentOpen(), CONFIG_PATH (+42 more)
 
 ### Community 274 - "tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/contextlib.py"
-Cohesion: 0.06
-Nodes (11): AbstractAsyncContextManager, asynccontextmanager(), helper(), _AsyncGeneratorContextManager, contextmanager(), helper(), _GeneratorContextManager, _GeneratorContextManagerBase (+3 more)
+Cohesion: 0.05
+Nodes (14): AbstractContextManager, asynccontextmanager(), helper(), _AsyncGeneratorContextManager, closing, contextmanager(), helper(), _GeneratorContextManager (+6 more)
 
-### Community 275 - "AbstractEventLoopPolicy"
-Cohesion: 0.11
-Nodes (3): AbstractEventLoopPolicy, BaseDefaultEventLoopPolicy, _Local
+### Community 275 - "tools_next/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/events.py"
+Cohesion: 0.05
+Nodes (12): AbstractEventLoopPolicy, BaseDefaultEventLoopPolicy, _Local, get_child_watcher(), get_event_loop_policy(), _init_event_loop_policy(), new_event_loop(), _RunningLoop (+4 more)
 
 ### Community 276 - "tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/pkgutil.py"
 Cohesion: 0.06
@@ -4628,24 +4679,24 @@ Cohesion: 0.06
 Nodes (14): extend_path(), find_loader(), get_data(), get_importer(), get_loader(), _get_spec(), ImpImporter, ImpLoader (+6 more)
 
 ### Community 278 - "tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/turtle.py"
-Cohesion: 0.05
-Nodes (17): config_dict(), baba(), __forwardmethods(), getmethparlist(), _make_global_funcs(), __methodDict(), __methods(), readconfig() (+9 more)
+Cohesion: 0.06
+Nodes (14): config_dict(), __forwardmethods(), getmethparlist(), _make_global_funcs(), __methodDict(), __methods(), readconfig(), Screen() (+6 more)
 
 ### Community 279 - "tools_next/bin/libreoffice/program/python-core-3.8.19/lib/unittest/__init__.py"
-Cohesion: 0.05
-Nodes (18): DllCanUnloadNow(), DllGetClassObject(), _calc___package__(), __import__(), read_docstrings(), expectedFailure(), load_tests(), _FailedTest (+10 more)
+Cohesion: 0.09
+Nodes (7): load_tests(), _FailedTest, _jython_aware_splitext(), _make_failed_import_test(), _make_failed_load_tests(), _make_failed_test(), TestLoader
 
-### Community 280 - "tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/events.py"
-Cohesion: 0.05
-Nodes (14): AbstractEventLoopPolicy, BaseDefaultEventLoopPolicy, _Local, get_child_watcher(), get_event_loop_policy(), _init_event_loop_policy(), new_event_loop(), _RunningLoop (+6 more)
+### Community 280 - "AbstractEventLoopPolicy"
+Cohesion: 0.11
+Nodes (3): AbstractEventLoopPolicy, BaseDefaultEventLoopPolicy, _Local
 
 ### Community 281 - "tools_next/bin/libreoffice/program/python-core-3.8.19/lib/contextlib.py"
 Cohesion: 0.06
 Nodes (11): AbstractAsyncContextManager, asynccontextmanager(), helper(), _AsyncGeneratorContextManager, contextmanager(), helper(), _GeneratorContextManager, _GeneratorContextManagerBase (+3 more)
 
 ### Community 282 - ".cursor/skills/impeccable/scripts/live-inject.mjs"
-Cohesion: 0.07
-Nodes (50): __dirname, ensureServerRunning(), globToRegex(), appendOriginToDirective(), buildTagBlock(), commentClose(), commentOpen(), CONFIG_PATH (+42 more)
+Cohesion: 0.09
+Nodes (43): appendOriginToDirective(), buildTagBlock(), commentClose(), commentOpen(), CONFIG_PATH, detectLineEnding(), __dirname, ensureLiveGitIgnores() (+35 more)
 
 ### Community 283 - "telemetry.mjs"
 Cohesion: 0.08
@@ -4668,8 +4719,8 @@ Cohesion: 0.09
 Nodes (49): addOpToManualApplyChunk(), APPLY_EVENT_HARD_TIMEOUT_MS, APPLY_EVENT_SOFT_DEADLINE_MS, buildManualApplyAgentAction(), clearManualApplyTransaction(), collectManualApplyFiles(), compactManualApplyBatch(), compactManualApplyCandidates() (+41 more)
 
 ### Community 288 - "errno"
-Cohesion: 0.06
-Nodes (4): _SharedMemoryTracker, ResourceTracker, _make_filename(), SharedMemory
+Cohesion: 0.05
+Nodes (5): ResourceTracker, _make_filename(), SharedMemory, SemLock, spawnv_passfds()
 
 ### Community 289 - ".cursor/skills/impeccable/scripts/live/manual-apply.mjs"
 Cohesion: 0.09
@@ -4693,7 +4744,7 @@ Nodes (43): dependencies, lucide-react@^0.562.0, react@^18.3.1, react-dom@^18.3.
 
 ### Community 294 - "sazidhabib_javascript/package.json"
 Cohesion: 0.05
-Nodes (51): @emailjs/browser, maath, react-vertical-timeline-component, dependencies, @emailjs/browser@^4.4.1, framer-motion@^13.2.0, maath@^0.10.8, mysql2@^3.24.4 (+43 more)
+Nodes (50): @emailjs/browser, maath, react-vertical-timeline-component, dependencies, @emailjs/browser@^4.4.1, framer-motion@^13.2.0, maath@^0.10.8, mysql2@^3.24.4 (+42 more)
 
 ### Community 295 - "tools_next/lib/formats.js"
 Cohesion: 0.09
@@ -4753,11 +4804,11 @@ Nodes (50): dependencies, bcryptjs@^3.0.3, bijoy2unicode@^1.0.2, bnunicode2ansi@
 
 ### Community 313 - ".cursor/skills/impeccable/scripts/live-commit-manual-edits.mjs"
 Cohesion: 0.10
-Nodes (49): allEntryIds(), argVal(), buildRepairBatch(), candidatesForEntry(), changedFilesSinceSnapshot(), clearAppliedEntries(), collectApplyOwnedFiles(), collectRollbackFiles() (+41 more)
+Nodes (50): allEntryIds(), argVal(), buildRepairBatch(), candidatesForEntry(), changedFilesSinceSnapshot(), clearAppliedEntries(), collectApplyOwnedFiles(), collectRollbackFiles() (+42 more)
 
 ### Community 314 - ".cursor/skills/impeccable/scripts/live-manual-edit-evidence.mjs"
-Cohesion: 0.15
-Nodes (26): analyzeSourceHint(), buildCandidatesForOp(), buildContextHintsByRef(), buildManualEditEvidence(), collectSearchFiles(), countOps(), decodeBasicHtml(), escapeRegExp() (+18 more)
+Cohesion: 0.09
+Nodes (47): args, buffer, cwd, pageUrlFilter, remaining, compactManualLogText(), summarizeManualApplyFailures(), summarizeManualDiagnostics() (+39 more)
 
 ### Community 315 - "components/HeroSection.jsx"
 Cohesion: 0.08
@@ -4765,7 +4816,7 @@ Nodes (31): DownloadResult(), features, Features(), Footer(), Header(), HeroSect
 
 ### Community 316 - ".gemini/skills/impeccable/scripts/live-commit-manual-edits.mjs"
 Cohesion: 0.10
-Nodes (50): allEntryIds(), argVal(), buildRepairBatch(), candidatesForEntry(), changedFilesSinceSnapshot(), clearAppliedEntries(), collectApplyOwnedFiles(), collectRollbackFiles() (+42 more)
+Nodes (49): allEntryIds(), argVal(), buildRepairBatch(), candidatesForEntry(), changedFilesSinceSnapshot(), clearAppliedEntries(), collectApplyOwnedFiles(), collectRollbackFiles() (+41 more)
 
 ### Community 317 - "initPageChat"
 Cohesion: 0.08
@@ -4781,7 +4832,7 @@ Nodes (7): AddressList, AddrlistClass, mktime_tz(), parsedate(), parsedate_tz(),
 
 ### Community 320 - "tools-next-old/bin/libreoffice/program/access2base.py"
 Cohesion: 0.05
-Nodes (11): _BasicObject, _CommandBar, _CommandBarControl, _ErrorHandler(), _Event, _OptionGroup, _Property, _QueryDef (+3 more)
+Nodes (10): _BasicObject, _CommandBar, _CommandBarControl, _ErrorHandler(), _Event, _OptionGroup, _Property, _QueryDef (+2 more)
 
 ### Community 321 - "tools_next/bin/libreoffice/program/python-core-3.8.19/lib/tempfile.py"
 Cohesion: 0.06
@@ -4796,8 +4847,8 @@ Cohesion: 0.07
 Nodes (11): AsyncIterable, AsyncIterator, Callable, _check_methods(), Collection, Container, Hashable, Iterable (+3 more)
 
 ### Community 324 - "tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/_collections_abc.py"
-Cohesion: 0.07
-Nodes (11): AsyncIterable, AsyncIterator, Callable, _check_methods(), Collection, Container, Hashable, Iterable (+3 more)
+Cohesion: 0.06
+Nodes (13): AsyncIterable, AsyncIterator, Awaitable, Callable, _check_methods(), Collection, Container, Coroutine (+5 more)
 
 ### Community 325 - "AddrlistClass"
 Cohesion: 0.06
@@ -4819,13 +4870,13 @@ Nodes (25): _findclass(), _finddoc(), findsource(), getabsfile(), getclosurevars
 Cohesion: 0.07
 Nodes (7): doModuleCleanups(), BaseTestSuite, _call_if_exists(), _DebugResult, _ErrorHolder, _isnotsuite(), TestSuite
 
-### Community 333 - "TextIOWrapper"
-Cohesion: 0.09
-Nodes (3): TextIOWrapper, _reset_encoder(), UnsupportedOperation
-
 ### Community 335 - "BaseTestSuite"
 Cohesion: 0.07
 Nodes (7): doModuleCleanups(), BaseTestSuite, _call_if_exists(), _DebugResult, _ErrorHolder, _isnotsuite(), TestSuite
+
+### Community 336 - "BaseHandler"
+Cohesion: 0.03
+Nodes (14): BaseCGIHandler, BaseHandler, CGIHandler, format_date_time(), IISCGIHandler, _needs_transcode(), read_environ(), SimpleHandler (+6 more)
 
 ### Community 337 - "el"
 Cohesion: 0.08
@@ -4852,8 +4903,8 @@ Cohesion: 0.08
 Nodes (3): _SelectorDatagramTransport, _SelectorSocketTransport, _SelectorTransport
 
 ### Community 343 - "tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/multiprocessing/reduction.py"
-Cohesion: 0.05
-Nodes (18): AbstractReducer, _C, dump(), DupFd(), DupHandle, duplicate(), ForkingPickler, _rebuild_partial() (+10 more)
+Cohesion: 0.04
+Nodes (20): AbstractReducer, _C, dump(), DupFd(), DupHandle, duplicate(), ForkingPickler, _rebuild_partial() (+12 more)
 
 ### Community 344 - "tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/zipimport.py"
 Cohesion: 0.07
@@ -4869,7 +4920,7 @@ Nodes (25): _85encode(), a85decode(), a85encode(), b16decode(), b16encode(), b32
 
 ### Community 347 - "tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/lib2to3/patcomp.py"
 Cohesion: 0.06
-Nodes (10): FixInput, compile_pattern(), pattern_convert(), PatternCompiler, PatternSyntaxError, tokenize_wrapper(), _type_of_literal(), generate_matches() (+2 more)
+Nodes (9): compile_pattern(), pattern_convert(), PatternCompiler, PatternSyntaxError, tokenize_wrapper(), _type_of_literal(), generate_matches(), NodePattern (+1 more)
 
 ### Community 348 - "babu_project/server/package.json"
 Cohesion: 0.06
@@ -4885,11 +4936,15 @@ Nodes (49): actionLabel(), applyConfigureBarChrome(), bindConfigureCountPillTool
 
 ### Community 351 - "sazidhabib_javascript_mordern/components/Skills.jsx"
 Cohesion: 0.12
-Nodes (34): react-parallax-tilt, ProjectDetailsPage(), About(), ServiceCard(), serviceMetadata, EarthCanvas, Contact(), Experience() (+26 more)
+Nodes (33): react-parallax-tilt, ProjectDetailsPage(), About(), ServiceCard(), serviceMetadata, Experience(), ExperienceCard(), categoryIcons (+25 more)
+
+### Community 352 - "IocpProactor"
+Cohesion: 0.07
+Nodes (4): IocpProactor, finish_recv(), finish_send(), _OverlappedFuture
 
 ### Community 353 - "TPen"
-Cohesion: 0.05
-Nodes (4): lt(), demo2(), switchpen(), TPen
+Cohesion: 0.06
+Nodes (3): demo2(), switchpen(), TPen
 
 ### Community 354 - ".agents/skills/impeccable/scripts/live-server.mjs"
 Cohesion: 0.09
@@ -4916,8 +4971,8 @@ Cohesion: 0.09
 Nodes (44): assembleLiveBrowserScript(), assertLiveBrowserScriptParts(), LIVE_BROWSER_SCRIPT_PARTS, readLiveBrowserScriptParts(), resolveLiveBrowserScriptParts(), acknowledgePendingEvent(), activeSessionSummaries(), agentPollingConnected() (+36 more)
 
 ### Community 360 - ".cursor/skills/impeccable/scripts/live/svelte-component.mjs"
-Cohesion: 0.10
-Nodes (45): applyLegacyDeferredAcceptsOnStartup(), appendCssToSvelteStyle(), appendSanitizedCssRule(), applyDeferredSvelteComponentAccepts(), bakeParamValuesInCss(), buildInsertVariantStub(), buildPropContract(), buildPropsScript() (+37 more)
+Cohesion: 0.09
+Nodes (47): applyLegacyDeferredAcceptsOnStartup(), appendCssToSvelteStyle(), appendSanitizedCssRule(), applyDeferredSvelteComponentAccepts(), bakeParamValuesInCss(), buildInsertVariantStub(), buildPropContract(), buildPropsScript() (+39 more)
 
 ### Community 361 - ".gemini/skills/impeccable/scripts/live-server.mjs"
 Cohesion: 0.09
@@ -4928,8 +4983,8 @@ Cohesion: 0.10
 Nodes (45): applyLegacyDeferredAcceptsOnStartup(), appendCssToSvelteStyle(), appendSanitizedCssRule(), applyDeferredSvelteComponentAccepts(), bakeParamValuesInCss(), buildInsertVariantStub(), buildPropContract(), buildPropsScript() (+37 more)
 
 ### Community 363 - "initDb"
-Cohesion: 0.05
-Nodes (109): POST(), GET(), GET(), DELETE(), GET(), PUT(), GET(), POST() (+101 more)
+Cohesion: 0.12
+Nodes (41): DELETE(), GET(), PUT(), GET(), POST(), DELETE(), GET(), PUT() (+33 more)
 
 ### Community 364 - "Comprehensive Career Strategy & Engineering Roadmap"
 Cohesion: 0.04
@@ -4968,8 +5023,8 @@ Cohesion: 0.05
 Nodes (9): Client(), Connection, Listener, Pipe(), active_children(), Namespace, Pool(), Value (+1 more)
 
 ### Community 373 - "lib/types.ts"
-Cohesion: 0.07
-Nodes (24): DashboardPage(), AdminConfigTab(), AdminConfigTabProps, EditProductModalProps, Header(), HeaderProps, LogsTab(), LogsTabProps (+16 more)
+Cohesion: 0.14
+Nodes (19): AdminConfigTabProps, EditProductModalProps, LogsTab(), LogsTabProps, ScraperTabProps, StagingTabProps, StatsOverview(), StatsOverviewProps (+11 more)
 
 ### Community 374 - "verifyAdmin"
 Cohesion: 0.03
@@ -4977,7 +5032,7 @@ Nodes (86): generateToken(), getProfile(), loginUser(), createCategory(), delete
 
 ### Community 375 - "foodordering_system/package.json"
 Cohesion: 0.06
-Nodes (46): dependencies, bcryptjs@^3.0.3, lucide-react@^1.33.0, mysql2@^3.11.0, next@^16.3.2, react@19.2.4, react-dom@19.2.4, react-toastify@^11.1.0 (+38 more)
+Nodes (47): dependencies, bcryptjs@^3.0.3, leaflet@^1.9.4, lucide-react@^1.33.0, mysql2@^3.11.0, next@^16.3.2, react@19.2.4, react-dom@19.2.4 (+39 more)
 
 ### Community 376 - "photocard_next/client/package.json"
 Cohesion: 0.06
@@ -5009,7 +5064,7 @@ Nodes (45): applyLegacyDeferredAcceptsOnStartup(), appendCssToSvelteStyle(), app
 
 ### Community 390 - "tools_next/bin/libreoffice/program/access2base.py"
 Cohesion: 0.05
-Nodes (10): _BasicObject, _CommandBar, _CommandBarControl, _ErrorHandler(), _Event, _OptionGroup, _Property, _QueryDef (+2 more)
+Nodes (11): _BasicObject, _CommandBar, _CommandBarControl, _ErrorHandler(), _Event, _OptionGroup, _Property, _QueryDef (+3 more)
 
 ### Community 391 - "tools_next/bin/libreoffice/program/python-core-3.8.19/lib/wsgiref/validate.py"
 Cohesion: 0.08
@@ -5017,7 +5072,15 @@ Nodes (19): assert_(), check_content_type(), check_environ(), check_errors(), ch
 
 ### Community 392 - "tools_next/bin/libreoffice/program/python-core-3.8.19/lib/multiprocessing/dummy/__init__.py"
 Cohesion: 0.05
-Nodes (9): Client(), Connection, Listener, Pipe(), active_children(), Namespace, Pool(), Value (+1 more)
+Nodes (8): Client(), Connection, Listener, Pipe(), Namespace, Pool(), Value, ThreadPool
+
+### Community 393 - "ModuleFinder"
+Cohesion: 0.09
+Nodes (4): _find_module(), Module, ModuleFinder, test()
+
+### Community 394 - "ModuleFinder"
+Cohesion: 0.09
+Nodes (4): _find_module(), Module, ModuleFinder, test()
 
 ### Community 395 - "tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/wsgiref/validate.py"
 Cohesion: 0.08
@@ -5033,7 +5096,7 @@ Nodes (45): dependencies, bcryptjs@^3.0.3, clsx@^2.1.1, lucide-react@^1.48.0, my
 
 ### Community 398 - "initDb"
 Cohesion: 0.08
-Nodes (46): POST(), DELETE(), GET(), POST(), PUT(), DELETE(), GET(), POST() (+38 more)
+Nodes (45): DELETE(), GET(), POST(), PUT(), DELETE(), GET(), POST(), scanLocalAssets() (+37 more)
 
 ### Community 400 - "tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/unittest/case.py"
 Cohesion: 0.05
@@ -5067,9 +5130,9 @@ Nodes (19): _check_for_unavailable_sdk(), compiler_fixup(), customize_compiler()
 Cohesion: 0.07
 Nodes (19): _check_for_unavailable_sdk(), compiler_fixup(), customize_compiler(), customize_config_vars(), _default_sysroot(), _find_appropriate_compiler(), _find_build_tool(), _find_executable() (+11 more)
 
-### Community 412 - "tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/format_helpers.py"
-Cohesion: 0.06
-Nodes (12): _format_callbacks(), format_cb(), _future_repr_info(), _task_repr_info(), _format_coroutine(), get_name(), Handle, TimerHandle (+4 more)
+### Community 412 - "tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/coroutines.py"
+Cohesion: 0.04
+Nodes (14): _format_callbacks(), format_cb(), _future_repr_info(), _task_get_stack(), _task_print_stack(), _task_repr_info(), _SendfileMode, CoroWrapper (+6 more)
 
 ### Community 413 - "tools_next/bin/libreoffice/program/python-core-3.8.19/lib/imaplib.py"
 Cohesion: 0.08
@@ -5095,25 +5158,17 @@ Nodes (11): Platform, _SF_Dictionary__ConvertToJson(), _SF_Dictionary__ImportFro
 Cohesion: 0.07
 Nodes (13): _class_escape(), _escape(), fix_flags(), parse(), _parse(), _parse_flags(), _parse_sub(), parse_template() (+5 more)
 
-### Community 419 - "db/index.js"
-Cohesion: 0.11
-Nodes (26): DELETE(), GET(), mockAccounts, POST(), POST(), GET(), GET(), GET() (+18 more)
+### Community 419 - "initDB"
+Cohesion: 0.17
+Nodes (12): DELETE(), GET(), mockAccounts, POST(), POST(), GET(), initDB(), SocialAccount (+4 more)
 
 ### Community 421 - ".cursor/skills/impeccable/scripts/context.mjs"
-Cohesion: 0.08
-Nodes (39): buildUpdateDirective(), cli(), compareSemver(), computeUpdateDirective(), DESIGN_NAMES, extractRegister(), FALLBACK_DIRS, fetchLatestSkillVersion() (+31 more)
+Cohesion: 0.09
+Nodes (35): buildUpdateDirective(), cli(), compareSemver(), computeUpdateDirective(), DESIGN_NAMES, extractRegister(), FALLBACK_DIRS, fetchLatestSkillVersion() (+27 more)
 
 ### Community 422 - "thread"
-Cohesion: 0.13
-Nodes (4): _possibly_sorted(), recursive_repr(), decorating_function(), Repr
-
-### Community 423 - "._unsupported"
-Cohesion: 0.05
-Nodes (3): BufferedIOBase, RawIOBase, TextIOBase
-
-### Community 425 - "._unsupported"
-Cohesion: 0.06
-Nodes (3): BufferedIOBase, RawIOBase, TextIOBase
+Cohesion: 0.07
+Nodes (8): _possibly_sorted(), recursive_repr(), decorating_function(), Repr, _possibly_sorted(), recursive_repr(), decorating_function(), Repr
 
 ### Community 426 - "editor/page.tsx"
 Cohesion: 0.09
@@ -5122,10 +5177,6 @@ Nodes (21): EditorPage(), EditorHeader(), EditorHeaderProps, EditorSidebar(), Ed
 ### Community 427 - "tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/lib2to3/refactor.py"
 Cohesion: 0.06
 Nodes (12): diff_texts(), main(), StdoutRefactoringTool, warn(), _detect_future_features(), _EveryNode, FixerError, get_all_fix_names() (+4 more)
-
-### Community 428 - "tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/wsgiref/handlers.py"
-Cohesion: 0.06
-Nodes (14): BaseCGIHandler, CGIHandler, format_date_time(), IISCGIHandler, _needs_transcode(), read_environ(), SimpleHandler, application_uri() (+6 more)
 
 ### Community 429 - "tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/ntpath.py"
 Cohesion: 0.09
@@ -5148,20 +5199,20 @@ Cohesion: 0.07
 Nodes (23): formatargspec(), _add_filter(), _filters_mutated(), filterwarnings(), formatwarning(), _formatwarnmsg(), _formatwarnmsg_impl(), _getaction() (+15 more)
 
 ### Community 434 - "registry.js"
-Cohesion: 0.07
-Nodes (6): LinkedInAdapter, MetaAdapter, TwitterAdapter, YouTubeAdapter, BaseSocialAdapter, adapters
+Cohesion: 0.10
+Nodes (4): MetaAdapter, YouTubeAdapter, BaseSocialAdapter, adapters
 
 ### Community 435 - "E-Commerce Platform Architecture & Design Specification"
-Cohesion: 0.06
-Nodes (33): 1. Understanding Summary, 2. Non-Functional Requirements & Explicit Assumptions, 3. Decision Log, 4. System Architecture & Deployment Stack, 5. Extensible Catalog & Category Data Model, 6. Cart, Checkout, Payments & Order Flow, 7. Storefront & Built-in Admin Panel Components, 8. Security, Error Handling, Edge Cases & Testing Strategy (+25 more)
+Cohesion: 0.04
+Nodes (54): ALLOWED_FOLDERS, POST(), 1. Understanding Summary, 2. Non-Functional Requirements & Explicit Assumptions, 3. Decision Log, 4. System Architecture & Deployment Stack, 5. Extensible Catalog & Category Data Model, 6. Cart, Checkout, Payments & Order Flow (+46 more)
 
 ### Community 436 - "hrms - Copy/package.json"
 Cohesion: 0.06
 Nodes (43): dependencies, bcryptjs@^3.0.3, clsx@^2.1.1, lucide-react@^1.48.0, mysql2@^3.24.3, next@^16.3.7, react@19.2.4, react-dom@19.2.4 (+35 more)
 
 ### Community 437 - "sazidhabib_javascript/components/Skills.jsx"
-Cohesion: 0.13
-Nodes (30): ProjectDetailsPage(), About(), ServiceCard(), serviceMetadata, EarthCanvas, Contact(), Experience(), ExperienceCard() (+22 more)
+Cohesion: 0.11
+Nodes (33): defaultTechnologies, ProjectDetailsPage(), About(), ServiceCard(), serviceMetadata, Experience(), ExperienceCard(), Navbar() (+25 more)
 
 ### Community 438 - "__l12n__"
 Cohesion: 0.08
@@ -5217,23 +5268,11 @@ Nodes (39): hasGeneratedHeader(), HEADER_MARKERS, isGeneratedFile(), isGitIgnore
 
 ### Community 454 - "CheckoutWizardModal.jsx"
 Cohesion: 0.09
-Nodes (27): LiveOrdersReceiver(), EmbedMenuPage(), geistMono, geistSans, metadata, RootLayout(), MenuPage(), OrderTrackingPage() (+19 more)
+Nodes (26): LiveOrdersReceiver(), EmbedMenuPage(), geistMono, geistSans, metadata, RootLayout(), MenuPage(), OrderTrackingPage() (+18 more)
 
 ### Community 455 - "Server"
-Cohesion: 0.06
-Nodes (7): PipeServer, ProactorEventLoop, _WindowsSubprocessTransport, callback(), pipe(), PipeHandle, Popen
-
-### Community 456 - "_NamespacePath"
-Cohesion: 0.06
-Nodes (3): _NamespaceLoader, _NamespacePath, PathFinder
-
-### Community 457 - "FileIO"
 Cohesion: 0.04
-Nodes (3): FileIO, IOBase, UnsupportedOperation
-
-### Community 458 - "_NamespacePath"
-Cohesion: 0.06
-Nodes (3): _NamespaceLoader, _NamespacePath, PathFinder
+Nodes (9): Server, sleep(), PipeServer, ProactorEventLoop, _WindowsSubprocessTransport, callback(), pipe(), PipeHandle (+1 more)
 
 ### Community 459 - "__l12n__"
 Cohesion: 0.08
@@ -5259,17 +5298,13 @@ Nodes (4): compress(), decompress(), LZMAFile, open()
 Cohesion: 0.07
 Nodes (3): failfast(), inner(), TestResult
 
-### Community 465 - "tools-next-old/bin/libreoffice/program/unohelper.py"
-Cohesion: 0.06
-Nodes (13): Base, createSingleServiceFactory(), CurrentContext, _FactoryHelper_, getComponentFactoryHelper(), ImplementationEntry, ImplementationHelper, _ImplementationHelperEntry (+5 more)
-
 ### Community 466 - "Lambda rendering on AWS"
 Cohesion: 0.05
 Nodes (38): Archive size and `.hyperframesignore`, Authentication, cloud — HeyGen-hosted rendering (zero-infra), Fire-and-forget and webhooks, Managing renders, Render options, Safe retries, Templates and variables (+30 more)
 
 ### Community 467 - "transcript-cut.mjs"
-Cohesion: 0.11
-Nodes (37): frameRateNumber(), IMAGE_EXTENSIONS, OUTPUT_IMAGE_EXTENSIONS, privateStagingOutput(), probe(), processImage(), processVideo(), run() (+29 more)
+Cohesion: 0.10
+Nodes (38): frameRateNumber(), IMAGE_EXTENSIONS, OUTPUT_IMAGE_EXTENSIONS, privateStagingOutput(), probe(), processImage(), processVideo(), run() (+30 more)
 
 ### Community 468 - "videoeiditor/package.json"
 Cohesion: 0.07
@@ -5292,12 +5327,12 @@ Cohesion: 0.07
 Nodes (25): FORBIDDEN_MANUAL_EDIT_TEXT_CHARS, INSERT_POSITIONS, isValidId(), isValidVariantId(), validateAnnotationFields(), validateEvent(), validateInsertGenerate(), validateManualEditEvent() (+17 more)
 
 ### Community 473 - "time"
-Cohesion: 0.01
-Nodes (64): launch_stealth(), login_and_fetch(), get_all_credentials(), get_credential(), has_credential(), _load(), launch_stealth(), login_and_fetch() (+56 more)
+Cohesion: 0.02
+Nodes (33): launch_stealth(), login_and_fetch(), launch_stealth(), login_and_fetch(), launch_stealth(), login_and_fetch(), launch_stealth(), login_and_fetch() (+25 more)
 
 ### Community 474 - "tools_next/bin/libreoffice/program/python-core-3.8.19/lib/email/utils.py"
-Cohesion: 0.06
-Nodes (12): collapse_rfc2231_value(), decode_params(), decode_rfc2231(), encode_rfc2231(), format_datetime(), _format_timetuple_and_zone(), formataddr(), formatdate() (+4 more)
+Cohesion: 0.05
+Nodes (14): collapse_rfc2231_value(), decode_params(), decode_rfc2231(), encode_rfc2231(), format_datetime(), _format_timetuple_and_zone(), formataddr(), formatdate() (+6 more)
 
 ### Community 475 - "BaseSubprocessTransport"
 Cohesion: 0.08
@@ -5308,7 +5343,7 @@ Cohesion: 0.07
 Nodes (3): failfast(), inner(), TestResult
 
 ### Community 477 - "ConfigGroup"
-Cohesion: 0.09
+Cohesion: 0.10
 Nodes (9): CGAgenda, CGTopic, ConfigGroup, ConfigSet, CGFax, CGFaxWizard, CGLetter, CGLetterWizard (+1 more)
 
 ### Community 478 - ".cursor/skills/impeccable/scripts/detector/detect-antipatterns-browser.js"
@@ -5335,9 +5370,9 @@ Nodes (4): compact_traceback(), dispatcher, file_dispatcher, _strerror()
 Cohesion: 0.08
 Nodes (17): does_tree_import(), _find(), find_binding(), find_indentation(), find_root(), FromImport(), ImportAndCall(), is_import() (+9 more)
 
-### Community 487 - "tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/lib2to3/fixer_util.py"
-Cohesion: 0.08
-Nodes (17): does_tree_import(), _find(), find_binding(), find_indentation(), find_root(), FromImport(), ImportAndCall(), is_import() (+9 more)
+### Community 487 - ".get_code"
+Cohesion: 0.06
+Nodes (10): _classify_pyc(), _code_to_hash_pyc(), _code_to_timestamp_pyc(), _compile_bytecode(), decode_source(), _pack_uint32(), SourceLoader, _unpack_uint32() (+2 more)
 
 ### Community 489 - "initGlobalBar"
 Cohesion: 0.09
@@ -5352,12 +5387,16 @@ Cohesion: 0.08
 Nodes (15): _check_signature(), checksig(), _copy_func_details(), create_autospec(), _delegating_property(), _get_iter(), _get_signature_object(), _get_target() (+7 more)
 
 ### Community 494 - "tools_next/bin/libreoffice/program/python-core-3.8.19/lib/_strptime.py"
-Cohesion: 0.09
-Nodes (7): _calc_julian_from_U_or_W(), _calc_julian_from_V(), _getlang(), _strptime(), _strptime_datetime(), _strptime_time(), TimeRE
+Cohesion: 0.07
+Nodes (8): _calc_julian_from_U_or_W(), _calc_julian_from_V(), _getlang(), LocaleTime, _strptime(), _strptime_datetime(), _strptime_time(), TimeRE
+
+### Community 495 - "tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/importlib/util.py"
+Cohesion: 0.06
+Nodes (11): find_spec(), _find_spec_from_path(), LazyLoader, _LazyModule, module_for_loader(), module_for_loader_wrapper(), _module_to_load(), resolve_name() (+3 more)
 
 ### Community 496 - "tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/_strptime.py"
-Cohesion: 0.10
-Nodes (7): _calc_julian_from_U_or_W(), _calc_julian_from_V(), _getlang(), LocaleTime, _strptime(), _strptime_datetime(), _strptime_time()
+Cohesion: 0.07
+Nodes (8): _calc_julian_from_U_or_W(), _calc_julian_from_V(), _getlang(), LocaleTime, _strptime(), _strptime_datetime(), _strptime_time(), TimeRE
 
 ### Community 497 - "ConfigGroup"
 Cohesion: 0.10
@@ -5372,8 +5411,8 @@ Cohesion: 0.09
 Nodes (38): applyParamValue(), barPaletteForTheme(), brandMarkSvg(), buildDesignHeader(), buildParamsPanel(), cursorForInsertAxis(), designPanelCss(), detectPageTheme() (+30 more)
 
 ### Community 500 - "bgm.mjs"
-Cohesion: 0.08
-Nodes (30): Background music (BGM), Driving it from the request, Failure modes, HeyGen retrieval (default), Local generation (fallback) — Lyria → MusicGen, Lyria knobs (direct recipe use), Mood inference (the generate prompt), BGM_PY_DEPS (+22 more)
+Cohesion: 0.07
+Nodes (32): Background music (BGM), Driving it from the request, Failure modes, HeyGen retrieval (default), Local generation (fallback) — Lyria → MusicGen, Lyria knobs (direct recipe use), Mood inference (the generate prompt), BGM_PY_DEPS (+24 more)
 
 ### Community 501 - "foodordering_system_old/package.json"
 Cohesion: 0.07
@@ -5385,7 +5424,7 @@ Nodes (38): applyParamValue(), barPaletteForTheme(), brandMarkSvg(), buildDesign
 
 ### Community 503 - "app/lib/auth.js"
 Cohesion: 0.09
-Nodes (21): ALLOWED_TYPES, POST(), anonymizeIp(), getAnalyticsStats(), getDashboardStats(), trackEvent(), trackPageView(), getAccessToken() (+13 more)
+Nodes (17): anonymizeIp(), getAnalyticsStats(), getDashboardStats(), trackEvent(), trackPageView(), getAccessToken(), getCurrentUser(), verifyAccessToken() (+9 more)
 
 ### Community 504 - "ArgumentParser"
 Cohesion: 0.11
@@ -5432,8 +5471,8 @@ Cohesion: 0.08
 Nodes (15): _encode_base64(), _encode_text(), _finalize_set(), _prepare_set(), set_bytes_content(), set_message_content(), set_text_content(), decode() (+7 more)
 
 ### Community 518 - "tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/lib2to3/pytree.py"
-Cohesion: 0.06
-Nodes (6): FixHasKey, BasePattern, convert(), LeafPattern, NegatedPattern, type_repr()
+Cohesion: 0.07
+Nodes (4): BasePattern, LeafPattern, NegatedPattern, type_repr()
 
 ### Community 522 - "tools_next/bin/libreoffice/program/python-core-3.8.19/lib/lib2to3/pytree.py"
 Cohesion: 0.06
@@ -5447,13 +5486,13 @@ Nodes (38): context, dockerfile, build, container_name, depends_on, environment,
 Cohesion: 0.07
 Nodes (38): dependencies, lucide-react@^1.41.0, mysql2@^3.12.0, next@^16.3.4, react@19.2.4, react-dom@19.2.4, sequelize@^6.37.5, sharp@^0.35.4 (+30 more)
 
-### Community 525 - "InspectLoader"
-Cohesion: 0.06
-Nodes (6): ExecutionLoader, FileLoader, InspectLoader, Loader, ResourceLoader, SourceLoader
+### Community 525 - "tools_next/bin/libreoffice/program/python-core-3.8.19/lib/importlib/abc.py"
+Cohesion: 0.03
+Nodes (13): ExecutionLoader, FileLoader, Finder, InspectLoader, Loader, MetaPathFinder, PathEntryFinder, ResourceLoader (+5 more)
 
-### Community 526 - ".agents/skills/impeccable/scripts/detector/engines/static-html/detect-html.mjs"
-Cohesion: 0.09
-Nodes (24): runTextContentAnalyzers(), buildStaticWindow(), collectStaticCssText(), StaticDocument, checkStaticPageTypography(), detectHtml(), STATIC_ELEMENT_RULES, checkHtmlPatterns() (+16 more)
+### Community 526 - "realsteat_next/app/page.tsx"
+Cohesion: 0.08
+Nodes (24): Home(), ProjectsContent(), ProjectsPage(), defaultImages, HeroSlider(), HeroSliderProps, locations, LocationsSection() (+16 more)
 
 ### Community 527 - "Random"
 Cohesion: 0.03
@@ -5466,10 +5505,6 @@ Nodes (4): main(), addToZip(), _strip_extra(), ZipFile
 ### Community 529 - "tools-next-old/lib/conversions.js"
 Cohesion: 0.04
 Nodes (85): checkPrinter(), GET(), getSubnetIPs(), POST(), checkPrinter(), GET(), getSubnetIPs(), POST() (+77 more)
-
-### Community 530 - "dispatcher"
-Cohesion: 0.09
-Nodes (3): dispatcher, dispatcher_with_send, file_dispatcher
 
 ### Community 531 - "Random"
 Cohesion: 0.03
@@ -5524,12 +5559,12 @@ Cohesion: 0.06
 Nodes (8): allocate_lock(), exit(), interrupt_main(), LockType, RLock, _set_sentinel(), stack_size(), start_new_thread()
 
 ### Community 548 - "foodordering_system_old/lib/dataStore.js"
-Cohesion: 0.11
-Nodes (29): POST(), GET(), POST(), GET(), addMenuItem(), getRestaurantBySlug(), toggleItemAvailability(), defaultRestaurant (+21 more)
+Cohesion: 0.06
+Nodes (54): POST(), GET(), POST(), GET(), GET(), PUT(), verifyAuth(), checkSuperAdmin() (+46 more)
 
 ### Community 549 - "Improve Copy Systematically"
-Cohesion: 0.09
-Nodes (19): After This File, Codex: Visual Direction & Asset Production, Four stop points before code, Step A: Explore Directions with the User, Step B: Generate the Brand Palette First, Step C: Generate 1-3 Visual Mocks Against the Palette, Step D: Approval Loop, Step E: Mock Fidelity Inventory (+11 more)
+Cohesion: 0.06
+Nodes (32): After This File, Codex: Visual Direction & Asset Production, Four stop points before code, Step A: Explore Directions with the User, Step B: Generate the Brand Palette First, Step C: Generate 1-3 Visual Mocks Against the Palette, Step D: Approval Loop, Step E: Mock Fidelity Inventory (+24 more)
 
 ### Community 550 - "nextidea-javascript/server.js"
 Cohesion: 0.08
@@ -5543,17 +5578,13 @@ Nodes (5): _debug(), DefaultCookiePolicy, eff_request_host(), request_path(), re
 Cohesion: 0.08
 Nodes (3): HTMLDoc, _is_bound_method(), isdata()
 
-### Community 555 - "ScriptBrowseNode"
-Cohesion: 0.07
-Nodes (3): DirBrowseNode, FileBrowseNode, ScriptBrowseNode
-
 ### Community 557 - "BaseProtocol"
-Cohesion: 0.05
-Nodes (5): BaseProtocol, BufferedProtocol, DatagramProtocol, Protocol, SubprocessProtocol
+Cohesion: 0.04
+Nodes (8): BaseProtocol, BufferedProtocol, DatagramProtocol, _feed_data_to_buffered_proto(), Protocol, SubprocessProtocol, _create_transport_context(), SSLProtocol
 
 ### Community 558 - "_SelectorSocketTransport"
-Cohesion: 0.08
-Nodes (3): _SelectorDatagramTransport, _SelectorSocketTransport, _SelectorTransport
+Cohesion: 0.06
+Nodes (4): _SelectorDatagramTransport, _SelectorSocketTransport, _SelectorTransport, _test_selector_event()
 
 ### Community 560 - "DefaultCookiePolicy"
 Cohesion: 0.09
@@ -5587,9 +5618,9 @@ Nodes (7): Dialect, DictReader, DictWriter, excel, excel_tab, Sniffer, unix_dial
 Cohesion: 0.06
 Nodes (5): BsdDbShelf, _ClosedDict, DbfilenameShelf, open(), Shelf
 
-### Community 569 - "monthrange"
-Cohesion: 0.17
-Nodes (5): IllegalMonthError, IllegalWeekdayError, monthrange(), setfirstweekday(), weekday()
+### Community 569 - "deploy_package/src/app/service-center/page.jsx"
+Cohesion: 0.10
+Nodes (21): inter, metadata, RootLayout(), ServiceCenterPage(), Footer(), PageLayout(), Providers(), ServiceCenterHero() (+13 more)
 
 ### Community 571 - "autopost/package.json"
 Cohesion: 0.07
@@ -5599,9 +5630,13 @@ Nodes (36): dependencies, cheerio@^1.2.0, lucide-react@^1.48.0, next@16.3.6, rea
 Cohesion: 0.12
 Nodes (15): Assess Adaptation Challenge, Content Adaptation, Desktop Adaptation (Mobile → Desktop), Email Adaptation (Web → Email), Implement Adaptations, Layout Adaptation Techniques, Mobile Adaptation (Desktop → Mobile), Navigation Adaptation (+7 more)
 
-### Community 573 - "deploy_package/router/index.js"
-Cohesion: 0.04
-Nodes (61): generateToken(), getProfile(), loginUser(), createCategory(), deleteCategory(), fallbackCategories, getCategories(), updateCategory() (+53 more)
+### Community 573 - ".gemini/skills/impeccable/scripts/detector/engines/static-html/detect-html.mjs"
+Cohesion: 0.09
+Nodes (24): runTextContentAnalyzers(), buildStaticWindow(), collectStaticCssText(), StaticDocument, checkStaticPageTypography(), detectHtml(), STATIC_ELEMENT_RULES, checkHtmlPatterns() (+16 more)
+
+### Community 574 - "hrms/lib/db/models/index.js"
+Cohesion: 0.12
+Nodes (15): DELETE(), GET(), Department, Employee, ImmigrationRecord, LeaveRequest, MediaFile, RightToWork (+7 more)
 
 ### Community 575 - "GSAP Plugins"
 Cohesion: 0.05
@@ -5613,7 +5648,7 @@ Nodes (36): Admin Panel Structure, `/app` - Next.js App Router (Frontend & Full-
 
 ### Community 577 - "TextCalendar"
 Cohesion: 0.05
-Nodes (13): different_locale, format(), formatstring(), HTMLCalendar, isleap(), leapdays(), LocaleHTMLCalendar, LocaleTextCalendar (+5 more)
+Nodes (18): different_locale, HTMLCalendar, IllegalMonthError, IllegalWeekdayError, isleap(), leapdays(), LocaleHTMLCalendar, LocaleTextCalendar (+10 more)
 
 ### Community 579 - "_Pickler"
 Cohesion: 0.11
@@ -5647,13 +5682,13 @@ Nodes (8): add_type(), guess_all_extensions(), guess_extension(), guess_type(), 
 Cohesion: 0.08
 Nodes (8): add_type(), guess_all_extensions(), guess_extension(), guess_type(), init(), _main(), MimeTypes, read_mime_types()
 
-### Community 588 - "x-ai/components/ui/context-menu.tsx"
+### Community 588 - "x-ai/components/ui/dropdown-menu.tsx"
 Cohesion: 0.06
-Nodes (18): ContextMenuCheckboxItem(), ContextMenuContent(), ContextMenuItem(), ContextMenuLabel(), ContextMenuRadioItem(), ContextMenuSeparator(), ContextMenuShortcut(), ContextMenuSubContent() (+10 more)
+Nodes (18): DropdownMenuCheckboxItem(), DropdownMenuContent(), DropdownMenuItem(), DropdownMenuLabel(), DropdownMenuRadioItem(), DropdownMenuSeparator(), DropdownMenuShortcut(), DropdownMenuSubContent() (+10 more)
 
-### Community 589 - "glossory_type/app/api/media/upload/route.ts"
-Cohesion: 0.11
-Nodes (21): ALLOWED_FOLDERS, POST(), getMediaAdapter(), LocalMediaAdapter, readS3Config(), S3Config, S3MediaAdapter, detectImageMimeFromMagicBytes() (+13 more)
+### Community 589 - "ExtensionFileLoader"
+Cohesion: 0.06
+Nodes (3): _check_name(), ExtensionFileLoader, _LoaderBasics
 
 ### Community 590 - "nextidea-typescript/app/page.tsx"
 Cohesion: 0.09
@@ -5668,16 +5703,16 @@ Cohesion: 0.09
 Nodes (23): getDOMImplementation(), _good_enough(), _parse_feature_string(), registerDOMImplementation(), DOMException, DomstringSizeErr, HierarchyRequestErr, IndexSizeErr (+15 more)
 
 ### Community 594 - "SFScriptForge"
-Cohesion: 0.05
-Nodes (5): SFScriptForge, SF_Array, SF_Dictionary, SF_Platform, SF_String
+Cohesion: 0.04
+Nodes (5): SFScriptForge, SF_Array, SF_Platform, SF_Session, SF_String
 
 ### Community 595 - "HelpFormatter"
 Cohesion: 0.10
 Nodes (4): ArgumentDefaultsHelpFormatter, HelpFormatter, format(), _Section
 
 ### Community 596 - "Leaf"
-Cohesion: 0.07
-Nodes (7): Comma(), KeywordArg(), String(), FixIdioms, FixNe, FixPrint, Leaf
+Cohesion: 0.06
+Nodes (13): Comma(), Dot(), KeywordArg(), LParen(), RParen(), String(), FixApply, FixExecfile (+5 more)
 
 ### Community 598 - "tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/xml/dom/__init__.py"
 Cohesion: 0.09
@@ -5759,6 +5794,10 @@ Nodes (34): dependencies, lucide-react@^0.574.0, next@16.0.10, react@19.2.1, rea
 Cohesion: 0.06
 Nodes (24): Menubar(), MenubarCheckboxItem(), MenubarContent(), MenubarItem(), MenubarLabel(), MenubarPortal(), MenubarRadioItem(), MenubarSeparator() (+16 more)
 
+### Community 619 - "SF_Basic"
+Cohesion: 0.07
+Nodes (3): SF_Basic, createUnoStruct(), getClass()
+
 ### Community 621 - "AsyncExitStack"
 Cohesion: 0.08
 Nodes (3): AsyncExitStack, _BaseExitStack, _exit_wrapper()
@@ -5811,9 +5850,9 @@ Nodes (10): find_library(), find_msvcrt(), _findLib_crle(), _findLib_gcc(), _fin
 Cohesion: 0.07
 Nodes (3): mboxMessage, _mboxMMDFMessage, MMDFMessage
 
-### Community 649 - "TestProgram"
-Cohesion: 0.09
-Nodes (9): _convert_name(), _convert_names(), _convert_select_pattern(), TestProgram, installHandler(), _InterruptHandler, default_handler(), removeHandler() (+1 more)
+### Community 649 - "sys"
+Cohesion: 0.02
+Nodes (13): bootstrap(), BootstrapException, build, body_line_iterator(), _structure(), typed_subpart_iterator(), walk(), _convert_name() (+5 more)
 
 ### Community 650 - "FileList"
 Cohesion: 0.08
@@ -5844,8 +5883,8 @@ Cohesion: 0.16
 Nodes (32): buildColor(), CANONICAL_SECTIONS, collectBullets(), collectColorValues(), collectParagraphs(), detectFormat(), extractColors(), extractComponents() (+24 more)
 
 ### Community 657 - ".cursor/skills/impeccable/scripts/live-copy-edit-agent.mjs"
-Cohesion: 0.14
-Nodes (31): applyMockWrites(), buildCopyEditBatchPrompt(), checkFrameworkSourceSyntax(), chooseCopyEditAgent(), COMMAND_AUTH_CACHE, commandAuthed(), commandExists(), compactBatchForPrompt() (+23 more)
+Cohesion: 0.13
+Nodes (30): applyMockWrites(), buildCopyEditBatchPrompt(), checkFrameworkSourceSyntax(), chooseCopyEditAgent(), COMMAND_AUTH_CACHE, commandAuthed(), commandExists(), compactBatchForPrompt() (+22 more)
 
 ### Community 658 - "Captions"
 Cohesion: 0.06
@@ -5859,10 +5898,6 @@ Nodes (33): 8mm Home Movie, Base payload, Base payload, Bounded tuning, Bounded 
 Cohesion: 0.16
 Nodes (32): buildColor(), CANONICAL_SECTIONS, collectBullets(), collectColorValues(), collectParagraphs(), detectFormat(), extractColors(), extractComponents() (+24 more)
 
-### Community 661 - "ProviderContext"
-Cohesion: 0.08
-Nodes (10): checkForPythonPathBesideScript(), encfile(), ensureSourceState(), hasChanged(), isScript(), ModuleEntry, ProviderContext, readTextFromStream() (+2 more)
-
 ### Community 663 - "singledispatch"
 Cohesion: 0.08
 Nodes (12): cached_property, lru_cache(), decorating_function(), _lru_cache_wrapper(), wrapper(), partialmethod, _method(), singledispatch() (+4 more)
@@ -5872,7 +5907,7 @@ Cohesion: 0.07
 Nodes (16): _signature_bound_method(), _signature_from_builtin(), _signature_from_callable(), _signature_from_function(), _signature_fromstr(), p(), parse_name(), visit_Attribute() (+8 more)
 
 ### Community 666 - "BaseSubprocessTransport"
-Cohesion: 0.08
+Cohesion: 0.07
 Nodes (3): BaseSubprocessTransport, ReadSubprocessPipeProto, WriteSubprocessPipeProto
 
 ### Community 667 - "singledispatch"
@@ -5904,8 +5939,8 @@ Cohesion: 0.08
 Nodes (10): CannotSendRequest, _encode(), HTTPException, HTTPMessage, ImproperConnectionState, parse_headers(), _read_headers(), UnimplementedFileMode (+2 more)
 
 ### Community 675 - "tools_next/bin/libreoffice/program/python-core-3.8.19/lib/asyncore.py"
-Cohesion: 0.10
-Nodes (11): compact_traceback(), _exception(), ExitNow, file_wrapper, loop(), poll(), poll2(), read() (+3 more)
+Cohesion: 0.12
+Nodes (11): compact_traceback(), dispatcher_with_send, _exception(), ExitNow, loop(), poll(), poll2(), read() (+3 more)
 
 ### Community 676 - "tools_next/bin/libreoffice/program/python-core-3.8.19/lib/xml/sax/saxutils.py"
 Cohesion: 0.09
@@ -5924,12 +5959,12 @@ Cohesion: 0.09
 Nodes (3): interact(), InteractiveConsole, InteractiveInterpreter
 
 ### Community 680 - "TextTestResult"
-Cohesion: 0.12
-Nodes (3): TextTestRunner, _WritelnDecorator, registerResult()
+Cohesion: 0.09
+Nodes (4): TextTestResult, TextTestRunner, _WritelnDecorator, registerResult()
 
 ### Community 681 - "StringIO"
-Cohesion: 0.07
-Nodes (6): StringIO, demo_app(), make_server(), ServerHandler, WSGIRequestHandler, WSGIServer
+Cohesion: 0.09
+Nodes (5): demo_app(), make_server(), ServerHandler, WSGIRequestHandler, WSGIServer
 
 ### Community 682 - "tools_next/bin/libreoffice/program/python-core-3.8.19/lib/smtpd.py"
 Cohesion: 0.08
@@ -5980,8 +6015,8 @@ Cohesion: 0.06
 Nodes (32): Accent Color Application, Accessibility, Alpha Is A Design Smell, Assess Color Opportunity, Background & Surfaces, Balance & Refinement, Borders & Accents, Building Functional Palettes (+24 more)
 
 ### Community 694 - ".cursor/skills/impeccable/scripts/live-accept.mjs"
-Cohesion: 0.13
-Nodes (34): acceptCli(), argVal(), buildCarbonizeReplacement(), decodeHtmlAttr(), deindentContent(), detectCommentSyntax(), escapeRegExp(), expandReplaceRange() (+26 more)
+Cohesion: 0.14
+Nodes (32): acceptCli(), argVal(), buildCarbonizeReplacement(), decodeHtmlAttr(), deindentContent(), detectCommentSyntax(), escapeRegExp(), expandReplaceRange() (+24 more)
 
 ### Community 695 - ".gemini/skills/impeccable/reference/colorize.md"
 Cohesion: 0.06
@@ -6007,13 +6042,13 @@ Nodes (32): dependencies, next@16.0.10, react@19.2.1, react-dom@19.2.1, devDepen
 Cohesion: 0.08
 Nodes (32): dependencies, next@16.2.9, react@19.2.4, react-dom@19.2.4, devDependencies, eslint@^9, eslint-config-next@16.2.9, tailwindcss@^4 (+24 more)
 
-### Community 701 - "pathokbonddho -next_original_DPL/router/ad-router.js"
-Cohesion: 0.10
-Nodes (20): { Op }, bulkDeleteAds(), createAd(), deleteAd(), fs, getAd(), getAdsByPosition(), getAllAds() (+12 more)
+### Community 701 - ".get_code"
+Cohesion: 0.08
+Nodes (9): _classify_pyc(), _code_to_hash_pyc(), _code_to_timestamp_pyc(), decode_source(), _pack_uint32(), SourceLoader, _unpack_uint32(), _validate_hash_pyc() (+1 more)
 
 ### Community 702 - "x-ai/components/ui/form.tsx"
-Cohesion: 0.10
-Nodes (22): FormControl(), FormDescription(), FormFieldContext, FormFieldContextValue, FormItem(), FormItemContext, FormItemContextValue, FormLabel() (+14 more)
+Cohesion: 0.09
+Nodes (24): Badge(), badgeVariants, FormControl(), FormDescription(), FormFieldContext, FormFieldContextValue, FormItem(), FormItemContext (+16 more)
 
 ### Community 703 - "HelpFormatter"
 Cohesion: 0.10
@@ -6124,8 +6159,8 @@ Cohesion: 0.15
 Nodes (25): DELETE(), GET(), POST(), DELETE(), PATCH(), POST(), GET(), POST() (+17 more)
 
 ### Community 737 - "Improve Copy Systematically"
-Cohesion: 0.05
-Nodes (34): Apply Clarity Principles, Assess Current Copy, Button & CTA Text, Confirmation Dialogs, Empty States, Error Messages, Form Labels & Instructions, Help Text & Tooltips (+26 more)
+Cohesion: 0.07
+Nodes (24): Apply Clarity Principles, Assess Current Copy, Button & CTA Text, Confirmation Dialogs, Empty States, Error Messages, Form Labels & Instructions, Help Text & Tooltips (+16 more)
 
 ### Community 738 - "get_encoded_word"
 Cohesion: 0.09
@@ -6136,8 +6171,8 @@ Cohesion: 0.14
 Nodes (28): escapeRegExp(), readTargetAttrs(), run(), { values: args }, bareToken(), clampRanges(), cleanRange(), compileCutList() (+20 more)
 
 ### Community 740 - ".gemini/skills/impeccable/scripts/context.mjs"
-Cohesion: 0.11
-Nodes (28): buildUpdateDirective(), cli(), compareSemver(), computeUpdateDirective(), DESIGN_NAMES, extractRegister(), FALLBACK_DIRS, fetchLatestSkillVersion() (+20 more)
+Cohesion: 0.08
+Nodes (39): buildUpdateDirective(), cli(), compareSemver(), computeUpdateDirective(), DESIGN_NAMES, extractRegister(), FALLBACK_DIRS, fetchLatestSkillVersion() (+31 more)
 
 ### Community 741 - "photocard_next/server/package.json"
 Cohesion: 0.08
@@ -6152,8 +6187,8 @@ Cohesion: 0.07
 Nodes (3): BaseFix, ConditionalFix, FixAsserts
 
 ### Community 747 - "SharedMemory"
-Cohesion: 0.05
-Nodes (4): ResourceTracker, _make_filename(), SharedMemory, get_executable()
+Cohesion: 0.07
+Nodes (3): ResourceTracker, _make_filename(), SharedMemory
 
 ### Community 750 - "BaseFix"
 Cohesion: 0.07
@@ -6168,8 +6203,8 @@ Cohesion: 0.08
 Nodes (3): async_chat, find_prefix_at_end(), simple_producer
 
 ### Community 755 - "tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/multiprocessing/heap.py"
-Cohesion: 0.13
-Nodes (4): Arena, Heap, rebuild_arena(), reduce_arena()
+Cohesion: 0.08
+Nodes (6): Arena, BufferWrapper, Heap, rebuild_arena(), reduce_arena(), Barrier
 
 ### Community 756 - "tools_next/bin/libreoffice/program/python-core-3.8.19/lib/http/cookiejar.py"
 Cohesion: 0.08
@@ -6192,16 +6227,12 @@ Cohesion: 0.08
 Nodes (3): async_chat, find_prefix_at_end(), simple_producer
 
 ### Community 762 - ".gemini/skills/impeccable/scripts/live-copy-edit-agent.mjs"
-Cohesion: 0.13
-Nodes (30): applyMockWrites(), buildCopyEditBatchPrompt(), checkFrameworkSourceSyntax(), chooseCopyEditAgent(), COMMAND_AUTH_CACHE, commandAuthed(), commandExists(), compactBatchForPrompt() (+22 more)
+Cohesion: 0.14
+Nodes (31): applyMockWrites(), buildCopyEditBatchPrompt(), checkFrameworkSourceSyntax(), chooseCopyEditAgent(), COMMAND_AUTH_CACHE, commandAuthed(), commandExists(), compactBatchForPrompt() (+23 more)
 
 ### Community 765 - "TokenList"
 Cohesion: 0.07
 Nodes (10): Domain, GroupList, Header, HeaderLabel, InvalidMailbox, LocalPart, MailboxList, ObsRoute (+2 more)
-
-### Community 766 - "ScriptBrowseNode"
-Cohesion: 0.07
-Nodes (3): DirBrowseNode, FileBrowseNode, ScriptBrowseNode
 
 ### Community 768 - "Profile"
 Cohesion: 0.09
@@ -6292,8 +6323,8 @@ Cohesion: 0.11
 Nodes (20): find(), findall(), findtext(), get_parent_map(), _is_wildcard_tag(), iterfind(), prepare_child(), select() (+12 more)
 
 ### Community 796 - "sd"
-Cohesion: 0.11
-Nodes (23): an(), ao(), Do(), en(), fo(), io(), jo(), Jr() (+15 more)
+Cohesion: 0.09
+Nodes (30): an(), ao(), bo(), co(), Do(), en(), fo(), go() (+22 more)
 
 ### Community 797 - "Kamrul_Hasan_MERN_PROJECT - pathokbonddho -next/client/package.json"
 Cohesion: 0.09
@@ -6400,12 +6431,12 @@ Cohesion: 0.07
 Nodes (11): CodecInfo, getdecoder(), getencoder(), getincrementaldecoder(), getincrementalencoder(), getreader(), getwriter(), iterdecode() (+3 more)
 
 ### Community 835 - "atexit"
-Cohesion: 0.15
-Nodes (3): get_class_members(), Completer, get_class_members()
+Cohesion: 0.10
+Nodes (4): Completer, get_class_members(), Completer, get_class_members()
 
 ### Community 836 - "publish/route.js"
-Cohesion: 0.14
-Nodes (26): GET(), getSlotConfig(), handleCronPublish(), parseIdList(), parseProviders(), POST(), verifyCronSecret(), buildDeterministicSeo() (+18 more)
+Cohesion: 0.28
+Nodes (13): GET(), getSlotConfig(), handleCronPublish(), parseIdList(), parseProviders(), POST(), verifyCronSecret(), buildDeterministicSeo() (+5 more)
 
 ### Community 837 - "babu_project/package.json"
 Cohesion: 0.09
@@ -6423,6 +6454,10 @@ Nodes (29): addManualContextText(), canRestoreManualEditElement(), collectManual
 Cohesion: 0.10
 Nodes (12): DotAtomText, get_atext(), get_dot_atom_text(), get_msg_id(), get_no_fold_literal(), InvalidMessageID, MessageID, MIMEVersion (+4 more)
 
+### Community 841 - "Future"
+Cohesion: 0.07
+Nodes (3): InvalidStateError, LimitOverrunError, Future
+
 ### Community 842 - "PROJECT BLUEPRINT — HulloTech E-Commerce"
 Cohesion: 0.07
 Nodes (28): 10. Route Map (All URLs), 1. Project Overview, 2. Complete File Tree with Purpose, 3. Dependency Map, 4. Key Functions & Exports, 5. Data Flow, 6. Configuration & Environment Variables, 7. Common Modification Points (+20 more)
@@ -6432,8 +6467,8 @@ Cohesion: 0.09
 Nodes (29): addManualContextText(), canRestoreManualEditElement(), collectManualContextPieces(), walk(), contextElementForManualEdit(), copyEditContainerContext(), copyEditLeafContext(), directMixedTextRestoreNodes() (+21 more)
 
 ### Community 844 - "sazidhabib_javascript/app/page.js"
-Cohesion: 0.12
-Nodes (19): metadata, RootLayout(), Home(), BallCanvas, ComputersCanvas, ParticleField, StarsCanvas, createParticle() (+11 more)
+Cohesion: 0.19
+Nodes (14): Home(), BallCanvas, ComputersCanvas, EarthCanvas, ParticleField, StarsCanvas, createParticle(), ParticleField() (+6 more)
 
 ### Community 846 - "_ActionsContainer"
 Cohesion: 0.12
@@ -6447,6 +6482,10 @@ Nodes (17): ContentDisposition, ContentTransferEncoding, ContentType, _find_mime
 Cohesion: 0.11
 Nodes (3): CannotSendHeader, HTTPConnection, InvalidURL
 
+### Community 849 - "BaseHTTPRequestHandler"
+Cohesion: 0.06
+Nodes (3): BaseHTTPRequestHandler, CGIHTTPRequestHandler, SimpleHTTPRequestHandler
+
 ### Community 850 - "BaseRotatingHandler"
 Cohesion: 0.09
 Nodes (3): BaseRotatingHandler, RotatingFileHandler, TimedRotatingFileHandler
@@ -6455,17 +6494,13 @@ Nodes (3): BaseRotatingHandler, RotatingFileHandler, TimedRotatingFileHandler
 Cohesion: 0.10
 Nodes (3): Element, _get_containing_entref(), _set_attribute_node()
 
-### Community 854 - "SF_Dataset"
-Cohesion: 0.07
-Nodes (3): SFDatabases, SF_Dataset, SF_Datasheet
+### Community 855 - "banglafont_next/app/page.js"
+Cohesion: 0.14
+Nodes (19): DesignerDashboard(), IconDashboard(), IconLogout(), IconPlus(), IconSettings(), IconType(), DesignersPage(), dynamic (+11 more)
 
 ### Community 857 - "_ActionsContainer"
 Cohesion: 0.12
 Nodes (3): _ActionsContainer, _ArgumentGroup, _MutuallyExclusiveGroup
-
-### Community 858 - "SSLProtocol"
-Cohesion: 0.11
-Nodes (3): _feed_data_to_buffered_proto(), _create_transport_context(), SSLProtocol
 
 ### Community 859 - "HTTPConnection"
 Cohesion: 0.11
@@ -6524,8 +6559,8 @@ Cohesion: 0.12
 Nodes (12): _build_struct_time(), _check_date_fields(), _check_int_field(), _check_time_fields(), _check_tzinfo_arg(), _days_before_month(), _days_before_year(), _days_in_month() (+4 more)
 
 ### Community 876 - "tools_next/bin/libreoffice/program/python-core-3.8.19/lib/http/server.py"
-Cohesion: 0.08
-Nodes (5): DualStackServer, _get_best_family(), HTTPServer, test(), ThreadingHTTPServer
+Cohesion: 0.07
+Nodes (8): DualStackServer, executable(), _get_best_family(), HTTPServer, nobody_uid(), test(), ThreadingHTTPServer, _url_collapse_path()
 
 ### Community 877 - "tools_next/bin/libreoffice/program/python-core-3.8.19/lib/difflib.py"
 Cohesion: 0.08
@@ -6555,9 +6590,9 @@ Nodes (5): capwords(), Formatter, Template, convert(), _TemplateMetaclass
 Cohesion: 0.10
 Nodes (9): clear_cache(), cmp(), _cmp(), cmpfiles(), demo(), dircmp, _do_cmp(), _filter() (+1 more)
 
-### Community 884 - "$"
-Cohesion: 0.06
-Nodes (19): $, A, C, ce, D, de, ie, j (+11 more)
+### Community 884 - "audio-carve.mjs"
+Cohesion: 0.13
+Nodes (25): xe(), Y(), Ae(), De(), _e(), et(), ge(), Ie() (+17 more)
 
 ### Community 885 - "Admin Authentication & Route Protection - Implementation Complete ✅"
 Cohesion: 0.07
@@ -6567,17 +6602,9 @@ Nodes (27): 1. **Install/Verify Dependencies**, 2. **Configure Database** (in `.
 Cohesion: 0.07
 Nodes (25): All types, Caption blocks, Contributing a Block or Component to the Registry, Quality Gate, Step 1: Clarify, Step 2: Scaffold, Step 3: Build, Step 4: Validate (+17 more)
 
-### Community 887 - "decryptSession"
-Cohesion: 0.13
-Nodes (20): POST(), GET(), GET(), GET(), PUT(), verifyAuth(), DELETE(), GET() (+12 more)
-
-### Community 888 - ".agents/skills/impeccable/scripts/detector/detect-antipatterns.mjs"
+### Community 888 - ".gemini/skills/impeccable/scripts/detector/detect-antipatterns.mjs"
 Cohesion: 0.18
 Nodes (23): confirm(), detectCli(), formatFindings(), handleStdin(), printUsage(), createBrowserDetector(), detectText(), extractCSSinJS() (+15 more)
-
-### Community 889 - "tools_next/lib/db.js"
-Cohesion: 0.10
-Nodes (21): POST(), POST(), GET(), GET(), POST(), auth, handlers, signIn (+13 more)
 
 ### Community 893 - "Popen"
 Cohesion: 0.12
@@ -6616,8 +6643,8 @@ Cohesion: 0.10
 Nodes (9): AmbiguousOptionError, BadOptionError, check_builtin(), check_choice(), _match_abbrev(), OptionValueError, OptParseError, _parse_int() (+1 more)
 
 ### Community 913 - "tools_next/bin/libreoffice/program/python-core-3.8.19/lib/optparse.py"
-Cohesion: 0.08
-Nodes (10): AmbiguousOptionError, BadOptionError, check_builtin(), check_choice(), IndentedHelpFormatter, _match_abbrev(), OptionValueError, OptParseError (+2 more)
+Cohesion: 0.10
+Nodes (9): AmbiguousOptionError, BadOptionError, check_builtin(), check_choice(), _match_abbrev(), OptionValueError, OptParseError, _parse_int() (+1 more)
 
 ### Community 914 - "tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/xml/sax/__init__.py"
 Cohesion: 0.05
@@ -6656,8 +6683,8 @@ Cohesion: 0.16
 Nodes (27): clearStoredManualApplyState(), fetchPendingCount(), handleManualEditActivity(), hasTextRows(), check(), hidePendingApplyDock(), manualApplyLoadingText(), manualApplyStateKey() (+19 more)
 
 ### Community 923 - "dependencies"
-Cohesion: 0.06
-Nodes (31): dependencies, bcryptjs@^2.4.3, bootstrap@^5.3.3, cors@^2.8.6, express@^4.21.2, jodit-react@^5.2.31, mongodb@^6.15.0, react@^19.0.0 (+23 more)
+Cohesion: 0.07
+Nodes (27): dependencies, animate.css@^4.1.1, date-fns@^4.1.0, dotenv@^17.3.1, express-validator@^7.2.1, multer@^1.4.5-lts.2, mysql2@^2.3.3, react-bootstrap@^2.10.9 (+19 more)
 
 ### Community 924 - "What Was Implemented"
 Cohesion: 0.07
@@ -6795,10 +6822,6 @@ Nodes (16): Ball(), BallCanvas(), Computers(), ComputersCanvas(), Earth(), Earth
 Cohesion: 0.08
 Nodes (3): acConstants, Basic, GlobalScope
 
-### Community 976 - "Calendar"
-Cohesion: 0.09
-Nodes (3): Calendar, _nextmonth(), _prevmonth()
-
 ### Community 978 - "ConvertingDict"
 Cohesion: 0.13
 Nodes (4): ConvertingDict, ConvertingList, ConvertingMixin, ConvertingTuple
@@ -6862,10 +6885,6 @@ Nodes (12): get_option(), affix(), calc(), cap(), compile_rules(), get_rule(), m
 ### Community 1001 - "tools_next/bin/libreoffice/share/extensions/dict-hu/pythonpath/lightproof_impl_hu_HU.py"
 Cohesion: 0.10
 Nodes (12): get_option(), affix(), calc(), cap(), compile_rules(), get_rule(), measurement(), morph() (+4 more)
-
-### Community 1002 - ".cursor/skills/impeccable/scripts/live/manual-edits-buffer.mjs"
-Cohesion: 0.19
-Nodes (21): args, buffer, cwd, pageUrlFilter, remaining, compactManualLogText(), summarizeManualApplyFailures(), summarizeManualDiagnostics() (+13 more)
 
 ### Community 1003 - "tools_next/bin/libreoffice/program/python-core-3.8.19/lib/encodings/cp949.py"
 Cohesion: 0.11
@@ -6948,8 +6967,8 @@ Cohesion: 0.08
 Nodes (21): 1. Root `index.html` Brand Variables & Font Boilerplate, 2. Easing & Timing Lookup Table (GSAP), 3. Pattern Recipes (Sub-Compositions under `compositions/`), 4. Automated Motion Assertions (`<scene>.motion.json`), A. Proof-First Visual Hook (`compositions/hook.html`), B. Screen Recording Punch-In Zoom + Cobalt Focus Ring, C. Speed-Ramping Idle Installer Progress Bars (No Dead Air > 1.5s), D. Persistent Step Progress HUD Pill + Amber Gotcha Toast (+13 more)
 
 ### Community 1023 - "tools_next/bin/libreoffice/program/python-core-3.8.19/lib/timeit.py"
-Cohesion: 0.10
-Nodes (5): main(), reindent(), repeat(), timeit(), Timer
+Cohesion: 0.05
+Nodes (10): main(), reindent(), repeat(), timeit(), Timer, main(), reindent(), repeat() (+2 more)
 
 ### Community 1024 - ".gemini/skills/impeccable/reference/document.md"
 Cohesion: 0.08
@@ -6999,9 +7018,9 @@ Nodes (4): _clone_node(), Entity, Identified, Notation
 Cohesion: 0.11
 Nodes (7): _acquireLock(), _addHandlerRef(), addLevelName(), _after_at_fork_child_reinit_locks(), _register_at_fork_reinit_lock(), _releaseLock(), _removeHandlerRef()
 
-### Community 1045 - "Kamrul_Hasan_MERN_PROJECT - pathokbonddho -next/models/user-model.js"
+### Community 1045 - "tools_next/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/__main__.py"
 Cohesion: 0.09
-Nodes (9): bcrypt, bcrypt, bcrypt, { DataTypes }, DEFAULT_PERMISSIONS, FULL_PERMISSIONS, jwt, User (+1 more)
+Nodes (8): isfuture(), _chain_future(), _call_set_state(), _set_state(), wrap_future(), AsyncIOInteractiveConsole, callback(), REPLThread
 
 ### Community 1046 - "Entity"
 Cohesion: 0.10
@@ -7012,8 +7031,8 @@ Cohesion: 0.08
 Nodes (25): dependencies, canvas-confetti@1.9.4, cmdk@1.1.1, date-fns@3.6.0, motion@12.23.24, @radix-ui/react-collapsible@1.1.3, @radix-ui/react-navigation-menu@1.2.5, @radix-ui/react-separator@1.1.2 (+17 more)
 
 ### Community 1049 - "Responsive Design"
-Cohesion: 0.09
-Nodes (23): Breakpoints: Content-Driven, Detect Input Method, Not Just Screen Size, Layout Adaptation Patterns, Mobile-First: Write It Right, Picture Element for Art Direction, Responsive Design, Responsive Images: Get It Right, Safe Areas: Handle the Notch (+15 more)
+Cohesion: 0.08
+Nodes (24): Breakpoints: Content-Driven, Detect Input Method, Not Just Screen Size, Layout Adaptation Patterns, Mobile-First: Write It Right, Picture Element for Art Direction, Responsive Design, Responsive Images: Get It Right, Safe Areas: Handle the Notch (+16 more)
 
 ### Community 1050 - ".agents/skills/impeccable/reference/typeset.md"
 Cohesion: 0.08
@@ -7092,20 +7111,20 @@ Cohesion: 0.09
 Nodes (5): getregentry(), IncrementalDecoder, IncrementalEncoder, StreamReader, StreamWriter
 
 ### Community 1069 - "Icons.js"
-Cohesion: 0.05
-Nodes (76): CollectionsPage(), DesignerDashboard(), IconDashboard(), IconLogout(), IconPlus(), IconSettings(), IconType(), DesignersPage() (+68 more)
+Cohesion: 0.14
+Nodes (33): CollectionsPage(), dynamic, getTypeTesterData(), metadata, TypeTesterRoute(), Hero(), IconArrowLeft(), IconArrowRight() (+25 more)
 
 ### Community 1070 - ".cursor/skills/impeccable/reference/typeset.md"
-Cohesion: 0.08
-Nodes (22): Amplify the Design, Assess Current State, Color Intensification, Composition Boldness, Motion & Animation, Plan Amplification, Register, Spatial Drama (+14 more)
+Cohesion: 0.07
+Nodes (26): Assess Current State, Plan Amplification, Register, Verify Quality, Extract Flow, Step 1: Discover the Design System, Step 2: Identify Patterns, Step 3: Plan Extraction (+18 more)
 
-### Community 1071 - ".cursor/skills/impeccable/SKILL.md"
-Cohesion: 0.08
-Nodes (21): Extract Flow, Step 1: Discover the Design System, Step 2: Identify Patterns, Step 3: Plan Extraction, Step 4: Extract & Enrich, Step 5: Migrate, Step 6: Document, Assess Current State (+13 more)
+### Community 1071 - ".cursor/skills/impeccable/reference/quieter.md"
+Cohesion: 0.18
+Nodes (10): Assess Current State, Color Refinement, Composition Refinement, Motion Reduction, Plan Refinement, Refine the Design, Register, Simplification (+2 more)
 
-### Community 1072 - ".gemini/skills/impeccable/reference/typeset.md"
-Cohesion: 0.08
-Nodes (22): Amplify the Design, Assess Current State, Color Intensification, Composition Boldness, Motion & Animation, Plan Amplification, Register, Spatial Drama (+14 more)
+### Community 1072 - ".gemini/skills/impeccable/reference/bolder.md"
+Cohesion: 0.17
+Nodes (11): Amplify the Design, Assess Current State, Color Intensification, Composition Boldness, Motion & Animation, Plan Amplification, Register, Spatial Drama (+3 more)
 
 ### Community 1073 - ".gemini/skills/impeccable/SKILL.md"
 Cohesion: 0.08
@@ -7148,20 +7167,12 @@ Cohesion: 0.09
 Nodes (7): DefragResult, DefragResultBytes, _NetlocResultMixinBase, _NetlocResultMixinBytes, _NetlocResultMixinStr, _ResultMixinBytes, _ResultMixinStr
 
 ### Community 1100 - "tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/lib2to3/fixes/fix_tuple_params.py"
-Cohesion: 0.13
-Nodes (13): Assign(), is_list(), Newline(), Number(), find_excepts(), FixExcept, FixNumliterals, find_params() (+5 more)
-
-### Community 1102 - "Server"
-Cohesion: 0.05
-Nodes (3): Server, SharedMemoryServer, Token
+Cohesion: 0.10
+Nodes (12): Newline(), Number(), Subscript(), FixNumliterals, FixSysExc, find_params(), FixTupleParams, is_docstring() (+4 more)
 
 ### Community 1108 - "_FileInFile"
 Cohesion: 0.09
 Nodes (3): ExFileObject, _FileInFile, _StreamProxy
-
-### Community 1109 - "tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/timeit.py"
-Cohesion: 0.11
-Nodes (5): main(), reindent(), repeat(), timeit(), Timer
 
 ### Community 1110 - "object"
 Cohesion: 0.09
@@ -7243,10 +7254,6 @@ Nodes (6): check_archive_formats(), _get_gid(), _get_uid(), make_archive(), make
 Cohesion: 0.14
 Nodes (3): LightproofOptionsEventHandler, load(), set_option()
 
-### Community 1135 - "BaseProactorEventLoop"
-Cohesion: 0.10
-Nodes (3): BaseProactorEventLoop, loop(), _ProactorSocketTransport
-
 ### Community 1136 - "Nielsen's 10 Heuristics"
 Cohesion: 0.05
 Nodes (39): 10. Help and Documentation, 1. Impatient Power User: "Alex", 1. The Wall of Options, 1. Visibility of System Status, 2. Confused First-Timer: "Jordan", 2. Match Between System and Real World, 2. The Memory Bridge, 3. Accessibility-Dependent User: "Sam" (+31 more)
@@ -7260,8 +7267,8 @@ Cohesion: 0.09
 Nodes (21): Available items, Blocks, Branding + 3D UI (2), Code Animations (9), Code snippets (24), Components, Item manifest fields, Liquid Glass (7) (+13 more)
 
 ### Community 1139 - "Nielsen's 10 Heuristics"
-Cohesion: 0.05
-Nodes (39): 10. Help and Documentation, 1. Impatient Power User: "Alex", 1. The Wall of Options, 1. Visibility of System Status, 2. Confused First-Timer: "Jordan", 2. Match Between System and Real World, 2. The Memory Bridge, 3. Accessibility-Dependent User: "Sam" (+31 more)
+Cohesion: 0.09
+Nodes (23): 10. Help and Documentation, 1. Impatient Power User: "Alex", 1. Visibility of System Status, 2. Confused First-Timer: "Jordan", 2. Match Between System and Real World, 3. Accessibility-Dependent User: "Sam", 3. User Control and Freedom, 4. Consistency and Standards (+15 more)
 
 ### Community 1140 - ".gemini/skills/impeccable/reference/onboard.md"
 Cohesion: 0.09
@@ -7292,8 +7299,8 @@ Cohesion: 0.09
 Nodes (23): devDependencies, autoprefixer@^10.4.21, concurrently@^8.2.2, eslint@^9.21.0, @eslint/js@^9.21.0, eslint-plugin-react-hooks@^5.1.0, globals@^15.15.0, nodemon@^3.1.14 (+15 more)
 
 ### Community 1147 - "page.backup.js"
-Cohesion: 0.16
-Nodes (14): metadata, RootLayout(), Home(), ParticleField, StarsCanvas, createParticle(), ParticleField(), Stars() (+6 more)
+Cohesion: 0.21
+Nodes (13): Home(), EarthCanvas, ParticleField, StarsCanvas, createParticle(), ParticleField(), Stars(), StarsCanvas() (+5 more)
 
 ### Community 1148 - "x-ai/components/ui/command.tsx"
 Cohesion: 0.14
@@ -7311,9 +7318,9 @@ Nodes (20): ChartConfig, ChartContainer(), ChartContext, ChartContextProps, Char
 Cohesion: 0.10
 Nodes (14): DrawerContent(), DrawerDescription(), DrawerFooter(), DrawerHeader(), DrawerOverlay(), DrawerPortal(), DrawerTitle(), DrawerContent() (+6 more)
 
-### Community 1152 - "ref_react"
-Cohesion: 0.02
-Nodes (84): About(), Button(), parts, parts, AdminLayout(), AdminHeader(), ROUTE_TITLES, AdminSidebar() (+76 more)
+### Community 1152 - "Button"
+Cohesion: 0.04
+Nodes (57): AdminAmenitiesPage(), CategoriesList(), AdminLayout(), AdminLocationsPage(), AdminLogin(), AdminDashboard(), recentActivities, stats (+49 more)
 
 ### Community 1153 - "CalledProcessError"
 Cohesion: 0.08
@@ -7468,8 +7475,8 @@ Cohesion: 0.10
 Nodes (9): bbox(), bearing(), destination_point(), grid_points(), haversine(), to_cesium_entities(), to_geojson_collection(), to_geojson_feature() (+1 more)
 
 ### Community 1229 - "math"
-Cohesion: 0.06
-Nodes (18): bbox(), bearing(), destination_point(), grid_points(), haversine(), to_cesium_entities(), to_geojson_collection(), to_geojson_feature() (+10 more)
+Cohesion: 0.04
+Nodes (27): bbox(), bearing(), destination_point(), grid_points(), haversine(), to_cesium_entities(), to_geojson_collection(), to_geojson_feature() (+19 more)
 
 ### Community 1230 - "tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/aifc.py"
 Cohesion: 0.14
@@ -7511,9 +7518,9 @@ Nodes (9): bbox(), bearing(), destination_point(), grid_points(), haversine(), t
 Cohesion: 0.10
 Nodes (9): bbox(), bearing(), destination_point(), grid_points(), haversine(), to_cesium_entities(), to_geojson_collection(), to_geojson_feature() (+1 more)
 
-### Community 1244 - "pathokbonddho -next_original_DPL - Copy/.jetro/lib/jet/geo.py"
-Cohesion: 0.10
-Nodes (9): bbox(), bearing(), destination_point(), grid_points(), haversine(), to_cesium_entities(), to_geojson_collection(), to_geojson_feature() (+1 more)
+### Community 1244 - "parseRgb"
+Cohesion: 0.20
+Nodes (22): checkColors(), checkElementAIPaletteDOM(), checkElementColors(), checkElementColorsDOM(), checkElementGlow(), checkElementGlowDOM(), checkElementIconTile(), checkElementIconTileDOM() (+14 more)
 
 ### Community 1245 - "tools_next/.jetro/lib/jet/geo.py"
 Cohesion: 0.10
@@ -7563,9 +7570,9 @@ Nodes (20): Animate complex properties, Assess What "Extraordinary" Means Here, 
 Cohesion: 0.12
 Nodes (16): collectEditableTextRows(), visit(), createLiveBrowserDomHelpers(), cssId(), liveUiRoot(), makeFrozenAnchor(), own(), pickable() (+8 more)
 
-### Community 1258 - "e_comarce_hullo_tech/models/User.js"
-Cohesion: 0.33
-Nodes (3): crypto, { DataTypes }, verifyPasswordNative()
+### Community 1258 - "sazidhabib_javascript_mordern/components/admin/AdminPanel.jsx"
+Cohesion: 0.22
+Nodes (13): AdminPage(), AdminAuth(), AdminLayout(), AdminPanel(), ensureArray(), ExperienceManager(), MediaLibrary(), MessagesView() (+5 more)
 
 ### Community 1259 - "verify-motion.mjs"
 Cohesion: 0.12
@@ -7660,8 +7667,8 @@ Cohesion: 0.14
 Nodes (20): checkElementQuality(), checkElementQualityDOM(), checkQuality(), checkRepeatedSectionKickers(), checkRepeatedSectionKickersDOM(), checkRepeatedSectionKickersFromDoc(), cleanInlineText(), collectRepeatedSectionKickerCandidates() (+12 more)
 
 ### Community 1294 - "tools_next/bin/libreoffice/program/python-core-3.8.19/lib/trace.py"
-Cohesion: 0.12
-Nodes (4): _find_executable_linenos(), _find_lines(), _find_lines_from_code(), _find_strings()
+Cohesion: 0.05
+Nodes (10): CoverageResults, _find_executable_linenos(), _find_lines(), _find_lines_from_code(), _find_strings(), _fullmodname(), _Ignore, main() (+2 more)
 
 ### Community 1297 - "Profile"
 Cohesion: 0.13
@@ -7672,8 +7679,8 @@ Cohesion: 0.13
 Nodes (3): local, _localimpl, _patch()
 
 ### Community 1299 - "tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/trace.py"
-Cohesion: 0.12
-Nodes (4): _find_executable_linenos(), _find_lines(), _find_lines_from_code(), _find_strings()
+Cohesion: 0.05
+Nodes (10): CoverageResults, _find_executable_linenos(), _find_lines(), _find_lines_from_code(), _find_strings(), _fullmodname(), _Ignore, main() (+2 more)
 
 ### Community 1300 - "tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/bdb.py"
 Cohesion: 0.12
@@ -7740,8 +7747,8 @@ Cohesion: 0.14
 Nodes (20): checkElementQuality(), checkElementQualityDOM(), checkQuality(), checkRepeatedSectionKickers(), checkRepeatedSectionKickersDOM(), checkRepeatedSectionKickersFromDoc(), cleanInlineText(), collectRepeatedSectionKickerCandidates() (+12 more)
 
 ### Community 1320 - "Kamrul_Hasan_MERN_PROJECT - pathokbonddho -next/package.json"
-Cohesion: 0.08
-Nodes (25): @dnd-kit/core@^6.3.1, @fortawesome/fontawesome-free@^6.7.2, jsonwebtoken@^8.5.1, multer@^1.4.5-lts.2, next@15.1.0, react-dom@^19.0.0, react-lazy-load-image-component@^1.6.3, react-youtube@^10.1.0 (+17 more)
+Cohesion: 0.10
+Nodes (19): cross-env@^10.1.0, @date-io/date-fns@^3.2.1, jwt-decode@^4.0.0, next@15.1.0, react-dom@^19.0.0, @tailwindcss/postcss@^4.2.2, @tiptap/extension-placeholder@^3.8.0, @tiptap/starter-kit@^3.8.0 (+11 more)
 
 ### Community 1321 - "🚀 cPanel Deployment Guide — pathakbondhu.com"
 Cohesion: 0.10
@@ -7759,20 +7766,12 @@ Nodes (19): Architecture Overview, Check Logs, Common Issues, 🚀 cPanel Deploy
 Cohesion: 0.10
 Nodes (19): bcryptjs@^2.4.3, dotenv@^17.3.1, jwt-decode@^4.0.0, next@^15.1.9, react-router-dom@^7.18.0, react-router-hash-link@^2.4.3, sequelize-cli@^6.6.3, @tiptap/extension-text-align@^3.8.0 (+11 more)
 
-### Community 1326 - "StaticElement"
-Cohesion: 0.11
-Nodes (3): StaticDocument, StaticElement, checkStaticPageTypography()
-
 ### Community 1334 - "DocTestCase"
 Cohesion: 0.12
 Nodes (3): DocTestCase, DocTestSuite(), SkipDocTestCase
 
-### Community 1336 - ".run_cgi"
-Cohesion: 0.13
-Nodes (4): CGIHTTPRequestHandler, executable(), nobody_uid(), _url_collapse_path()
-
 ### Community 1339 - "SSLContext"
-Cohesion: 0.11
+Cohesion: 0.12
 Nodes (5): create_default_context(), _create_unverified_context(), SSLContext, shim_cb(), wrap_socket()
 
 ### Community 1344 - "FragmentBuilder"
@@ -7802,10 +7801,6 @@ Nodes (5): create_default_context(), _create_unverified_context(), SSLContext, s
 ### Community 1363 - "StatisticsError"
 Cohesion: 0.10
 Nodes (6): median(), median_high(), median_low(), mode(), quantiles(), StatisticsError
-
-### Community 1366 - "pathokbonddho -next_original_DPL/client/src/admin/AdsDashboard.jsx"
-Cohesion: 0.16
-Nodes (12): AdFilters(), AdForm(), AdList(), AdsDashboard(), api, bulkDeleteAds(), createAd(), deleteAd() (+4 more)
 
 ### Community 1369 - "FragmentBuilder"
 Cohesion: 0.13
@@ -7868,12 +7863,12 @@ Cohesion: 0.11
 Nodes (4): gen_lib_options(), get_default_compiler(), new_compiler(), show_compilers()
 
 ### Community 1388 - "tools-next-old/bin/libreoffice/program/pythonloader.py"
-Cohesion: 0.13
-Nodes (6): checkForPythonPathBesideComponent(), encfile(), Loader, splitUrl(), absolutize(), fileUrlToSystemPath()
+Cohesion: 0.15
+Nodes (5): checkForPythonPathBesideComponent(), encfile(), Loader, splitUrl(), fileUrlToSystemPath()
 
 ### Community 1391 - "tools_next/bin/libreoffice/program/python-core-3.8.19/lib/py_compile.py"
-Cohesion: 0.12
-Nodes (5): compile(), _get_default_invalidation_mode(), main(), PycInvalidationMode, PyCompileError
+Cohesion: 0.08
+Nodes (7): compile(), _get_default_invalidation_mode(), main(), PycInvalidationMode, PyCompileError, FixImport, traverse_imports()
 
 ### Community 1393 - "tools_next/bin/libreoffice/program/python-core-3.8.19/lib/xml/dom/expatbuilder.py"
 Cohesion: 0.13
@@ -7899,9 +7894,9 @@ Nodes (4): label(), main(), Profile, runctx()
 Cohesion: 0.11
 Nodes (18): compilerOptions, allowJs, esModuleInterop, incremental, isolatedModules, jsx, lib, module (+10 more)
 
-### Community 1402 - "parseRgb"
-Cohesion: 0.20
-Nodes (22): checkColors(), checkElementAIPaletteDOM(), checkElementColors(), checkElementColorsDOM(), checkElementGlow(), checkElementGlowDOM(), checkElementIconTile(), checkElementIconTileDOM() (+14 more)
+### Community 1402 - "DarkFontDetailPage.js"
+Cohesion: 0.17
+Nodes (15): dynamic, FontDetailPage(), FreeFontsPage(), metadata, STYLES, Banner300(), Banner728(), DarkFontDetailPage() (+7 more)
 
 ### Community 1403 - "Delight Techniques"
 Cohesion: 0.11
@@ -7955,6 +7950,10 @@ Nodes (18): compilerOptions, allowJs, esModuleInterop, incremental, isolatedModu
 Cohesion: 0.11
 Nodes (19): @types/three, devDependencies, eslint@^9, eslint-config-next@16.0.10, tailwindcss@^4, @tailwindcss/postcss@^4, @types/node@^20, @types/react@^19 (+11 more)
 
+### Community 1417 - "tools_next/bin/libreoffice/program/msgbox.py"
+Cohesion: 0.05
+Nodes (4): ButtonListener, MsgBox, ButtonListener, MsgBox
+
 ### Community 1418 - "_AttributeHolder"
 Cohesion: 0.12
 Nodes (4): ArgumentTypeError, _AttributeHolder, FileType, Namespace
@@ -7974,6 +7973,10 @@ Nodes (3): method(), Request, request_host()
 ### Community 1427 - "Transport"
 Cohesion: 0.17
 Nodes (3): gzip_encode(), SafeTransport, Transport
+
+### Community 1428 - "BuiltinImporter"
+Cohesion: 0.10
+Nodes (3): BuiltinImporter, _requires_builtin(), _wrap()
 
 ### Community 1429 - "_AttributeHolder"
 Cohesion: 0.12
@@ -8008,7 +8011,7 @@ Cohesion: 0.11
 Nodes (18): compilerOptions, allowJs, esModuleInterop, incremental, isolatedModules, jsx, lib, module (+10 more)
 
 ### Community 1443 - "App.tsx"
-Cohesion: 0.15
+Cohesion: 0.18
 Nodes (13): App(), ArrowRight(), CornerMarks(), CustomTooltip(), DashboardSection(), Footer(), HeroSection(), ingestionRows (+5 more)
 
 ### Community 1444 - "compilerOptions"
@@ -8043,9 +8046,9 @@ Nodes (16): 1. The one thing, 2. Three storylines, then one, 3. The hook, 4. Bea
 Cohesion: 0.11
 Nodes (16): Available routes, Cloned voices — `scripts/heygen-voice.mjs`, ffmpeg requirement, Gemini narration, HeyGen word-timestamp shape, Long scripts, Multilingual (Kokoro voice prefix → language), Narrating a HyperFrames docs video (+8 more)
 
-### Community 1458 - "pathokbonddho -next_original_DPL/middlewares/multer-config.js"
-Cohesion: 0.02
-Nodes (112): getAbout(), bulkDeleteAuthors(), createAuthor(), deleteAuthor(), fs, getAllAuthors(), getAuthor(), { Op } (+104 more)
+### Community 1458 - "hrms - Copy/.jetro/lib/jet/geo.py"
+Cohesion: 0.10
+Nodes (9): bbox(), bearing(), destination_point(), grid_points(), haversine(), to_cesium_entities(), to_geojson_collection(), to_geojson_feature() (+1 more)
 
 ### Community 1459 - "main.js"
 Cohesion: 0.13
@@ -8080,8 +8083,8 @@ Cohesion: 0.12
 Nodes (5): Cookie, LoadError, split_header_words(), unmatched(), _warn_unhandled_exception()
 
 ### Community 1471 - "demo2"
-Cohesion: 0.10
-Nodes (3): lt(), demo2(), switchpen()
+Cohesion: 0.06
+Nodes (4): lt(), demo2(), switchpen(), Vec2D
 
 ### Community 1472 - "uname"
 Cohesion: 0.11
@@ -8095,9 +8098,9 @@ Nodes (10): decode(), decodestring(), encode(), write(), encodestring(), ishex()
 Cohesion: 0.14
 Nodes (4): _fix_eols(), _quote_periods(), quoteaddr(), SMTPDataError
 
-### Community 1478 - "Trace"
-Cohesion: 0.14
-Nodes (3): main(), _modname(), Trace
+### Community 1478 - "tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/importlib/machinery.py"
+Cohesion: 0.12
+Nodes (3): WindowsRegistryFinder, ModuleSpec, all_suffixes()
 
 ### Community 1479 - "_type_check"
 Cohesion: 0.12
@@ -8115,9 +8118,9 @@ Nodes (8): BackgroundBrowser, Elinks, GenericBrowser, get(), open(), register(),
 Cohesion: 0.11
 Nodes (3): SFDialogs, SF_DialogControl, SF_NewDialog
 
-### Community 1487 - "_SimpleCData"
-Cohesion: 0.09
-Nodes (20): c_bool, c_byte, c_char, c_char_p, c_double, c_float, c_int, c_long (+12 more)
+### Community 1487 - "DashboardPage"
+Cohesion: 0.10
+Nodes (5): DashboardPage(), AdminConfigTab(), Header(), HeaderProps, StagingTab()
 
 ### Community 1488 - "error"
 Cohesion: 0.17
@@ -8155,9 +8158,9 @@ Nodes (10): decode(), decodestring(), encode(), write(), encodestring(), ishex()
 Cohesion: 0.14
 Nodes (4): _fix_eols(), _quote_periods(), quoteaddr(), SMTPDataError
 
-### Community 1505 - "Trace"
-Cohesion: 0.14
-Nodes (3): main(), _modname(), Trace
+### Community 1505 - "hrms/lib/auth/rbac.js"
+Cohesion: 0.18
+Nodes (14): GET(), GET(), INITIAL_MEDIA, POST(), GET(), handleSeed(), POST(), POST() (+6 more)
 
 ### Community 1506 - "_type_check"
 Cohesion: 0.12
@@ -8174,10 +8177,6 @@ Nodes (8): BackgroundBrowser, Elinks, GenericBrowser, get(), open(), register(),
 ### Community 1511 - "SF_DialogControl"
 Cohesion: 0.11
 Nodes (3): SFDialogs, SF_DialogControl, SF_NewDialog
-
-### Community 1513 - "Repr"
-Cohesion: 0.14
-Nodes (4): _possibly_sorted(), recursive_repr(), decorating_function(), Repr
 
 ### Community 1514 - "Interaction Design"
 Cohesion: 0.12
@@ -8199,17 +8198,13 @@ Nodes (5): _decode_uXXXX(), JSONArray(), JSONDecodeError, JSONObject(), py_scans
 Cohesion: 0.19
 Nodes (9): Codec, getregentry(), IncrementalDecoder, IncrementalEncoder, nameprep(), StreamReader, StreamWriter, ToASCII() (+1 more)
 
-### Community 1520 - "babu_project/.jetro/lib/jet/geo.py"
-Cohesion: 0.10
-Nodes (9): bbox(), bearing(), destination_point(), grid_points(), haversine(), to_cesium_entities(), to_geojson_collection(), to_geojson_feature() (+1 more)
-
 ### Community 1521 - "sazidhabib_javascript/.jetro/lib/jet/credentials.py"
-Cohesion: 0.27
-Nodes (4): get_all_credentials(), get_credential(), has_credential(), _load()
+Cohesion: 0.15
+Nodes (6): launch_stealth(), login_and_fetch(), get_all_credentials(), get_credential(), has_credential(), _load()
 
 ### Community 1522 - "hrms - Copy/.jetro/lib/jet/credentials.py"
-Cohesion: 0.27
-Nodes (4): get_all_credentials(), get_credential(), has_credential(), _load()
+Cohesion: 0.15
+Nodes (6): launch_stealth(), login_and_fetch(), get_all_credentials(), get_credential(), has_credential(), _load()
 
 ### Community 1523 - "hrms/.jetro/lib/jet/credentials.py"
 Cohesion: 0.27
@@ -8244,28 +8239,28 @@ Cohesion: 0.27
 Nodes (4): get_all_credentials(), get_credential(), has_credential(), _load()
 
 ### Community 1535 - "foodordering_system_old/.jetro/lib/jet/credentials.py"
-Cohesion: 0.27
-Nodes (4): get_all_credentials(), get_credential(), has_credential(), _load()
+Cohesion: 0.15
+Nodes (6): launch_stealth(), login_and_fetch(), get_all_credentials(), get_credential(), has_credential(), _load()
 
 ### Community 1536 - "static-photocard/.jetro/lib/jet/credentials.py"
-Cohesion: 0.27
-Nodes (4): get_all_credentials(), get_credential(), has_credential(), _load()
+Cohesion: 0.15
+Nodes (6): launch_stealth(), login_and_fetch(), get_all_credentials(), get_credential(), has_credential(), _load()
 
 ### Community 1537 - "HTTPError"
 Cohesion: 0.13
 Nodes (3): ContentTooShortError, HTTPError, URLError
 
 ### Community 1538 - "login_and_fetch"
-Cohesion: 0.27
-Nodes (4): get_all_credentials(), get_credential(), has_credential(), _load()
+Cohesion: 0.15
+Nodes (6): launch_stealth(), login_and_fetch(), get_all_credentials(), get_credential(), has_credential(), _load()
 
 ### Community 1539 - "editing_videos/.jetro/lib/jet/credentials.py"
-Cohesion: 0.27
-Nodes (4): get_all_credentials(), get_credential(), has_credential(), _load()
+Cohesion: 0.15
+Nodes (6): launch_stealth(), login_and_fetch(), get_all_credentials(), get_credential(), has_credential(), _load()
 
 ### Community 1540 - "foodordering_system/.jetro/lib/jet/credentials.py"
-Cohesion: 0.27
-Nodes (4): get_all_credentials(), get_credential(), has_credential(), _load()
+Cohesion: 0.15
+Nodes (6): launch_stealth(), login_and_fetch(), get_all_credentials(), get_credential(), has_credential(), _load()
 
 ### Community 1541 - "JSONDecodeError"
 Cohesion: 0.16
@@ -8299,17 +8294,17 @@ Nodes (14): GET(), POST(), PUT(), GET(), PATCH(), GET(), POST(), createOrder() (
 Cohesion: 0.15
 Nodes (7): clear_frames(), extract_stack(), _format_final_exc_line(), format_list(), format_stack(), _some_str(), walk_stack()
 
-### Community 1549 - "_Root"
-Cohesion: 0.12
-Nodes (4): baba(), _Root, _Screen, exitGracefully()
+### Community 1549 - "tools_next/bin/libreoffice/program/pythonloader.py"
+Cohesion: 0.14
+Nodes (5): checkForPythonPathBesideComponent(), encfile(), Loader, splitUrl(), fileUrlToSystemPath()
 
 ### Community 1551 - "tools_next/bin/libreoffice/program/python-core-3.8.19/lib/encodings/big5hkscs.py"
 Cohesion: 0.16
 Nodes (12): Codec, getregentry(), IncrementalDecoder, IncrementalEncoder, StreamReader, StreamWriter, Codec, getregentry() (+4 more)
 
 ### Community 1552 - "pathokbonddho -next_original_DPL/.jetro/lib/jet/credentials.py"
-Cohesion: 0.27
-Nodes (4): get_all_credentials(), get_credential(), has_credential(), _load()
+Cohesion: 0.15
+Nodes (6): launch_stealth(), login_and_fetch(), get_all_credentials(), get_credential(), has_credential(), _load()
 
 ### Community 1553 - "tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/traceback.py"
 Cohesion: 0.15
@@ -8396,8 +8391,8 @@ Cohesion: 0.18
 Nodes (11): geistMono, geistSans, metadata, RootLayout(), Footer(), FOOTER_SECTIONS, Header(), NAV_LINKS (+3 more)
 
 ### Community 1574 - "x-ai/components/ui/carousel.tsx"
-Cohesion: 0.09
-Nodes (25): Button(), Carousel(), CarouselApi, CarouselContent(), CarouselContext, CarouselContextProps, CarouselItem(), CarouselNext() (+17 more)
+Cohesion: 0.16
+Nodes (14): Button(), Carousel(), CarouselApi, CarouselContent(), CarouselContext, CarouselContextProps, CarouselItem(), CarouselNext() (+6 more)
 
 ### Community 1575 - "Deployment & Data Protection Guide"
 Cohesion: 0.12
@@ -8559,6 +8554,10 @@ Nodes (3): split_provision(), splitUp(), VersionPredicate
 Cohesion: 0.23
 Nodes (8): _enum_to_int(), getsignal(), _int_to_enum(), pthread_sigmask(), signal(), sigpending(), sigwait(), valid_signals()
 
+### Community 1639 - "hrms/app/api/users/route.js"
+Cohesion: 0.23
+Nodes (14): POST(), GET(), GET(), POST(), createSessionToken(), verifySessionToken(), DEFAULT_ADMIN_CREDENTIALS, ensureDefaultAdminExists() (+6 more)
+
 ### Community 1640 - "tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/encodings/uu_codec.py"
 Cohesion: 0.19
 Nodes (8): Codec, getregentry(), IncrementalDecoder, IncrementalEncoder, StreamReader, StreamWriter, uu_decode(), uu_encode()
@@ -8580,8 +8579,8 @@ Cohesion: 0.17
 Nodes (8): base64_decode(), base64_encode(), Codec, getregentry(), IncrementalDecoder, IncrementalEncoder, StreamReader, StreamWriter
 
 ### Community 1646 - "tools_next/bin/libreoffice/program/python-core-3.8.19/lib/unittest/case.py"
-Cohesion: 0.05
-Nodes (16): addModuleCleanup(), _id(), _ShouldStop, skip(), decorator(), skip_wrapper(), skipIf(), SkipTest (+8 more)
+Cohesion: 0.06
+Nodes (16): addModuleCleanup(), expectedFailure(), _id(), _ShouldStop, skip(), decorator(), skip_wrapper(), skipIf() (+8 more)
 
 ### Community 1648 - "tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/codeop.py"
 Cohesion: 0.16
@@ -8613,7 +8612,7 @@ Nodes (10): Props, UnderlinedText(), defaultProps, OutroScene(), Props, StatsSce
 
 ### Community 1656 - ".gemini/skills/impeccable/reference/adapt.md"
 Cohesion: 0.08
-Nodes (25): Assess Adaptation Challenge, Breakpoints: Content-Driven, Content Adaptation, Desktop Adaptation (Mobile → Desktop), Detect Input Method, Not Just Screen Size, Email Adaptation (Web → Email), Implement Adaptations, Layout Adaptation Patterns (+17 more)
+Nodes (24): Assess Adaptation Challenge, Breakpoints: Content-Driven, Content Adaptation, Desktop Adaptation (Mobile → Desktop), Detect Input Method, Not Just Screen Size, Email Adaptation (Web → Email), Implement Adaptations, Layout Adaptation Patterns (+16 more)
 
 ### Community 1657 - "UX Writing"
 Cohesion: 0.06
@@ -8628,24 +8627,24 @@ Cohesion: 0.12
 Nodes (15): Anti-Goals, Brief Structure, Constraints, Content & Data, Design Direction, How to use the probes, Important limits, Interview cadence (+7 more)
 
 ### Community 1661 - "Typography"
-Cohesion: 0.12
-Nodes (16): Accessibility Considerations, Anti-reflexes worth defending against, Classic Typography Principles, Fluid Type, Font Selection & Pairing, Modern Web Typography, Modular Scale & Hierarchy, OpenType Features (+8 more)
+Cohesion: 0.07
+Nodes (27): Accessibility Considerations, Anti-reflexes worth defending against, Assess Current Typography, Classic Typography Principles, Establish Hierarchy, Fix Readability, Fluid Type, Font Selection (+19 more)
 
 ### Community 1662 - "environment"
 Cohesion: 0.12
 Nodes (16): APP_URL, CRON_SECRET, DATABASE_URL, MEDIA_DRIVER, NODE_ENV, S3_ACCESS_KEY_ID, S3_BUCKET, S3_ENDPOINT (+8 more)
 
-### Community 1663 - "WindowListenerProcAdapter"
-Cohesion: 0.14
-Nodes (4): WindowListenerProcAdapter, PeerConfig, ImageUrlTask, PeerTask
+### Community 1663 - "tools_next/bin/libreoffice/program/wizards/agenda/AgendaWizardDialogImpl.py"
+Cohesion: 0.03
+Nodes (15): TemplateConsts, PropertyNames, AdjustmentListenerProcAdapter, ItemListenerProcAdapter, TerminateListenerProcAdapter, TextListenerProcAdapter, WindowListenerProcAdapter, DataAware (+7 more)
 
 ### Community 1664 - "Kamrul_Hasan_MERN_PROJECT - pathokbonddho -next/update-image-paths.js"
 Cohesion: 0.16
 Nodes (8): mongoose@^8.12.1, IMAGE_MODELS, mongoose, IMAGE_MODELS, mongoose, IMAGE_MODELS, mongoose, mongoose
 
 ### Community 1665 - "Header"
-Cohesion: 0.04
-Nodes (87): AboutUsRoute(), dynamic, getAboutData(), AboutUsPage(), AjpHeader(), COLORS, ConfettiFalling(), createParticle() (+79 more)
+Cohesion: 0.06
+Nodes (63): AboutUsRoute(), dynamic, getAboutData(), AjpHeader(), COLORS, ConfettiFalling(), createParticle(), drawParticle() (+55 more)
 
 ### Community 1666 - "pathokbonddho -next_original_DPL - Copy/client/src/admin/TagDashboard.jsx"
 Cohesion: 0.29
@@ -8668,16 +8667,16 @@ Cohesion: 0.19
 Nodes (5): _write_float(), _write_short(), _write_string(), _write_ulong(), _write_ushort()
 
 ### Community 1677 - "devDependencies"
-Cohesion: 0.11
-Nodes (18): devDependencies, dotenv@^18.0.10, eslint-config-next@16.2.9, @tailwindcss/postcss@^4, tsx@^4.23.15, @types/node@^24.19.4, @types/react@^19, @types/react-dom@^19 (+10 more)
+Cohesion: 0.12
+Nodes (15): devDependencies, dotenv@^18.0.10, eslint@^9, eslint-config-next@16.2.9, @playwright/test@^1.65.2, tailwindcss@^4, @types/node@^24.19.4, @types/react-dom@^19 (+7 more)
 
 ### Community 1678 - "PercentStyle"
 Cohesion: 0.13
 Nodes (3): PercentStyle, StrFormatStyle, StringTemplateStyle
 
-### Community 1679 - "Kamrul_Hasan_MERN_PROJECT - pathokbonddho -next/router/design-router.js"
-Cohesion: 0.17
-Nodes (14): bulkDeleteDesigns(), createDesign(), debugDesigns(), deleteDesign(), getAllDesigns(), getDesign(), getDesignBySlug(), { Op } (+6 more)
+### Community 1679 - "StatisticsError"
+Cohesion: 0.10
+Nodes (6): median(), median_high(), median_low(), mode(), quantiles(), StatisticsError
 
 ### Community 1680 - "NNTPDataError"
 Cohesion: 0.14
@@ -8695,13 +8694,17 @@ Nodes (8): python_branch(), python_build(), python_compiler(), python_implementa
 Cohesion: 0.16
 Nodes (5): FileHandler, localhost(), _safe_gethostbyname(), thishost(), url2pathname()
 
+### Community 1691 - "_Root"
+Cohesion: 0.12
+Nodes (4): baba(), _Root, _Screen, exitGracefully()
+
 ### Community 1693 - "._write_header"
 Cohesion: 0.19
 Nodes (5): _write_float(), _write_short(), _write_string(), _write_ulong(), _write_ushort()
 
-### Community 1694 - "CoroWrapper"
-Cohesion: 0.14
-Nodes (4): coroutine(), coro(), wrapper(), CoroWrapper
+### Community 1694 - "tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/zipapp.py"
+Cohesion: 0.16
+Nodes (7): _copy_archive(), create_archive(), get_interpreter(), main(), _maybe_open(), _write_file_prefix(), ZipAppError
 
 ### Community 1700 - "PercentStyle"
 Cohesion: 0.13
@@ -8730,6 +8733,10 @@ Nodes (3): HTTPPasswordMgr, HTTPPasswordMgrWithDefaultRealm, HTTPPasswordMgrWith
 ### Community 1709 - ".open_local_file"
 Cohesion: 0.16
 Nodes (5): FileHandler, localhost(), _safe_gethostbyname(), thishost(), url2pathname()
+
+### Community 1714 - "tools_next/bin/libreoffice/program/python-core-3.8.19/lib/asyncio/queues.py"
+Cohesion: 0.11
+Nodes (4): LifoQueue, PriorityQueue, QueueEmpty, QueueFull
 
 ### Community 1715 - "workspace.ts"
 Cohesion: 0.21
@@ -8771,13 +8778,13 @@ Nodes (5): copy_file(), _copy_file_contents(), move_file(), write_file(), S_IMOD
 Cohesion: 0.17
 Nodes (5): _compile_pattern(), filter(), fnmatch(), fnmatchcase(), translate()
 
-### Community 1730 - "tools_next/bin/libreoffice/program/officehelper.py"
-Cohesion: 0.15
-Nodes (4): bootstrap(), BootstrapException, bootstrap(), BootstrapException
+### Community 1730 - "foodordering_system_old/app/menu/[slug]/page.js"
+Cohesion: 0.20
+Nodes (9): LiveOrdersReceiver(), EmbedMenuPage(), MenuPage(), OrderTrackingPage(), playOrderIncomingSound(), playSuccessSound(), CartDrawer(), ItemModal() (+1 more)
 
 ### Community 1733 - "marshal"
-Cohesion: 0.18
-Nodes (4): main(), run(), runctx(), _Utils
+Cohesion: 0.09
+Nodes (8): main(), run(), runctx(), _Utils, main(), run(), runctx(), _Utils
 
 ### Community 1734 - "tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/encodings/hex_codec.py"
 Cohesion: 0.19
@@ -8788,7 +8795,7 @@ Cohesion: 0.13
 Nodes (14): 1. Accessibility (A11y), 2. Performance, 3. Theming, 4. Responsive Design, 5. Anti-Patterns (CRITICAL), Anti-Patterns Verdict, Audit Health Score, Detailed Findings by Severity (+6 more)
 
 ### Community 1736 - "Brand register"
-Cohesion: 0.13
+Cohesion: 0.14
 Nodes (14): Brand bans (on top of the shared absolute bans), Brand permissions, Brand register, Color, Font selection procedure, Imagery, Layout, Motion (+6 more)
 
 ### Community 1737 - "Init Flow"
@@ -8895,9 +8902,9 @@ Nodes (4): Error, Fault, MultiCallIterator, ProtocolError
 Cohesion: 0.18
 Nodes (3): CompleteDirs, _difference(), FastLookup
 
-### Community 1773 - "Tbuffer"
-Cohesion: 0.12
-Nodes (3): Shape, Tbuffer, _TurtleImage
+### Community 1773 - "_sum"
+Cohesion: 0.13
+Nodes (10): _coerce(), _convert(), _exact_ratio(), _isfinite(), mean(), pstdev(), pvariance(), _ss() (+2 more)
 
 ### Community 1776 - "MessageDefect"
 Cohesion: 0.13
@@ -8972,8 +8979,8 @@ Cohesion: 0.19
 Nodes (4): _add_method(), crypt(), _Method, mksalt()
 
 ### Community 1804 - "tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/lib2to3/pygram.py"
-Cohesion: 0.16
-Nodes (5): find_assign(), FixNext, is_assign_target(), is_subtree(), Symbols
+Cohesion: 0.09
+Nodes (12): find_metas(), FixMetaclass, fixup_indent(), fixup_parse_tree(), fixup_simple_stmt(), has_metaclass(), remove_trailing_newline(), find_assign() (+4 more)
 
 ### Community 1805 - "tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/distutils/spawn.py"
 Cohesion: 0.19
@@ -9019,10 +9026,6 @@ Nodes (5): __get_builtin_constructor(), __get_openssl_constructor(), __hash_new(
 Cohesion: 0.14
 Nodes (3): Error, open_new(), open_new_tab()
 
-### Community 1820 - "tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/profile.py"
-Cohesion: 0.20
-Nodes (4): main(), run(), runctx(), _Utils
-
 ### Community 1821 - "tools_next/bin/libreoffice/program/python-core-3.8.19/lib/lib2to3/pygram.py"
 Cohesion: 0.16
 Nodes (5): find_assign(), FixNext, is_assign_target(), is_subtree(), Symbols
@@ -9036,8 +9039,8 @@ Cohesion: 0.18
 Nodes (6): Codec, getregentry(), IncrementalDecoder, IncrementalEncoder, StreamReader, StreamWriter
 
 ### Community 1824 - "babu_project/.jetro/lib/jet/credentials.py"
-Cohesion: 0.15
-Nodes (6): launch_stealth(), login_and_fetch(), get_all_credentials(), get_credential(), has_credential(), _load()
+Cohesion: 0.27
+Nodes (4): get_all_credentials(), get_credential(), has_credential(), _load()
 
 ### Community 1825 - "posts/[id]/page.js"
 Cohesion: 0.26
@@ -9067,9 +9070,9 @@ Nodes (13): countAssetFiles(), walk(), escapeHtml(), evalBlock(), generateReport
 Cohesion: 0.31
 Nodes (12): checkSuperAdmin(), DELETE(), GET(), getAdminSession(), POST(), PUT(), GET(), PUT() (+4 more)
 
-### Community 1832 - ".gemini/skills/impeccable/reference/layout.md"
-Cohesion: 0.14
-Nodes (13): Assess Current Layout, Break Card Grid Monotony, Choose the Right Layout Tool, Create Visual Rhythm, Establish a Spacing System, Improve Layout Systematically, Live-mode signature params, Manage Depth & Elevation (+5 more)
+### Community 1832 - "db/index.js"
+Cohesion: 0.25
+Nodes (10): POST(), GET(), mockPosts, POST(), Post, PostDelivery, User, dispatchPost() (+2 more)
 
 ### Community 1833 - ".gemini/skills/impeccable/reference/optimize.md"
 Cohesion: 0.14
@@ -9135,10 +9138,6 @@ Nodes (7): addAfter(), getStyles(), matchGrammar(), matchPattern(), removeRange(
 Cohesion: 0.16
 Nodes (4): CancelledError, Error, InvalidStateError, TimeoutError
 
-### Community 1872 - "tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/lib2to3/fixes/fix_metaclass.py"
-Cohesion: 0.21
-Nodes (7): find_metas(), FixMetaclass, fixup_indent(), fixup_parse_tree(), fixup_simple_stmt(), has_metaclass(), remove_trailing_newline()
-
 ### Community 1875 - "attrgetter"
 Cohesion: 0.14
 Nodes (3): attrgetter, func(), itemgetter
@@ -9150,6 +9149,10 @@ Nodes (7): S_IFMT(), S_ISBLK(), S_ISDIR(), S_ISFIFO(), S_ISLNK(), S_ISREG(), S_I
 ### Community 1880 - "DocumentType"
 Cohesion: 0.18
 Nodes (3): DocumentType, DOMImplementation, _nssplit()
+
+### Community 1882 - "_Printer"
+Cohesion: 0.14
+Nodes (4): sethelper(), _Helper, _Printer, Quitter
 
 ### Community 1884 - "tools_next/bin/libreoffice/program/python-core-3.8.19/lib/encodings/undefined.py"
 Cohesion: 0.19
@@ -9740,8 +9743,8 @@ Cohesion: 0.19
 Nodes (6): Codec, getregentry(), IncrementalDecoder, IncrementalEncoder, StreamReader, StreamWriter
 
 ### Community 2043 - "adminPoster.ts"
-Cohesion: 0.27
-Nodes (11): playwright@^1.63.0, { chromium }, POST(), fillByLabelText(), performLogin(), postSingleProduct(), selectMatchingOption(), syncProductsToAdmin() (+3 more)
+Cohesion: 0.47
+Nodes (8): POST(), fillByLabelText(), performLogin(), postSingleProduct(), selectMatchingOption(), syncProductsToAdmin(), addLog(), setSyncingState()
 
 ### Community 2044 - "UX Writing"
 Cohesion: 0.12
@@ -9831,13 +9834,9 @@ Nodes (3): Log, set_threshold(), set_verbosity()
 Cohesion: 0.19
 Nodes (3): ForkingMixIn, ForkingTCPServer, ForkingUDPServer
 
-### Community 2085 - "register_after_fork"
-Cohesion: 0.15
-Nodes (4): ProcessLocalSet, ForkAwareLocal, ForkAwareThreadLock, register_after_fork()
-
-### Community 2086 - "SF_Form"
-Cohesion: 0.06
-Nodes (6): SFDocuments, SF_CalcReference, SF_Chart, SF_Form, SF_FormControl, SF_Writer
+### Community 2085 - "current_process"
+Cohesion: 0.07
+Nodes (10): DummyProcess, ProcessLocalSet, current_process(), close(), send(), _ResourceSharer, ForkAwareLocal, ForkAwareThreadLock (+2 more)
 
 ### Community 2092 - "Log"
 Cohesion: 0.24
@@ -9947,6 +9946,10 @@ Nodes (11): Controlling Playback, Creating a Timeline, Do Not, GSAP Timeline, La
 Cohesion: 0.17
 Nodes (11): Code-split components (`React.lazy`), Custom `presentation` in `<TransitionSeries>`, `<Loop>` with stateful children, Patterns that always work, Patterns that work with caveats, React patterns the skill refuses, Remotion's `<Img>` with crossOrigin, Reporting gaps to the user (+3 more)
 
+### Community 2142 - "StaticElement"
+Cohesion: 0.11
+Nodes (3): StaticDocument, StaticElement, checkStaticPageTypography()
+
 ### Community 2143 - "foodordering_system_old/app/api/orders/route.js"
 Cohesion: 0.32
 Nodes (10): GET(), PATCH(), GET(), POST(), createOrder(), getOrderById(), getOrders(), isDbConnected() (+2 more)
@@ -10047,9 +10050,9 @@ Nodes (3): _get_compressor(), LZMACompressor, _ZipWriteFile
 Cohesion: 0.18
 Nodes (10): Assess Current State, Color Refinement, Composition Refinement, Motion Reduction, Plan Refinement, Refine the Design, Register, Simplification (+2 more)
 
-### Community 2203 - ".gemini/skills/impeccable/scripts/pin.mjs"
-Cohesion: 0.11
-Nodes (19): detectCsp(), INLINE_HEADER_SIGNALS, LAYOUT_EXTS, MONOREPO_HELPER_SIGNALS, NUXT_ROUTE_RULES_SIGNALS, NUXT_SECURITY_SIGNALS, SCAN_EXTS, SKIP_DIRS (+11 more)
+### Community 2203 - ".agents/skills/impeccable/scripts/detect-csp.mjs"
+Cohesion: 0.20
+Nodes (10): detectCsp(), INLINE_HEADER_SIGNALS, LAYOUT_EXTS, MONOREPO_HELPER_SIGNALS, NUXT_ROUTE_RULES_SIGNALS, NUXT_SECURITY_SIGNALS, SCAN_EXTS, SKIP_DIRS (+2 more)
 
 ### Community 2204 - "analyzeVisualContrastCandidate"
 Cohesion: 0.22
@@ -10143,13 +10146,13 @@ Nodes (11): analyzeVisualContrastCandidate(), blendRgba(), checkElementTextOverf
 Cohesion: 0.25
 Nodes (9): __dirname, findHarnessDirs(), generatePinnedSkill(), HARNESS_DIRS, loadCommandMetadata(), pin(), root, unpin() (+1 more)
 
-### Community 2230 - "ComingSoon"
-Cohesion: 0.27
-Nodes (7): BlogPage(), CareerPage(), ComingSoon(), InsightsPage(), NewsAndEventsPage(), OurTeamPage(), WebinarPage()
+### Community 2230 - "automated_social media/.jetro/lib/jet/credentials.py"
+Cohesion: 0.15
+Nodes (6): launch_stealth(), login_and_fetch(), get_all_credentials(), get_credential(), has_credential(), _load()
 
-### Community 2231 - "update_portfolio_work.cjs"
-Cohesion: 0.14
-Nodes (13): contentFile, data, distIndexFile, fs, indexHtmlFile, mediaMap, names, newWork (+5 more)
+### Community 2231 - "sazidhabib_javascript_mordern/.jetro/lib/jet/credentials.py"
+Cohesion: 0.15
+Nodes (6): launch_stealth(), login_and_fetch(), get_all_credentials(), get_credential(), has_credential(), _load()
 
 ### Community 2232 - "preview, play, render, share, publish"
 Cohesion: 0.18
@@ -10178,6 +10181,10 @@ Nodes (10): detectCsp(), INLINE_HEADER_SIGNALS, LAYOUT_EXTS, MONOREPO_HELPER_SIG
 ### Community 2238 - "analyzeVisualContrastCandidate"
 Cohesion: 0.22
 Nodes (11): analyzeVisualContrastCandidate(), blendRgba(), checkElementTextOverflowDOM(), clampByte(), classSelector(), collectVisualContrastCandidates(), collectVisualContrastReasons(), getDirectText() (+3 more)
+
+### Community 2239 - "background_remover/.jetro/lib/jet/credentials.py"
+Cohesion: 0.15
+Nodes (6): launch_stealth(), login_and_fetch(), get_all_credentials(), get_credential(), has_credential(), _load()
 
 ### Community 2241 - "validation.js"
 Cohesion: 0.18
@@ -10246,10 +10253,6 @@ Nodes (6): read_decimalnl_long(), read_decimalnl_short(), read_floatnl(), read_s
 ### Community 2277 - "scripts"
 Cohesion: 0.15
 Nodes (13): scripts, build, db:generate, db:migrate, db:push, db:seed, dev, jobs:release-reservations (+5 more)
-
-### Community 2279 - "_SafeQueue"
-Cohesion: 0.15
-Nodes (3): _check_system_limits(), _SafeQueue, _ThreadWakeup
 
 ### Community 2280 - "_patch_dict"
 Cohesion: 0.29
@@ -10375,9 +10378,9 @@ Nodes (8): appendStyleToLiveUiRoot(), appendToLiveUiRoot(), escapeCssIdent(), ge
 Cohesion: 0.15
 Nodes (3): _check_system_limits(), _SafeQueue, _ThreadWakeup
 
-### Community 2324 - "CDLL"
-Cohesion: 0.17
-Nodes (5): CDLL, OleDLL, PyDLL, WinDLL, test()
+### Community 2324 - "Common Cognitive Load Violations"
+Cohesion: 0.12
+Nodes (16): 1. The Wall of Options, 2. The Memory Bridge, 3. The Hidden Navigation, 4. The Jargon Barrier, 5. The Visual Noise Floor, 6. The Inconsistent Pattern, 7. The Multi-Task Demand, 8. The Context Switch (+8 more)
 
 ### Community 2325 - "e_comarce_hullo_tech/deploy_package/package.json"
 Cohesion: 0.20
@@ -10515,6 +10518,10 @@ Nodes (3): make_file(), FileHash, PackagePath
 Cohesion: 0.20
 Nodes (5): read_bytes1(), read_long1(), read_string1(), read_uint1(), read_unicodestring1()
 
+### Community 2397 - "pathokbonddho -next_original_DPL/client/src/admin/TagDashboard.jsx"
+Cohesion: 0.29
+Nodes (11): TagsDashboard(), TagForm(), bulkDeleteTags(), createTag(), deleteTag(), getAuthToken(), getTag(), getTags() (+3 more)
+
 ### Community 2398 - "_intenum_converter"
 Cohesion: 0.20
 Nodes (3): create_connection(), getaddrinfo(), _intenum_converter()
@@ -10591,9 +10598,9 @@ Nodes (9): environment, image, ports, restart, volumes, POSTGRES_DB, POSTGRES_PA
 Cohesion: 0.22
 Nodes (3): inter, metadata, playfair
 
-### Community 2436 - "ref_class_variance_authority"
-Cohesion: 0.09
-Nodes (22): Alert(), AlertDescription(), AlertTitle(), alertVariants, Badge(), badgeVariants, ToggleGroup(), ToggleGroupContext (+14 more)
+### Community 2436 - "x-ai/components/ui/toggle-group.tsx"
+Cohesion: 0.31
+Nodes (5): ToggleGroup(), ToggleGroupContext, ToggleGroupItem(), Toggle(), toggleVariants
 
 ### Community 2437 - "devDependencies"
 Cohesion: 0.22
@@ -10807,6 +10814,10 @@ Nodes (6): Codec, getregentry(), IncrementalDecoder, IncrementalEncoder, StreamR
 Cohesion: 0.29
 Nodes (5): callApi(), handleToolCall(), readline, rl, TOOLS
 
+### Community 2538 - "AgendaWizardDialogImpl"
+Cohesion: 0.03
+Nodes (5): AgendaWizardDialogImpl, CallWizard, NoValidPathException, SystemDialog, OfficeDocument
+
 ### Community 2539 - "HyperFrames Composition Project"
 Cohesion: 0.25
 Nodes (7): Commands, Documentation, HyperFrames Composition Project, Key Rules, Linting — ALWAYS RUN AFTER CHANGES, Project Structure, Skills — read these first
@@ -10859,9 +10870,9 @@ Nodes (7): closeModal(), createFloatingButton(), createModalDOM(), init(), injec
 Cohesion: 0.25
 Nodes (7): 1. Configure MySQL Database, 2. Sync Schema & Seed, 3. Run Development Server, ✨ Features, 🚀 Getting Started, GloriaFood-Inspired Online Restaurant Ordering Platform, 🛠️ Tech Stack
 
-### Community 2552 - "Kamrul_Hasan_MERN_PROJECT - pathokbonddho -next/app/admin/menu/MenuListClient.jsx"
-Cohesion: 0.46
-Nodes (6): ConfirmationModal(), MenuFormModal(), MenuListClient(), getInitialMenus(), getParentMenus(), MenuDashboardPage()
+### Community 2552 - "Header.js"
+Cohesion: 0.23
+Nodes (9): metadata, RootLayout(), Footer(), Header(), IconSearch(), IconShoppingCart(), IconUser(), RootLayoutContent() (+1 more)
 
 ### Community 2553 - "cPanel Deployment Guide 🚀"
 Cohesion: 0.25
@@ -10875,10 +10886,6 @@ Nodes (8): 1. Authentication System, 2. Authorization System (Role-Based), 3. Fi
 Cohesion: 0.25
 Nodes (8): 9.A Visual & CSS, 9. AI TELLS (Forbidden Patterns), 9.B Typography, 9.C Layout & Spacing, 9.D Content & Data ("Jane Doe" Effect), 9.E External Resources & Components, 9.F Production-Test Tells (banned outright), 9.G EM-DASH BAN (the single most-violated Tell)
 
-### Community 2556 - "_is_dataclass_instance"
-Cohesion: 0.21
-Nodes (7): asdict(), _asdict_inner(), astuple(), _astuple_inner(), fields(), _is_dataclass_instance(), replace()
-
 ### Community 2557 - "9. AI TELLS (Forbidden Patterns)"
 Cohesion: 0.25
 Nodes (8): 9.A Visual & CSS, 9. AI TELLS (Forbidden Patterns), 9.B Typography, 9.C Layout & Spacing, 9.D Content & Data ("Jane Doe" Effect), 9.E External Resources & Components, 9.F Production-Test Tells (banned outright), 9.G EM-DASH BAN (the single most-violated Tell)
@@ -10887,9 +10894,9 @@ Nodes (8): 9.A Visual & CSS, 9. AI TELLS (Forbidden Patterns), 9.B Typography, 9
 Cohesion: 0.46
 Nodes (6): ConfirmationModal(), MenuFormModal(), MenuListClient(), getInitialMenus(), getParentMenus(), MenuDashboardPage()
 
-### Community 2559 - "pathokbonddho -next_original_DPL - Copy/app/components/ConfettiFireworks.jsx"
-Cohesion: 0.50
-Nodes (7): COLORS, ConfettiFireworks(), createFireworkBurst(), createRisingShell(), drawDot(), drawTrail(), randomBetween()
+### Community 2559 - "tools_next/bin/libreoffice/program/python-core-3.8.19/lib/unittest/util.py"
+Cohesion: 0.14
+Nodes (6): _count_diff_all_purpose(), _count_diff_hashable(), _shorten(), sorted_list_difference(), three_way_cmp(), unorderable_list_difference()
 
 ### Community 2560 - "cPanel Deployment Guide 🚀"
 Cohesion: 0.25
@@ -10912,8 +10919,8 @@ Cohesion: 0.43
 Nodes (6): literal_eval(), _convert(), _convert_num(), _convert_signed_num(), _raise_malformed_node(), parse()
 
 ### Community 2567 - "tools_next/bin/libreoffice/program/python-core-3.8.19/lib/asyncore.py"
-Cohesion: 0.09
-Nodes (10): dispatcher_with_send, _exception(), ExitNow, file_wrapper, loop(), poll(), poll2(), read() (+2 more)
+Cohesion: 0.13
+Nodes (9): dispatcher_with_send, _exception(), ExitNow, loop(), poll(), poll2(), read(), readwrite() (+1 more)
 
 ### Community 2571 - "_mdiff"
 Cohesion: 0.32
@@ -10922,6 +10929,10 @@ Nodes (5): _mdiff(), _line_iterator(), _line_pair_iterator(), _make_line(), ndif
 ### Community 2575 - "MessageError"
 Cohesion: 0.25
 Nodes (3): CharsetError, MessageError, MultipartConversionError
+
+### Community 2577 - "driveClient.js"
+Cohesion: 0.26
+Nodes (13): base64UrlEncode(), downloadFileBuffer(), getBaseName(), getDriveAccessToken(), getExtension(), getServiceAccountCredentials(), listQueueFiles(), MEDIA_EXTENSIONS (+5 more)
 
 ### Community 2588 - "StackObject"
 Cohesion: 0.25
@@ -10942,10 +10953,6 @@ Nodes (7): buildPagination(), handle(), paginationFunc(), paginationText(), pagL
 ### Community 2602 - "literal_eval"
 Cohesion: 0.43
 Nodes (6): literal_eval(), _convert(), _convert_num(), _convert_signed_num(), _raise_malformed_node(), parse()
-
-### Community 2603 - "tools_next/bin/libreoffice/program/python-core-3.8.19/lib/email/iterators.py"
-Cohesion: 0.18
-Nodes (4): body_line_iterator(), _structure(), typed_subpart_iterator(), walk()
 
 ### Community 2607 - "_mdiff"
 Cohesion: 0.32
@@ -10995,9 +11002,9 @@ Nodes (7): checkLayout(), checkPageLayout(), isCardLike(), isCardLikeDOM(), isCa
 Cohesion: 0.62
 Nodes (7): elementMatchesOriginalMarkup(), findLiveElementForOriginalMarkup(), findLiveElementFromAnchorSnapshot(), isUsableInjectionAnchor(), normalizeElementClassName(), parseOriginalMarkupElement(), resolveLiveInjectionAnchor()
 
-### Community 2647 - "x-ai/components/ui/accordion.tsx"
+### Community 2647 - "tools_next/bin/libreoffice/program/python-core-3.8.19/lib/unittest/signals.py"
 Cohesion: 0.18
-Nodes (6): AccordionContent(), AccordionItem(), AccordionTrigger(), AccordionContent(), AccordionItem(), AccordionTrigger()
+Nodes (5): installHandler(), _InterruptHandler, default_handler(), removeHandler(), removeResult()
 
 ### Community 2658 - "tools_next/bin/libreoffice/program/python-core-3.8.19/lib/opcode.py"
 Cohesion: 0.43
@@ -11139,6 +11146,10 @@ Nodes (9): 1. High-CTR Title Options (Pick 1 or A/B Test), 2. Copy-Paste YouTube
 Cohesion: 0.49
 Nodes (9): POST(), addCategory(), addMenuItem(), deleteCategory(), deleteMenuItem(), isDbConnected(), toggleItemAvailability(), updateCategory() (+1 more)
 
+### Community 2706 - ".gemini/skills/impeccable/scripts/pin.mjs"
+Cohesion: 0.25
+Nodes (9): __dirname, findHarnessDirs(), generatePinnedSkill(), HARNESS_DIRS, loadCommandMetadata(), pin(), root, unpin() (+1 more)
+
 ### Community 2707 - "jetro"
 Cohesion: 0.29
 Nodes (6): JET_API_URL, JET_JWT, JET_WORKSPACE, PATH, C:\Users\80509\.jetro\runtime\node-win32-x64.exe, jetro
@@ -11163,6 +11174,10 @@ Nodes (7): 3.A Stack, 3.B State, 3.C Icons, 3.D Emoji Policy, 3. DEFAULT ARCHITE
 Cohesion: 0.29
 Nodes (7): 6.A Hardware Acceleration, 6.B Reduced Motion (mandatory), 6.C Dark Mode (mandatory for any consumer-facing page), 6.D Core Web Vitals Targets, 6.E DOM Cost, 6.F Z-Index Restraint, 6. PERFORMANCE & ACCESSIBILITY GUARDRAILS
 
+### Community 2713 - "ReadError"
+Cohesion: 0.18
+Nodes (6): _ensure_directory(), _find_unpack_format(), ReadError, unpack_archive(), _unpack_tarfile(), _unpack_zipfile()
+
 ### Community 2714 - "APPENDICES - Real Source-Backed Reference Material"
 Cohesion: 0.29
 Nodes (6): APPENDICES - Real Source-Backed Reference Material, Appendix A - Install Commands per Design System, Appendix C - Apple Liquid Glass: Honest Web Approximation, Safer web approximation skeleton, What is NOT official, What is official
@@ -11181,7 +11196,7 @@ Nodes (7): 6.A Hardware Acceleration, 6.B Reduced Motion (mandatory), 6.C Dark M
 
 ### Community 2718 - "ref_react_bootstrap"
 Cohesion: 0.03
-Nodes (140): AboutUsRoute(), getAboutData(), AboutListClient(), AboutDashboardPage(), getInitialAbout(), AdminDashboardClient(), AdFilters(), AdForm() (+132 more)
+Nodes (117): AboutUsRoute(), getAboutData(), AboutListClient(), AboutDashboardPage(), getInitialAbout(), AdminDashboardClient(), AlbumListClient(), ConfirmationModal() (+109 more)
 
 ### Community 2719 - "jetro"
 Cohesion: 0.29
@@ -11206,6 +11221,10 @@ Nodes (4): closelog(), dolog(), initlog(), nolog()
 ### Community 2725 - "parse_header"
 Cohesion: 0.29
 Nodes (4): parse(), parse_header(), parse_multipart(), _parseparam()
+
+### Community 2726 - "ReadError"
+Cohesion: 0.18
+Nodes (6): _ensure_directory(), _find_unpack_format(), ReadError, unpack_archive(), _unpack_tarfile(), _unpack_zipfile()
 
 ### Community 2728 - "AbstractContextManager"
 Cohesion: 0.07
@@ -11243,10 +11262,6 @@ Nodes (4): closelog(), dolog(), initlog(), nolog()
 Cohesion: 0.29
 Nodes (4): parse(), parse_header(), parse_multipart(), _parseparam()
 
-### Community 2751 - "AbstractContextManager"
-Cohesion: 0.07
-Nodes (5): AbstractContextManager, closing, ExitStack, nullcontext, suppress
-
 ### Community 2755 - "get_type_hints"
 Cohesion: 0.29
 Nodes (4): register(), _eval_type(), _get_defaults(), get_type_hints()
@@ -11259,13 +11274,13 @@ Nodes (4): _make_iterencode(), _iterencode(), _iterencode_dict(), _iterencode_li
 Cohesion: 0.29
 Nodes (4): dis(), genops(), _genops(), optimize()
 
-### Community 2764 - "_check_unpack_options"
-Cohesion: 0.29
-Nodes (3): _check_unpack_options(), register_unpack_format(), RegistryError
-
 ### Community 2766 - "check_colors.mjs"
 Cohesion: 0.22
 Nodes (6): buf, decomp, idats, buf, decomp, idats
+
+### Community 2767 - "banglafont_next/.jetro/lib/jet/credentials.py"
+Cohesion: 0.27
+Nodes (4): get_all_credentials(), get_credential(), has_credential(), _load()
 
 ### Community 2768 - "_AsyncIterator"
 Cohesion: 0.33
@@ -11299,6 +11314,10 @@ Nodes (3): escape(), evalString(), test()
 Cohesion: 0.47
 Nodes (3): escape(), evalString(), test()
 
+### Community 2805 - "Craft Flow"
+Cohesion: 0.20
+Nodes (10): Craft Flow, Gates: do not compress, Production bar, Step 0: Project Foundation, Step 1: Shape the Design, Step 2: Load References, Step 3: Visual Direction & Assets (Harness-Gated), Step 4: Build to Production Quality (+2 more)
+
 ### Community 2806 - "jetro"
 Cohesion: 0.33
 Nodes (5): JET_API_URL, JET_WORKSPACE, PATH, C:\Users\80509\.jetro\runtime\node-win32-x64.exe, jetro
@@ -11314,10 +11333,6 @@ Nodes (5): JET_API_URL, JET_WORKSPACE, PATH, C:\Users\80509\.jetro\runtime\node-
 ### Community 2809 - "jetro"
 Cohesion: 0.33
 Nodes (5): JET_API_URL, JET_WORKSPACE, PATH, C:\Users\80509\.jetro\runtime\node-win32-x64.exe, jetro
-
-### Community 2810 - "autonomous-agent-runner.js"
-Cohesion: 0.32
-Nodes (6): callLocalHub(), fs, main(), MODEL_LIST, parseFlags(), path
 
 ### Community 2811 - "jetro"
 Cohesion: 0.33
@@ -11343,9 +11358,9 @@ Nodes (5): JET_API_URL, JET_WORKSPACE, PATH, C:\Users\80509\.jetro\runtime\node-
 Cohesion: 0.47
 Nodes (6): clippedByInset(), clippedByRect(), expandBoxShorthand(), firstMetricLengthPx(), isScreenReaderOnlyTextStyle(), metricLengthPx()
 
-### Community 2818 - "downloader_tools_next/app/layout.js"
-Cohesion: 0.33
-Nodes (3): geistMono, geistSans, metadata
+### Community 2818 - "fmean"
+Cohesion: 0.20
+Nodes (3): fmean(), geometric_mean(), stdev()
 
 ### Community 2819 - "jetro"
 Cohesion: 0.33
@@ -11571,10 +11586,6 @@ Nodes (3): get_source_segment(), _pad_whitespace(), _splitlines_no_ff()
 Cohesion: 0.33
 Nodes (3): _check_for_early_dl_end(), DomainLiteral, get_domain_literal()
 
-### Community 2893 - "tools_next/bin/libreoffice/program/python-core-3.8.19/lib/importlib/util.py"
-Cohesion: 0.06
-Nodes (11): find_spec(), _find_spec_from_path(), LazyLoader, _LazyModule, module_for_loader(), module_for_loader_wrapper(), _module_to_load(), resolve_name() (+3 more)
-
 ### Community 2899 - "read_int4"
 Cohesion: 0.33
 Nodes (3): read_int4(), read_long4(), read_string4()
@@ -11666,10 +11677,6 @@ Nodes (4): Available Skills, Available Templates, Getting Started, Jetro Agent C
 ### Community 2963 - "Jetro Agent Context"
 Cohesion: 0.40
 Nodes (4): Available Skills, Available Templates, Getting Started, Jetro Agent Context
-
-### Community 2964 - ".mkdir"
-Cohesion: 0.25
-Nodes (3): makedirs(), removedirs(), renames()
 
 ### Community 2965 - "Jetro Agent Context"
 Cohesion: 0.40
@@ -11818,10 +11825,6 @@ Nodes (5): checkElementHeroEyebrow(), checkElementHeroEyebrowDOM(), checkHeroEye
 ### Community 3002 - "Single-VPS Deployment & Operations Runbook"
 Cohesion: 0.40
 Nodes (4): 1. Initial Server Setup, 2. Host Cron Jobs, 3. Verifying Backups & Restoring, Single-VPS Deployment & Operations Runbook
-
-### Community 3004 - "hrms/middleware.js"
-Cohesion: 0.50
-Nodes (4): applySecurityHeaders(), config, middleware(), PUBLIC_PATHS
 
 ### Community 3005 - "scripts"
 Cohesion: 0.40
@@ -11974,10 +11977,6 @@ Nodes (3): default_loader(), FatalIncludeError, include()
 ### Community 3047 - "tools_next/components/dashboard/DashboardNav.jsx"
 Cohesion: 0.60
 Nodes (3): DashboardLayout(), DashboardNav(), NAV
-
-### Community 3054 - "bo"
-Cohesion: 0.29
-Nodes (7): bo(), co(), go(), ho(), po(), uo(), xo()
 
 ### Community 3059 - "no_type_check"
 Cohesion: 0.40
@@ -12191,6 +12190,10 @@ Nodes (3): Deploy on Vercel, Getting Started, Learn More
 Cohesion: 0.67
 Nodes (3): metadata, SecurityItem(), SecurityPage()
 
+### Community 3141 - "addsitedir"
+Cohesion: 0.31
+Nodes (5): addpackage(), addsitedir(), _init_pathinfo(), makepath(), removeduppaths()
+
 ### Community 3172 - "tools-next-old/app/security/page.js"
 Cohesion: 0.67
 Nodes (3): metadata, SecurityItem(), SecurityPage()
@@ -12231,21 +12234,13 @@ Nodes (3): vite, pnpm, overrides
 Cohesion: 0.67
 Nodes (3): scripts, build, dev
 
-### Community 3377 - "eo"
-Cohesion: 0.33
-Nodes (6): eo(), Hr(), Us(), Vi(), Yi(), zr()
+### Community 3377 - "hrms/app/api/settings/route.js"
+Cohesion: 0.36
+Nodes (6): DEFAULT_SETTINGS, GET(), PUT(), Setting, DEFAULT_SETTINGS, invalidateServerSettingsCache()
 
-### Community 3378 - "foodordering_system_old/app/api/admin/restaurants/route.js"
-Cohesion: 0.60
-Nodes (5): checkSuperAdmin(), DELETE(), GET(), POST(), PUT()
-
-### Community 3379 - "nextstarter/app/layout.tsx"
-Cohesion: 0.33
-Nodes (3): geistMono, geistSans, metadata
-
-### Community 3380 - "x-ai/app/layout.tsx"
-Cohesion: 0.33
-Nodes (3): inter, jetbrainsMono, metadata
+### Community 3378 - "pathokbonddho -next_original_DPL/app/components/ConfettiFireworks.jsx"
+Cohesion: 0.50
+Nodes (7): COLORS, ConfettiFireworks(), createFireworkBurst(), createRisingShell(), drawDot(), drawTrail(), randomBetween()
 
 ### Community 3387 - "get_domain_literal"
 Cohesion: 0.33
@@ -12255,29 +12250,133 @@ Nodes (3): _check_for_early_dl_end(), DomainLiteral, get_domain_literal()
 Cohesion: 0.50
 Nodes (4): applySecurityHeaders(), config, middleware(), PUBLIC_PATHS
 
-### Community 3402 - "eslint@^9"
+### Community 3399 - ".mkdir"
+Cohesion: 0.25
+Nodes (3): makedirs(), removedirs(), renames()
+
+### Community 3402 - "callback/route.js"
+Cohesion: 0.62
+Nodes (4): GET(), GET(), getAppUrl(), getAdapter()
+
+### Community 3404 - "Amplify the Design"
+Cohesion: 0.29
+Nodes (7): Amplify the Design, Color Intensification, Composition Boldness, Motion & Animation, Spatial Drama, Typography Amplification, Visual Effects
+
+### Community 4039 - "hrms/app/api/rota/shifts/[id]/route.js"
+Cohesion: 0.38
+Nodes (6): calculateHours(), DELETE(), dynamic, getDayName(), PUT(), revalidate
+
+### Community 4040 - "hrms/app/api/rota/shifts/route.js"
+Cohesion: 0.38
+Nodes (6): calculateHours(), dynamic, GET(), getDayName(), POST(), revalidate
+
+### Community 4041 - "hrms/app/api/rota/timesheets/[id]/route.js"
+Cohesion: 0.38
+Nodes (6): calculateHours(), DELETE(), dynamic, getDayName(), PUT(), revalidate
+
+### Community 4042 - "hrms/app/api/rota/timesheets/route.js"
+Cohesion: 0.38
+Nodes (6): calculateHours(), dynamic, GET(), getDayName(), POST(), revalidate
+
+### Community 4043 - "pathokbonddho -next_original_DPL/app/components/ConfettiSideCannons.jsx"
+Cohesion: 0.52
+Nodes (6): COLORS, ConfettiSideCannons(), createParticle(), drawParticle(), randomBetween(), updateParticle()
+
+### Community 4044 - "x-ai/components/ui/scroll-area.tsx"
+Cohesion: 0.38
+Nodes (4): ScrollArea(), ScrollBar(), ScrollArea(), ScrollBar()
+
+### Community 4045 - "_check_unpack_options"
+Cohesion: 0.29
+Nodes (3): _check_unpack_options(), register_unpack_format(), RegistryError
+
+### Community 4047 - "automated_social media/app/layout.js"
 Cohesion: 0.33
-Nodes (4): eslint@^9, tailwindcss@^4, eslint, tailwindcss
+Nodes (3): geistMono, geistSans, metadata
+
+### Community 4048 - "background_remover/app/layout.js"
+Cohesion: 0.33
+Nodes (3): geistMono, geistSans, metadata
+
+### Community 4049 - "opengraph-image.js"
+Cohesion: 0.33
+Nodes (4): alt, contentType, runtime, size
+
+### Community 4050 - "first_project/app/layout.js"
+Cohesion: 0.33
+Nodes (3): geistMono, geistSans, metadata
+
+### Community 4062 - "next_typescript_tailwind_demo/app/layout.tsx"
+Cohesion: 0.33
+Nodes (3): geistMono, geistSans, metadata
+
+### Community 4063 - "nextstarter_javascript/app/layout.js"
+Cohesion: 0.33
+Nodes (3): geistMono, geistSans, metadata
+
+### Community 4064 - "videoeiditor/app/layout.tsx"
+Cohesion: 0.33
+Nodes (3): inter, jetbrainsMono, metadata
+
+### Community 4073 - "foodordering_system/app/admin/users/page.js"
+Cohesion: 0.60
+Nodes (4): AdminUsersPage(), fetchRestaurants(), fetchUsers(), loadData()
+
+### Community 4074 - "foodordering_system_old/app/admin/users/page.js"
+Cohesion: 0.60
+Nodes (4): AdminUsersPage(), fetchRestaurants(), fetchUsers(), loadData()
+
+### Community 4075 - "sazidhabib_javascript/app/layout.js"
+Cohesion: 0.50
+Nodes (3): metadata, RootLayout(), ThemeProvider()
+
+### Community 4076 - "sazidhabib_javascript_mordern/app/layout.js"
+Cohesion: 0.50
+Nodes (3): metadata, RootLayout(), ThemeProvider()
+
+### Community 4079 - "tools_next/app/contact/page.js"
+Cohesion: 0.60
+Nodes (3): ContactForm(), ContactPage(), metadata
+
+### Community 4080 - "dataclass"
+Cohesion: 0.40
+Nodes (3): dataclass(), wrap(), make_dataclass()
+
+### Community 4085 - "tools-next-old/app/about/page.js"
+Cohesion: 0.60
+Nodes (4): AboutPage(), metadata, ReasonItem(), StatBox()
+
+### Community 4086 - "designer/fonts/route.js"
+Cohesion: 0.83
+Nodes (3): GET(), getDesignerFromRequest(), POST()
+
+### Community 4087 - "profile/route.js"
+Cohesion: 0.83
+Nodes (3): GET(), getDesignerFromRequest(), PUT()
+
+### Community 4088 - "tsx@^4.23.15"
+Cohesion: 0.33
+Nodes (4): tsx@^4.23.15, @types/react@^19, tsx, @types/react
 
 ## Knowledge Gaps
 - **154 isolated node(s):** `JET_API_URL`, `JET_JWT`, `JET_WORKSPACE`, `PATH`, `C:\Users\80509\.jetro\runtime\node-win32-x64.exe` (+149 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 37354 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **1922 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 37357 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **1970 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `env()` connect `Responsive Design` to `.gemini/skills/impeccable/reference/adapt.md`, `heygen.mjs`?**
+- **Why does `SFServices` connect `SFServices` to `SF_Document`, `SF_Database`, `.GetProperty`, `SFScriptForge`, `SF_Exception`, `SF_Datasheet`, `SF_Timer`, `SF_FileSystem`, `SF_Base`, `SF_TextStream`, `SF_Basic`, `SF_L10N`, `SF_UI`, `SF_Dictionary`, `SF_PopupMenu`, `.ExecMethod`, `SF_Dataset`, `ScriptForge`, `SF_DialogControl`, `SF_Form`?**
   _High betweenness centrality (0.009) - this node is a cross-community bridge._
 - **What connects `JET_API_URL`, `JET_JWT`, `JET_WORKSPACE` to the rest of the system?**
   _154 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `ref_next` be split into smaller, more focused modules?**
-  _Cohesion score 0.008644851308557492 - nodes in this community are weakly interconnected._
-- **Why does `_proxy_bypass_macosx_sysconf()` connect `tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/urllib/request.py` to `tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/fnmatch.py`, `IPv4Address`?**
+  _Cohesion score 0.008481604932475784 - nodes in this community are weakly interconnected._
+- **Why does `Decimal` connect `Decimal` to `_convert_other`, `tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/_pydecimal.py`, `getcontext`, `._isnan`?**
   _High betweenness centrality (0.008) - this node is a cross-community bridge._
 - **Should `ref_fs` be split into smaller, more focused modules?**
-  _Cohesion score 0.008178486259822986 - nodes in this community are weakly interconnected._
-- **Why does `IPv4Address` connect `IPv4Address` to `_BaseV4`, `tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/urllib/request.py`, `_BaseV6`, `_BaseAddress`, `IPv4Interface`, `tools-next-old/bin/libreoffice/program/python-core-3.8.19/lib/ipaddress.py`?**
-  _High betweenness centrality (0.008) - this node is a cross-community bridge._
+  _Cohesion score 0.007311081189615667 - nodes in this community are weakly interconnected._
+- **Why does `env()` connect `Responsive Design` to `ref_node_fs`?**
+  _High betweenness centrality (0.007) - this node is a cross-community bridge._
 - **Should `pathokbonddho -next_original_DPL/models/index.js` be split into smaller, more focused modules?**
-  _Cohesion score 0.02009501797637391 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.011123381507978425 - nodes in this community are weakly interconnected._

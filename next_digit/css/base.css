@@ -9,7 +9,7 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
   scroll-padding-top: calc(var(--nav-height) + 16px);
   background-color: var(--bg);
   color: var(--ink);
@@ -20,6 +20,19 @@ html {
   overflow-x: clip;
 }
 
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
 body {
   background-color: var(--bg);
   color: var(--ink);
@@ -27,8 +40,6 @@ body {
   line-height: 1.65;
   min-height: 100svh;
   overflow-x: clip;
-  transition: background-color var(--dur-base) var(--ease-standard),
-              color var(--dur-base) var(--ease-standard);
 }
 
 /* Custom subtle scrollbar */
@@ -252,14 +263,14 @@ code, .mono {
 }
 
 .btn-primary {
-  background-color: var(--primary);
+  background: var(--primary-gradient);
   color: var(--on-primary);
-  border-color: var(--primary);
+  border-color: transparent;
 }
 
 .btn-primary:hover {
-  background-color: var(--primary-hover);
-  border-color: var(--primary-hover);
+  filter: brightness(1.08);
+  border-color: transparent;
 }
 
 .btn-secondary {

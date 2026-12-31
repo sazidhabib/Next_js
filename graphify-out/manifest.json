@@ -8742,68 +8742,68 @@
     "semantic_hash": ""
   },
   "glossory_type/.cursor/mcp.json": {
-    "mtime": 1797323209.064051,
-    "seen": 1798283815.5119836,
+    "mtime": 1798527481.1639147,
+    "seen": 1798528917.648449,
     "ast_hash": "d4c2169ad980cc0d61553e2208ac36d5",
     "semantic_hash": ""
   },
   "glossory_type/.jetro/lib/jet/__init__.py": {
-    "mtime": 1797323194.9654028,
-    "seen": 1798283815.5119836,
+    "mtime": 1798527481.042106,
+    "seen": 1798528917.648449,
     "ast_hash": "dcb0c386131f2a68491a7bc6a45fcc76",
     "semantic_hash": ""
   },
   "glossory_type/.jetro/lib/jet/api.py": {
-    "mtime": 1797323192.0576801,
-    "seen": 1798283815.5119836,
+    "mtime": 1798527480.8171103,
+    "seen": 1798528917.648449,
     "ast_hash": "5fb5b4e2ba83eb164011a2574804a05e",
     "semantic_hash": ""
   },
   "glossory_type/.jetro/lib/jet/browser.py": {
-    "mtime": 1797323193.4051974,
-    "seen": 1798283815.5119836,
+    "mtime": 1798527480.9827929,
+    "seen": 1798528917.648449,
     "ast_hash": "9294ecdc2dbc9c33d86976a7bb48e57f",
     "semantic_hash": ""
   },
   "glossory_type/.jetro/lib/jet/connectors.py": {
-    "mtime": 1797323192.7343686,
-    "seen": 1798283815.5119836,
+    "mtime": 1798527480.9037275,
+    "seen": 1798528917.648449,
     "ast_hash": "94d163189b64134a90a4c907f0132ae5",
     "semantic_hash": ""
   },
   "glossory_type/.jetro/lib/jet/credentials.py": {
-    "mtime": 1797323193.040791,
-    "seen": 1798283815.5119836,
+    "mtime": 1798527480.9278543,
+    "seen": 1798528917.648449,
     "ast_hash": "e9abae4e12edd72573328c3c7d1d2af9",
     "semantic_hash": ""
   },
   "glossory_type/.jetro/lib/jet/geo.py": {
-    "mtime": 1797323193.9273624,
-    "seen": 1798283815.5119836,
+    "mtime": 1798527481.0093012,
+    "seen": 1798528917.648449,
     "ast_hash": "eedd93f3efcd811fa7e2b56392027759",
     "semantic_hash": ""
   },
   "glossory_type/.jetro/lib/jet/market.py": {
-    "mtime": 1797323190.846799,
-    "seen": 1798283815.5119836,
+    "mtime": 1798527480.7328486,
+    "seen": 1798528917.648449,
     "ast_hash": "3de607c1c5f6cc1d728ad0f9bb35b0ed",
     "semantic_hash": ""
   },
   "glossory_type/.jetro/lib/jet/mf.py": {
-    "mtime": 1797323191.1367307,
-    "seen": 1798283815.5119836,
+    "mtime": 1798527480.7643003,
+    "seen": 1798528917.648449,
     "ast_hash": "2ae187932b92e2e41d1f4de4b478f429",
     "semantic_hash": ""
   },
   "glossory_type/.jetro/mcp-config.json": {
-    "mtime": 1797323209.008408,
-    "seen": 1798283815.5119836,
+    "mtime": 1798527481.1336038,
+    "seen": 1798528917.648449,
     "ast_hash": "66ab1461bfd178b4c2a9b82e826230e5",
     "semantic_hash": ""
   },
   "glossory_type/.mcp.json": {
-    "mtime": 1797323200.0066845,
-    "seen": 1798283815.5119836,
+    "mtime": 1798527481.0939074,
+    "seen": 1798528917.648449,
     "ast_hash": "d4c2169ad980cc0d61553e2208ac36d5",
     "semantic_hash": ""
   },
@@ -32988,9 +32988,9 @@
     "semantic_hash": ""
   },
   "editing_videos/04_projects/2026-12-23_install-vs-code-windows/YOUTUBE_UPLOAD_GUIDE.md": {
-    "mtime": 1798282892.433747,
-    "seen": 1798283815.5213382,
-    "ast_hash": "b56334aca29f783185816b8adb4da791",
+    "mtime": 1798356458.4495537,
+    "seen": 1798528917.648449,
+    "ast_hash": "099891fcba763c2e2d5a74aec69dea1c",
     "semantic_hash": ""
   },
   "editing_videos/04_projects/2026-12-23_python-in-vs-code-windows/01_project/hyperframes/AGENTS.md": {
@@ -33084,21 +33084,21 @@
     "semantic_hash": ""
   },
   "editing_videos/04_projects/2026-12-23_python-in-vs-code-windows/UPLOAD_GUIDE.md": {
-    "mtime": 1798282921.9037158,
-    "seen": 1798283815.5213382,
-    "ast_hash": "9b5743fd3176da45223c7ac3d0d37fd8",
+    "mtime": 1798355583.3391874,
+    "seen": 1798528917.648449,
+    "ast_hash": "4586cc891169f86c675a37a15d5941b3",
     "semantic_hash": ""
   },
   "editing_videos/04_projects/2026-12-24_aakhiri-bus-ka-aakhiri-musafir-horror-story/GOOGLE_FLOW_PROMPTS.md": {
-    "mtime": 1798100138.0155873,
-    "seen": 1798283815.5213382,
-    "ast_hash": "2820709edfd281f78dcd2ac341c17356",
+    "mtime": 1798366211.6877637,
+    "seen": 1798528917.648449,
+    "ast_hash": "90856379ff0e7d0a43722088fac4187e",
     "semantic_hash": ""
   },
   "editing_videos/04_projects/2026-12-24_aakhiri-bus-ka-aakhiri-musafir-horror-story/NOTES.md": {
-    "mtime": 1798096143.3544116,
-    "seen": 1798283815.5213382,
-    "ast_hash": "83c22ca5465a213e535e03a24d5379c2",
+    "mtime": 1798362701.6041148,
+    "seen": 1798528917.648449,
+    "ast_hash": "4846280cf3e0c5c64dfb6387ae247214",
     "semantic_hash": ""
   },
   "editing_videos/04_projects/2026-12-24_aakhiri-bus-ka-aakhiri-musafir-horror-story/TTS_VOICEOVER_SCRIPT.md": {
@@ -175485,6 +175485,648 @@
     "mtime": 1440050176.0,
     "seen": 1798283815.569318,
     "ast_hash": "2db9440f89e139ce55539c9d9f70a304",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-23_install-vs-code-windows/01_project/short_01_5_checkboxes/hyperframes.json": {
+    "mtime": 1798355522.0154393,
+    "seen": 1798528917.6430852,
+    "ast_hash": "7b33c6cb9ecfe380a4657c509ff8af33",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-23_install-vs-code-windows/01_project/short_01_5_checkboxes/meta.json": {
+    "mtime": 1798355521.9331787,
+    "seen": 1798528917.6430852,
+    "ast_hash": "c644c82fa87e65d6f2df11935ea7f8d5",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-23_install-vs-code-windows/01_project/short_01_5_checkboxes/package.json": {
+    "mtime": 1798355522.0638878,
+    "seen": 1798528917.6430852,
+    "ast_hash": "5599805dc9ca847cab7b4349238a43f4",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-23_install-vs-code-windows/01_project/short_02_open_with_code/hyperframes.json": {
+    "mtime": 1798355529.3456414,
+    "seen": 1798528917.6430852,
+    "ast_hash": "7b33c6cb9ecfe380a4657c509ff8af33",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-23_install-vs-code-windows/01_project/short_02_open_with_code/meta.json": {
+    "mtime": 1798355529.3310554,
+    "seen": 1798528917.6430852,
+    "ast_hash": "136a8922b012458a1befe394ae471e12",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-23_install-vs-code-windows/01_project/short_02_open_with_code/package.json": {
+    "mtime": 1798355529.3503075,
+    "seen": 1798528917.6430852,
+    "ast_hash": "415d69164938f47d0a3aa32526870d20",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-23_python-in-vs-code-windows/01_project/short_01_readonly_fix/hyperframes.json": {
+    "mtime": 1798355290.4093342,
+    "seen": 1798528917.6430852,
+    "ast_hash": "7b33c6cb9ecfe380a4657c509ff8af33",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-23_python-in-vs-code-windows/01_project/short_01_readonly_fix/meta.json": {
+    "mtime": 1798355290.397398,
+    "seen": 1798528917.6430852,
+    "ast_hash": "ab60530419d0f705b74aa29557c4c2c9",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-23_python-in-vs-code-windows/01_project/short_01_readonly_fix/package.json": {
+    "mtime": 1798355290.4113162,
+    "seen": 1798528917.6430852,
+    "ast_hash": "9721fcb5f8b7b00608005f01484bf44d",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-23_python-in-vs-code-windows/01_project/short_02_vscode_python_traps/hyperframes.json": {
+    "mtime": 1798355295.534793,
+    "seen": 1798528917.6430852,
+    "ast_hash": "7b33c6cb9ecfe380a4657c509ff8af33",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-23_python-in-vs-code-windows/01_project/short_02_vscode_python_traps/meta.json": {
+    "mtime": 1798355295.5169208,
+    "seen": 1798528917.6430852,
+    "ast_hash": "4b23ef849c3d78eddb59a0157d824ce8",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-23_python-in-vs-code-windows/01_project/short_02_vscode_python_traps/package.json": {
+    "mtime": 1798355295.5367463,
+    "seen": 1798528917.6430852,
+    "ast_hash": "3ed55c35873605899f2d14bb03b8cf25",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-24_aakhiri-bus-ka-aakhiri-musafir-horror-story/01_project/assets/js/comic-lipsync.js": {
+    "mtime": 1798452621.1996493,
+    "seen": 1798528917.6430852,
+    "ast_hash": "855d5689fa5767f6c6e4c56e2f78fc07",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-24_aakhiri-bus-ka-aakhiri-musafir-horror-story/01_project/assets/js/lipsync-data.js": {
+    "mtime": 1798452429.039515,
+    "seen": 1798528917.6430852,
+    "ast_hash": "e785f0bfa6d62469991df470622246a4",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-24_aakhiri-bus-ka-aakhiri-musafir-horror-story/01_project/assets/lipsync/01_hook_intro.lipsync.json": {
+    "mtime": 1798442261.9080744,
+    "seen": 1798528917.6430852,
+    "ast_hash": "d78f76f4cee583cb62e3cbe69fd13d64",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-24_aakhiri-bus-ka-aakhiri-musafir-horror-story/01_project/assets/lipsync/02_part1_last_bus.lipsync.json": {
+    "mtime": 1798442275.158106,
+    "seen": 1798528917.6430852,
+    "ast_hash": "407f3acd717ffe3e1f61a9616a6893f8",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-24_aakhiri-bus-ka-aakhiri-musafir-horror-story/01_project/assets/lipsync/03_part2_3_disappearances.lipsync.json": {
+    "mtime": 1798442287.9898245,
+    "seen": 1798528917.6430852,
+    "ast_hash": "91e816a2f292672fd2175ded727a7573",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-24_aakhiri-bus-ka-aakhiri-musafir-horror-story/01_project/assets/lipsync/04_part4_5_15year_truth.lipsync.json": {
+    "mtime": 1798442304.8604262,
+    "seen": 1798528917.6430852,
+    "ast_hash": "3d7accf24d1cbfc980da2ae42e628b32",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-24_aakhiri-bus-ka-aakhiri-musafir-horror-story/01_project/assets/lipsync/05_part6_twist_outro.lipsync.json": {
+    "mtime": 1798442319.9584079,
+    "seen": 1798528917.6430852,
+    "ast_hash": "ae103434753b266e024c447187555b43",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-24_aakhiri-bus-ka-aakhiri-musafir-horror-story/01_project/hyperframes.json": {
+    "mtime": 1798361345.463387,
+    "seen": 1798528917.6430852,
+    "ast_hash": "7b33c6cb9ecfe380a4657c509ff8af33",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-24_aakhiri-bus-ka-aakhiri-musafir-horror-story/01_project/package.json": {
+    "mtime": 1798361347.1712255,
+    "seen": 1798528917.6430852,
+    "ast_hash": "b3aa8c53d375ec96d020bdab9f2b95ad",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-26_fixed-the-nodejs-error-windows/01_project/hyperframes/compositions/scene_01_hook.motion.json": {
+    "mtime": 1798285904.3283463,
+    "seen": 1798528917.6430852,
+    "ast_hash": "9c4efa453631834ac76eb55fde9763f0",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-26_fixed-the-nodejs-error-windows/01_project/hyperframes/compositions/scene_02_intro.motion.json": {
+    "mtime": 1798285904.4629571,
+    "seen": 1798528917.6430852,
+    "ast_hash": "cf396ba9926cb064f738d4c46119616d",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-26_fixed-the-nodejs-error-windows/01_project/hyperframes/compositions/scene_08_outro.motion.json": {
+    "mtime": 1798352421.9693174,
+    "seen": 1798528917.6430852,
+    "ast_hash": "ffb6e526f67c87e61ebb9571caf6e2dc",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-26_fixed-the-nodejs-error-windows/01_project/hyperframes/hyperframes.json": {
+    "mtime": 1798285902.572988,
+    "seen": 1798528917.6430852,
+    "ast_hash": "7b33c6cb9ecfe380a4657c509ff8af33",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-26_fixed-the-nodejs-error-windows/01_project/hyperframes/meta.json": {
+    "mtime": 1798285902.5914438,
+    "seen": 1798528917.6430852,
+    "ast_hash": "8316cb32eb02c38def83b0e549ecd75e",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-26_fixed-the-nodejs-error-windows/01_project/hyperframes/package.json": {
+    "mtime": 1798352617.263855,
+    "seen": 1798528917.6430852,
+    "ast_hash": "327377503df00445ae3396b5789440e4",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-26_fixed-the-nodejs-error-windows/01_project/short_01_not_recognized/compositions/short_main.motion.json": {
+    "mtime": 1798374596.9754856,
+    "seen": 1798528917.6430852,
+    "ast_hash": "36e3de3f52e24530cd0eceef781eefd8",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-26_fixed-the-nodejs-error-windows/01_project/short_01_not_recognized/hyperframes.json": {
+    "mtime": 1798374456.4618087,
+    "seen": 1798528917.6430852,
+    "ast_hash": "18a3db50ffcf62460fe59ca0192cc992",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-26_fixed-the-nodejs-error-windows/01_project/short_01_not_recognized/package.json": {
+    "mtime": 1798374595.8570254,
+    "seen": 1798528917.6430852,
+    "ast_hash": "f4eda0d4c59a063600662ef3599ebe5d",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-26_fixed-the-nodejs-error-windows/01_project/short_02_npm_ps1_fix/compositions/short_main.motion.json": {
+    "mtime": 1798374598.1907651,
+    "seen": 1798528917.6430852,
+    "ast_hash": "36e3de3f52e24530cd0eceef781eefd8",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-26_fixed-the-nodejs-error-windows/01_project/short_02_npm_ps1_fix/hyperframes.json": {
+    "mtime": 1798374457.187009,
+    "seen": 1798528917.6430852,
+    "ast_hash": "18a3db50ffcf62460fe59ca0192cc992",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-26_fixed-the-nodejs-error-windows/01_project/short_02_npm_ps1_fix/package.json": {
+    "mtime": 1798374597.1953273,
+    "seen": 1798528917.6430852,
+    "ast_hash": "cdb88e28b1fd7ab1dc3eeb07b6635029",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-23_install-vs-code-windows/01_project/short_01_5_checkboxes/AGENTS.md": {
+    "mtime": 1798355031.9910717,
+    "seen": 1798528917.648449,
+    "ast_hash": "c66d6e26aab72769b62e2ceceee3cb33",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-23_install-vs-code-windows/01_project/short_01_5_checkboxes/CLAUDE.md": {
+    "mtime": 1798355032.028498,
+    "seen": 1798528917.648449,
+    "ast_hash": "0ec547272a7c38a70d23d590c2e09740",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-23_install-vs-code-windows/01_project/short_01_5_checkboxes/compositions/scene_01_tasks_short.html": {
+    "mtime": 1798355677.9965377,
+    "seen": 1798528917.648449,
+    "ast_hash": "e2c66dc6e5db2b9ff426b6e35a54d891",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-23_install-vs-code-windows/01_project/short_01_5_checkboxes/compositions/scene_02_outro_short.html": {
+    "mtime": 1798355678.1314905,
+    "seen": 1798528917.648449,
+    "ast_hash": "d243a7a7d456510849697754701f4a27",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-23_install-vs-code-windows/01_project/short_01_5_checkboxes/index.html": {
+    "mtime": 1798355677.7886002,
+    "seen": 1798528917.648449,
+    "ast_hash": "ced18186dcc0d95760e85bffb9559f75",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-23_install-vs-code-windows/01_project/short_02_open_with_code/AGENTS.md": {
+    "mtime": 1798355031.9910717,
+    "seen": 1798528917.648449,
+    "ast_hash": "c66d6e26aab72769b62e2ceceee3cb33",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-23_install-vs-code-windows/01_project/short_02_open_with_code/CLAUDE.md": {
+    "mtime": 1798355032.028498,
+    "seen": 1798528917.648449,
+    "ast_hash": "0ec547272a7c38a70d23d590c2e09740",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-23_install-vs-code-windows/01_project/short_02_open_with_code/compositions/scene_01_path_fix.html": {
+    "mtime": 1798355678.3320413,
+    "seen": 1798528917.648449,
+    "ast_hash": "3d58b01c695364fd3b84280c783b3965",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-23_install-vs-code-windows/01_project/short_02_open_with_code/compositions/scene_02_open_with_code.html": {
+    "mtime": 1798355678.4303808,
+    "seen": 1798528917.648449,
+    "ast_hash": "e04b2953a7f527a1da636156e0a6b5bd",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-23_install-vs-code-windows/01_project/short_02_open_with_code/compositions/scene_03_outro_short.html": {
+    "mtime": 1798355679.3253975,
+    "seen": 1798528917.648449,
+    "ast_hash": "1049e98f7b10c4f595293cfe735b1b80",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-23_install-vs-code-windows/01_project/short_02_open_with_code/index.html": {
+    "mtime": 1798355678.2464485,
+    "seen": 1798528917.648449,
+    "ast_hash": "d5773f3e489ed001cd033d7dbc1584b8",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-23_python-in-vs-code-windows/01_project/short_01_readonly_fix/AGENTS.md": {
+    "mtime": 1798355031.9910717,
+    "seen": 1798528917.648449,
+    "ast_hash": "c66d6e26aab72769b62e2ceceee3cb33",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-23_python-in-vs-code-windows/01_project/short_01_readonly_fix/CLAUDE.md": {
+    "mtime": 1798355032.028498,
+    "seen": 1798528917.648449,
+    "ast_hash": "0ec547272a7c38a70d23d590c2e09740",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-23_python-in-vs-code-windows/01_project/short_01_readonly_fix/compositions/short_main.html": {
+    "mtime": 1798355583.160092,
+    "seen": 1798528917.648449,
+    "ast_hash": "f187663f08efa63286a91e29a792c9fe",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-23_python-in-vs-code-windows/01_project/short_01_readonly_fix/index.html": {
+    "mtime": 1798355408.581345,
+    "seen": 1798528917.648449,
+    "ast_hash": "ce5fc30b284e3548961c7c4e4197c128",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-23_python-in-vs-code-windows/01_project/short_02_vscode_python_traps/AGENTS.md": {
+    "mtime": 1798355031.9910717,
+    "seen": 1798528917.648449,
+    "ast_hash": "c66d6e26aab72769b62e2ceceee3cb33",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-23_python-in-vs-code-windows/01_project/short_02_vscode_python_traps/CLAUDE.md": {
+    "mtime": 1798355032.028498,
+    "seen": 1798528917.648449,
+    "ast_hash": "0ec547272a7c38a70d23d590c2e09740",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-23_python-in-vs-code-windows/01_project/short_02_vscode_python_traps/compositions/short_main.html": {
+    "mtime": 1798355583.2262406,
+    "seen": 1798528917.648449,
+    "ast_hash": "c36585fa4c5b76057e32e2bdbf87d909",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-23_python-in-vs-code-windows/01_project/short_02_vscode_python_traps/index.html": {
+    "mtime": 1798355409.3660533,
+    "seen": 1798528917.648449,
+    "ast_hash": "41d6fc59b157f8bdb49894d253fed58f",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-24_aakhiri-bus-ka-aakhiri-musafir-horror-story/01_project/REVIEW.md": {
+    "mtime": 1798362701.1207283,
+    "seen": 1798528917.648449,
+    "ast_hash": "1b9bbb143cc36a5db00182b92c1899d6",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-24_aakhiri-bus-ka-aakhiri-musafir-horror-story/01_project/SPEC.md": {
+    "mtime": 1798361075.9771984,
+    "seen": 1798528917.648449,
+    "ast_hash": "dbbf71178126fbea991a199e22e40cfe",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-24_aakhiri-bus-ka-aakhiri-musafir-horror-story/01_project/compositions/act1-hook.html": {
+    "mtime": 1798452490.0734808,
+    "seen": 1798528917.648449,
+    "ast_hash": "90ae9c79e8d4c0de0bd12cdf0236cdef",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-24_aakhiri-bus-ka-aakhiri-musafir-horror-story/01_project/compositions/act2-part1.html": {
+    "mtime": 1798452490.1061406,
+    "seen": 1798528917.648449,
+    "ast_hash": "94db962916ee18ce03fa375d44a827a8",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-24_aakhiri-bus-ka-aakhiri-musafir-horror-story/01_project/compositions/act3-incidents.html": {
+    "mtime": 1798452490.1385865,
+    "seen": 1798528917.648449,
+    "ast_hash": "3ee698c1bb3dd70c28a35f6d75e25edb",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-24_aakhiri-bus-ka-aakhiri-musafir-horror-story/01_project/compositions/act4-truth.html": {
+    "mtime": 1798452490.1851113,
+    "seen": 1798528917.648449,
+    "ast_hash": "a092c0728a44e7e9e6a119bcbc43cac6",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-24_aakhiri-bus-ka-aakhiri-musafir-horror-story/01_project/compositions/act5-climax.html": {
+    "mtime": 1798452490.2755988,
+    "seen": 1798528917.648449,
+    "ast_hash": "cb5cdb45a07ed4575c53e5500e488efb",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-24_aakhiri-bus-ka-aakhiri-musafir-horror-story/01_project/compositions/captions.html": {
+    "mtime": 1798361219.972041,
+    "seen": 1798528917.648449,
+    "ast_hash": "adc7c8eba91b6d109b42e93b75e1d142",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-24_aakhiri-bus-ka-aakhiri-musafir-horror-story/01_project/compositions/cinema-grade.html": {
+    "mtime": 1798361076.3153334,
+    "seen": 1798528917.648449,
+    "ast_hash": "2a14f9223cdc5d917869a35139b4c16d",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-24_aakhiri-bus-ka-aakhiri-musafir-horror-story/01_project/index.html": {
+    "mtime": 1798442503.3723686,
+    "seen": 1798528917.648449,
+    "ast_hash": "19edd9e31093aca52539464792746b4c",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-26_fixed-the-nodejs-error-windows/01_project/hyperframes/compositions/scene_01_hook.html": {
+    "mtime": 1798352856.2127023,
+    "seen": 1798528917.648449,
+    "ast_hash": "bbc121efad6aa71e0ed558b93173d829",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-26_fixed-the-nodejs-error-windows/01_project/hyperframes/compositions/scene_02_intro.html": {
+    "mtime": 1798285904.3499465,
+    "seen": 1798528917.648449,
+    "ast_hash": "b78f7ddfdff68a1571113311c83c2fdc",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-26_fixed-the-nodejs-error-windows/01_project/hyperframes/compositions/scene_03_step1_error.html": {
+    "mtime": 1798354854.4436984,
+    "seen": 1798528917.648449,
+    "ast_hash": "8389cf02cd184980c028f4b31a9e8eb1",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-26_fixed-the-nodejs-error-windows/01_project/hyperframes/compositions/scene_04_step2_path.html": {
+    "mtime": 1798355130.8663294,
+    "seen": 1798528917.648449,
+    "ast_hash": "9ecd60c745b4f836c9a28701e67bdd1e",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-26_fixed-the-nodejs-error-windows/01_project/hyperframes/compositions/scene_05_step3_verify.html": {
+    "mtime": 1798355130.9011025,
+    "seen": 1798528917.648449,
+    "ast_hash": "9c21a83c68ffce46dfd22d223b0dafe2",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-26_fixed-the-nodejs-error-windows/01_project/hyperframes/compositions/scene_06_step4_policy.html": {
+    "mtime": 1798355868.896098,
+    "seen": 1798528917.648449,
+    "ast_hash": "edc89e2b3a30c6e4e7638ff307e70328",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-26_fixed-the-nodejs-error-windows/01_project/hyperframes/compositions/scene_07_step5_payoff.html": {
+    "mtime": 1798355909.060457,
+    "seen": 1798528917.648449,
+    "ast_hash": "83432773c2b59d0fcc15dcbb60e823cf",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-26_fixed-the-nodejs-error-windows/01_project/hyperframes/compositions/scene_08_outro.html": {
+    "mtime": 1798352449.762501,
+    "seen": 1798528917.648449,
+    "ast_hash": "cc4f86579936f98923a34afee57227e2",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-26_fixed-the-nodejs-error-windows/01_project/hyperframes/compositions/step_hud.html": {
+    "mtime": 1798352965.1167767,
+    "seen": 1798528917.648449,
+    "ast_hash": "bf11248eb8c1d4be44146d0d69c911e7",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-26_fixed-the-nodejs-error-windows/01_project/hyperframes/index.html": {
+    "mtime": 1798354855.8949418,
+    "seen": 1798528917.648449,
+    "ast_hash": "bfc556eae43e24b92851d028425aa352",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-26_fixed-the-nodejs-error-windows/01_project/short_01_not_recognized/compositions/short_main.html": {
+    "mtime": 1798374596.3487751,
+    "seen": 1798528917.648449,
+    "ast_hash": "e991cbab9f8be030090def625b9e839f",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-26_fixed-the-nodejs-error-windows/01_project/short_01_not_recognized/index.html": {
+    "mtime": 1798374596.0233357,
+    "seen": 1798528917.648449,
+    "ast_hash": "9e4b0e014daf030781a1d685b1de6cce",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-26_fixed-the-nodejs-error-windows/01_project/short_02_npm_ps1_fix/compositions/short_main.html": {
+    "mtime": 1798374597.7722495,
+    "seen": 1798528917.648449,
+    "ast_hash": "a869956ac982dd6f355a92fac8b3b180",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-26_fixed-the-nodejs-error-windows/01_project/short_02_npm_ps1_fix/index.html": {
+    "mtime": 1798374597.5416377,
+    "seen": 1798528917.648449,
+    "ast_hash": "f48a8e10cc9cad1b7148ec793eb116ab",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-26_fixed-the-nodejs-error-windows/04_graphics/thumbnails/thumbnail.html": {
+    "mtime": 1798377647.5171454,
+    "seen": 1798528917.648449,
+    "ast_hash": "7b5edb8d691d401a40d5c52df0309441",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-26_fixed-the-nodejs-error-windows/UPLOAD_GUIDE.md": {
+    "mtime": 1798377647.5727468,
+    "seen": 1798528917.648449,
+    "ast_hash": "11ecbccd8944e1718eead91c98c105ca",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-23_install-vs-code-windows/01_project/short_01_5_checkboxes/assets/images/sazidhabib_logo.png": {
+    "mtime": 1798015500.2951515,
+    "seen": 1798528917.6649823,
+    "ast_hash": "1f0fd383112662c5267e7d335f58d831",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-23_install-vs-code-windows/01_project/short_02_open_with_code/assets/images/sazidhabib_logo.png": {
+    "mtime": 1798015500.2951515,
+    "seen": 1798528917.6649823,
+    "ast_hash": "1f0fd383112662c5267e7d335f58d831",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-23_python-in-vs-code-windows/01_project/short_01_readonly_fix/assets/images/sazidhabib_logo.png": {
+    "mtime": 1798015500.2951515,
+    "seen": 1798528917.6649823,
+    "ast_hash": "1f0fd383112662c5267e7d335f58d831",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-23_python-in-vs-code-windows/01_project/short_02_vscode_python_traps/assets/images/sazidhabib_logo.png": {
+    "mtime": 1798015500.2951515,
+    "seen": 1798528917.6649823,
+    "ast_hash": "1f0fd383112662c5267e7d335f58d831",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-24_aakhiri-bus-ka-aakhiri-musafir-horror-story/01_project/assets/characters/amit.png": {
+    "mtime": 1798442503.1105313,
+    "seen": 1798528917.6649823,
+    "ast_hash": "d55fb7116875f0f550d5eea2fce15d44",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-24_aakhiri-bus-ka-aakhiri-musafir-horror-story/01_project/assets/characters/amma.png": {
+    "mtime": 1798442501.7625852,
+    "seen": 1798528917.6649823,
+    "ast_hash": "9516204d37f90c075b8d722896ffe3a8",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-24_aakhiri-bus-ka-aakhiri-musafir-horror-story/01_project/assets/characters/constable.png": {
+    "mtime": 1798442502.439856,
+    "seen": 1798528917.6649823,
+    "ast_hash": "c6c4119138b4a784397e89c7c83f3d0b",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-24_aakhiri-bus-ka-aakhiri-musafir-horror-story/01_project/assets/characters/ghost_woman.png": {
+    "mtime": 1798442500.447168,
+    "seen": 1798528917.6649823,
+    "ast_hash": "a7a544b126241bb19ccf0d71c29e979e",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-24_aakhiri-bus-ka-aakhiri-musafir-horror-story/01_project/assets/characters/mohan.png": {
+    "mtime": 1798442501.1011436,
+    "seen": 1798528917.6649823,
+    "ast_hash": "3aaff8309969971188e33426ca656d61",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-24_aakhiri-bus-ka-aakhiri-musafir-horror-story/01_project/assets/characters/rajesh.png": {
+    "mtime": 1798442499.772744,
+    "seen": 1798528917.6649823,
+    "ast_hash": "9be32e581dbcd8c0e466680886276ab6",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-24_aakhiri-bus-ka-aakhiri-musafir-horror-story/01_project/assets/images/scene_01_burnt_face_ticket.jpg": {
+    "mtime": 1798361197.5574358,
+    "seen": 1798528917.6649823,
+    "ast_hash": "a453abd96efb460cfcfdcfde9e713fa4",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-24_aakhiri-bus-ka-aakhiri-musafir-horror-story/01_project/assets/images/scene_02_driver_silhouette_fog.jpg": {
+    "mtime": 1798361203.46341,
+    "seen": 1798528917.6649823,
+    "ast_hash": "c835f186e39d2c1b12364313008ac66b",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-24_aakhiri-bus-ka-aakhiri-musafir-horror-story/01_project/assets/images/scene_03_devgarh_village_night.jpg": {
+    "mtime": 1798361204.6691406,
+    "seen": 1798528917.6649823,
+    "ast_hash": "8071594fa1693570cb6c919619cb41c7",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-24_aakhiri-bus-ka-aakhiri-musafir-horror-story/01_project/assets/images/scene_06_mohan_asking_ticket.jpg": {
+    "mtime": 1798361207.1456816,
+    "seen": 1798528917.6649823,
+    "ast_hash": "aef2b5db1bd38930890c5b34e02b7474",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-24_aakhiri-bus-ka-aakhiri-musafir-horror-story/01_project/assets/images/scene_07_burnt_ticket_hand_closeup.jpg": {
+    "mtime": 1798361210.4768412,
+    "seen": 1798528917.6649823,
+    "ast_hash": "b6662db3710d147350b4b8bd11e12636",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-24_aakhiri-bus-ka-aakhiri-musafir-horror-story/01_project/assets/images/scene_08_amma_terrified_bus.jpg": {
+    "mtime": 1798361211.2489536,
+    "seen": 1798528917.6649823,
+    "ast_hash": "9c723e1548a736bb67bc8ca1b40c830e",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-24_aakhiri-bus-ka-aakhiri-musafir-horror-story/01_project/assets/images/scene_09_old_stone_bridge_storm.jpg": {
+    "mtime": 1798361212.0819106,
+    "seen": 1798528917.6649823,
+    "ast_hash": "03e3f93c170aefd6a290e7dc3b6f6249",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-24_aakhiri-bus-ka-aakhiri-musafir-horror-story/01_project/assets/images/scene_13_checkpost_desk_lantern.jpg": {
+    "mtime": 1798361213.0145695,
+    "seen": 1798528917.6649823,
+    "ast_hash": "5f1b6c13de7e3b638b4bf0145121e869",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-24_aakhiri-bus-ka-aakhiri-musafir-horror-story/01_project/assets/images/scene_14_crash_corpse_photo.jpg": {
+    "mtime": 1798361216.5841327,
+    "seen": 1798528917.6649823,
+    "ast_hash": "a981e944ec86b9f68b4ade0847b62aee",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-24_aakhiri-bus-ka-aakhiri-musafir-horror-story/01_project/assets/images/scene_19_rajesh_crying_guilt.jpg": {
+    "mtime": 1798361218.5610082,
+    "seen": 1798528917.6649823,
+    "ast_hash": "dcc1ae5426f5092087b75d80e0b62fb2",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-24_aakhiri-bus-ka-aakhiri-musafir-horror-story/01_project/assets/images/scene_20_rajesh_trapped_door.jpg": {
+    "mtime": 1798361218.9606218,
+    "seen": 1798528917.6649823,
+    "ast_hash": "5648093d74d981a8f42833430771b0a6",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-24_aakhiri-bus-ka-aakhiri-musafir-horror-story/01_project/assets/images/scene_22_amit_meets_rajesh_cab.jpg": {
+    "mtime": 1798361219.240767,
+    "seen": 1798528917.6649823,
+    "ast_hash": "94d384b5c024ae2f0ca8ba4f8dd99d6b",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-24_aakhiri-bus-ka-aakhiri-musafir-horror-story/01_project/assets/images/scene_23_amit_mirror_ticket.jpg": {
+    "mtime": 1798361219.566894,
+    "seen": 1798528917.6649823,
+    "ast_hash": "1c454ed9c865303270c16aa885078892",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-26_fixed-the-nodejs-error-windows/01_project/hyperframes/assets/images/proof_cmd_ok.jpg": {
+    "mtime": 1798285738.1579838,
+    "seen": 1798528917.6649823,
+    "ast_hash": "7fd5613beb8806f1426b07c1c61efc33",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-26_fixed-the-nodejs-error-windows/01_project/hyperframes/assets/images/proof_react_ok.jpg": {
+    "mtime": 1798285738.697413,
+    "seen": 1798528917.6649823,
+    "ast_hash": "27190292f5934729e27e7ad41840ce93",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-26_fixed-the-nodejs-error-windows/01_project/hyperframes/assets/images/sazidhabib_logo.png": {
+    "mtime": 1798015500.2951515,
+    "seen": 1798528917.6649823,
+    "ast_hash": "1f0fd383112662c5267e7d335f58d831",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-26_fixed-the-nodejs-error-windows/01_project/short_01_not_recognized/assets/images/sazidhabib_logo.png": {
+    "mtime": 1798015500.2951515,
+    "seen": 1798528917.6649823,
+    "ast_hash": "1f0fd383112662c5267e7d335f58d831",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-26_fixed-the-nodejs-error-windows/01_project/short_02_npm_ps1_fix/assets/images/sazidhabib_logo.png": {
+    "mtime": 1798015500.2951515,
+    "seen": 1798528917.6649823,
+    "ast_hash": "1f0fd383112662c5267e7d335f58d831",
+    "semantic_hash": ""
+  },
+  "editing_videos/04_projects/2026-12-26_fixed-the-nodejs-error-windows/04_graphics/thumbnails/thumb-1280x720_fix-nodejs-npm-errors.png": {
+    "mtime": 1798377695.1340594,
+    "seen": 1798528917.6649823,
+    "ast_hash": "1a147f4190b603c52057e23c9e37a680",
     "semantic_hash": ""
   },
   "JavaScriptMastery Full course/dev_event_nextjs_project/package-lock.json": {

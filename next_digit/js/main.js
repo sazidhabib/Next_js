@@ -1,13 +1,15 @@
-/* Main Bootstrap for Next Digit Landing Page (index.html) */
+/* Main Bootstrap for Next Digit Ultra-Modern Futuristic Redesign */
 
 import { BRAND, HERO_STATS, CLIENTS, TESTIMONIALS, FAQS } from './data.js';
-import { initHero3D } from './hero-3d.js';
-import { initParallaxAndTilt } from './parallax-3d.js';
+import { initPreloader } from './preloader.js';
+import { initShaderBg } from './shader-bg.js';
+import { initHeroSequence } from './hero-sequence.js';
+import { initLenis, initDecodeHeadings, initKineticMarquee } from './kinetic.js';
+import { initCursorAndSpotlights } from './cursor.js';
 import {
   escapeHtml,
   getSavedTheme,
   initGlobalControls,
-  initHeroHud,
   initServicesAndIndustries,
   initCaseStudies,
   initProcessAndIsoStack,
@@ -18,10 +20,10 @@ import {
 } from './ui.js';
 import { initProjectEstimatorForm } from './form.js';
 
-let hero3dInstance = null;
+let shaderInstance = null;
 
 function renderStaticDataLists() {
-  // Hero unified stats bar
+  // Stats strip rendered inside Hero Beat 2
   const statsEl = document.getElementById('hero-stats');
   if (statsEl) {
     statsEl.innerHTML = HERO_STATS.map(
@@ -34,27 +36,26 @@ function renderStaticDataLists() {
     ).join('');
   }
 
-  // Adaptive client marquee (duplicated once for seamless loop)
+  // Adaptive client marquee using real client logo images (duplicated once for seamless loop)
   const clientsTrack = document.getElementById('clients-marquee-track');
   if (clientsTrack) {
     const itemsHtml = CLIENTS.map(
       (c) => `
-        <div class="client-mark">
-          <span class="client-monogram">${escapeHtml(c.code)}</span>
-          <span>${escapeHtml(c.name)}</span>
+        <div class="client-logo-card" title="${escapeHtml(c.name)}">
+          <img src="${escapeHtml(c.logo)}" alt="${escapeHtml(c.name)}" loading="lazy" decoding="async">
         </div>
       `
     ).join('');
     clientsTrack.innerHTML = itemsHtml + itemsHtml;
   }
 
-  // Testimonials grid
+  // Testimonials
   const testGrid = document.getElementById('testimonials-grid');
   if (testGrid) {
     const stars = Array(5).fill('<i data-lucide="star"></i>').join('');
     testGrid.innerHTML = TESTIMONIALS.map(
       (tItem) => `
-        <article class="quote-card">
+        <article class="quote-card spotlight-card">
           <div class="quote-rating" aria-label="5 out of 5 stars">${stars}</div>
           <p class="quote-text">“${escapeHtml(tItem.quote)}”</p>
           <div class="quote-author">
@@ -69,20 +70,21 @@ function renderStaticDataLists() {
     ).join('');
   }
 
-  // FAQ Accordion
+  // FAQ Accordion with mono numbered badges (Q1–Q5)
   const faqEl = document.getElementById('faq-list');
   if (faqEl) {
     faqEl.innerHTML = FAQS.map(
       (item, idx) => `
-        <div class="faq-item" data-open="${idx === 0 ? 'true' : 'false'}">
+        <div class="faq-item spotlight-card" data-open="${idx === 0 ? 'true' : 'false'}">
           <button type="button" class="faq-trigger" aria-expanded="${idx === 0 ? 'true' : 'false'}" aria-controls="faq-panel-${idx}">
-            <span>${escapeHtml(item.q)}</span>
+            <span class="faq-q-wrap">
+              <span class="faq-index-badge">Q${idx + 1}</span>
+              <span>${escapeHtml(item.q)}</span>
+            </span>
             <i data-lucide="chevron-down" class="faq-chevron"></i>
           </button>
           <div class="faq-panel" id="faq-panel-${idx}" role="region">
-            <div class="faq-panel-inner">
-              <p>${escapeHtml(item.a)}</p>
-            </div>
+            <div class="faq-panel-inner"><p>${escapeHtml(item.a)}</p></div>
           </div>
         </div>
       `
@@ -94,19 +96,13 @@ function renderStaticDataLists() {
   const socialRow = document.getElementById('footer-socials');
   if (socialRow) {
     socialRow.innerHTML = BRAND.socials.map(
-      (s) => `
-        <a class="social-link" href="${escapeHtml(s.url)}" aria-label="${escapeHtml(s.name)}" ${s.url.startsWith('http') ? 'target="_blank" rel="noopener noreferrer"' : ''}>
-          <i data-lucide="${escapeHtml(s.icon)}"></i>
-        </a>
-      `
+      (s) => `<a class="social-link" href="${escapeHtml(s.url)}" aria-label="${escapeHtml(s.name)}" ${s.url.startsWith('http') ? 'target="_blank" rel="noopener noreferrer"' : ''}><i data-lucide="${escapeHtml(s.icon)}"></i></a>`
     ).join('');
   }
 
   const badgesEl = document.getElementById('trust-badges');
   if (badgesEl) {
-    badgesEl.innerHTML = BRAND.badges.map(
-      (b) => `<span class="trust-badge"><i data-lucide="badge-check"></i> ${escapeHtml(b)}</span>`
-    ).join('');
+    badgesEl.innerHTML = BRAND.badges.map((b) => `<span class="trust-badge"><i data-lucide="badge-check"></i> ${escapeHtml(b)}</span>`).join('');
   }
 
   const payEl = document.getElementById('payment-strip');
@@ -116,6 +112,9 @@ function renderStaticDataLists() {
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
+  const preloader = initPreloader();
+
+  initLenis();
   renderStaticDataLists();
   initServicesAndIndustries();
   initCaseStudies();
@@ -125,14 +124,24 @@ document.addEventListener('DOMContentLoaded', async () => {
   initProjectEstimatorForm();
 
   initGlobalControls((nextTheme) => {
-    hero3dInstance?.setTheme(nextTheme);
+    shaderInstance?.setTheme(nextTheme);
   });
 
-  initHeroHud(() => hero3dInstance);
-  initParallaxAndTilt();
+  initCursorAndSpotlights();
+  initKineticMarquee();
+  initDecodeHeadings();
   refreshIcons();
 
-  // Boot 3D hero asynchronously so first paint stays instant
-  const canvas = document.getElementById('hero-3d-canvas');
-  hero3dInstance = await initHero3D(canvas, getSavedTheme());
+  // Start WebGL shader background & Hero frame-by-frame sequence concurrently
+  initShaderBg(document.getElementById('shader-bg-canvas'), getSavedTheme()).then((inst) => {
+    shaderInstance = inst;
+  });
+
+  await initHeroSequence({
+    onProgress: (f) => preloader.setProgress(f),
+    onReady: () => {
+      preloader.finish();
+      if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+    }
+  });
 });

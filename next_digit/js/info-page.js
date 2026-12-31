@@ -3,6 +3,7 @@
 import { BRAND, ABOUT_DATA, BLOG_POSTS, CAREERS, PRIVACY_SECTIONS } from './data.js';
 import { escapeHtml, initGlobalControls, refreshIcons, showToast } from './ui.js';
 import { initParallaxAndTilt, attachTiltListeners } from './parallax-3d.js';
+import { initCursorAndSpotlights } from './cursor.js';
 
 const PAGE_META = {
   about: {
@@ -127,6 +128,7 @@ function renderBlog(container) {
       dTitle.textContent = post.title;
       dMeta.innerHTML = `<span class="tag tag-primary">${escapeHtml(post.category)}</span> <span class="tag">${escapeHtml(post.date)}</span> <span class="tag">${escapeHtml(post.readTime)}</span>`;
       dBody.innerHTML = post.body.map((para) => `<p>${escapeHtml(para)}</p>`).join('');
+      document.documentElement.classList.add('dialog-open');
       dialog.showModal();
     });
   });
@@ -194,6 +196,7 @@ function renderCareers(container) {
           </div>
         </form>
       `;
+      document.documentElement.classList.add('dialog-open');
       dialog.showModal();
       refreshIcons();
 
@@ -287,6 +290,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const contentEl = document.getElementById('subpage-content');
   const dialog = document.getElementById('info-dialog');
   const dialogClose = document.getElementById('info-dialog-close');
+  const dialogCloseFooter = document.getElementById('info-dialog-close-footer');
 
   if (titleEl) titleEl.textContent = meta.title;
   if (subEl) subEl.textContent = meta.subtitle;
@@ -305,7 +309,11 @@ document.addEventListener('DOMContentLoaded', () => {
     else renderContact(contentEl);
   }
 
+  dialog?.addEventListener('close', () => {
+    document.documentElement.classList.remove('dialog-open');
+  });
   dialogClose?.addEventListener('click', () => dialog?.close());
+  dialogCloseFooter?.addEventListener('click', () => dialog?.close());
   dialog?.addEventListener('click', (e) => {
     if (e.target === dialog) dialog.close();
   });
@@ -320,6 +328,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   initGlobalControls();
   initParallaxAndTilt();
+  initCursorAndSpotlights();
   attachTiltListeners(document);
   refreshIcons();
 });

@@ -1,8 +1,11 @@
-/* Interactive UI Controllers — Theme, Language, Drawer, Filters, Dialogs & Support Dock */
+/* Interactive UI Controllers — Theme, Language, Drawer, Parallax Case Gallery,
+ * Exploded-View Architecture Stack, Filters, Dialogs & Support Dock
+ */
 
-import { BRAND, HERO_MODES, SERVICES, INDUSTRIES, CASE_STUDIES, PROCESS_STEPS, ISO_LAYERS, TECH_STACK, NEXT_TOOLS } from './data.js';
+import { BRAND, SERVICES, INDUSTRIES, CASE_STUDIES, PROCESS_STEPS, ISO_LAYERS, TECH_STACK, NEXT_TOOLS } from './data.js';
 import { applyLanguage, getSavedLang, t } from './i18n.js';
-import { attachTiltListeners } from './parallax-3d.js';
+import { initHorizontalCaseGallery, initExplodedArchitectureScroll, refreshScrollTriggers } from './gallery-3d.js';
+import { getLenis } from './kinetic.js';
 
 export function escapeHtml(str) {
   return String(str ?? '')
@@ -41,7 +44,7 @@ export function showToast(message) {
 export function getSavedTheme() {
   const stored = localStorage.getItem('nd_theme');
   if (stored === 'light' || stored === 'dark') return stored;
-  return 'dark'; // Dark default per studio aesthetic
+  return 'dark';
 }
 
 export function applyTheme(theme, onThemeChange) {
@@ -59,7 +62,6 @@ export function applyTheme(theme, onThemeChange) {
 }
 
 export function initGlobalControls(onThemeChange) {
-  // Initial theme
   applyTheme(getSavedTheme(), onThemeChange);
   document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -68,7 +70,6 @@ export function initGlobalControls(onThemeChange) {
     });
   });
 
-  // Initial language
   applyLanguage(getSavedLang());
   document.querySelectorAll('[data-lang-toggle]').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -76,6 +77,7 @@ export function initGlobalControls(onThemeChange) {
       const next = current === 'en' ? 'bn' : 'en';
       applyLanguage(next);
       showToast(next === 'bn' ? 'বাংলা ভাষায় পরিবর্তিত হয়েছে' : 'Switched to English');
+      setTimeout(() => refreshScrollTriggers(), 180);
     });
   });
 
@@ -100,19 +102,30 @@ export function initGlobalControls(onThemeChange) {
   drawer?.querySelectorAll('a').forEach((link) => {
     link.addEventListener('click', () => setDrawerOpen(false));
   });
-
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      setDrawerOpen(false);
-    }
+    if (e.key === 'Escape') setDrawerOpen(false);
   });
 
-  // Support Dock (STRICTLY closed on initial load — never auto-opens)
+  // Reading scroll progress bar & back-to-top button
+  const progressBar = document.querySelector('.scroll-progress');
+  const backToTop = document.getElementById('back-to-top');
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      ticking = false;
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      if (progressBar) progressBar.style.transform = `scaleX(${Math.min(1, window.scrollY / max).toFixed(4)})`;
+      if (backToTop) backToTop.classList.toggle('is-visible', window.scrollY > 420);
+    });
+  }, { passive: true });
+
+  // Support Dock (STRICTLY closed on initial load)
   const dockFab = document.getElementById('dock-fab');
   const dockPanel = document.getElementById('dock-panel');
   const dockClose = document.getElementById('dock-close');
   const dockMsg = document.getElementById('dock-message');
-  const backToTop = document.getElementById('back-to-top');
 
   function setDockOpen(open) {
     if (!dockPanel || !dockFab) return;
@@ -132,72 +145,18 @@ export function initGlobalControls(onThemeChange) {
   document.querySelectorAll('[data-dock-quick]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const key = btn.getAttribute('data-dock-quick');
-      if (dockMsg && QUICK_REPLIES[key]) {
-        dockMsg.textContent = QUICK_REPLIES[key];
-      }
+      if (dockMsg && QUICK_REPLIES[key]) dockMsg.textContent = QUICK_REPLIES[key];
     });
   });
 
   backToTop?.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
-}
-
-/* Hero Capability Switcher wired to 3D Morph Engine */
-export function initHeroHud(getHero3D) {
-  const modeContainer = document.getElementById('hud-mode-grid');
-  const topoCode = document.getElementById('hud-topology-code');
-  const readoutDesc = document.getElementById('hud-readout-desc');
-  const readoutMetrics = document.getElementById('hud-metrics');
-  if (!modeContainer) return;
-
-  function renderMode(modeId) {
-    const mode = HERO_MODES.find((m) => m.id === modeId) || HERO_MODES[0];
-
-    modeContainer.querySelectorAll('.hud-mode-btn').forEach((btn) => {
-      const active = btn.getAttribute('data-hero-mode') === mode.id;
-      btn.classList.toggle('is-active', active);
-      btn.setAttribute('aria-pressed', String(active));
-    });
-
-    if (topoCode) topoCode.textContent = mode.topology;
-    if (readoutDesc) {
-      readoutDesc.textContent = mode.description;
-      readoutDesc.classList.remove('panel-swap-anim');
-      void readoutDesc.offsetWidth;
-      readoutDesc.classList.add('panel-swap-anim');
+    const lenis = getLenis();
+    if (lenis) {
+      lenis.scrollTo(0);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-    if (readoutMetrics) {
-      readoutMetrics.innerHTML = mode.metrics
-        .map(
-          (m) => `
-          <div class="hud-metric">
-            <div class="hud-metric-val">${escapeHtml(m.value)}</div>
-            <div class="hud-metric-key">${escapeHtml(m.key)}</div>
-          </div>`
-        )
-        .join('');
-    }
-
-    const engine = typeof getHero3D === 'function' ? getHero3D() : null;
-    engine?.setMode(mode.id);
-  }
-
-  modeContainer.innerHTML = HERO_MODES.map(
-    (m, i) => `
-      <button type="button" class="hud-mode-btn${i === 0 ? ' is-active' : ''}" data-hero-mode="${escapeHtml(m.id)}" aria-pressed="${i === 0}">
-        <span class="hud-mode-head"><i data-lucide="${escapeHtml(m.icon)}"></i> ${escapeHtml(m.label)}</span>
-        <span class="hud-mode-sub">${escapeHtml(m.subtitle)}</span>
-      </button>
-    `
-  ).join('');
-
-  modeContainer.querySelectorAll('.hud-mode-btn').forEach((btn) => {
-    btn.addEventListener('click', () => renderMode(btn.getAttribute('data-hero-mode')));
   });
-
-  renderMode(HERO_MODES[0].id);
-  refreshIcons();
 }
 
 /* Unified Services & Searchable Industries Matrix */
@@ -208,10 +167,26 @@ export function initServicesAndIndustries() {
   function renderServices(cat = 'all') {
     if (!servicesGrid) return;
     const list = cat === 'all' ? SERVICES : SERVICES.filter((s) => s.category === cat);
-    servicesGrid.innerHTML = list
+    const bentoHero = cat === 'all' ? `
+      <article class="bento-hero-card spotlight-card">
+        <img class="bento-hero-img" src="assets/img/capabilities_bento.webp" alt="Floating modular glass and titanium software architecture matrix" loading="lazy">
+        <div class="bento-hero-scrim" aria-hidden="true"></div>
+        <div class="hud-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="bento-hero-content">
+          <div class="bento-telemetry-row">
+            <span class="bento-telemetry-pill">99.99% SLA TARGET</span>
+            <span class="bento-telemetry-pill">FULL-STACK + AI</span>
+          </div>
+          <h3>Modular Architecture. Built for Real Scale.</h3>
+          <p>Every platform combines resilient backend cores, refined spatial interfaces, and automated observability from sprint one.</p>
+        </div>
+      </article>
+    ` : '';
+
+    servicesGrid.innerHTML = bentoHero + list
       .map(
         (s) => `
-        <article class="service-card panel-swap-anim">
+        <article class="service-card spotlight-card panel-swap-anim">
           <div class="service-icon-wrap"><i data-lucide="${escapeHtml(s.icon)}"></i></div>
           <div>
             <h3>${escapeHtml(s.title)}</h3>
@@ -236,6 +211,7 @@ export function initServicesAndIndustries() {
         b.setAttribute('aria-pressed', String(active));
       });
       renderServices(cat);
+      refreshScrollTriggers();
     });
   });
   renderServices('all');
@@ -255,6 +231,11 @@ export function initServicesAndIndustries() {
       return matchCat && matchQ;
     });
 
+    const countBadge = document.getElementById('tools-count-badge');
+    if (countBadge) {
+      countBadge.textContent = `Showing ${list.length} tool${list.length === 1 ? '' : 's'}`;
+    }
+
     if (!list.length) {
       indGrid.innerHTML = `<div class="empty-state"><p>No matching industries found for “${escapeHtml(q)}”.</p><button type="button" class="btn btn-secondary btn-sm" id="reset-ind-search">Reset filter</button></div>`;
       document.getElementById('reset-ind-search')?.addEventListener('click', () => {
@@ -267,10 +248,22 @@ export function initServicesAndIndustries() {
     }
 
     indGrid.innerHTML = list
-      .map(
-        (ind) => `<span class="industry-chip"><i data-lucide="${escapeHtml(ind.icon)}"></i> ${escapeHtml(ind.name)}</span>`
-      )
+      .map((ind, idx) => `<button type="button" class="industry-chip${idx === 0 ? ' is-active' : ''}" data-ind-name="${escapeHtml(ind.name)}" data-ind-cat="${escapeHtml(ind.category)}"><i data-lucide="${escapeHtml(ind.icon)}"></i> ${escapeHtml(ind.name)}</button>`)
       .join('');
+
+    const hudMeta = document.getElementById('sector-hud-meta');
+    const hudTitle = document.getElementById('sector-hud-title');
+    indGrid.querySelectorAll('.industry-chip').forEach((chip) => {
+      const updateHud = () => {
+        indGrid.querySelectorAll('.industry-chip').forEach((c) => c.classList.remove('is-active'));
+        chip.classList.add('is-active');
+        if (hudMeta) hudMeta.textContent = `SECTOR INSPECTOR · ${chip.getAttribute('data-ind-cat').toUpperCase()}`;
+        if (hudTitle) hudTitle.textContent = chip.getAttribute('data-ind-name');
+      };
+      chip.addEventListener('mouseenter', updateHud);
+      chip.addEventListener('focus', updateHud);
+      chip.addEventListener('click', updateHud);
+    });
     refreshIcons();
   }
 
@@ -285,13 +278,12 @@ export function initServicesAndIndustries() {
   renderIndustries();
 }
 
-/* Build crisp technical architecture SVG diagram for Case Studies */
-function buildArchitectureSvg(nodes, compact = false) {
+function buildArchitectureSvg(nodes) {
   const width = 680;
-  const height = compact ? 116 : 150;
+  const height = 140;
   const count = nodes.length;
   const boxW = 140;
-  const boxH = compact ? 64 : 76;
+  const boxH = 74;
   const gap = (width - count * boxW) / (count + 1);
   const y = (height - boxH) / 2;
 
@@ -310,8 +302,8 @@ function buildArchitectureSvg(nodes, compact = false) {
         <g>
           <rect x="${x}" y="${y}" width="${boxW}" height="${boxH}" rx="10" fill="var(--surface)" stroke="${stroke}" stroke-width="1.25"/>
           <circle cx="${x + 16}" cy="${y + 18}" r="3.5" fill="${dotColor}"/>
-          <text x="${cx}" y="${y + (compact ? 35 : 40)}" text-anchor="middle" fill="var(--ink)" font-size="11.5" font-weight="700" font-family="var(--font-display)">${escapeHtml(n.label)}</text>
-          <text x="${cx}" y="${y + (compact ? 51 : 58)}" text-anchor="middle" fill="var(--muted)" font-size="9.5" font-family="var(--font-mono)">${escapeHtml(n.sub)}</text>
+          <text x="${cx}" y="${y + 39}" text-anchor="middle" fill="var(--ink)" font-size="11.5" font-weight="700" font-family="var(--font-display)">${escapeHtml(n.label)}</text>
+          <text x="${cx}" y="${y + 56}" text-anchor="middle" fill="var(--muted)" font-size="9.5" font-family="var(--font-mono)">${escapeHtml(n.sub)}</text>
         </g>
         ${arrow}
       `;
@@ -321,15 +313,15 @@ function buildArchitectureSvg(nodes, compact = false) {
   return `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="System architecture flow diagram">${rects}</svg>`;
 }
 
-/* Case Studies Grid (3D Tilt) + Native <dialog> Architecture Drawer */
+/* Pinned Horizontal 3D Case Studies Gallery + Multi-Layer Parallax AI Renders */
 export function initCaseStudies() {
   const grid = document.getElementById('cases-grid');
-  const filters = document.querySelectorAll('[data-case-filter]');
   const dialog = document.getElementById('case-dialog');
   const dialogTitle = document.getElementById('case-dialog-title');
   const dialogMeta = document.getElementById('case-dialog-meta');
   const dialogBody = document.getElementById('case-dialog-body');
   const dialogClose = document.getElementById('case-dialog-close');
+  const dialogCloseFooter = document.getElementById('case-dialog-close-footer');
 
   function openCaseDialog(id) {
     const cs = CASE_STUDIES.find((c) => c.id === id);
@@ -338,12 +330,11 @@ export function initCaseStudies() {
     dialogTitle.textContent = cs.title;
     dialogMeta.innerHTML = `<span class="tag tag-primary">${escapeHtml(cs.categoryLabel)}</span> <span class="tag">${escapeHtml(cs.timeline)}</span> <span class="tag tag-accent">${escapeHtml(cs.metric)}</span>`;
     dialogBody.innerHTML = `
-      <div class="arch-diagram-box">
-        ${buildArchitectureSvg(cs.diagramNodes, false)}
-      </div>
+      ${cs.image ? `<img class="dialog-hero-img" src="${escapeHtml(cs.image)}" alt="${escapeHtml(cs.alt || cs.title)}">` : ''}
       <div class="outcome-grid">
         ${cs.outcomes.map((o) => `<div class="outcome-box"><strong>${escapeHtml(o.value)}</strong><span>${escapeHtml(o.label)}</span></div>`).join('')}
       </div>
+      <div class="arch-diagram-box">${buildArchitectureSvg(cs.diagramNodes)}</div>
       <div>
         <h4>The Challenge</h4>
         <p>${escapeHtml(cs.challenge)}</p>
@@ -359,75 +350,75 @@ export function initCaseStudies() {
         </div>
       </div>
     `;
+    document.documentElement.classList.add('dialog-open');
+    getLenis()?.stop();
     dialog.showModal();
     refreshIcons();
   }
 
+  dialog?.addEventListener('close', () => {
+    document.documentElement.classList.remove('dialog-open');
+    getLenis()?.start();
+  });
   dialogClose?.addEventListener('click', () => dialog?.close());
+  dialogCloseFooter?.addEventListener('click', () => dialog?.close());
   dialog?.addEventListener('click', (e) => {
     if (e.target === dialog) dialog.close();
   });
 
-  function renderCases(filter = 'all') {
-    if (!grid) return;
-    const list = filter === 'all' ? CASE_STUDIES : CASE_STUDIES.filter((c) => c.category === filter);
-    grid.innerHTML = list
-      .map(
-        (c) => `
-        <button type="button" class="case-card tilt-card panel-swap-anim" data-tilt data-tilt-max="6" data-case-open="${escapeHtml(c.id)}">
-          <div class="case-card-top tilt-lift-sm">
-            <span class="tag tag-primary">${escapeHtml(c.categoryLabel)}</span>
-            <span class="case-metric-highlight">${escapeHtml(c.metric)}</span>
+  if (grid) {
+    grid.innerHTML = CASE_STUDIES.map(
+      (c, i) => `
+      <button type="button" class="case-card spotlight-card" data-cursor="VIEW" data-case-open="${escapeHtml(c.id)}">
+        <div class="case-media">
+          <img class="case-media-bg" data-depth-bg src="${escapeHtml(c.image)}" alt="" aria-hidden="true" loading="lazy">
+          <img class="case-media-device" data-depth-device src="${escapeHtml(c.image)}" alt="${escapeHtml(c.alt || c.title)}" loading="lazy">
+          <div class="holo-scanline" aria-hidden="true"></div>
+          <div class="hud-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="case-media-fg" data-depth-fg>
+            <span class="case-metric-badge">${escapeHtml(c.metric)}</span>
+            <span class="case-metric-badge" style="color:#fff;">0${i + 1} / 0${CASE_STUDIES.length}</span>
           </div>
-          <div class="case-visual tilt-lift-sm">
-            ${buildArchitectureSvg(c.diagramNodes, true)}
-          </div>
-          <div class="case-body tilt-lift-md">
+        </div>
+        <div class="case-content">
+          <div>
+            <span class="tag tag-primary" style="margin-bottom:0.85rem;">${escapeHtml(c.categoryLabel)}</span>
             <h3>${escapeHtml(c.title)}</h3>
             <p>${escapeHtml(c.summary)}</p>
           </div>
-          <div class="case-footer tilt-lift-sm">
+          <div style="display:flex;flex-direction:column;gap:1rem;">
             <div class="case-tags">
-              ${c.stack.slice(0, 3).map((st) => `<span class="tag">${escapeHtml(st)}</span>`).join('')}
+              ${c.stack.map((st) => `<span class="tag">${escapeHtml(st)}</span>`).join('')}
             </div>
             <span class="case-open-link">${escapeHtml(t('work.inspect'))} <i data-lucide="arrow-up-right"></i></span>
           </div>
-        </button>
-      `
-      )
-      .join('');
+        </div>
+      </button>
+    `
+    ).join('');
 
     grid.querySelectorAll('[data-case-open]').forEach((btn) => {
       btn.addEventListener('click', () => openCaseDialog(btn.getAttribute('data-case-open')));
     });
 
-    attachTiltListeners(grid);
     refreshIcons();
+    setTimeout(() => initHorizontalCaseGallery(), 120);
   }
-
-  filters.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const cat = btn.getAttribute('data-case-filter') || 'all';
-      filters.forEach((b) => b.classList.toggle('is-active', b === btn));
-      renderCases(cat);
-    });
-  });
-
-  renderCases('all');
 }
 
-/* Interactive 4-Step Process + 3D Isometric Architecture Stack */
+/* Interactive 4-Step Process + Exploded-View Hardware Architecture Stack */
 export function initProcessAndIsoStack() {
   const stepperEl = document.getElementById('process-stepper');
   const detailEl = document.getElementById('process-detail');
-  const isoStackEl = document.getElementById('iso-stack');
+  const layersEl = document.getElementById('explode-layers-stack');
   const isoDetailEl = document.getElementById('iso-detail');
 
-  function setIsoLayer(index) {
+  function setLayer(index) {
     const layer = ISO_LAYERS[index] || ISO_LAYERS[0];
-    isoStackEl?.querySelectorAll('.iso-plate').forEach((plate, i) => {
-      plate.classList.toggle('is-active', i === index);
-      plate.setAttribute('aria-pressed', String(i === index));
+    layersEl?.querySelectorAll('.explode-layer').forEach((plate) => {
+      const isMatch = Number(plate.getAttribute('data-iso-idx')) === index;
+      plate.classList.toggle('is-active', isMatch);
+      plate.setAttribute('aria-pressed', String(isMatch));
     });
     if (isoDetailEl) {
       isoDetailEl.innerHTML = `
@@ -457,14 +448,14 @@ export function initProcessAndIsoStack() {
         </ul>
       `;
     }
-    setIsoLayer(step.isoLayer);
+    setLayer(step.isoLayer);
     refreshIcons();
   }
 
   if (stepperEl) {
     stepperEl.innerHTML = PROCESS_STEPS.map(
       (s, i) => `
-        <button type="button" class="process-step-btn${i === 0 ? ' is-active' : ''}" data-step-id="${escapeHtml(s.id)}" aria-pressed="${i === 0}">
+        <button type="button" class="process-step-btn spotlight-card${i === 0 ? ' is-active' : ''}" data-step-id="${escapeHtml(s.id)}" aria-pressed="${i === 0}">
           <span class="step-num">${escapeHtml(s.num)}</span>
           <div>
             <div class="step-title">${escapeHtml(s.title)}</div>
@@ -480,33 +471,33 @@ export function initProcessAndIsoStack() {
     });
   }
 
-  if (isoStackEl) {
-    isoStackEl.innerHTML = ISO_LAYERS.map(
-      (l, i) => `
-        <button type="button" class="iso-plate${i === 0 ? ' is-active' : ''}" style="--layer-index:${i}" data-iso-idx="${i}" aria-pressed="${i === 0}">
-          <div class="iso-plate-top">
-            <span class="iso-plate-id">${escapeHtml(l.code)}</span>
-            <span class="iso-plate-badge">${escapeHtml(l.badge)}</span>
-          </div>
+  if (layersEl) {
+    // Render top-down visual order: L04 Interface down to L01 Infra
+    layersEl.innerHTML = [...ISO_LAYERS].reverse().map((l, posIdx) => {
+      const realIdx = ISO_LAYERS.findIndex((x) => x.id === l.id);
+      return `
+        <button type="button" class="explode-layer${realIdx === 0 ? ' is-active' : ''}" style="--layer-pos:${posIdx}" data-iso-idx="${realIdx}" aria-pressed="${realIdx === 0}">
           <div>
-            <div class="iso-plate-title">${escapeHtml(l.title)}</div>
-            <div class="iso-plate-sub">${escapeHtml(l.subtitle)}</div>
+            <span class="explode-layer-code">${escapeHtml(l.code)}</span>
+            <span class="explode-layer-title">${escapeHtml(l.title)}</span>
           </div>
+          <span class="explode-layer-badge">${escapeHtml(l.badge)}</span>
         </button>
-      `
-    ).join('');
+      `;
+    }).join('');
 
-    isoStackEl.querySelectorAll('.iso-plate').forEach((plate) => {
-      const idx = Number(plate.getAttribute('data-iso-idx'));
-      plate.addEventListener('click', () => setIsoLayer(idx));
-      plate.addEventListener('mouseenter', () => setIsoLayer(idx));
+    layersEl.querySelectorAll('.explode-layer').forEach((btn) => {
+      const idx = Number(btn.getAttribute('data-iso-idx'));
+      btn.addEventListener('click', () => setLayer(idx));
+      btn.addEventListener('mouseenter', () => setLayer(idx));
     });
   }
 
   setProcessStep(PROCESS_STEPS[0].id);
+  initExplodedArchitectureScroll();
 }
 
-/* Categorized Tech Stack with Accurate Inline SVG Marks */
+/* Categorized Tech Stack */
 export function initTechStack() {
   const grid = document.getElementById('stack-grid');
   const filters = document.querySelectorAll('[data-stack-filter]');
@@ -517,7 +508,7 @@ export function initTechStack() {
     grid.innerHTML = list
       .map(
         (item) => `
-        <div class="stack-card panel-swap-anim">
+        <div class="stack-card spotlight-card panel-swap-anim" style="--brand-glow:${escapeHtml(item.color)}">
           <span class="stack-glyph" style="color:${escapeHtml(item.color)}">
             <svg viewBox="0 0 24 24" aria-hidden="true">${item.glyph}</svg>
           </span>
@@ -536,13 +527,14 @@ export function initTechStack() {
       const cat = btn.getAttribute('data-stack-filter') || 'all';
       filters.forEach((b) => b.classList.toggle('is-active', b === btn));
       renderStack(cat);
+      refreshScrollTriggers();
     });
   });
 
   renderStack('all');
 }
 
-/* Searchable & Categorized Next Tools Hub */
+/* Searchable Next Tools Hub */
 export function initToolsHub() {
   const grid = document.getElementById('tools-grid');
   const search = document.getElementById('tools-search');
@@ -558,6 +550,11 @@ export function initToolsHub() {
       return matchCat && matchQ;
     });
 
+    const countBadge = document.getElementById('tools-count-badge');
+    if (countBadge) {
+      countBadge.textContent = `Showing ${list.length} tool${list.length === 1 ? '' : 's'}`;
+    }
+
     if (!list.length) {
       grid.innerHTML = `<div class="empty-state"><p>No tools found matching “${escapeHtml(q)}”.</p><button type="button" class="btn btn-secondary btn-sm" id="reset-tools">Show all 21 tools</button></div>`;
       document.getElementById('reset-tools')?.addEventListener('click', () => {
@@ -572,7 +569,7 @@ export function initToolsHub() {
     grid.innerHTML = list
       .map(
         (tool) => `
-        <a class="tool-card" href="${BRAND.toolsUrl}${escapeHtml(tool.slug)}" target="_blank" rel="noopener noreferrer">
+        <a class="tool-card spotlight-card" data-cursor="OPEN" href="${BRAND.toolsUrl}${escapeHtml(tool.slug)}" target="_blank" rel="noopener noreferrer">
           <div class="tool-card-info">
             <span class="tool-icon"><i data-lucide="${escapeHtml(tool.icon)}"></i></span>
             <div>
@@ -600,7 +597,6 @@ export function initToolsHub() {
   renderTools();
 }
 
-/* Exclusive Accessible FAQ Accordion */
 export function initFaqAccordion(faqListEl) {
   if (!faqListEl) return;
   const items = Array.from(faqListEl.querySelectorAll('.faq-item'));

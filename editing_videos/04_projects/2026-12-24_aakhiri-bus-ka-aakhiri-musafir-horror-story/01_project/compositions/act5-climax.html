@@ -57,7 +57,7 @@
       position: absolute;
       left: 192px;
       right: 192px;
-      top: 226px;
+      top: 148px;
       display: flex;
       justify-content: center;
       pointer-events: none;
@@ -130,11 +130,11 @@
       font-weight: 600;
       color: #382413;
     }
-    /* Explosion Flash & Blackout */
+    /* Fiery Explosion Blast Overlay & Blackout */
     .a5-flash {
       position: absolute;
       inset: 0;
-      background: #ffebd2;
+      background: radial-gradient(circle at 50% 52%, #fff8dc 0%, #ff9824 38%, #c91d12 72%, #1a0403 100%);
       opacity: 0;
       pointer-events: none;
       z-index: 13;
@@ -226,11 +226,12 @@
   </style>
 
   <div id="root" data-composition-id="act5-climax" data-width="1920" data-height="1080">
-    <!-- SHOT 1 (0 - 22.0s): Chapter 6 — Engine Starts Itself, Burned Passengers Materialize! (Flow 08) -->
+    <!-- SHOT 1 (0 - 22.0s): Chapter 6 — Engine Starts & Headlights Flare (0-5s) -> Burned Passengers Materialize (5-22s)! -->
     <div id="a5-shot1" class="a5-shot" data-layout-allow-overflow>
       <div id="a5-bg1" class="a5-bg-wrap">
-        <video id="a5-vid1a" class="clip a5-bg" src="assets/video/flow_08_climax_ext.mp4" data-start="0" data-duration="11.0" data-hf-media-start-basis="local" muted playsinline></video>
-        <video id="a5-vid1b" class="clip a5-bg" src="assets/video/flow_08_climax_ext.mp4" data-start="11.0" data-duration="11.0" data-hf-media-start-basis="local" muted playsinline></video>
+        <img id="a5-img1init" class="a5-bg" src="assets/images/scene_02_driver_silhouette_fog.jpg" alt="Dark dead bus suddenly igniting its engine and headlights" />
+        <video id="a5-vid1a" class="clip a5-bg" src="assets/video/flow_08_climax_slow.mp4" data-start="5.0" data-duration="7.8" data-hf-media-start-basis="local" muted playsinline style="position:absolute;inset:0;"></video>
+        <img id="a5-img1h" class="a5-bg" src="assets/images/hold_flow_08_climax.jpg" alt="Burned passengers and ghostly woman staring down the aisle" style="position:absolute;inset:0;opacity:0;" />
       </div>
     </div>
 
@@ -241,52 +242,53 @@
       </div>
     </div>
 
-    <!-- SHOT 3 (33.0 - 67.5s): Woman Floats Down Aisle, Whispers in Rajesh's Ear -> EXPLOSION & BLACKOUT! -->
+    <!-- SHOT 3 (33.0 - 67.5s): Woman Floats Down Aisle -> NEW Pale Hand Grips Rajesh's Shoulder & Whispers (Flow 20) -> EXPLOSION! -->
     <div id="a5-shot3" class="a5-shot" data-layout-allow-overflow>
       <div id="a5-bg3" class="a5-bg-wrap">
-        <video id="a5-vid3a" class="clip a5-bg" src="assets/video/flow_08_climax_ext.mp4" data-start="33.0" data-duration="11.0" data-hf-media-start-basis="local" muted playsinline></video>
-        <img id="a5-img3b" class="a5-bg" src="assets/images/scene_01_burnt_face_ticket.jpg" alt="Burnt ghostly face leaning close whispering to Rajesh" style="position:absolute;inset:0;opacity:0;" />
+        <video id="a5-vid3a" class="clip a5-bg" src="assets/video/flow_08_climax_slow.mp4" data-start="33.0" data-duration="7.8" data-hf-media-start-basis="local" muted playsinline></video>
+        <video id="a5-vid3b" class="clip a5-bg" src="assets/video/flow_20_shoulder_slow.mp4" data-start="40.8" data-duration="9.8" data-hf-media-start-basis="local" muted playsinline style="position:absolute;inset:0;"></video>
+        <img id="a5-img3bh" class="a5-bg" src="assets/images/hold_flow_20_shoulder.jpg" alt="Pale ghostly hand gripping terrified Rajesh's shoulder in lightning" style="position:absolute;inset:0;opacity:0;" />
         <img id="a5-img3c" class="a5-bg" src="assets/images/scene_19_rajesh_crying_guilt.jpg" alt="Rajesh closing his eyes in terror" style="position:absolute;inset:0;opacity:0;" />
       </div>
     </div>
 
-    <!-- SHOT 4 (67.5 - 94.5s): Eerie Quiet Next Morning — Abandoned Bus & Burnt Ticket #1 ("राजेश – आखिरी सफर") -->
+    <!-- SHOT 4 (67.5 - 94.5s): Eerie Quiet Next Morning — Abandoned Empty Bus & Burnt Ticket #1 ("राजेश – आखिरी सफर") -->
     <div id="a5-shot4" class="a5-shot" data-layout-allow-overflow>
       <div id="a5-bg4" class="a5-bg-wrap">
-        <video id="a5-vid4a" class="clip a5-bg" src="assets/video/flow_09_morning_ext.mp4" data-start="67.5" data-duration="11.0" data-hf-media-start-basis="local" muted playsinline></video>
-        <video id="a5-vid4b" class="clip a5-bg" src="assets/video/flow_09_morning_ext.mp4" data-start="78.5" data-duration="11.0" data-hf-media-start-basis="local" muted playsinline></video>
-        <img id="a5-img4c" class="a5-bg" src="assets/images/scene_07_burnt_ticket_hand_closeup.jpg" alt="Burnt ticket on empty driver seat" style="position:absolute;inset:0;opacity:0;" />
+        <video id="a5-vid4a" class="clip a5-bg" src="assets/video/flow_09_morning_slow.mp4" data-start="67.5" data-duration="7.8" data-hf-media-start-basis="local" muted playsinline></video>
+        <img id="a5-img4h" class="a5-bg" src="assets/images/hold_flow_09_morning.jpg" alt="Abandoned rusted bus parked silently in pale morning fog" style="position:absolute;inset:0;opacity:0;" />
       </div>
     </div>
 
-    <!-- SHOT 5 (94.5 - 116.0s): Chapter 7 Final Twist — Next Night Driver Amit Spots the Bus (Flow 10) -->
+    <!-- SHOT 5 (94.5 - 116.5s): Chapter 7 Final Twist — NEW Next Night Driver Amit Walks Up as Bus Door Creaks Open! (Flow 21) -->
     <div id="a5-shot5" class="a5-shot" data-layout-allow-overflow>
       <div id="a5-bg5" class="a5-bg-wrap">
-        <video id="a5-vid5a" class="clip a5-bg" src="assets/video/flow_10_twist_ext.mp4" data-start="94.5" data-duration="11.0" data-hf-media-start-basis="local" muted playsinline></video>
-        <video id="a5-vid5b" class="clip a5-bg" src="assets/video/flow_10_twist_ext.mp4" data-start="105.5" data-duration="10.5" data-hf-media-start-basis="local" muted playsinline></video>
+        <video id="a5-vid5a" class="clip a5-bg" src="assets/video/flow_21_amitdoor_slow.mp4" data-start="94.5" data-duration="9.8" data-hf-media-start-basis="local" muted playsinline></video>
+        <img id="a5-img5h" class="a5-bg" src="assets/images/hold_flow_21_amitdoor.jpg" alt="Amit approaching the haunted bus in thick midnight fog" style="position:absolute;inset:0;opacity:0;" />
       </div>
     </div>
 
-    <!-- SHOT 6 (116.0 - 148.0s): Amit Looks Inside — Smiling Rajesh Sitting Calmly in Driver Seat! -->
+    <!-- SHOT 6 (116.5 - 148.0s): Amit Looks Inside — Smiling Rajesh Sitting Calmly in Driver Seat! -->
     <div id="a5-shot6" class="a5-shot" data-layout-allow-overflow>
       <div id="a5-bg6" class="a5-bg-wrap">
         <img id="a5-img6" class="a5-bg" src="assets/images/scene_22_amit_meets_rajesh_cab.jpg" alt="Amit looking into the bus seeing smiling Rajesh behind the wheel" />
       </div>
     </div>
 
-    <!-- SHOT 7 (148.0 - 170.5s): Last Seat — White-Saree Woman & Ghost Child ("आज का आखिरी मुसाफिर आ गया") -->
+    <!-- SHOT 7 (148.0 - 170.5s): Last Seat — White-Saree Woman & Ghost Child ("आज का आखिरी मुसाफिर आ गया") (NEW Flow 15) -->
     <div id="a5-shot7" class="a5-shot" data-layout-allow-overflow>
       <div id="a5-bg7" class="a5-bg-wrap">
-        <video id="a5-vid7a" class="clip a5-bg" src="assets/video/flow_08_climax_ext.mp4" data-start="148.0" data-duration="11.0" data-hf-media-start-basis="local" muted playsinline></video>
+        <video id="a5-vid7a" class="clip a5-bg" src="assets/video/flow_15_lap_slow.mp4" data-start="148.0" data-duration="9.8" data-hf-media-start-basis="local" muted playsinline></video>
+        <img id="a5-img7h" class="a5-bg" src="assets/images/hold_flow_15_lap.jpg" alt="Ghostly woman and child on last seat staring at Amit" style="position:absolute;inset:0;opacity:0;" />
         <img id="a5-img7b" class="a5-bg" src="assets/images/scene_01_burnt_face_ticket.jpg" alt="Smiling ghostly woman on the back seat" style="position:absolute;inset:0;opacity:0;" />
       </div>
     </div>
 
-    <!-- SHOT 8 (170.5 - 189.0s): Door Snaps Shut, Headlights Flare, Bus Vanishes Into Dense Fog! (Flow 10) -->
+    <!-- SHOT 8 (170.5 - 189.0s): Door Snaps Shut, Headlights Flare & Bus Vanishes Into Dense Fog! (Calm Forward Flow 10) -->
     <div id="a5-shot8" class="a5-shot" data-layout-allow-overflow>
       <div id="a5-bg8" class="a5-bg-wrap">
-        <video id="a5-vid8a" class="clip a5-bg" src="assets/video/flow_10_twist_ext.mp4" data-start="170.5" data-duration="11.0" data-hf-media-start-basis="local" muted playsinline></video>
-        <video id="a5-vid8b" class="clip a5-bg" src="assets/video/flow_02_road_ext.mp4" data-start="181.5" data-duration="7.5" data-hf-media-start-basis="local" muted playsinline></video>
+        <video id="a5-vid8a" class="clip a5-bg" src="assets/video/flow_10_twist_slow.mp4" data-start="170.5" data-duration="7.8" data-hf-media-start-basis="local" muted playsinline></video>
+        <img id="a5-img8h" class="a5-bg" src="assets/images/hold_flow_10_twist.jpg" alt="Ghost bus vanishing into swirling midnight fog" style="position:absolute;inset:0;opacity:0;" />
       </div>
     </div>
 
@@ -297,22 +299,49 @@
       </div>
     </div>
 
-    <!-- SHOT 10 (205.5 - 270.5s): Outro Question, Subscribe CTA & Haunting Final Quote -->
+    <!-- SHOT 10 (205.5 - 270.5s): Outro Question, Subscribe CTA & Haunting Final Quote (Calm Forward Drift, Zero Loops!) -->
     <div id="a5-shot10" class="a5-shot" data-layout-allow-overflow>
       <div id="a5-bg10" class="a5-bg-wrap">
-        <video id="a5-vid10a" class="clip a5-bg" src="assets/video/flow_02_road_ext.mp4" data-start="205.5" data-duration="11.0" data-hf-media-start-basis="local" muted playsinline></video>
-        <video id="a5-vid10b" class="clip a5-bg" src="assets/video/flow_02b_cliff_ext.mp4" data-start="216.5" data-duration="11.0" data-hf-media-start-basis="local" muted playsinline></video>
-        <video id="a5-vid10c" class="clip a5-bg" src="assets/video/flow_09_morning_ext.mp4" data-start="227.5" data-duration="11.0" data-hf-media-start-basis="local" muted playsinline></video>
-        <video id="a5-vid10d" class="clip a5-bg" src="assets/video/flow_10_twist_ext.mp4" data-start="238.5" data-duration="11.0" data-hf-media-start-basis="local" muted playsinline></video>
-        <video id="a5-vid10e" class="clip a5-bg" src="assets/video/flow_02_road_ext.mp4" data-start="249.5" data-duration="11.0" data-hf-media-start-basis="local" muted playsinline></video>
+        <video id="a5-vid10a" class="clip a5-bg" src="assets/video/flow_09_morning_slow.mp4" data-start="205.5" data-duration="7.8" data-hf-media-start-basis="local" muted playsinline></video>
+        <img id="a5-img10ah" class="a5-bg" src="assets/images/hold_flow_09_morning.jpg" alt="Empty morning mountain road" style="position:absolute;inset:0;opacity:0;" />
+        <video id="a5-vid10b" class="clip a5-bg" src="assets/video/flow_02_road_slow.mp4" data-start="228.0" data-duration="7.8" data-hf-media-start-basis="local" muted playsinline style="position:absolute;inset:0;"></video>
+        <img id="a5-img10bh" class="a5-bg" src="assets/images/hold_flow_02_road.jpg" alt="Midnight haunted bus on highway" style="position:absolute;inset:0;opacity:0;" />
         <img id="a5-img10f" class="a5-bg" src="assets/images/scene_03_devgarh_village_night.jpg" alt="Haunted misty Uttarakhand mountain highway at midnight" style="position:absolute;inset:0;opacity:0;" />
       </div>
     </div>
 
     <canvas id="a5-fx-canvas" width="1920" height="1080" data-layout-ignore></canvas>
 
-    <!-- Animated SVG Horror Graphics: Door-Bang Impact Arcs & Spectral Whisper Waves -->
+    <!-- Animated SVG Horror Graphics: Headlight Ignition Beams, Door-Bang Arcs, Blast Shockwave & Spectral Waves -->
     <svg class="a5-gfx-svg" viewBox="0 0 1920 1080" data-layout-ignore>
+      <defs>
+        <radialGradient id="a5-headlight-glow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fff8d6" stop-opacity="0.95" />
+          <stop offset="45%" stop-color="#ffd06b" stop-opacity="0.48" />
+          <stop offset="100%" stop-color="#ffd06b" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="a5-blast-core" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
+          <stop offset="35%" stop-color="#ffaa2b" stop-opacity="0.92" />
+          <stop offset="70%" stop-color="#d42214" stop-opacity="0.72" />
+          <stop offset="100%" stop-color="#d42214" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <g id="a5-headlight-flare" opacity="0">
+        <ellipse cx="640" cy="690" rx="280" ry="180" fill="url(#a5-headlight-glow)" />
+        <ellipse cx="1280" cy="690" rx="280" ry="180" fill="url(#a5-headlight-glow)" />
+      </g>
+      <g id="a5-blast-burst" opacity="0">
+        <circle cx="960" cy="540" r="460" fill="url(#a5-blast-core)" />
+        <ellipse cx="780" cy="490" rx="340" ry="260" fill="url(#a5-blast-core)" opacity="0.82" />
+        <ellipse cx="1160" cy="580" rx="320" ry="240" fill="url(#a5-blast-core)" opacity="0.78" />
+        <circle cx="640" cy="390" r="10" fill="#fff2b2" opacity="0.9" />
+        <circle cx="1290" cy="360" r="8" fill="#ffb84d" opacity="0.85" />
+        <circle cx="540" cy="680" r="9" fill="#ff9436" opacity="0.85" />
+        <circle cx="1360" cy="690" r="11" fill="#ffe48f" opacity="0.9" />
+        <circle cx="840" cy="280" r="7" fill="#ffcf70" opacity="0.8" />
+        <circle cx="1110" cy="790" r="8" fill="#ff7a29" opacity="0.8" />
+      </g>
       <g id="a5-door-bang" opacity="0">
         <circle cx="960" cy="540" r="95" fill="none" stroke="#efe6d8" stroke-width="5" stroke-dasharray="22 14" />
         <circle cx="960" cy="540" r="185" fill="none" stroke="#cf232b" stroke-width="3.5" />
@@ -378,6 +407,13 @@
 
     <div id="a5-flash" class="a5-flash" data-layout-ignore></div>
     <div id="a5-blackout" class="a5-blackout" data-layout-ignore></div>
+    <svg class="a5-gfx-svg" style="z-index: 16" viewBox="0 0 1920 1080" data-layout-ignore>
+      <g id="a5-scream-echo" opacity="0">
+        <circle cx="960" cy="540" r="150" fill="none" stroke="#cf232b" stroke-width="6" />
+        <circle cx="960" cy="540" r="270" fill="none" stroke="#ff5e4d" stroke-width="3.5" opacity="0.72" />
+        <circle cx="960" cy="540" r="390" fill="none" stroke="#f2ece2" stroke-width="2" opacity="0.42" />
+      </g>
+    </svg>
     <div id="a5-dip" class="a5-dip" data-layout-ignore></div>
   </div>
 
@@ -451,10 +487,18 @@
 
     tl.fromTo("#a5-dip", { opacity: 1 }, { opacity: 0, duration: 0.5 }, 0);
 
-    // Shot 1 (0 - 22.0s): Climax ghosts materialize inside bus + Chapter 6 card
-    tl.fromTo("#a5-bg1", { scale: 1.03, y: 6 }, { scale: 1.15, y: -8, duration: 22.0, ease: "none" }, 0);
+    // Shot 1 (0 - 22.0s): Engine roars to life & headlights flare (0-5s) -> Burned ghosts materialize (5-22s)!
+    tl.fromTo("#a5-bg1", { scale: 1.02, y: 6 }, { scale: 1.15, y: -8, duration: 22.0, ease: "none" }, 0);
+    // Engine vibration shake (0.8 - 2.4s) & sudden headlight ignition flare (2.3 - 4.8s)
+    for (let k = 0; k < 10; k++) {
+      tl.to("#a5-shot1", { x: k % 2 === 0 ? -6 : 6, y: k % 2 === 0 ? 3 : -3, duration: 0.06 }, 0.9 + k * 0.06);
+    }
+    tl.to("#a5-shot1", { x: 0, y: 0, duration: 0.1 }, 1.55);
+    tl.fromTo("#a5-headlight-flare", { opacity: 0, scale: 0.6, transformOrigin: "960px 690px" }, { opacity: 0.95, scale: 1.18, duration: 0.45, ease: "power3.out" }, 2.3);
+    tl.to("#a5-headlight-flare", { opacity: 0, duration: 0.4 }, 4.6);
+    tl.to("#a5-img1h", { opacity: 1, duration: 0.35 }, 12.45);
     tl.fromTo("#a5-chap6", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 0.6);
-    tl.to("#a5-chap6", { opacity: 0, duration: 0.5, ease: "power2.in" }, 5.0);
+    tl.to("#a5-chap6", { opacity: 0, duration: 0.5, ease: "power2.in" }, 4.8);
 
     // Shot 2 (22.0 - 33.0s): Rajesh trapped pulling jammed door ("मुझे जाने दो!")
     tl.set("#a5-shot1", { opacity: 0 }, 22.0);
@@ -466,55 +510,65 @@
       tl.to("#a5-shot2", { x: 0, y: 0, duration: 0.08 }, st + 0.08);
     });
 
-    // Shot 3 (33.0 - 67.5s): Floating woman -> whisper -> EXPLOSION & BLACKOUT!
+    // Shot 3 (33.0 - 67.5s): Floating woman -> NEW shoulder-hand whisper -> EXPLOSION & BLACKOUT!
     tl.set("#a5-shot2", { opacity: 0 }, 33.0);
     tl.set("#a5-shot3", { opacity: 1 }, 33.0);
-    tl.fromTo("#a5-bg3", { scale: 1.04, y: 6 }, { scale: 1.24, y: -16, duration: 27.0, ease: "none" }, 33.0);
-    tl.to("#a5-img3b", { opacity: 1, duration: 0.8 }, 43.5);
-    tl.to("#a5-img3c", { opacity: 1, duration: 0.6 }, 54.8);
+    tl.fromTo("#a5-bg3", { scale: 1.02, y: 6 }, { scale: 1.18, y: -12, duration: 27.0, ease: "none" }, 33.0);
+    tl.to("#a5-img3bh", { opacity: 1, duration: 0.35 }, 50.2);
+    tl.to("#a5-img3c", { opacity: 1, duration: 0.6 }, 55.2);
 
-    // Violent explosion flash & total blackout (59.0 - 67.5s)
-    tl.to("#a5-flash", { opacity: 0.96, duration: 0.08 }, 59.0);
-    tl.to("#a5-flash", { opacity: 0, duration: 0.35 }, 59.1);
-    for (let k = 0; k < 12; k++) {
-      tl.to("#a5-shot3", { x: k % 2 === 0 ? -16 : 16, y: k % 2 === 0 ? 8 : -8, duration: 0.04 }, 59.0 + k * 0.04);
+    // Violent FIERY EXPLOSION BLAST (58.6 - 61.2s) -> Total Blackout & Jungle Scream Echo Waves (61.2 - 67.5s)!
+    tl.fromTo("#a5-blast-burst", { opacity: 0, scale: 0.25, transformOrigin: "960px 540px" }, { opacity: 1, scale: 2.35, duration: 0.75, ease: "power3.out" }, 58.7);
+    tl.to("#a5-blast-burst", { opacity: 0, scale: 2.9, duration: 0.85, ease: "power2.in" }, 59.5);
+    tl.to("#a5-flash", { opacity: 0.98, duration: 0.12 }, 58.75);
+    tl.to("#a5-flash", { opacity: 0.55, duration: 0.35 }, 58.9);
+    tl.to("#a5-flash", { opacity: 0, duration: 0.65 }, 59.35);
+    for (let k = 0; k < 18; k++) {
+      tl.to("#a5-shot3", { x: k % 2 === 0 ? -18 : 18, y: k % 2 === 0 ? 10 : -10, duration: 0.045 }, 58.7 + k * 0.045);
     }
-    tl.to("#a5-shot3", { x: 0, y: 0, duration: 0.1 }, 59.5);
-    tl.to("#a5-blackout", { opacity: 1, duration: 0.25 }, 59.6);
+    tl.to("#a5-shot3", { x: 0, y: 0, duration: 0.12 }, 59.55);
+    tl.to("#a5-blackout", { opacity: 1, duration: 0.28 }, 60.2);
+    // Pulsing crimson sound-shockwave rings in pitch darkness during echoing jungle scream!
+    [61.8, 63.3, 64.8].forEach((st) => {
+      tl.fromTo("#a5-scream-echo", { opacity: 0.92, scale: 0.4, transformOrigin: "960px 540px" }, { opacity: 0, scale: 2.35, duration: 1.45, ease: "power2.out", immediateRender: false }, st);
+    });
     tl.to("#a5-blackout", { opacity: 0, duration: 0.9 }, 67.8);
 
-    // Shot 4 (67.5 - 94.5s): Quiet Misty Morning + Burnt Ticket #1 ("राजेश – आखिरी सफर")
+    // Shot 4 (67.5 - 94.5s): Quiet Misty Morning Empty Bus + Burnt Ticket #1 ("राजेश – आखिरी सफर")
     tl.set("#a5-shot3", { opacity: 0 }, 67.5);
     tl.set("#a5-shot4", { opacity: 1 }, 67.5);
     tl.fromTo("#a5-bg4", { scale: 1.02, x: -12 }, { scale: 1.14, x: 14, duration: 27.0, ease: "none" }, 67.5);
-    tl.to("#a5-img4c", { opacity: 0.45, duration: 0.8 }, 82.8);
+    tl.to("#a5-img4h", { opacity: 1, duration: 0.35 }, 74.9);
     tl.fromTo("#a5-ticket-rajesh", { opacity: 0, y: 34, scale: 0.90, rotation: -3 }, { opacity: 1, y: 0, scale: 1.0, rotation: -1.2, duration: 0.7, ease: "power3.out" }, 84.5);
     tl.to("#a5-ticket-rajesh", { opacity: 0, scale: 1.05, duration: 0.6, ease: "power2.in" }, 92.2);
 
-    // Shot 5 (94.5 - 116.0s): Chapter 7 Final Twist — Amit spots the bus at midnight
+    // Shot 5 (94.5 - 116.5s): Chapter 7 Final Twist — NEW Amit walks up as bus door creaks open!
     tl.to("#a5-dip", { opacity: 0.9, duration: 0.35 }, 94.15);
     tl.set("#a5-shot4", { opacity: 0 }, 94.5);
     tl.set("#a5-shot5", { opacity: 1 }, 94.5);
     tl.to("#a5-dip", { opacity: 0, duration: 0.5 }, 94.55);
-    tl.fromTo("#a5-bg5", { scale: 1.02, x: 10 }, { scale: 1.13, x: -12, duration: 21.5, ease: "none" }, 94.5);
+    tl.fromTo("#a5-bg5", { scale: 1.02, x: 8 }, { scale: 1.13, x: -12, duration: 22.0, ease: "none" }, 94.5);
+    tl.to("#a5-img5h", { opacity: 1, duration: 0.35 }, 103.9);
     tl.fromTo("#a5-chap7", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 95.0);
     tl.to("#a5-chap7", { opacity: 0, duration: 0.55, ease: "power2.in" }, 100.2);
 
-    // Shot 6 (116.0 - 148.0s): Amit sees calm smiling Rajesh in driver seat!
-    tl.set("#a5-shot5", { opacity: 0 }, 116.0);
-    tl.set("#a5-shot6", { opacity: 1 }, 116.0);
-    tl.fromTo("#a5-bg6", { scale: 1.03, x: -14, y: 4 }, { scale: 1.16, x: 14, y: -8, duration: 32.0, ease: "none" }, 116.0);
+    // Shot 6 (116.5 - 148.0s): Amit sees calm smiling Rajesh in driver seat!
+    tl.set("#a5-shot5", { opacity: 0 }, 116.5);
+    tl.set("#a5-shot6", { opacity: 1 }, 116.5);
+    tl.fromTo("#a5-bg6", { scale: 1.03, x: -14, y: 4 }, { scale: 1.16, x: 14, y: -8, duration: 31.5, ease: "none" }, 116.5);
 
     // Shot 7 (148.0 - 170.5s): Last seat — white-saree woman & child ("आज का आखिरी मुसाफिर आ गया")
     tl.set("#a5-shot6", { opacity: 0 }, 148.0);
     tl.set("#a5-shot7", { opacity: 1 }, 148.0);
-    tl.fromTo("#a5-bg7", { scale: 1.05, y: 6 }, { scale: 1.22, y: -12, duration: 22.5, ease: "none" }, 148.0);
-    tl.to("#a5-img7b", { opacity: 1, duration: 0.7 }, 159.0);
+    tl.fromTo("#a5-bg7", { scale: 1.03, y: 6 }, { scale: 1.18, y: -10, duration: 22.5, ease: "none" }, 148.0);
+    tl.to("#a5-img7h", { opacity: 1, duration: 0.35 }, 157.4);
+    tl.to("#a5-img7b", { opacity: 1, duration: 0.7 }, 163.5);
 
     // Shot 8 (170.5 - 189.0s): Door snaps shut, headlights flare & bus vanishes into dense fog!
     tl.set("#a5-shot7", { opacity: 0 }, 170.5);
     tl.set("#a5-shot8", { opacity: 1 }, 170.5);
-    tl.fromTo("#a5-bg8", { scale: 1.03, x: 0 }, { scale: 1.16, x: -14, duration: 18.5, ease: "none" }, 170.5);
+    tl.fromTo("#a5-bg8", { scale: 1.02, x: 0 }, { scale: 1.15, x: -14, duration: 18.5, ease: "none" }, 170.5);
+    tl.to("#a5-img8h", { opacity: 1, duration: 0.35 }, 177.9);
     tl.to("#a5-flash", { opacity: 0.62, duration: 0.35 }, 173.5);
     tl.to("#a5-flash", { opacity: 0, duration: 0.9 }, 173.9);
 
@@ -532,7 +586,10 @@
     tl.set("#a5-shot9", { opacity: 0 }, 205.5);
     tl.set("#a5-shot10", { opacity: 1 }, 205.5);
     tl.fromTo("#a5-bg10", { scale: 1.02, x: -12 }, { scale: 1.14, x: 16, duration: 65.0, ease: "none" }, 205.5);
-    tl.to("#a5-img10f", { opacity: 1, duration: 1.2 }, 259.5);
+    tl.to("#a5-img10ah", { opacity: 1, duration: 0.35 }, 212.9);
+    tl.to("#a5-img10ah", { opacity: 0, duration: 0.3 }, 228.0);
+    tl.to("#a5-img10bh", { opacity: 1, duration: 0.35 }, 235.4);
+    tl.to("#a5-img10f", { opacity: 1, duration: 1.2 }, 252.0);
     tl.fromTo("#a5-outro-card", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.85, ease: "power3.out" }, 221.0);
     tl.to("#a5-outro-card", { opacity: 0, duration: 0.9, ease: "power2.in" }, 267.8);
 

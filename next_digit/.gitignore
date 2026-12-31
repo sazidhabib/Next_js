@@ -36,4 +36,5 @@ dist/
 build/
 tmp/
 temp/
+assets/raw/
 *.log

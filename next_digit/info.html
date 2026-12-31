@@ -5,16 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Next Digit — Info</title>
   <meta name="description" content="About Next Digit, Engineering Blog, Open Careers, Privacy Policy, and Contact details.">
-  <meta name="theme-color" content="#141414">
+  <meta name="theme-color" content="#0b0d10">
+  <link rel="icon" type="image/png" href="assets/img/logo.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/tokens.css">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/motion.css">
-  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/tokens.css?v=4">
+  <link rel="stylesheet" href="css/base.css?v=4">
+  <link rel="stylesheet" href="css/motion.css?v=4">
+  <link rel="stylesheet" href="css/components.css?v=5">
 
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
 </head>
@@ -25,11 +26,7 @@
     <div class="scroll-progress" aria-hidden="true"></div>
     <div class="container nav-inner">
       <a class="brand-link" href="index.html" aria-label="Next Digit Home">
-        <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true">
-          <rect x="2" y="2" width="32" height="32" rx="9" fill="var(--surface-elevated)" stroke="var(--border-strong)" stroke-width="1.25"/>
-          <path d="M10 25V11l9.5 14V11" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-          <polygon points="22.5,12.5 28.5,18 22.5,23.5" fill="var(--primary)"/>
-        </svg>
+        <img class="brand-logo-img" src="assets/img/logo.png" alt="Next Digit logo" width="38" height="38">
         <span class="brand-wordmark">Next<span class="brand-digit">Digit</span></span>
       </a>
 
@@ -134,9 +131,23 @@
         </button>
       </div>
       <div class="dialog-body" id="info-dialog-body"></div>
+      <div class="dialog-foot" style="justify-content:flex-end;">
+        <button type="button" class="btn btn-secondary btn-sm" id="info-dialog-close-footer">
+          <i data-lucide="x"></i>
+          <span>Close</span>
+        </button>
+      </div>
     </div>
   </dialog>
 
-  <script type="module" src="js/info-page.js"></script>
+  <!-- Floating Bottom-Left WhatsApp Action Button -->
+  <a class="whatsapp-fab" href="https://wa.me/8801830996044?text=Hello%20Next%20Digit%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" aria-label="Chat with Next Digit on WhatsApp" data-magnetic>
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+      <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.9 11.9 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.8h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.22-3.76.99 1-3.66-.24-.38a9.86 9.86 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.89-9.87 9.89Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/>
+    </svg>
+    <span class="whatsapp-fab-label">WhatsApp</span>
+  </a>
+
+  <script type="module" src="js/info-page.js?v=4"></script>
 </body>
 </html>

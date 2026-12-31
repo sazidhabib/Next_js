@@ -5,42 +5,61 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Next Digit — Next Tech, Next Innovation, Next Solution</title>
   <meta name="description" content="Next Digit is a Dhaka-based software engineering studio building custom web platforms, mobile apps, AI analytics, and cloud-native architectures for ambitious teams worldwide.">
-  <meta name="theme-color" content="#141414">
+  <meta name="theme-color" content="#0b0d10">
+  <link rel="icon" type="image/png" href="assets/img/logo.png">
 
-  <!-- Fonts: Bricolage Grotesque (Display), Manrope (Body), JetBrains Mono (Telemetry), Hind Siliguri (Bengali) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <!-- Modular Stylesheets -->
-  <link rel="stylesheet" href="css/tokens.css">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/motion.css">
-  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/tokens.css?v=4">
+  <link rel="stylesheet" href="css/base.css?v=4">
+  <link rel="stylesheet" href="css/motion.css?v=4">
+  <link rel="stylesheet" href="css/components.css?v=5">
 
-  <!-- Lucide Icons CDN -->
+  <!-- CDN Motion Stack (zero build step): GSAP, ScrollTrigger, Lenis, Lucide -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content" data-i18n="skip.main">Skip to main content</a>
+
+  <!-- Branded Preloader Curtain -->
+  <div class="preloader" id="preloader" role="status" aria-live="polite">
+    <div class="preloader-mark-wrap">
+      <img class="preloader-logo-img" src="assets/img/logo.png" alt="Next Digit logo" width="64" height="64">
+      <div class="preloader-word">Next<span>Digit</span></div>
+    </div>
+    <div class="preloader-pct" id="preloader-pct">000%</div>
+    <div class="preloader-track"><div class="preloader-bar" id="preloader-bar"></div></div>
+    <div class="preloader-status" id="preloader-status">INITIALIZING SHADER ENGINE</div>
+  </div>
+
+  <!-- Fixed WebGL Liquid Shader Background + Subtle Film Grain -->
+  <canvas class="shader-bg-canvas" id="shader-bg-canvas" aria-hidden="true"></canvas>
+  <div class="fx-grain" aria-hidden="true"></div>
+
+  <!-- Custom Magnetic Cursor (Fine Pointer Desktop Only) -->
+  <div class="nd-cursor-dot" id="nd-cursor-dot" aria-hidden="true"></div>
+  <div class="nd-cursor-ring" id="nd-cursor-ring" aria-hidden="true">
+    <span class="nd-cursor-label" id="nd-cursor-label"></span>
+  </div>
 
   <!-- Single-Row Sticky Adaptive Header -->
   <header class="site-header">
     <div class="scroll-progress" aria-hidden="true"></div>
     <div class="container nav-inner">
       <a class="brand-link" href="index.html" aria-label="Next Digit Home">
-        <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true">
-          <rect x="2" y="2" width="32" height="32" rx="9" fill="var(--surface-elevated)" stroke="var(--border-strong)" stroke-width="1.25"/>
-          <path d="M10 25V11l9.5 14V11" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-          <polygon points="22.5,12.5 28.5,18 22.5,23.5" fill="var(--primary)"/>
-        </svg>
+        <img class="brand-logo-img" src="assets/img/logo.png" alt="Next Digit logo" width="38" height="38">
         <span class="brand-wordmark">Next<span class="brand-digit">Digit</span></span>
       </a>
 
       <nav class="nav-links" aria-label="Primary navigation">
-        <a class="nav-link" href="#services" data-i18n="nav.services">Services</a>
         <a class="nav-link" href="#work" data-i18n="nav.work">Case Studies</a>
         <a class="nav-link" href="#process" data-i18n="nav.process">Process</a>
+        <a class="nav-link" href="#services" data-i18n="nav.services">Services</a>
         <a class="nav-link" href="#stack" data-i18n="nav.stack">Stack</a>
         <a class="nav-link" href="#tools" data-i18n="nav.tools">Tools</a>
         <a class="nav-link" href="info.html?page=blog" data-i18n="nav.blog">Blog</a>
@@ -48,7 +67,7 @@
       </nav>
 
       <div class="nav-actions">
-        <a class="btn btn-primary btn-sm btn-demo-desktop" href="https://demo.nextdigit.dev/" target="_blank" rel="noopener noreferrer">
+        <a class="btn btn-primary btn-sm btn-demo-desktop" data-magnetic data-cursor="LIVE" href="https://demo.nextdigit.dev/" target="_blank" rel="noopener noreferrer">
           <span data-i18n="nav.demo">Live Demo</span>
           <i data-lucide="arrow-up-right"></i>
         </a>
@@ -75,9 +94,9 @@
       </button>
     </div>
     <nav class="drawer-links">
-      <a href="#services" data-i18n="nav.services">Services</a>
       <a href="#work" data-i18n="nav.work">Case Studies</a>
       <a href="#process" data-i18n="nav.process">Process</a>
+      <a href="#services" data-i18n="nav.services">Services</a>
       <a href="#stack" data-i18n="nav.stack">Stack</a>
       <a href="#tools" data-i18n="nav.tools">Tools</a>
       <a href="info.html?page=blog" data-i18n="nav.blog">Blog</a>
@@ -97,74 +116,120 @@
   </aside>
 
   <main id="main-content">
-    <!-- 1. Futuristic Interactive 3D + Parallax Hero -->
-    <section class="hero" id="top">
-      <div class="parallax-stage" aria-hidden="true">
-        <div class="parallax-grid" data-parallax-speed="-0.12"></div>
-        <div class="parallax-grid-perspective"></div>
-        <div class="parallax-orb parallax-orb-primary" data-parallax-speed="0.22"></div>
-        <div class="parallax-orb parallax-orb-accent" data-parallax-speed="-0.18"></div>
-        <span class="depth-node" style="top:16%;left:4%;" data-parallax-speed="0.28">23.75°N · 90.37°E</span>
-        <span class="depth-node" style="bottom:28%;right:5%;" data-parallax-speed="-0.22">SYS // 60FPS</span>
-        <span class="depth-reticle" style="top:24%;right:44%;" data-parallax-speed="0.16"></span>
-      </div>
+    <!-- 1. APPLE-STYLE PINNED FRAME-BY-FRAME SCROLL HERO -->
+    <section class="hero-scroll-stage" id="hero-scroll-stage" aria-label="Interactive hero product reveal">
+      <div class="hero-pinned" id="hero-pinned">
+        <div class="hero-bloom" aria-hidden="true"></div>
+        <canvas class="hero-seq-canvas" id="hero-seq-canvas" aria-hidden="true"></canvas>
+        <div class="hero-vignette" aria-hidden="true"></div>
+        <div class="hud-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
-      <!-- Real-Time 3D Morphing Canvas (Three.js WebGL + Canvas 2D fallback) -->
-      <div class="hero-canvas-wrap" aria-hidden="true">
-        <canvas id="hero-3d-canvas"></canvas>
-      </div>
-
-      <div class="container hero-content">
-        <div class="hero-copy" data-parallax-speed="-0.06">
-          <div class="hero-status-pill">
-            <span class="pulse-dot" aria-hidden="true"></span>
-            <span data-i18n="hero.pill">Next Tech, Next Innovation, Next Solution</span>
+        <div class="hero-beats-layer">
+          <!-- Beat 1 (0%–32%): ENGINEER -->
+          <div class="hero-beat" data-hero-beat="0">
+            <div class="hero-kicker">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span data-i18n="hero.pill">Next Tech, Next Innovation, Next Solution</span>
+            </div>
+            <h1>
+              <span data-i18n="hero.beat1TitleLead">Transforming</span>
+              <span class="accent-word" data-i18n="hero.beat1TitleAccent">ideas into impact</span>
+            </h1>
+            <p data-i18n="hero.beat1Sub">
+              Scroll to assemble the core — Next Digit engineers spatial, AI-native software built for mission-critical scale.
+            </p>
+            <div class="hero-cta-row">
+              <a class="btn btn-primary btn-lg" data-magnetic href="#work">
+                <span data-i18n="hero.ctaWork">Explore case studies</span>
+                <i data-lucide="arrow-right"></i>
+              </a>
+              <a class="btn btn-secondary btn-lg" data-magnetic href="#process" style="background:oklch(0.12 0 0 / 0.72);color:#fff;border-color:oklch(1 0 0 / 0.24);">
+                <i data-lucide="layers"></i>
+                <span data-i18n="hero.ctaProcess">Inspect architecture</span>
+              </a>
+            </div>
           </div>
-          <h1 class="hero-title">
-            <span data-i18n="hero.titleLead">Transforming</span>
-            <span class="accent-word" data-i18n="hero.titleAccent">ideas into impact</span>
-          </h1>
-          <p class="hero-subtitle" data-i18n="hero.subtitle">
-            Next Digit bridges cutting-edge engineering and spatial product craft to turn ambitious concepts into resilient, real-world software platforms.
-          </p>
-          <div class="hero-cta-row">
-            <a class="btn btn-primary btn-lg" href="#work">
-              <span data-i18n="hero.ctaWork">Explore case studies</span>
-              <i data-lucide="arrow-right"></i>
-            </a>
-            <a class="btn btn-secondary btn-lg" href="#process">
-              <i data-lucide="layers"></i>
-              <span data-i18n="hero.ctaProcess">How we build</span>
-            </a>
+
+          <!-- Beat 2 (35%–66%): SCALE + Unified Stats Strip -->
+          <div class="hero-beat hero-beat-center" data-hero-beat="1">
+            <div class="hero-kicker">
+              <span class="pulse-dot" style="background:var(--accent);" aria-hidden="true"></span>
+              <span>PHASE 02 · SCALE</span>
+            </div>
+            <h2 data-i18n="hero.beat2Title">Scale without compromise</h2>
+            <p data-i18n="hero.beat2Sub">
+              From Edge AI inference to cloud-native microservices sustaining 50,000+ transactions per second.
+            </p>
+            <div class="hero-beat-stats" id="hero-stats"></div>
+          </div>
+
+          <!-- Beat 3 (69%–98%): SECURE + Core Capabilities -->
+          <div class="hero-beat hero-beat-center" data-hero-beat="2">
+            <div class="hero-kicker">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span>PHASE 03 · SECURE</span>
+            </div>
+            <h2 data-i18n="hero.beat3Title">Zero-trust from line one</h2>
+            <p data-i18n="hero.beat3Sub">
+              Encrypted data flows, audited architectures, and human-centered interfaces that outlast trends.
+            </p>
+            <div class="hero-cap-chips">
+              <span class="hero-cap-chip"><i data-lucide="cpu"></i> Edge AI · 14ms</span>
+              <span class="hero-cap-chip"><i data-lucide="cloud"></i> Cloud Native · 99.99%</span>
+              <span class="hero-cap-chip"><i data-lucide="shield-check"></i> Zero-Trust · TLS 1.3</span>
+              <span class="hero-cap-chip"><i data-lucide="workflow"></i> Automation · 87% Faster</span>
+            </div>
           </div>
         </div>
 
-        <!-- Interactive 3D Capability Morph Switcher -->
-        <aside class="hero-hud" aria-label="Interactive 3D capability selector" data-parallax-speed="0.08">
-          <div class="hud-header">
-            <span class="hud-engine-label">
-              <span class="pulse-dot" aria-hidden="true"></span>
-              <span data-i18n="hero.hudEngine">3D TOPOLOGY · LIVE</span>
-            </span>
-            <span class="hud-topology-code" id="hud-topology-code">NEURAL_SPHERE_V4</span>
+        <!-- Bottom Frame Sequence HUD Telemetry -->
+        <div class="hero-bottom-hud" aria-hidden="true">
+          <div class="hud-telemetry-pill">
+            <span id="hud-frame-counter">FRAME 001 / 120</span>
+            <div class="hud-bar-track"><div class="hud-bar-fill" id="hero-hud-bar"></div></div>
+            <span id="hud-assembly-pct">000%</span>
           </div>
-
-          <div class="hud-mode-grid" id="hud-mode-grid" role="group" aria-label="Select 3D capability topology"></div>
-
-          <div class="hud-readout">
-            <p class="hud-readout-desc" id="hud-readout-desc"></p>
-            <div class="hud-metrics" id="hud-metrics"></div>
+          <div class="hero-scroll-cue">
+            <span data-i18n="hero.scrollCue">SCROLL TO ASSEMBLE</span>
+            <i data-lucide="arrow-down"></i>
           </div>
-        </aside>
-      </div>
-
-      <!-- Unified Non-Contradictory Stats Bar -->
-      <div class="container">
-        <div class="hero-stats" id="hero-stats"></div>
+        </div>
       </div>
     </section>
 
-    <!-- 2. Adaptive Partner / Client Showcase (Zero White-Box PNGs) -->
+    <!-- 2. GIANT OUTLINED KINETIC MARQUEE (Velocity-Boosted) -->
+    <section class="kinetic-marquee-band" id="kinetic-marquee-band" aria-hidden="true">
+      <div class="kinetic-row" id="kinetic-row-a">
+        <span class="km-solid">Next Tech</span>
+        <span class="km-outline">Next Innovation</span>
+        <span class="km-accent">·</span>
+        <span class="km-solid">Next Solution</span>
+        <span class="km-outline">Edge AI</span>
+        <span class="km-accent">·</span>
+        <span class="km-solid">Next Tech</span>
+        <span class="km-outline">Next Innovation</span>
+        <span class="km-accent">·</span>
+        <span class="km-solid">Next Solution</span>
+        <span class="km-outline">Edge AI</span>
+        <span class="km-accent">·</span>
+      </div>
+      <div class="kinetic-row" id="kinetic-row-b">
+        <span class="km-outline">Cloud Native</span>
+        <span class="km-solid">Zero-Trust</span>
+        <span class="km-accent">·</span>
+        <span class="km-outline">Spatial UI</span>
+        <span class="km-solid">Automation</span>
+        <span class="km-accent">·</span>
+        <span class="km-outline">Cloud Native</span>
+        <span class="km-solid">Zero-Trust</span>
+        <span class="km-accent">·</span>
+        <span class="km-outline">Spatial UI</span>
+        <span class="km-solid">Automation</span>
+        <span class="km-accent">·</span>
+      </div>
+    </section>
+
+    <!-- 3. Adaptive Partner / Client Showcase -->
     <section class="clients-section" id="clients" aria-label="Clients and partners">
       <div class="container clients-head">
         <span class="clients-caption" data-i18n="clients.label">Trusted by growing teams across Bangladesh and global markets</span>
@@ -175,13 +240,72 @@
       </div>
     </section>
 
-    <!-- 3. Unified Services & Filterable Industries Matrix -->
-    <section class="section" id="services">
+    <!-- 4. PINNED HORIZONTAL 3D CASE-STUDY GALLERY (Layered AI Renders) -->
+    <section class="work-section" id="work">
+      <div class="container work-rail-header">
+        <div class="section-header" style="margin-bottom:0;">
+          <h2>
+            <span data-i18n="work.title" data-decode>Selected</span>
+            <span class="accent-word" data-i18n="work.titleAccent">case studies</span>
+          </h2>
+          <p class="section-lead" data-i18n="work.lead">
+            Scroll down to glide through our builds in 3D parallax. Click any panel to inspect its architecture diagram and outcomes.
+          </p>
+          <div class="work-rail-bar"><div class="work-rail-progress" id="work-rail-progress"></div></div>
+        </div>
+        <a class="btn btn-secondary btn-sm" data-magnetic href="https://demo.nextdigit.dev/" target="_blank" rel="noopener noreferrer">
+          <span>All Live Demos</span>
+          <i data-lucide="external-link"></i>
+        </a>
+      </div>
+
+      <div class="cases-viewport" id="cases-viewport">
+        <div class="cases-track" id="cases-grid"></div>
+      </div>
+    </section>
+
+    <!-- 5. EXPLODED-VIEW HARDWARE & ARCHITECTURE SCROLL SECTION -->
+    <section class="section section-subtle" id="process">
+      <div class="container">
+        <div class="section-header">
+          <h2>
+            <span data-i18n="process.title" data-decode>From idea to</span>
+            <span class="accent-word" data-i18n="process.titleAccent">production reality</span>
+          </h2>
+          <p class="section-lead" data-i18n="process.lead">
+            Four disciplined engineering stages paired with a scroll-driven exploded hardware architecture stack.
+          </p>
+        </div>
+
+        <div class="explode-grid">
+          <div>
+            <div class="process-stepper" id="process-stepper" role="group" aria-label="Engineering process steps"></div>
+            <div class="process-detail-box" id="process-detail" aria-live="polite"></div>
+          </div>
+
+          <div>
+            <div class="explode-stage" id="explode-stage">
+              <img class="explode-core-img" id="explode-core-img" src="assets/img/arch_hardware.webp" alt="Futuristic isometric compute core hardware render with four floating layers" loading="lazy">
+              <div class="explode-stage-scrim" aria-hidden="true"></div>
+              <div class="hud-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+              <div class="explode-layers-stack" id="explode-layers-stack" role="group" aria-label="Interactive architecture layers"></div>
+            </div>
+            <p style="font-size:0.8rem;color:var(--muted);text-align:center;margin:var(--space-3) auto 0;" data-i18n="process.isoHint">
+              Scroll to expand the stack, or click any layer to inspect its responsibilities.
+            </p>
+            <div class="iso-detail-card" id="iso-detail" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Unified Services & Filterable Industries Matrix -->
+    <section class="section section-surface-backdrop" id="services">
       <div class="container">
         <div class="section-header-split">
           <div class="section-header">
             <h2>
-              <span data-i18n="services.title">Capabilities engineered for</span>
+              <span data-i18n="services.title" data-decode>Capabilities engineered for</span>
               <span class="accent-word" data-i18n="services.titleAccent">real scale</span>
             </h2>
             <p class="section-lead" data-i18n="services.lead">
@@ -198,102 +322,55 @@
 
         <div class="services-grid" id="services-grid"></div>
 
-        <!-- Searchable Industries Explorer (Zero Duplicates) -->
-        <div class="industries-panel" id="industries">
-          <div class="industries-toolbar">
-            <div>
-              <h3 data-i18n="services.industriesTitle">Industries we serve</h3>
-              <p style="font-size:0.88rem;margin-top:0.2rem;" data-i18n="services.industriesSub">Search or filter across 24 sectors we actively build software for.</p>
+        <div class="industries-panel spotlight-card" id="industries">
+          <div class="industries-split">
+            <div class="industries-visual-box">
+              <img class="industries-globe-img" src="assets/img/industries_globe.webp" alt="Holographic dark-glass Earth globe showing glowing global industry sectors" loading="lazy">
+              <div class="industries-visual-scrim" aria-hidden="true"></div>
+              <div class="hud-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+              <span class="bento-telemetry-pill" style="position:relative;z-index:3;width:fit-content;">24 ACTIVE SECTORS</span>
+              <div class="sector-hud" id="industry-live-hud" aria-live="polite">
+                <span class="sector-hud-meta" id="sector-hud-meta">SECTOR INSPECTOR · FINANCE</span>
+                <div class="sector-hud-title" id="sector-hud-title">FinTech & Banking</div>
+                <a href="#contact" class="sector-hud-link">Build for this sector <i data-lucide="arrow-right" style="width:14px;height:14px;"></i></a>
+              </div>
             </div>
-            <div class="search-box">
-              <i data-lucide="search"></i>
-              <input type="search" id="industries-search" class="input" placeholder="Search industries…" data-i18n-placeholder="services.searchPlaceholder" aria-label="Search industries">
+
+            <div style="display:flex;flex-direction:column;">
+              <div class="industries-toolbar">
+                <div>
+                  <h3 data-i18n="services.industriesTitle">Industries we serve</h3>
+                  <p style="font-size:0.86rem;margin-top:0.2rem;" data-i18n="services.industriesSub">Search or filter across 24 sectors we actively build software for.</p>
+                </div>
+                <div class="search-box">
+                  <i data-lucide="search"></i>
+                  <input type="search" id="industries-search" class="input" placeholder="Search industries…" data-i18n-placeholder="services.searchPlaceholder" aria-label="Search industries">
+                </div>
+              </div>
+
+              <div class="filter-bar" style="margin-bottom:var(--space-4);" role="group" aria-label="Filter industries">
+                <button type="button" class="pill-btn is-active" data-ind-filter="all" data-i18n="services.indAll">All</button>
+                <button type="button" class="pill-btn" data-ind-filter="finance" data-i18n="services.indFinance">Finance</button>
+                <button type="button" class="pill-btn" data-ind-filter="health" data-i18n="services.indHealth">Healthcare</button>
+                <button type="button" class="pill-btn" data-ind-filter="commerce" data-i18n="services.indCommerce">Commerce</button>
+                <button type="button" class="pill-btn" data-ind-filter="enterprise" data-i18n="services.indEnterprise">Enterprise</button>
+                <button type="button" class="pill-btn" data-ind-filter="media-ai" data-i18n="services.indMedia">Media & AI</button>
+              </div>
+
+              <div class="industries-grid" id="industries-grid"></div>
             </div>
-          </div>
-
-          <div class="filter-bar" style="margin-bottom:var(--space-4);" role="group" aria-label="Filter industries">
-            <button type="button" class="pill-btn is-active" data-ind-filter="all" data-i18n="services.indAll">All</button>
-            <button type="button" class="pill-btn" data-ind-filter="finance" data-i18n="services.indFinance">Finance</button>
-            <button type="button" class="pill-btn" data-ind-filter="health" data-i18n="services.indHealth">Healthcare</button>
-            <button type="button" class="pill-btn" data-ind-filter="commerce" data-i18n="services.indCommerce">Commerce</button>
-            <button type="button" class="pill-btn" data-ind-filter="enterprise" data-i18n="services.indEnterprise">Enterprise</button>
-            <button type="button" class="pill-btn" data-ind-filter="media-ai" data-i18n="services.indMedia">Media & AI</button>
-          </div>
-
-          <div class="industries-grid" id="industries-grid"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. Interactive 3D Tilt Case Studies -->
-    <section class="section section-subtle" id="work">
-      <div class="parallax-stage" aria-hidden="true">
-        <span class="depth-reticle" style="top:12%;left:6%;" data-parallax-speed="-0.15"></span>
-        <span class="depth-node" style="bottom:8%;right:6%;" data-parallax-speed="0.18">ARCH // 3D TILT</span>
-      </div>
-
-      <div class="container">
-        <div class="section-header-split">
-          <div class="section-header">
-            <h2>
-              <span data-i18n="work.title">Selected</span>
-              <span class="accent-word" data-i18n="work.titleAccent">case studies</span>
-            </h2>
-            <p class="section-lead" data-i18n="work.lead">
-              Hover to tilt in 3D space. Open any build to inspect its architecture diagram, stack, and measurable outcomes.
-            </p>
-          </div>
-          <div class="filter-bar" role="group" aria-label="Filter case studies">
-            <button type="button" class="pill-btn is-active" data-case-filter="all" data-i18n="work.filterAll">All Builds</button>
-            <button type="button" class="pill-btn" data-case-filter="ai" data-i18n="work.filterAI">AI / ML</button>
-            <button type="button" class="pill-btn" data-case-filter="cloud" data-i18n="work.filterCloud">Cloud & FinTech</button>
-            <button type="button" class="pill-btn" data-case-filter="health" data-i18n="work.filterHealth">Healthcare / IoT</button>
-          </div>
-        </div>
-
-        <div class="cases-grid" id="cases-grid"></div>
-      </div>
-    </section>
-
-    <!-- 5. Interactive Engineering Process + 3D Isometric Architecture Stack -->
-    <section class="section" id="process">
-      <div class="container">
-        <div class="section-header">
-          <h2>
-            <span data-i18n="process.title">From idea to</span>
-            <span class="accent-word" data-i18n="process.titleAccent">production reality</span>
-          </h2>
-          <p class="section-lead" data-i18n="process.lead">
-            Four disciplined engineering stages paired with an interactive 3D architecture stack.
-          </p>
-        </div>
-
-        <div class="process-split">
-          <div>
-            <div class="process-stepper" id="process-stepper" role="group" aria-label="Engineering process steps"></div>
-            <div class="process-detail-box" id="process-detail" aria-live="polite"></div>
-          </div>
-
-          <div>
-            <div class="iso-scene">
-              <div class="iso-stack" id="iso-stack" role="group" aria-label="Interactive 3D architecture layers"></div>
-            </div>
-            <p style="font-size:0.8rem;color:var(--muted);text-align:center;margin:var(--space-6) auto 0;" data-i18n="process.isoHint">
-              Click or hover any 3D layer to inspect its responsibilities.
-            </p>
-            <div class="iso-detail-card" id="iso-detail" aria-live="polite"></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 6. Categorized Tech Stack (Accurate Custom SVG Marks) -->
+    <!-- 7. Categorized Tech Stack -->
     <section class="section section-subtle" id="stack">
       <div class="container">
         <div class="section-header-split">
           <div class="section-header">
             <h2>
-              <span data-i18n="stack.title">Production</span>
+              <span data-i18n="stack.title" data-decode>Production</span>
               <span class="accent-word" data-i18n="stack.titleAccent">technology stack</span>
             </h2>
             <p class="section-lead" data-i18n="stack.lead">
@@ -309,53 +386,75 @@
           </div>
         </div>
 
+        <div class="stack-banner">
+          <img src="assets/img/tech_core.webp" alt="Transparent optical-glass server blades streaming blue and cyan light pulses" loading="lazy">
+          <div class="stack-banner-scrim" aria-hidden="true"></div>
+          <div class="hud-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="stack-banner-info">
+            <span class="bento-telemetry-pill">22 PRODUCTION FRAMEWORKS</span>
+            <span class="bento-telemetry-pill">CLOUD-NATIVE · ZERO LEGACY</span>
+          </div>
+        </div>
+
         <div class="stack-grid" id="stack-grid"></div>
       </div>
     </section>
 
-    <!-- 7. Searchable Next Tools Hub -->
-    <section class="section" id="tools">
+    <!-- 8. Searchable Next Tools Hub -->
+    <section class="section section-surface-backdrop" id="tools">
       <div class="container">
         <div class="section-header-split">
           <div class="section-header">
             <h2>
-              <span data-i18n="tools.title">Free</span>
+              <span data-i18n="tools.title" data-decode>Free</span>
               <span class="accent-word" data-i18n="tools.titleAccent">Next Tools</span>
             </h2>
             <p class="section-lead" data-i18n="tools.lead">
               Utility apps built by Next Digit for everyday engineering, design, and business workflows.
             </p>
           </div>
-          <a class="btn btn-secondary btn-sm" href="https://tools.nextdigit.dev/" target="_blank" rel="noopener noreferrer">
+          <a class="btn btn-secondary btn-sm" data-magnetic href="https://tools.nextdigit.dev/" target="_blank" rel="noopener noreferrer">
             <span>Open tools.nextdigit.dev</span>
             <i data-lucide="external-link"></i>
           </a>
         </div>
 
-        <div class="tools-controls">
-          <div class="filter-bar" style="margin-bottom:0;" role="group" aria-label="Filter tools">
-            <button type="button" class="pill-btn is-active" data-tool-filter="all" data-i18n="tools.all">All</button>
-            <button type="button" class="pill-btn" data-tool-filter="dev" data-i18n="tools.dev">Dev</button>
-            <button type="button" class="pill-btn" data-tool-filter="design" data-i18n="tools.design">Design</button>
-            <button type="button" class="pill-btn" data-tool-filter="business" data-i18n="tools.business">Business</button>
-            <button type="button" class="pill-btn" data-tool-filter="utility" data-i18n="tools.utility">Utility</button>
+        <div class="launcher-window spotlight-card">
+          <div class="launcher-chrome">
+            <div class="launcher-path">
+              <span class="chrome-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>tools.nextdigit.dev // 21 LIVE UTILITIES</span>
+            </div>
+            <div class="search-box" style="width:min(100%, 280px);">
+              <i data-lucide="search"></i>
+              <input type="search" id="tools-search" class="input" placeholder="Search 21 tools…" data-i18n-placeholder="tools.searchPlaceholder" aria-label="Search Next Tools">
+            </div>
           </div>
-          <div class="search-box">
-            <i data-lucide="search"></i>
-            <input type="search" id="tools-search" class="input" placeholder="Search 21 tools…" data-i18n-placeholder="tools.searchPlaceholder" aria-label="Search Next Tools">
+
+          <div class="launcher-body">
+            <div class="tools-controls">
+              <div class="filter-bar" style="margin-bottom:0;" role="group" aria-label="Filter tools">
+                <button type="button" class="pill-btn is-active" data-tool-filter="all" data-i18n="tools.all">All</button>
+                <button type="button" class="pill-btn" data-tool-filter="dev" data-i18n="tools.dev">Dev</button>
+                <button type="button" class="pill-btn" data-tool-filter="design" data-i18n="tools.design">Design</button>
+                <button type="button" class="pill-btn" data-tool-filter="business" data-i18n="tools.business">Business</button>
+                <button type="button" class="pill-btn" data-tool-filter="utility" data-i18n="tools.utility">Utility</button>
+              </div>
+              <span class="mono" id="tools-count-badge" style="font-size:0.74rem;color:var(--muted);">Showing 21 tools</span>
+            </div>
+
+            <div class="tools-grid" id="tools-grid"></div>
           </div>
         </div>
-
-        <div class="tools-grid" id="tools-grid"></div>
       </div>
     </section>
 
-    <!-- 8. Authentic Client Testimonials & FAQ -->
+    <!-- 9. Authentic Testimonials & FAQ -->
     <section class="section section-subtle" id="testimonials">
       <div class="container">
         <div class="section-header">
           <h2>
-            <span data-i18n="testimonials.title">What our</span>
+            <span data-i18n="testimonials.title" data-decode>What our</span>
             <span class="accent-word" data-i18n="testimonials.titleAccent">clients say</span>
           </h2>
           <p class="section-lead" data-i18n="testimonials.lead">
@@ -367,17 +466,23 @@
       </div>
     </section>
 
-    <section class="section" id="faq">
+    <section class="section section-surface-backdrop" id="faq">
       <div class="container faq-layout">
         <div class="section-header" style="margin-bottom:0;">
           <h2>
-            <span data-i18n="faq.title">Frequently asked</span>
+            <span data-i18n="faq.title" data-decode>Frequently asked</span>
             <span class="accent-word" data-i18n="faq.titleAccent">questions</span>
           </h2>
           <p class="section-lead" data-i18n="faq.lead">
             Straight answers about timelines, stack decisions, post-launch care, and security standards.
           </p>
-          <a href="#contact" class="btn btn-secondary" style="margin-top:var(--space-6);">
+          <div class="faq-spec-grid">
+            <div class="faq-spec-card spotlight-card"><strong>&lt; 2 hrs</strong><span>Initial response</span></div>
+            <div class="faq-spec-card spotlight-card"><strong>100%</strong><span>IP &amp; NDA owned</span></div>
+            <div class="faq-spec-card spotlight-card"><strong>Weekly</strong><span>Live staging URL</span></div>
+            <div class="faq-spec-card spotlight-card"><strong>24/7</strong><span>Production SLA</span></div>
+          </div>
+          <a href="#contact" data-magnetic class="btn btn-primary" style="margin-top:var(--space-6);">
             <span>Ask our engineers</span>
             <i data-lucide="arrow-right"></i>
           </a>
@@ -387,13 +492,13 @@
       </div>
     </section>
 
-    <!-- 9. Smart Project Estimator & Contact Studio -->
+    <!-- 10. Smart Project Estimator & Contact Studio -->
     <section class="section section-subtle" id="contact">
       <div class="container contact-grid">
         <div>
           <div class="section-header" style="margin-bottom:0;">
             <h2>
-              <span data-i18n="contact.title">Start a</span>
+              <span data-i18n="contact.title" data-decode>Start a</span>
               <span class="accent-word" data-i18n="contact.titleAccent">project brief</span>
             </h2>
             <p class="section-lead" data-i18n="contact.lead">
@@ -401,29 +506,39 @@
             </p>
           </div>
 
+          <div class="contact-portal-card">
+            <img src="assets/img/contact_portal.webp" alt="Futuristic dark titanium and frosted optical glass communication portal emitting blue light" loading="lazy">
+            <div class="contact-portal-scrim" aria-hidden="true"></div>
+            <div class="hud-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <div class="contact-portal-hud">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span>DHAKA STUDIO · BST · ACCEPTING NEW BUILDS</span>
+            </div>
+          </div>
+
           <div class="contact-info-list">
-            <a class="contact-row" href="mailto:info@nextdigit.dev">
+            <a class="contact-row spotlight-card" href="mailto:info@nextdigit.dev">
               <span class="contact-row-icon"><i data-lucide="mail"></i></span>
               <div>
                 <div class="contact-row-label">Email</div>
                 <div class="contact-row-val">info@nextdigit.dev</div>
               </div>
             </a>
-            <a class="contact-row" href="tel:+8801830996044">
+            <a class="contact-row spotlight-card" href="tel:+8801830996044">
               <span class="contact-row-icon"><i data-lucide="phone"></i></span>
               <div>
                 <div class="contact-row-label">Phone & WhatsApp</div>
                 <div class="contact-row-val tabular-nums">+880 1830-996044</div>
               </div>
             </a>
-            <div class="contact-row">
+            <div class="contact-row spotlight-card">
               <span class="contact-row-icon"><i data-lucide="map-pin"></i></span>
               <div>
                 <div class="contact-row-label">Dhaka Studio</div>
                 <div class="contact-row-val">Dhanmondi-15, Dhaka, Bangladesh</div>
               </div>
             </div>
-            <div class="contact-row">
+            <div class="contact-row spotlight-card">
               <span class="contact-row-icon"><i data-lucide="clock"></i></span>
               <div>
                 <div class="contact-row-label">Working Hours</div>
@@ -433,7 +548,7 @@
           </div>
         </div>
 
-        <div class="estimator-card tilt-card" data-tilt data-tilt-max="3">
+        <div class="estimator-card spotlight-card">
           <form id="project-form" novalidate style="display:flex;flex-direction:column;gap:var(--space-5);">
             <div>
               <span class="scope-group-label" data-i18n="contact.scopeLabel">1. Select services needed</span>
@@ -447,7 +562,13 @@
 
             <div>
               <span class="scope-group-label" data-i18n="contact.briefLabel">Live brief preview</span>
-              <div class="brief-preview" id="brief-preview"></div>
+              <div class="brief-terminal">
+                <div class="brief-terminal-head">
+                  <span>BRIEF.TXT · AUTO-GENERATED</span>
+                  <span style="color:var(--success);">● READY</span>
+                </div>
+                <div class="brief-preview" id="brief-preview"></div>
+              </div>
             </div>
 
             <div class="form-row-2">
@@ -469,7 +590,7 @@
               <span class="field-error" id="err-message" role="alert"></span>
             </div>
 
-            <button type="submit" class="btn btn-primary btn-lg">
+            <button type="submit" data-magnetic class="btn btn-primary btn-lg">
               <span data-i18n="contact.submit">Send project brief</span>
               <i data-lucide="send"></i>
             </button>
@@ -481,17 +602,13 @@
     </section>
   </main>
 
-  <!-- Clean Footer with DBID / e-CAB & Payment Chips -->
+  <!-- Clean Footer -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
         <div>
           <a class="brand-link" href="index.html" aria-label="Next Digit">
-            <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true">
-              <rect x="2" y="2" width="32" height="32" rx="9" fill="var(--surface-elevated)" stroke="var(--border-strong)" stroke-width="1.25"/>
-              <path d="M10 25V11l9.5 14V11" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-              <polygon points="22.5,12.5 28.5,18 22.5,23.5" fill="var(--primary)"/>
-            </svg>
+            <img class="brand-logo-img" src="assets/img/logo.png" alt="Next Digit logo" width="38" height="38">
             <span class="brand-wordmark">Next<span class="brand-digit">Digit</span></span>
           </a>
           <p class="footer-bio" data-i18n="footer.bio">
@@ -534,7 +651,7 @@
 
       <div class="footer-bottom">
         <span data-i18n="footer.rights">© 2026 Next Digit — Next Tech, Next Innovation, Next Solution.</span>
-        <span class="mono" style="font-size:0.75rem;">Vanilla HTML · CSS3 · ES6 · Three.js</span>
+        <span class="mono" style="font-size:0.75rem;">GSAP · Lenis · Three.js · WebP Sequence</span>
       </div>
     </div>
   </footer>
@@ -557,13 +674,27 @@
           <span>Explore Live Demos</span>
           <i data-lucide="external-link"></i>
         </a>
-        <a href="#contact" class="btn btn-primary btn-sm" onclick="document.getElementById('case-dialog')?.close()">
-          <span>Build something similar</span>
-          <i data-lucide="arrow-right"></i>
-        </a>
+        <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+          <button type="button" class="btn btn-ghost btn-sm" id="case-dialog-close-footer">
+            <i data-lucide="x"></i>
+            <span>Close</span>
+          </button>
+          <a href="#contact" class="btn btn-primary btn-sm" onclick="document.getElementById('case-dialog')?.close()">
+            <span>Build something similar</span>
+            <i data-lucide="arrow-right"></i>
+          </a>
+        </div>
       </div>
     </div>
   </dialog>
+
+  <!-- Floating Bottom-Left WhatsApp Action Button -->
+  <a class="whatsapp-fab" href="https://wa.me/8801830996044?text=Hello%20Next%20Digit%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" aria-label="Chat with Next Digit on WhatsApp" data-magnetic>
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+      <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.9 11.9 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.8h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.22-3.76.99 1-3.66-.24-.38a9.86 9.86 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.89-9.87 9.89Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/>
+    </svg>
+    <span class="whatsapp-fab-label">WhatsApp</span>
+  </a>
 
   <!-- Non-Intrusive Support Dock (CLOSED by default on page load) -->
   <div class="support-dock" aria-label="Quick support controls">
@@ -606,13 +737,13 @@
       <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">
         <i data-lucide="arrow-up"></i>
       </button>
-      <button type="button" class="dock-fab" id="dock-fab" aria-expanded="false" aria-controls="dock-panel" aria-label="Open quick support">
+      <button type="button" class="dock-fab" id="dock-fab" data-magnetic aria-expanded="false" aria-controls="dock-panel" aria-label="Open quick support">
         <i data-lucide="message-square"></i>
         <span data-i18n="dock.label">Support</span>
       </button>
     </div>
   </div>
 
-  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/main.js?v=4"></script>
 </body>
 </html>

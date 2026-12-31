@@ -89,18 +89,18 @@ export const HERO_STATS = [
 ];
 
 export const CLIENTS = [
-  { code: 'AZ', name: 'AZ Medicare Pharmacy' },
-  { code: 'TC', name: 'Thakurgaon City' },
-  { code: 'PH', name: 'PanchoHub' },
-  { code: 'MX', name: 'MaxMy' },
-  { code: 'DP', name: 'Desh Probaho' },
-  { code: 'GB', name: 'GiftBox' },
-  { code: 'NI', name: 'Next Idea Solution' },
-  { code: 'PP', name: 'President Properties' },
-  { code: 'DM', name: 'The Daily Moon' },
-  { code: 'EM', name: 'Electromax' },
-  { code: 'AP', name: 'Active Physiotherapy' },
-  { code: 'EX', name: 'Exam Marker' }
+  { name: 'Active Physiotherapy Center', logo: 'assets/img/clients/active-physiotherapy-center.webp' },
+  { name: 'AZ Medicare Pharmacy', logo: 'assets/img/clients/az-medicare-pharmacy.webp' },
+  { name: 'Desh Probaho', logo: 'assets/img/clients/deshprobaho.webp' },
+  { name: 'Electromax', logo: 'assets/img/clients/electromax.webp' },
+  { name: 'Exam Marker', logo: 'assets/img/clients/exam-marker.webp' },
+  { name: 'GiftBox', logo: 'assets/img/clients/giftbox.webp' },
+  { name: 'MaxMy', logo: 'assets/img/clients/maxmy.webp' },
+  { name: 'Next Idea Solution', logo: 'assets/img/clients/nextideasolution.webp' },
+  { name: 'PanchoHub', logo: 'assets/img/clients/panchohub.webp' },
+  { name: 'President Properties Ltd.', logo: 'assets/img/clients/presidentpropertiesltd.webp' },
+  { name: 'Thakurgaon City', logo: 'assets/img/clients/thakurgaon-city.webp' },
+  { name: 'The Daily Moon', logo: 'assets/img/clients/thedailymoon.webp' }
 ];
 
 export const SERVICES = [
@@ -203,6 +203,8 @@ export const CASE_STUDIES = [
     category: 'ai',
     categoryLabel: 'AI / ML',
     metric: '23% cost drop',
+    image: 'assets/img/case_supply.webp',
+    alt: 'Floating dark frosted-glass holographic supply-chain display showing glowing crimson and cyan logistics route arcs',
     title: 'AI Supply Chain Optimizer',
     summary: 'Predictive demand forecasting and route-optimization engine that lowered regional logistics cost by 23% for a multi-hub retailer.',
     client: 'Regional Distribution Network',
@@ -227,6 +229,8 @@ export const CASE_STUDIES = [
     category: 'cloud',
     categoryLabel: 'Cloud / FinTech',
     metric: '50k+ tx/sec',
+    image: 'assets/img/case_banking.webp',
+    alt: 'Obsidian-and-glass monolithic banking vault core surrounded by translucent ledger cards and cyan fiber streams',
     title: 'Cloud-Native Banking Core',
     summary: 'Microservices ledger and settlement core sustaining 50,000+ transactions per second with active-active failover and 99.99% uptime.',
     client: 'Enterprise Financial Partner',
@@ -251,6 +255,8 @@ export const CASE_STUDIES = [
     category: 'health',
     categoryLabel: 'Healthcare / IoT',
     metric: '14ms edge alert',
+    image: 'assets/img/case_health.webp',
+    alt: 'Matte-black titanium biometric wearable ring hovering beside a glowing crimson pulse waveform glass panel',
     title: 'HealthTech Remote Monitor',
     summary: 'Real-time patient telemetry platform with edge anomaly detection, encrypted vitals history, and instant clinician escalation.',
     client: 'Connected Care Group',
@@ -275,6 +281,8 @@ export const CASE_STUDIES = [
     category: 'cloud',
     categoryLabel: 'Commerce / SaaS',
     metric: '10× peak traffic',
+    image: 'assets/img/case_commerce.webp',
+    alt: 'Frameless dark-glass retail display slabs orbiting a glowing crimson modular prism with cyan checkout wave rings',
     title: 'Omni-Commerce Retail Engine',
     summary: 'Multi-vendor marketplace and inventory platform architected for flash-sale surges with integrated bKash, Nagad, and card settlements.',
     client: 'Direct-to-Consumer Collective',
