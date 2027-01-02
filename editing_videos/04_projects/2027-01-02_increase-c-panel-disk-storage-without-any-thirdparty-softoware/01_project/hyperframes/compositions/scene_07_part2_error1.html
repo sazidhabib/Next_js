@@ -1,0 +1,252 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #09090B;
+      font-family: 'Inter', sans-serif;
+    }
+    .cam { position: absolute; inset: 0; transform-origin: 50% 50%; }
+    .cam video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+    .chapter-slate {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 74% 30%, rgba(245, 158, 11, 0.28), transparent 52%),
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        #09090B;
+      background-size: 100% 100%, 48px 48px, 48px 48px, 100% 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      text-align: center;
+      padding: 0 120px;
+      z-index: 10;
+    }
+    .ch-pill {
+      padding: 10px 24px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.20);
+      border: 1.5px solid rgba(245, 158, 11, 0.65);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 21px;
+      font-weight: 700;
+      color: #FBBF24;
+      letter-spacing: 0.06em;
+    }
+    .ch-title { font-size: 68px; font-weight: 900; letter-spacing: -0.035em; color: #FAFAFA; line-height: 1.08; }
+    .ch-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 24px;
+      color: #FB7185;
+      padding: 12px 24px;
+      border-radius: 12px;
+      background: rgba(244, 63, 94, 0.14);
+      border: 1px solid rgba(244, 63, 94, 0.45);
+    }
+
+    .cmd-panel {
+      position: absolute;
+      left: 44px;
+      top: 118px;
+      width: 495px;
+      padding: 18px 20px;
+      border-radius: 18px;
+      background: rgba(10, 10, 14, 0.94);
+      border: 1.5px solid rgba(245, 158, 11, 0.58);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      z-index: 6;
+    }
+    .panel-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      font-weight: 800;
+      color: #FBBF24;
+      letter-spacing: 0.06em;
+    }
+    .cmd-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1.5px solid rgba(255, 255, 255, 0.08);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 17px;
+      font-weight: 700;
+      color: #A1A1AA;
+    }
+    .row-left { display: flex; align-items: center; gap: 10px; }
+    .row-num  { font-size: 13px; color: #71717A; width: 22px; }
+    .row-tag  {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(34, 211, 238, 0.22);
+      color: #22D3EE;
+      white-space: nowrap;
+    }
+
+    .spot-bar {
+      position: absolute;
+      left: 44px;
+      bottom: 52px;
+      padding: 18px 26px;
+      border-radius: 18px;
+      background: rgba(10, 10, 14, 0.97);
+      border: 2px solid #22D3EE;
+      box-shadow: 0 16px 42px rgba(0, 0, 0, 0.68), 0 0 28px rgba(34, 211, 238, 0.25);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      z-index: 8;
+    }
+    .spot-bar.rose    { border-color: #F43F5E; box-shadow: 0 16px 42px rgba(0, 0, 0, 0.68), 0 0 24px rgba(244, 63, 94, 0.26); }
+    .spot-bar.amber   { border-color: #F59E0B; box-shadow: 0 16px 42px rgba(0, 0, 0, 0.68), 0 0 24px rgba(245, 158, 11, 0.24); }
+    .spot-bar.emerald { border-color: #10B981; box-shadow: 0 16px 42px rgba(0, 0, 0, 0.68), 0 0 26px rgba(16, 185, 129, 0.28); }
+    .pill {
+      padding: 8px 15px;
+      border-radius: 10px;
+      background: #22D3EE;
+      color: #09090B;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .pill.rose    { background: #F43F5E; color: #FAFAFA; }
+    .pill.amber   { background: #F59E0B; color: #09090B; }
+    .pill.emerald { background: #10B981; color: #09090B; }
+    .s-cmd   { font-family: 'JetBrains Mono', monospace; font-size: 26px; font-weight: 800; color: #FAFAFA; }
+    .s-cmd.sm{ font-size: 22px; }
+    .s-text  { font-size: 23px; font-weight: 800; color: #FAFAFA; }
+    .s-rose  { font-family: 'JetBrains Mono', monospace; color: #FB7185; font-size: 23px; }
+    .s-green { color: #34D399; text-decoration: underline; text-underline-offset: 5px; }
+    .s-enter {
+      padding: 7px 14px;
+      border-radius: 10px;
+      background: #18181B;
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
+      border-bottom: 4px solid #3B82F6;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 17px;
+      font-weight: 800;
+      color: #FAFAFA;
+      white-space: nowrap;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene_07_part2_error1" data-width="1920" data-height="1080">
+    <div class="cam" id="p2-cam" data-layout-allow-overflow="true">
+      <video id="p2-v1" class="clip" src="assets/footage/s7_01_err1_in_use.mp4" muted playsinline data-start="0" data-duration="12.60"></video>
+      <video id="p2-v2" class="clip" src="assets/footage/s7_02_fix1_override.mp4" muted playsinline data-start="12.60" data-duration="11.20" data-hf-media-start-basis="local"></video>
+      <video id="p2-v3" class="clip" src="assets/footage/s7_03_fix1_gpt.mp4" muted playsinline data-start="23.80" data-duration="4.60" data-hf-media-start-basis="local"></video>
+      <video id="p2-v4" class="clip" src="assets/footage/s7_04_d_drive_visible.mp4" muted playsinline data-start="28.40" data-duration="6.30" data-hf-media-start-basis="local"></video>
+      <video id="p2-v5" class="clip" src="assets/footage/s7_05_remove_letter_d.mp4" muted playsinline data-start="34.70" data-duration="10.30" data-hf-media-start-basis="local"></video>
+    </div>
+
+    <div class="chapter-slate" id="p2-slate">
+      <div class="ch-pill">PART 2 · TROUBLESHOOTING ERROR #1</div>
+      <div class="ch-title">Fix "The Device Is In Use" Error</div>
+      <div class="ch-sub">Virtual Disk Service error: The device is in use.</div>
+    </div>
+
+    <div class="cmd-panel" id="cmd-panel">
+      <div class="panel-hdr"><span>PART 2 · ERROR #1 FIX STEPS</span><span>DISKPART</span></div>
+      <div class="cmd-row" id="r1"><div class="row-left"><span class="row-num">01</span><span>set id=de94... override</span></div><span class="row-tag" id="t1">▶ NOW</span></div>
+      <div class="cmd-row" id="r2"><div class="row-left"><span class="row-num">02</span><span>gpt attributes=0x8000000000000001</span></div><span class="row-tag" id="t2">▶ NOW</span></div>
+      <div class="cmd-row" id="r3"><div class="row-left"><span class="row-num">03</span><span>list volume</span></div><span class="row-tag" id="t3">▶ NOW</span></div>
+      <div class="cmd-row" id="r4"><div class="row-left"><span class="row-num">04</span><span>select volume 5</span></div><span class="row-tag" id="t4">▶ NOW</span></div>
+      <div class="cmd-row" id="r5"><div class="row-left"><span class="row-num">05</span><span>remove letter=D</span></div><span class="row-tag" id="t5">▶ NOW</span></div>
+    </div>
+
+    <div class="spot-bar rose" id="b-err"><div class="pill rose">✕ ERROR #1</div><div class="s-text"><span class="s-rose">Virtual Disk Service error: The device is in use.</span></div></div>
+    <div class="spot-bar emerald" id="b-1"><div class="pill emerald">▶ ADD 1 WORD</div><div class="s-cmd sm">set id=de94bba4-06d1-4d40-a16a-bfd50179d6ac <span class="s-green">override</span></div><div class="s-enter">Enter ↵</div></div>
+    <div class="spot-bar" id="b-2"><div class="pill">▶ TYPE NOW</div><div class="s-cmd">gpt attributes=0x8000000000000001</div><div class="s-enter">Enter ↵</div></div>
+    <div class="spot-bar amber" id="b-dvis"><div class="pill amber">POLISH STEP</div><div class="s-text">Extra <span class="s-rose">New Volume (D:)</span> still showing in This PC? Let's hide it cleanly!</div></div>
+    <div class="spot-bar" id="b-3"><div class="pill">▶ TYPE NOW</div><div class="s-cmd">list volume</div><div class="s-enter">Enter ↵</div></div>
+    <div class="spot-bar" id="b-4"><div class="pill">▶ TYPE NOW</div><div class="s-cmd">select volume 5</div><div class="s-enter">Enter ↵</div></div>
+    <div class="spot-bar" id="b-5"><div class="pill">▶ TYPE NOW</div><div class="s-cmd">remove letter=D</div><div class="s-enter">Enter ↵</div></div>
+    <div class="spot-bar emerald" id="b-ok"><div class="pill emerald">✓ ERROR #1 FIXED</div><div class="s-text">Recovery ID locked &amp; extra <span class="s-green">D: drive removed</span> cleanly from This PC!</div></div>
+  </div>
+
+  <script>
+    // Local 0.00s = global 232.60s | duration = 45.00s | VO 0.15 -> 44.39s
+    // Exact transcribed cues (+0.15s):
+    // 0-2.1s: Part 2 Slate | 9.5s: Virtual Disk Service error: The device is in use
+    // 15.6s: set id=... override | 24.4s: gpt attributes | 28.4s: Extra D: drive in File Explorer
+    // 34.7s: list volume | 36.6s: select volume 5 | 38.6s: remove letter=D | 40.9s: Disappears cleanly!
+    const tl = gsap.timeline({ paused: true });
+
+    const bars = ['#b-err','#b-1','#b-2','#b-dvis','#b-3','#b-4','#b-5','#b-ok'];
+    const tags = ['#t1','#t2','#t3','#t4','#t5'];
+    gsap.set(['#cmd-panel', ...bars], { autoAlpha: 0, y: 18 });
+    gsap.set(tags, { autoAlpha: 0 });
+
+    function activateRow(t, rowSel, tagSel, prevRowSel, prevTagSel) {
+      if (prevRowSel) {
+        tl.to(prevTagSel, { autoAlpha: 0, duration: 0.10 }, t - 0.12)
+          .to(prevRowSel, { color: '#34D399', borderColor: 'rgba(16, 185, 129, 0.42)', backgroundColor: 'rgba(16, 185, 129, 0.10)', duration: 0.18 }, t - 0.05);
+      }
+      if (rowSel) {
+        tl.to(rowSel, { color: '#FAFAFA', borderColor: '#22D3EE', backgroundColor: 'rgba(34, 211, 238, 0.16)', duration: 0.18 }, t)
+          .to(tagSel, { autoAlpha: 1, duration: 0.14 }, t);
+      }
+    }
+    function swapBar(t, showSel, hideSel) {
+      if (hideSel) tl.to(hideSel, { autoAlpha: 0, y: 10, duration: 0.12, ease: 'power3.in' }, t - 0.14);
+      if (showSel) tl.fromTo(showSel, { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.22, ease: 'expo.out' }, t);
+    }
+
+    // 2.1s: Slate exits cleanly -> show error footage & Error #1 bar
+    tl.fromTo('#p2-slate', { autoAlpha: 1 }, { autoAlpha: 0, filter: 'blur(10px)', duration: 0.22, ease: 'power3.in' }, 2.10)
+      .to('#p2-cam', { scale: 1.24, x: -160, y: 15, duration: 0.30, ease: 'power2.inOut' }, 5.00);
+    swapBar(8.80, '#b-err', null);
+
+    // 14.5s: Bring in Live Fix Checklist -> highlight Row 1 (override) at 15.6s
+    tl.fromTo('#cmd-panel', { autoAlpha: 0, x: -20, y: 0 }, { autoAlpha: 1, x: 0, y: 0, duration: 0.26, ease: 'expo.out' }, 14.50);
+    activateRow(15.60, '#r1', '#t1', null, null); swapBar(15.60, '#b-1', '#b-err');
+
+    // 24.4s: Row 2 (gpt attributes)
+    activateRow(24.40, '#r2', '#t2', '#r1', '#t1'); swapBar(24.40, '#b-2', '#b-1');
+
+    // 28.4s: Hide checklist briefly so File Explorer showing New Volume (D:) is 100% unobstructed!
+    tl.to('#cmd-panel', { autoAlpha: 0, duration: 0.16 }, 28.30)
+      .to('#p2-cam', { scale: 1.15, x: 40, y: 20, duration: 0.28, ease: 'power2.inOut' }, 28.45);
+    swapBar(28.50, '#b-dvis', '#b-2');
+
+    // 34.6s: Show checklist again & pan right onto CMD for list volume -> select volume 5 -> remove letter=D
+    tl.to('#cmd-panel', { autoAlpha: 1, duration: 0.22 }, 34.60)
+      .to('#p2-cam', { scale: 1.24, x: -180, y: 10, duration: 0.28, ease: 'power2.inOut' }, 34.70);
+    activateRow(34.70, '#r3', '#t3', '#r2', '#t2'); swapBar(34.70, '#b-3', '#b-dvis');
+    activateRow(36.60, '#r4', '#t4', '#r3', '#t3'); swapBar(36.60, '#b-4', '#b-3');
+    activateRow(38.60, '#r5', '#t5', '#r4', '#t4'); swapBar(38.60, '#b-5', '#b-4');
+
+    // 41.0s: Verified!
+    activateRow(41.00, null, null, '#r5', '#t5');
+    swapBar(41.00, '#b-ok', '#b-5');
+
+    // Clean exit
+    tl.to(['#cmd-panel','#b-ok'], { autoAlpha: 0, duration: 0.15, ease: 'power3.in' }, 44.65)
+      .to('#p2-cam', { scale: 1, x: 0, y: 0, duration: 0.24, ease: 'power2.inOut' }, 44.65);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines['scene_07_part2_error1'] = tl;
+  </script>
+</template>

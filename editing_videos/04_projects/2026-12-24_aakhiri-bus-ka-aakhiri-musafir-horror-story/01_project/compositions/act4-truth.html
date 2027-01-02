@@ -272,13 +272,13 @@
       </div>
     </div>
 
-    <!-- SHOT 7 (199.0 - 241.0s): 15-Year Flashback — Memory Montage (199-216s) -> Boarding (216-224s) -> Living Mother Begging Speeding Rajesh (224-241s)! -->
+    <!-- SHOT 7 (199.0 - 241.0s): 15-Year Flashback — Storm Road (199-206.8s) -> Passengers (206.8-216.5s) -> NEW Mother Boarding (216.5-226.2s) -> Mother Begging Rajesh (226.2-241s)! -->
     <div id="a4-shot7" class="a4-shot" data-layout-allow-overflow>
       <div id="a4-bg7" class="a4-bg-wrap">
         <video id="a4-vid7a" class="clip a4-bg" src="assets/video/flow_02b_cliff_slow.mp4" data-start="199.0" data-duration="7.8" data-hf-media-start-basis="local" muted playsinline></video>
-        <img id="a4-img7m" class="a4-bg" src="assets/images/scene_09_old_stone_bridge_storm.jpg" alt="Stormy mountain road flashback memory" style="position:absolute;inset:0;opacity:0;" />
-        <video id="a4-vid7b" class="clip a4-bg" src="assets/video/flow_12_passengers_slow.mp4" data-start="215.5" data-duration="8.5" data-hf-media-start-basis="local" muted playsinline style="position:absolute;inset:0;"></video>
-        <video id="a4-vid7c" class="clip a4-bg" src="assets/video/flow_19_flashback_slow.mp4" data-start="224.0" data-duration="9.8" data-hf-media-start-basis="local" muted playsinline style="position:absolute;inset:0;"></video>
+        <video id="a4-vid7b" class="clip a4-bg" src="assets/video/flow_12_passengers_slow.mp4" data-start="206.8" data-duration="9.7" data-hf-media-start-basis="local" muted playsinline style="position:absolute;inset:0;"></video>
+        <video id="a4-vid7bd" class="clip a4-bg" src="assets/video/flow_22_boarding_slow.mp4" data-start="216.5" data-duration="9.7" data-hf-media-start-basis="local" muted playsinline style="position:absolute;inset:0;"></video>
+        <video id="a4-vid7c" class="clip a4-bg" src="assets/video/flow_19_flashback_slow.mp4" data-start="226.2" data-duration="9.7" data-hf-media-start-basis="local" muted playsinline style="position:absolute;inset:0;"></video>
         <img id="a4-img7ch" class="a4-bg" src="assets/images/hold_flow_19_flashback.jpg" alt="Living mother holding sick boy begging Rajesh to slow down" style="position:absolute;inset:0;opacity:0;" />
       </div>
     </div>
@@ -486,16 +486,14 @@
     }
     tl.to("#a4-shot6", { x: 0, y: 0, duration: 0.1 }, 190.6);
 
-    // Shot 7 (199.0 - 241.0s): 15-Year Flashback — Storm Memory (199-215.5s) -> Passengers (215.5-224s) -> Mother Begging Speeding Rajesh (224-241s)!
+    // Shot 7 (199.0 - 241.0s): 15-Year Flashback — Storm Road -> Passengers -> NEW Mother Boarding (216.5s) -> Mother Begging Speeding Rajesh (226.2s)!
     tl.to("#a4-dip", { opacity: 0.85, duration: 0.3 }, 198.7);
     tl.set("#a4-shot6", { opacity: 0 }, 199.0);
     tl.set("#a4-shot7", { opacity: 1 }, 199.0);
     tl.to("#a4-sepia", { opacity: 1, duration: 0.5 }, 199.0);
     tl.to("#a4-dip", { opacity: 0, duration: 0.5 }, 199.05);
     tl.fromTo("#a4-bg7", { scale: 1.02, x: -12 }, { scale: 1.15, x: 14, duration: 42.0, ease: "none" }, 199.0);
-    tl.to("#a4-img7m", { opacity: 1, duration: 0.35 }, 206.4);
-    tl.to("#a4-img7m", { opacity: 0, duration: 0.25 }, 215.5);
-    tl.to("#a4-img7ch", { opacity: 1, duration: 0.35 }, 233.4);
+    tl.to("#a4-img7ch", { opacity: 1, duration: 0.35 }, 235.5);
     tl.fromTo("#a4-fb-tag", { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.45 }, 199.5);
     tl.to("#a4-fb-tag", { opacity: 0, duration: 0.45 }, 207.8);
 

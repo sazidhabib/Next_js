@@ -1,0 +1,239 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #09090B;
+      font-family: 'Inter', sans-serif;
+    }
+    .cam {
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 50%;
+    }
+    .cam video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    /* Docked Left-Side Live Command Checklist (clear of right-side Admin CMD window!) */
+    .cmd-panel {
+      position: absolute;
+      left: 44px;
+      top: 118px;
+      width: 472px;
+      padding: 18px 20px;
+      border-radius: 18px;
+      background: rgba(10, 10, 14, 0.94);
+      border: 1.5px solid rgba(59, 130, 246, 0.55);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      z-index: 6;
+    }
+    .panel-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      font-weight: 800;
+      color: #22D3EE;
+      letter-spacing: 0.06em;
+    }
+    .cmd-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1.5px solid rgba(255, 255, 255, 0.08);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 19px;
+      font-weight: 700;
+      color: #A1A1AA;
+    }
+    .row-left { display: flex; align-items: center; gap: 10px; }
+    .row-num  { font-size: 14px; color: #71717A; width: 24px; }
+    .row-tag  {
+      font-size: 13px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(34, 211, 238, 0.22);
+      color: #22D3EE;
+      white-space: nowrap;
+    }
+
+    /* Big Impossible-to-Miss Bottom "TYPE THIS NOW" Spotlight Bar */
+    .spot-bar {
+      position: absolute;
+      left: 44px;
+      bottom: 52px;
+      padding: 18px 26px;
+      border-radius: 18px;
+      background: rgba(10, 10, 14, 0.97);
+      border: 2px solid #22D3EE;
+      box-shadow: 0 16px 42px rgba(0, 0, 0, 0.68), 0 0 28px rgba(34, 211, 238, 0.25);
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      z-index: 8;
+    }
+    .spot-bar.amber { border-color: #F59E0B; box-shadow: 0 16px 42px rgba(0, 0, 0, 0.68), 0 0 24px rgba(245, 158, 11, 0.22); }
+    .spot-bar.green { border-color: #10B981; box-shadow: 0 16px 42px rgba(0, 0, 0, 0.68), 0 0 24px rgba(16, 185, 129, 0.24); }
+    .pill {
+      padding: 8px 16px;
+      border-radius: 10px;
+      background: #22D3EE;
+      color: #09090B;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .pill.amber { background: #F59E0B; color: #09090B; }
+    .pill.green { background: #10B981; color: #09090B; }
+    .s-cmd  { font-family: 'JetBrains Mono', monospace; font-size: 30px; font-weight: 800; color: #FAFAFA; }
+    .s-text { font-size: 24px; font-weight: 800; color: #FAFAFA; }
+    .s-cyan { font-family: 'JetBrains Mono', monospace; color: #22D3EE; font-size: 24px; }
+    .s-enter {
+      padding: 7px 14px;
+      border-radius: 10px;
+      background: #18181B;
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
+      border-bottom: 4px solid #3B82F6;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 18px;
+      font-weight: 800;
+      color: #FAFAFA;
+      white-space: nowrap;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene_04_part1_step2" data-width="1920" data-height="1080">
+    <div class="cam" id="s2-cam" data-layout-allow-overflow="true">
+      <video id="s2-v1" class="clip" src="assets/footage/s4_01_open_admin_cmd.mp4" muted playsinline data-start="0" data-duration="15.40"></video>
+      <video id="s2-v2" class="clip" src="assets/footage/s4_02_reagentc_disable.mp4" muted playsinline data-start="15.40" data-duration="8.20" data-hf-media-start-basis="local"></video>
+      <video id="s2-v3" class="clip" src="assets/footage/s4_03_diskpart.mp4" muted playsinline data-start="23.60" data-duration="3.20" data-hf-media-start-basis="local"></video>
+      <video id="s2-v4" class="clip" src="assets/footage/s4_04_list_partition.mp4" muted playsinline data-start="26.80" data-duration="6.00" data-hf-media-start-basis="local"></video>
+      <video id="s2-v5" class="clip" src="assets/footage/s4_05_spot_part4.mp4" muted playsinline data-start="32.80" data-duration="7.00" data-hf-media-start-basis="local"></video>
+      <video id="s2-v6" class="clip" src="assets/footage/s4_06_detail_partition.mp4" muted playsinline data-start="39.80" data-duration="6.20" data-hf-media-start-basis="local"></video>
+      <video id="s2-v7" class="clip" src="assets/footage/s4_07_copy_notepad.mp4" muted playsinline data-start="46.00" data-duration="7.00" data-hf-media-start-basis="local"></video>
+    </div>
+
+    <!-- Left-Side Live Command Checklist (appears at 15.5s when Admin CMD opens) -->
+    <div class="cmd-panel" id="cmd-panel">
+      <div class="panel-hdr"><span>STEP 02 · COMMANDS TO TYPE</span><span>ADMIN CMD</span></div>
+      <div class="cmd-row" id="r1"><div class="row-left"><span class="row-num">01</span><span>reagentc /disable</span></div><span class="row-tag" id="t1">▶ NOW</span></div>
+      <div class="cmd-row" id="r2"><div class="row-left"><span class="row-num">02</span><span>diskpart</span></div><span class="row-tag" id="t2">▶ NOW</span></div>
+      <div class="cmd-row" id="r3"><div class="row-left"><span class="row-num">03</span><span>list disk</span></div><span class="row-tag" id="t3">▶ NOW</span></div>
+      <div class="cmd-row" id="r4"><div class="row-left"><span class="row-num">04</span><span>select disk 0</span></div><span class="row-tag" id="t4">▶ NOW</span></div>
+      <div class="cmd-row" id="r5"><div class="row-left"><span class="row-num">05</span><span>list partition</span></div><span class="row-tag" id="t5">▶ NOW</span></div>
+      <div class="cmd-row" id="r6"><div class="row-left"><span class="row-num">06</span><span>select partition 4</span></div><span class="row-tag" id="t6">▶ NOW</span></div>
+      <div class="cmd-row" id="r7"><div class="row-left"><span class="row-num">07</span><span>detail partition</span></div><span class="row-tag" id="t7">▶ NOW</span></div>
+    </div>
+
+    <!-- Single Active Spotlight Bars — ONLY ONE VISIBLE AT A TIME -->
+    <div class="spot-bar amber" id="b-admin"><div class="pill amber">CLICK HERE</div><div class="s-text">Start → type <span class="s-cyan">cmd</span> → Right-click → <span class="s-cyan">Run as administrator</span></div></div>
+    <div class="spot-bar" id="b-1"><div class="pill">▶ TYPE NOW</div><div class="s-cmd">reagentc /disable</div><div class="s-enter">Enter ↵</div></div>
+    <div class="spot-bar" id="b-2"><div class="pill">▶ TYPE NOW</div><div class="s-cmd">diskpart</div><div class="s-enter">Enter ↵</div></div>
+    <div class="spot-bar" id="b-3"><div class="pill">▶ TYPE NOW</div><div class="s-cmd">list disk</div><div class="s-enter">Enter ↵</div></div>
+    <div class="spot-bar" id="b-4"><div class="pill">▶ TYPE NOW</div><div class="s-cmd">select disk 0</div><div class="s-enter">Enter ↵</div></div>
+    <div class="spot-bar" id="b-5"><div class="pill">▶ TYPE NOW</div><div class="s-cmd">list partition</div><div class="s-enter">Enter ↵</div></div>
+    <div class="spot-bar amber" id="b-spot"><div class="pill amber">SPOT BLOCKER</div><div class="s-text">Look below C: → <span class="s-cyan">Partition 4 · Recovery · 1128 MB</span></div></div>
+    <div class="spot-bar" id="b-6"><div class="pill">▶ TYPE NOW</div><div class="s-cmd">select partition 4</div><div class="s-enter">Enter ↵</div></div>
+    <div class="spot-bar" id="b-7"><div class="pill">▶ TYPE NOW</div><div class="s-cmd">detail partition</div><div class="s-enter">Enter ↵</div></div>
+    <div class="spot-bar green" id="b-copy"><div class="pill green">SAVE TO NOTEPAD</div><div class="s-text">Copy <span class="s-cyan">Type ID</span> &amp; <span class="s-cyan">Attrib</span> (also in Pinned Comment!)</div><div class="s-enter">Ctrl + C</div></div>
+  </div>
+
+  <script>
+    // Local 0.00s = global 88.20s | duration = 53.00s | VO 0.15 -> 52.25s
+    // Exact transcribed word cues (+0.15s):
+    // 7.6s: Start -> cmd -> Run as admin
+    // 15.8s: reagentc /disable | 23.5s: diskpart | 26.8s: list disk | 28.5s: select disk 0 | 30.3s: list partition
+    // 32.8s: Partition 4 is 1128 MB Recovery | 39.7s: select partition 4 | 42.3s: detail partition | 45.7s: Copy Type & Attrib to Notepad
+    const tl = gsap.timeline({ paused: true });
+
+    const bars = ['#b-admin','#b-1','#b-2','#b-3','#b-4','#b-5','#b-spot','#b-6','#b-7','#b-copy'];
+    const tags = ['#t1','#t2','#t3','#t4','#t5','#t6','#t7'];
+    gsap.set(['#cmd-panel', ...bars], { autoAlpha: 0, y: 18 });
+    gsap.set(tags, { autoAlpha: 0 });
+
+    function activateRow(t, rowSel, tagSel, prevRowSel, prevTagSel) {
+      if (prevRowSel) {
+        tl.to(prevTagSel, { autoAlpha: 0, duration: 0.10 }, t - 0.12)
+          .to(prevRowSel, { color: '#34D399', borderColor: 'rgba(16, 185, 129, 0.42)', backgroundColor: 'rgba(16, 185, 129, 0.10)', duration: 0.18 }, t - 0.05);
+      }
+      if (rowSel) {
+        tl.to(rowSel, { color: '#FAFAFA', borderColor: '#22D3EE', backgroundColor: 'rgba(34, 211, 238, 0.16)', duration: 0.18 }, t)
+          .to(tagSel, { autoAlpha: 1, duration: 0.14 }, t);
+      }
+    }
+
+    function swapBar(t, showSel, hideSel) {
+      if (hideSel) tl.to(hideSel, { autoAlpha: 0, y: 10, duration: 0.12, ease: 'power3.in' }, t - 0.14);
+      if (showSel) tl.fromTo(showSel, { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.22, ease: 'expo.out' }, t);
+    }
+
+    // 7.2s: Open Admin CMD guide
+    swapBar(7.20, '#b-admin', null);
+
+    // 15.5s: Admin CMD opens -> show Live Command Checklist & zoom slightly right onto CMD
+    tl.to('#b-admin', { autoAlpha: 0, duration: 0.12 }, 15.30)
+      .fromTo('#cmd-panel', { autoAlpha: 0, x: -20, y: 0 }, { autoAlpha: 1, x: 0, y: 0, duration: 0.28, ease: 'expo.out' }, 15.55)
+      .to('#s2-cam', { scale: 1.22, x: -160, y: 20, duration: 0.30, ease: 'power2.inOut' }, 15.65);
+
+    // 15.8s: 01 reagentc /disable
+    activateRow(15.80, '#r1', '#t1', null, null);
+    swapBar(15.80, '#b-1', null);
+
+    // 23.5s: 02 diskpart
+    activateRow(23.50, '#r2', '#t2', '#r1', '#t1');
+    swapBar(23.50, '#b-2', '#b-1');
+
+    // 26.8s: 03 list disk
+    activateRow(26.80, '#r3', '#t3', '#r2', '#t2');
+    swapBar(26.80, '#b-3', '#b-2');
+
+    // 28.5s: 04 select disk 0
+    activateRow(28.50, '#r4', '#t4', '#r3', '#t3');
+    swapBar(28.50, '#b-4', '#b-3');
+
+    // 30.3s: 05 list partition
+    activateRow(30.30, '#r5', '#t5', '#r4', '#t4');
+    swapBar(30.30, '#b-5', '#b-4');
+
+    // 32.8s: Spot Partition 4 (1128 MB Recovery)
+    swapBar(32.80, '#b-spot', '#b-5');
+
+    // 39.7s: 06 select partition 4
+    activateRow(39.70, '#r6', '#t6', '#r5', '#t5');
+    swapBar(39.70, '#b-6', '#b-spot');
+
+    // 42.3s: 07 detail partition
+    activateRow(42.30, '#r7', '#t7', '#r6', '#t6');
+    swapBar(42.30, '#b-7', '#b-6');
+
+    // 45.8s: Mark 07 done & show Save to Notepad + Ctrl+C
+    activateRow(45.80, null, null, '#r7', '#t7');
+    swapBar(45.80, '#b-copy', '#b-7');
+    tl.to('#cmd-panel', { autoAlpha: 0, duration: 0.16, ease: 'power3.in' }, 46.00)
+      .to('#s2-cam', { scale: 1.12, x: 0, y: 0, duration: 0.28, ease: 'power2.inOut' }, 46.10);
+
+    // Clean exit
+    tl.to('#b-copy', { autoAlpha: 0, duration: 0.15, ease: 'power3.in' }, 52.65)
+      .to('#s2-cam', { scale: 1, x: 0, y: 0, duration: 0.24, ease: 'power2.inOut' }, 52.65);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines['scene_04_part1_step2'] = tl;
+  </script>
+</template>

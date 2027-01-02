@@ -1,0 +1,7 @@
+{
+  "assertions": [
+    { "kind": "appearsBy", "selector": "#rc-title", "bySec": 0.5 },
+    { "kind": "before", "a": "#vc-1", "b": "#cta-like" },
+    { "kind": "staysInFrame", "selector": "#copy-box" }
+  ]
+}

@@ -1,0 +1,175 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #09090B;
+      font-family: 'Inter', sans-serif;
+    }
+    .cam {
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 50%;
+    }
+    .cam video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .focus-box {
+      position: absolute;
+      border: 4px solid #3B82F6;
+      border-radius: 12px;
+      background: rgba(59, 130, 246, 0.12);
+      box-shadow: 0 0 32px rgba(59, 130, 246, 0.50);
+      pointer-events: none;
+    }
+    .focus-box.rose  { border-color: #F43F5E; background: rgba(244, 63, 94, 0.14); box-shadow: 0 0 34px rgba(244, 63, 94, 0.55); }
+    .focus-box.amber { border-color: #F59E0B; background: rgba(245, 158, 11, 0.14); box-shadow: 0 0 34px rgba(245, 158, 11, 0.55); }
+    .focus-tag {
+      position: absolute;
+      left: -4px;
+      top: -38px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #3B82F6;
+      color: #FAFAFA;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 15px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .focus-box.rose .focus-tag  { background: #F43F5E; }
+    .focus-box.amber .focus-tag { background: #F59E0B; color: #09090B; }
+
+    .f-drives  { left: 590px; top: 410px; width: 960px; height: 100px; }
+    .f-extend  { left: 515px; top: 745px; width: 300px; height: 42px; }
+    .f-blocker { left: 560px; top: 545px; width: 112px; height: 140px; }
+
+    .spot-bar {
+      position: absolute;
+      left: 56px;
+      bottom: 54px;
+      padding: 18px 28px;
+      border-radius: 18px;
+      background: rgba(12, 12, 16, 0.96);
+      border: 2px solid rgba(59, 130, 246, 0.70);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.62);
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .spot-bar.emerald { border-color: rgba(16, 185, 129, 0.75); }
+    .spot-bar.amber   { border-color: rgba(245, 158, 11, 0.78); }
+    .spot-bar.rose    { border-color: rgba(244, 63, 94, 0.78); }
+
+    .pill {
+      padding: 8px 16px;
+      border-radius: 10px;
+      background: rgba(59, 130, 246, 0.24);
+      color: #60A5FA;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 17px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .pill.emerald { background: rgba(16, 185, 129, 0.24); color: #34D399; }
+    .pill.amber   { background: rgba(245, 158, 11, 0.24); color: #FBBF24; }
+    .pill.rose    { background: rgba(244, 63, 94, 0.24); color: #FB7185; }
+    .c-text  { font-size: 24px; font-weight: 800; color: #FAFAFA; }
+    .c-mono  { font-family: 'JetBrains Mono', monospace; color: #22D3EE; font-size: 24px; }
+    .c-rose  { font-family: 'JetBrains Mono', monospace; color: #FB7185; font-size: 24px; }
+    .c-amber { font-family: 'JetBrains Mono', monospace; color: #FBBF24; font-size: 24px; }
+  </style>
+
+  <div id="root" data-composition-id="scene_03_part1_step1" data-width="1920" data-height="1080">
+    <div class="cam" id="s1-cam" data-layout-allow-overflow="true">
+      <!-- 0.00 -> 15.60s: This PC (VO 4.0-14.5s describes C: 27.1 GB & G: 96 GB) -->
+      <video id="s1-v1" class="clip" src="assets/footage/s3_01_thispc.mp4" muted playsinline data-start="0" data-duration="15.60"></video>
+      <!-- 15.60 -> 33.40s: Disk Management opens -> right-click G: -> Delete Volume -> Yes -> 97.28 GB Unallocated -->
+      <video id="s1-v2" class="clip" src="assets/footage/s3_02_delete_g.mp4" muted playsinline data-start="15.60" data-duration="17.80" data-hf-media-start-basis="local"></video>
+      <!-- 33.40 -> 48.80s: Right-click C: -> Extend Volume GREYED OUT + 1.10 GB Recovery Partition blocker -->
+      <video id="s1-v3" class="clip" src="assets/footage/s3_03_extend_greyed.mp4" muted playsinline data-start="33.40" data-duration="15.40" data-hf-media-start-basis="local"></video>
+
+      <div class="focus-box f-drives" id="f-drives" data-layout-ignore="true">
+        <div class="focus-tag">OS (C:) ONLY 27.1 GB FREE · G: HAS 96 GB EMPTY</div>
+      </div>
+      <div class="focus-box rose f-extend" id="f-extend" data-layout-ignore="true">
+        <div class="focus-tag">EXTEND VOLUME GREYED OUT</div>
+      </div>
+      <div class="focus-box amber f-blocker" id="f-blocker" data-layout-ignore="true">
+        <div class="focus-tag">1.10 GB RECOVERY BLOCKER</div>
+      </div>
+    </div>
+
+    <div class="spot-bar emerald" id="c-part1">
+      <div class="pill emerald">PART 1 · CLEAN METHOD</div>
+      <div class="c-text">OS (C:) <span class="c-rose">27.1 GB free</span> → Reclaiming <span class="c-mono">96 GB</span> from empty G: drive</div>
+    </div>
+
+    <div class="spot-bar amber" id="c-backup">
+      <div class="pill amber">⚠ STEP 1A · BACK UP FIRST</div>
+      <div class="c-text">Open <span class="c-mono">Disk Management</span> → Back up important files on <span class="c-amber">G:</span> first!</div>
+    </div>
+
+    <div class="spot-bar" id="c-delg">
+      <div class="pill">CLICK HERE</div>
+      <div class="c-text">Right-click empty <span class="c-mono">G:</span> → <span class="c-amber">Delete Volume</span> → <span class="c-mono">Yes</span> → Black Unallocated Space</div>
+    </div>
+
+    <div class="spot-bar rose" id="c-grey">
+      <div class="pill rose">WHY IT'S GREYED OUT</div>
+      <div class="c-text">This <span class="c-amber">1.10 GB Recovery Partition</span> blocks <span class="c-mono">C:</span> from the Unallocated space!</div>
+    </div>
+  </div>
+
+  <script>
+    // Local 0.00s = global 39.40s | duration = 48.80s | VO 0.15 -> 47.71s
+    // Exact VO cues (+0.15s):
+    // 0.2s: Part one clean method | 4.2s: Look at This PC C: 27GB, G: 96GB
+    // 15.8s: Open Disk Management | 18.8s: Always back up first
+    // 23.8s: Right-click empty drive, click Delete Volume, choose Yes
+    // 33.4s: Right-click C: drive, notice Extend Volume is greyed out
+    // 41.5s: Small 1.1 GB Recovery Partition is sitting in the middle
+    const tl = gsap.timeline({ paused: true });
+
+    gsap.set(['#f-drives','#f-extend','#f-blocker'], { autoAlpha: 0, scale: 0.94 });
+    gsap.set(['#c-part1','#c-backup','#c-delg','#c-grey'], { autoAlpha: 0, y: 20 });
+
+    // 0.2s -> 15.4s: This PC before state
+    tl.fromTo('#c-part1', { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.26, ease: 'expo.out' }, 0.30)
+      .to('#s1-cam', { scale: 1.32, x: -110, y: 70, duration: 0.32, ease: 'power2.inOut' }, 4.20)
+      .fromTo('#f-drives', { autoAlpha: 0, scale: 0.94 }, { autoAlpha: 1, scale: 1, duration: 0.24, ease: 'expo.out' }, 4.50)
+
+      // 15.4s: Reset cleanly for Disk Management opening + Backup Warning
+      .to(['#f-drives','#c-part1'], { autoAlpha: 0, duration: 0.14, ease: 'power3.in' }, 15.30)
+      .to('#s1-cam', { scale: 1, x: 0, y: 0, duration: 0.24, ease: 'power2.inOut' }, 15.40)
+      .fromTo('#c-backup', { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.26, ease: 'expo.out' }, 15.90)
+
+      // 23.6s: Swap to Click Here -> Delete Volume -> Yes + zoom gently into Disk 0
+      .to('#c-backup', { autoAlpha: 0, duration: 0.14, ease: 'power3.in' }, 23.50)
+      .fromTo('#c-delg', { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.26, ease: 'expo.out' }, 23.75)
+      .to('#s1-cam', { scale: 1.24, x: 240, y: 20, duration: 0.30, ease: 'power2.inOut' }, 24.00)
+
+      // 33.4s: Right-click C: -> Extend Volume GREYED OUT!
+      .to('#c-delg', { autoAlpha: 0, duration: 0.14, ease: 'power3.in' }, 33.20)
+      .to('#s1-cam', { scale: 1.38, x: 280, y: -120, duration: 0.32, ease: 'power2.inOut' }, 33.60)
+      .fromTo('#f-extend', { autoAlpha: 0, scale: 0.94 }, { autoAlpha: 1, scale: 1, duration: 0.24, ease: 'expo.out' }, 34.90)
+      .fromTo('#c-grey', { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.26, ease: 'expo.out' }, 37.80)
+
+      // 42.0s: Shift highlight directly onto the 1.10 GB Recovery Partition blocker
+      .to('#f-extend', { autoAlpha: 0, duration: 0.14, ease: 'power3.in' }, 41.80)
+      .to('#s1-cam', { scale: 1.42, x: 320, y: -60, duration: 0.28, ease: 'power2.inOut' }, 42.00)
+      .fromTo('#f-blocker', { autoAlpha: 0, scale: 0.94 }, { autoAlpha: 1, scale: 1, duration: 0.24, ease: 'expo.out' }, 42.30)
+
+      // Clean exit
+      .to(['#f-blocker','#c-grey'], { autoAlpha: 0, duration: 0.15, ease: 'power3.in' }, 48.45)
+      .to('#s1-cam', { scale: 1, x: 0, y: 0, duration: 0.24, ease: 'power2.inOut' }, 48.45);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines['scene_03_part1_step1'] = tl;
+  </script>
+</template>

@@ -1,0 +1,261 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #09090B;
+      font-family: 'Inter', sans-serif;
+      color: #FAFAFA;
+    }
+    .hook-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 78% 24%, rgba(59, 130, 246, 0.30), transparent 52%),
+        radial-gradient(circle at 18% 82%, rgba(16, 185, 129, 0.16), transparent 46%),
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        #09090B;
+      background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px, 100% 100%;
+    }
+    .hook-frame {
+      position: absolute;
+      inset: 54px 92px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .hook-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+    .hook-top-pill {
+      display: inline-flex;
+      width: fit-content;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.18);
+      border: 1.5px solid rgba(59, 130, 246, 0.52);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 19px;
+      font-weight: 700;
+      color: #22D3EE;
+      letter-spacing: 0.04em;
+    }
+    .hook-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #10B981;
+    }
+    .hook-brand-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 18px 8px 10px;
+      border-radius: 999px;
+      background: rgba(17, 17, 20, 0.90);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      font-size: 21px;
+      font-weight: 800;
+      color: #FAFAFA;
+      letter-spacing: -0.02em;
+    }
+    .hook-brand-tag img {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: block;
+    }
+    .hook-headline {
+      font-size: 72px;
+      font-weight: 900;
+      letter-spacing: -0.035em;
+      line-height: 1.05;
+      margin-bottom: 24px;
+      color: #FAFAFA;
+    }
+    .hook-word {
+      display: inline-block;
+      margin-right: 16px;
+    }
+    .hook-word.cyan { color: #22D3EE; }
+    .hook-word.emerald { color: #34D399; }
+    .hook-word.cobalt { color: #60A5FA; }
+
+    .proof-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      width: 100%;
+    }
+    .proof-card {
+      background: rgba(17, 17, 20, 0.95);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .proof-card.before { border-color: rgba(244, 63, 94, 0.56); }
+    .proof-card.after  { border-color: rgba(16, 185, 129, 0.60); }
+    .proof-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 22px;
+      background: rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 18px;
+      font-weight: 700;
+      color: #E4E4E7;
+    }
+    .badge-err {
+      color: #FB7185;
+      font-size: 15px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(244, 63, 94, 0.18);
+      border: 1px solid rgba(244, 63, 94, 0.45);
+    }
+    .badge-ok {
+      color: #34D399;
+      font-size: 15px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(16, 185, 129, 0.48);
+    }
+    .proof-img-wrap {
+      width: 100%;
+      height: 365px;
+      overflow: hidden;
+      background: #0B0B0E;
+    }
+    .proof-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .proof-img-wrap.before-crop img {
+      object-position: 38% 36%;
+    }
+    .proof-img-wrap.after-crop img {
+      object-position: 62% 48%;
+    }
+    .hook-promise-bar {
+      margin-top: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 26px;
+      border-radius: 16px;
+      background: rgba(17, 17, 20, 0.94);
+      border: 1.5px solid rgba(34, 211, 238, 0.50);
+    }
+    .hp-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 22px;
+      font-weight: 800;
+      color: #FAFAFA;
+    }
+    .hp-tag {
+      padding: 6px 14px;
+      border-radius: 8px;
+      background: rgba(16, 185, 129, 0.20);
+      color: #34D399;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .hp-right {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 18px;
+      font-weight: 700;
+      color: #22D3EE;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene_01_hook" data-width="1920" data-height="1080">
+    <div class="hook-bg" data-layout-ignore="true"></div>
+
+    <div class="hook-frame" id="hook-frame">
+      <div class="hook-header-row" id="hook-pill">
+        <div class="hook-top-pill">
+          <span class="hook-dot"></span>
+          <span data-var-text="yearBadge">2026</span> · WINDOWS 11 · ZERO THIRD-PARTY APPS
+        </div>
+        <div class="hook-brand-tag">
+          <img src="assets/images/sazidhabib_logo.png" alt="Sazid Habib Logo" />
+          <span data-var-text="channelName">Sazid Habib</span>
+        </div>
+      </div>
+
+      <h1 class="hook-headline" id="hook-headline">
+        <span class="hook-word">Extend</span>
+        <span class="hook-word cyan">C: Drive</span>
+        <span class="hook-word emerald">+97 GB</span>
+        <span class="hook-word">Without</span>
+        <span class="hook-word cobalt">Any Software</span>
+      </h1>
+
+      <div class="proof-grid">
+        <div class="proof-card before" id="hook-proof-before">
+          <div class="proof-head">
+            <span>BEFORE · OS (C:) 27.1 GB free / 225 GB</span>
+            <span class="badge-err">EXTEND GREYED OUT</span>
+          </div>
+          <div class="proof-img-wrap before-crop">
+            <img src="assets/images/proof_before_explorer.jpg" alt="OS C drive low space before extending" />
+          </div>
+        </div>
+
+        <div class="proof-card after" id="hook-proof-after">
+          <div class="proof-head">
+            <span>AFTER · OS (C:) 322.16 GB (+97 GB)</span>
+            <span class="badge-ok">✓ WINRE ENABLED</span>
+          </div>
+          <div class="proof-img-wrap after-crop">
+            <img src="assets/images/proof_after_reagentc.jpg" alt="OS C drive extended to 322 GB with Windows RE enabled" />
+          </div>
+        </div>
+      </div>
+
+      <div class="hook-promise-bar" id="hook-promise">
+        <div class="hp-left">
+          <span class="hp-tag">100% BUILT-IN WINDOWS</span>
+          <span>Disk Management + DiskPart + Safe Windows Recovery Rebuild</span>
+        </div>
+        <div class="hp-right">3-PART BEGINNER GUIDE →</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Duration = 15.60s | VO 0.15s -> 15.20s
+    const tl = gsap.timeline({ paused: true });
+
+    gsap.set(['#hook-pill', '#hook-headline .hook-word'], { autoAlpha: 1, opacity: 1, y: 0, filter: 'blur(0px)' });
+
+    tl.fromTo('#hook-proof-before', { autoAlpha: 0, y: 24, scale: 0.97 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.28, ease: 'expo.out' }, 0.16)
+      .fromTo('#hook-proof-after',  { autoAlpha: 0, y: 24, scale: 0.97 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.28, ease: 'expo.out' }, 0.34)
+      .fromTo('#hook-promise',      { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.28, ease: 'expo.out' }, 4.20)
+      .to('#hook-proof-before', { borderColor: 'rgba(244, 63, 94, 0.90)', duration: 0.24, ease: 'power2.out' }, 1.20)
+      .to('#hook-proof-after',  { borderColor: 'rgba(16, 185, 129, 0.92)', duration: 0.26, ease: 'power2.out' }, 8.40)
+      .to('#hook-promise',      { borderColor: 'rgba(16, 185, 129, 0.84)', duration: 0.28, ease: 'power2.out' }, 11.40)
+
+      // Clean exit right before Intro
+      .to('#hook-frame', { autoAlpha: 0, filter: 'blur(8px)', duration: 0.18, ease: 'power3.in' }, 15.35);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines['scene_01_hook'] = tl;
+  </script>
+</template>

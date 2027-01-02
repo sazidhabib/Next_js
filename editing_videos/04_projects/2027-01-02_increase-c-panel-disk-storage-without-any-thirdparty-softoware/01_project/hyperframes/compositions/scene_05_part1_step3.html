@@ -1,0 +1,176 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #09090B;
+      font-family: 'Inter', sans-serif;
+    }
+    .cam {
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 50%;
+    }
+    .cam video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .focus-box {
+      position: absolute;
+      border: 4px solid #10B981;
+      border-radius: 12px;
+      background: rgba(16, 185, 129, 0.14);
+      box-shadow: 0 0 34px rgba(16, 185, 129, 0.58);
+      pointer-events: none;
+    }
+    .focus-tag {
+      position: absolute;
+      left: -4px;
+      top: -38px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #10B981;
+      color: #09090B;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 15px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .f-unalloc { left: 170px; top: 580px; width: 175px; height: 95px; }
+
+    .spot-bar {
+      position: absolute;
+      left: 48px;
+      bottom: 52px;
+      padding: 18px 26px;
+      border-radius: 18px;
+      background: rgba(10, 10, 14, 0.97);
+      border: 2px solid #22D3EE;
+      box-shadow: 0 16px 42px rgba(0, 0, 0, 0.68), 0 0 28px rgba(34, 211, 238, 0.24);
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      z-index: 8;
+    }
+    .spot-bar.amber   { border-color: #F59E0B; box-shadow: 0 16px 42px rgba(0, 0, 0, 0.68), 0 0 24px rgba(245, 158, 11, 0.24); }
+    .spot-bar.emerald { border-color: #10B981; box-shadow: 0 16px 42px rgba(0, 0, 0, 0.68), 0 0 26px rgba(16, 185, 129, 0.26); }
+    .pill {
+      padding: 8px 16px;
+      border-radius: 10px;
+      background: #22D3EE;
+      color: #09090B;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .pill.amber   { background: #F59E0B; color: #09090B; }
+    .pill.emerald { background: #10B981; color: #09090B; }
+    .s-cmd   { font-family: 'JetBrains Mono', monospace; font-size: 30px; font-weight: 800; color: #FAFAFA; }
+    .s-text  { font-size: 24px; font-weight: 800; color: #FAFAFA; }
+    .s-cyan  { font-family: 'JetBrains Mono', monospace; color: #22D3EE; font-size: 24px; }
+    .s-green { font-family: 'JetBrains Mono', monospace; color: #34D399; font-size: 24px; }
+    .s-enter {
+      padding: 7px 14px;
+      border-radius: 10px;
+      background: #18181B;
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
+      border-bottom: 4px solid #3B82F6;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 18px;
+      font-weight: 800;
+      color: #FAFAFA;
+      white-space: nowrap;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene_05_part1_step3" data-width="1920" data-height="1080">
+    <div class="cam" id="s3-cam" data-layout-allow-overflow="true">
+      <video id="s3-v1" class="clip" src="assets/footage/s5_01_delete_override.mp4" muted playsinline data-start="0" data-duration="15.30"></video>
+      <video id="s3-v2" class="clip" src="assets/footage/s5_02_extend_unlocked.mp4" muted playsinline data-start="15.30" data-duration="11.30" data-hf-media-start-basis="local"></video>
+      <video id="s3-v3" class="clip" src="assets/footage/s5_03_extend_wizard.mp4" muted playsinline data-start="26.60" data-duration="6.50" data-hf-media-start-basis="local"></video>
+      <video id="s3-v4" class="clip" src="assets/footage/s5_04_c_324gb.mp4" muted playsinline data-start="33.10" data-duration="7.50" data-hf-media-start-basis="local"></video>
+
+      <div class="focus-box f-unalloc" id="f-unalloc" data-layout-ignore="true">
+        <div class="focus-tag">98.38 GB NOW NEXT TO C: ✓</div>
+      </div>
+    </div>
+
+    <div class="spot-bar amber" id="c-warn">
+      <div class="pill amber">⚠ DOUBLE-CHECK</div>
+      <div class="s-text">Make sure <span class="s-cyan">Partition 4 (Recovery)</span> is selected — NEVER your C: drive!</div>
+    </div>
+
+    <div class="spot-bar" id="c-cmd">
+      <div class="pill">▶ TYPE NOW</div>
+      <div class="s-cmd">delete partition override</div>
+      <div class="s-enter">Enter ↵</div>
+    </div>
+
+    <div class="spot-bar emerald" id="c-unlock">
+      <div class="pill emerald">UNLOCKED ✓</div>
+      <div class="s-text">Right-click <span class="s-cyan">OS (C:)</span> → <span class="s-green">Extend Volume...</span> is now clickable!</div>
+    </div>
+
+    <div class="spot-bar" id="c-wiz">
+      <div class="pill">CLICK HERE</div>
+      <div class="s-text">Extend Volume Wizard → <span class="s-cyan">Next</span> → Keep Space → <span class="s-cyan">Next</span> → <span class="s-green">Finish</span></div>
+    </div>
+
+    <div class="spot-bar emerald" id="c-done">
+      <div class="pill emerald">✓ C: EXPANDED</div>
+      <div class="s-text">OS (C:) jumped <span class="s-cyan">225 GB</span> → <span class="s-green">324 GB (+98 GB)</span> — zero third-party apps!</div>
+    </div>
+  </div>
+
+  <script>
+    // Local 0.00s = global 141.20s | duration = 40.60s | VO 0.15 -> 39.79s
+    // Exact transcribed VO cues (+0.15s):
+    // 5.5s: Double check Partition 4, never your C drive
+    // 10.2s: type delete partition override and press enter
+    // 15.4s: Look at Disk Management, 98 GB sits beside C:
+    // 20.4s: Right-click C: and boom, Extend Volume is now clickable
+    // 26.8s: Click Extend Volume, hit Next, keep space, hit Next, hit Finish
+    // 33.1s: Instantly C: jumps from 225 GB to over 320 GB!
+    const tl = gsap.timeline({ paused: true });
+
+    gsap.set(['#f-unalloc','#c-warn','#c-cmd','#c-unlock','#c-wiz','#c-done'], { autoAlpha: 0, y: 18 });
+
+    tl.fromTo('#c-warn', { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.24, ease: 'expo.out' }, 5.00)
+      .to('#s3-cam', { scale: 1.28, x: -160, y: -30, duration: 0.30, ease: 'power2.inOut' }, 5.40)
+
+      // 10.0s: Exact command spotlight "delete partition override"
+      .to('#c-warn', { autoAlpha: 0, duration: 0.12, ease: 'power3.in' }, 9.85)
+      .fromTo('#c-cmd', { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.24, ease: 'expo.out' }, 10.05)
+
+      // 15.3s: Shift left onto Disk Management showing 98.38 GB adjacent to C:
+      .to('#c-cmd', { autoAlpha: 0, duration: 0.12, ease: 'power3.in' }, 15.15)
+      .to('#s3-cam', { scale: 1.36, x: 300, y: -40, duration: 0.32, ease: 'power2.inOut' }, 15.40)
+      .fromTo('#f-unalloc', { autoAlpha: 0, scale: 0.94, y: 0 }, { autoAlpha: 1, scale: 1, y: 0, duration: 0.24, ease: 'expo.out' }, 16.00)
+
+      // 20.4s: Right-click C: -> Extend Volume UNLOCKED!
+      .to('#f-unalloc', { autoAlpha: 0, duration: 0.14 }, 20.20)
+      .fromTo('#c-unlock', { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.24, ease: 'expo.out' }, 20.40)
+
+      // 26.6s: Extend Volume Wizard -> Next -> Next -> Finish
+      .to('#c-unlock', { autoAlpha: 0, duration: 0.12, ease: 'power3.in' }, 26.45)
+      .to('#s3-cam', { scale: 1.24, x: 240, y: 0, duration: 0.28, ease: 'power2.inOut' }, 26.65)
+      .fromTo('#c-wiz', { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.24, ease: 'expo.out' }, 26.75)
+
+      // 33.1s: C: jumps to 324 GB!
+      .to('#c-wiz', { autoAlpha: 0, duration: 0.12, ease: 'power3.in' }, 32.95)
+      .to('#s3-cam', { scale: 1.30, x: 260, y: 10, duration: 0.28, ease: 'power2.inOut' }, 33.15)
+      .fromTo('#c-done', { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.26, ease: 'expo.out' }, 33.20)
+
+      // Clean exit
+      .to('#c-done', { autoAlpha: 0, duration: 0.15, ease: 'power3.in' }, 40.25)
+      .to('#s3-cam', { scale: 1, x: 0, y: 0, duration: 0.24, ease: 'power2.inOut' }, 40.25);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines['scene_05_part1_step3'] = tl;
+  </script>
+</template>

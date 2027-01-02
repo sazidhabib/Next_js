@@ -1,0 +1,257 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #09090B;
+      font-family: 'Inter', sans-serif;
+    }
+    .cam { position: absolute; inset: 0; transform-origin: 50% 50%; }
+    .cam video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+    .chapter-slate {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 26% 32%, rgba(244, 63, 94, 0.28), transparent 52%),
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        #09090B;
+      background-size: 100% 100%, 48px 48px, 48px 48px, 100% 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      text-align: center;
+      padding: 0 110px;
+      z-index: 10;
+    }
+    .ch-pill {
+      padding: 10px 24px;
+      border-radius: 999px;
+      background: rgba(244, 63, 94, 0.20);
+      border: 1.5px solid rgba(244, 63, 94, 0.65);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 21px;
+      font-weight: 700;
+      color: #FB7185;
+      letter-spacing: 0.06em;
+    }
+    .ch-title { font-size: 66px; font-weight: 900; letter-spacing: -0.035em; color: #FAFAFA; line-height: 1.08; }
+    .ch-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 21px;
+      color: #FBBF24;
+      padding: 12px 24px;
+      border-radius: 12px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+    }
+
+    .cmd-panel {
+      position: absolute;
+      left: 44px;
+      top: 118px;
+      width: 495px;
+      padding: 18px 20px;
+      border-radius: 18px;
+      background: rgba(10, 10, 14, 0.94);
+      border: 1.5px solid rgba(244, 63, 94, 0.58);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      z-index: 6;
+    }
+    .panel-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      font-weight: 800;
+      color: #FB7185;
+      letter-spacing: 0.06em;
+    }
+    .cmd-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 13px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1.5px solid rgba(255, 255, 255, 0.08);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 17px;
+      font-weight: 700;
+      color: #A1A1AA;
+    }
+    .row-left { display: flex; align-items: center; gap: 10px; }
+    .row-num  { font-size: 13px; color: #71717A; width: 22px; }
+    .row-tag  {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(34, 211, 238, 0.22);
+      color: #22D3EE;
+      white-space: nowrap;
+    }
+
+    .spot-bar {
+      position: absolute;
+      left: 44px;
+      bottom: 52px;
+      padding: 18px 26px;
+      border-radius: 18px;
+      background: rgba(10, 10, 14, 0.97);
+      border: 2px solid #22D3EE;
+      box-shadow: 0 16px 42px rgba(0, 0, 0, 0.68), 0 0 28px rgba(34, 211, 238, 0.25);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      z-index: 8;
+    }
+    .spot-bar.rose    { border-color: #F43F5E; box-shadow: 0 16px 42px rgba(0, 0, 0, 0.68), 0 0 24px rgba(244, 63, 94, 0.26); }
+    .spot-bar.amber   { border-color: #F59E0B; box-shadow: 0 16px 42px rgba(0, 0, 0, 0.68), 0 0 24px rgba(245, 158, 11, 0.24); }
+    .spot-bar.emerald { border-color: #10B981; box-shadow: 0 16px 42px rgba(0, 0, 0, 0.68), 0 0 26px rgba(16, 185, 129, 0.28); }
+    .pill {
+      padding: 8px 15px;
+      border-radius: 10px;
+      background: #22D3EE;
+      color: #09090B;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .pill.rose    { background: #F43F5E; color: #FAFAFA; }
+    .pill.amber   { background: #F59E0B; color: #09090B; }
+    .pill.emerald { background: #10B981; color: #09090B; }
+    .s-cmd   { font-family: 'JetBrains Mono', monospace; font-size: 27px; font-weight: 800; color: #FAFAFA; }
+    .s-text  { font-size: 22px; font-weight: 800; color: #FAFAFA; }
+    .s-mono  { font-family: 'JetBrains Mono', monospace; color: #22D3EE; font-size: 22px; }
+    .s-rose  { font-family: 'JetBrains Mono', monospace; color: #FB7185; font-size: 22px; }
+    .s-amber { font-family: 'JetBrains Mono', monospace; color: #FBBF24; font-size: 23px; }
+    .s-green { font-family: 'JetBrains Mono', monospace; color: #34D399; font-size: 23px; }
+    .s-enter {
+      padding: 7px 14px;
+      border-radius: 10px;
+      background: #18181B;
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
+      border-bottom: 4px solid #3B82F6;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 17px;
+      font-weight: 800;
+      color: #FAFAFA;
+      white-space: nowrap;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene_08_part3_error2" data-width="1920" data-height="1080">
+    <div class="cam" id="p3-cam" data-layout-allow-overflow="true">
+      <video id="p3-v1" class="clip" src="assets/footage/s8_01_err2_bitlocker.mp4" muted playsinline data-start="0" data-duration="14.70"></video>
+      <video id="p3-v2" class="clip" src="assets/footage/s8_02_dir_winre_110gb.mp4" muted playsinline data-start="14.70" data-duration="22.60" data-hf-media-start-basis="local"></video>
+      <video id="p3-v3" class="clip" src="assets/footage/s8_03_del_part4.mp4" muted playsinline data-start="37.30" data-duration="5.20" data-hf-media-start-basis="local"></video>
+      <video id="p3-v4" class="clip" src="assets/footage/s8_04_shrink_900.mp4" muted playsinline data-start="42.50" data-duration="11.50" data-hf-media-start-basis="local"></video>
+      <video id="p3-v5" class="clip" src="assets/footage/s8_05_rebuild_3cmds.mp4" muted playsinline data-start="54.00" data-duration="4.60" data-hf-media-start-basis="local"></video>
+      <video id="p3-v6" class="clip" src="assets/footage/s8_06_enable_verified.mp4" muted playsinline data-start="58.60" data-duration="8.90" data-hf-media-start-basis="local"></video>
+    </div>
+
+    <div class="chapter-slate" id="p3-slate">
+      <div class="ch-pill">PART 3 · TROUBLESHOOTING ERROR #2</div>
+      <div class="ch-title">Fix BitLocker / WinRE Enable Error</div>
+      <div class="ch-sub">Windows RE cannot be enabled on a volume with BitLocker Drive Encryption enabled</div>
+    </div>
+
+    <div class="cmd-panel" id="cmd-panel">
+      <div class="panel-hdr"><span>PART 3 · EXPAND RECOVERY TO 2 GB</span><span>DISKPART</span></div>
+      <div class="cmd-row" id="r1"><div class="row-left"><span class="row-num">01</span><span>select partition 4</span></div><span class="row-tag" id="t1">▶ NOW</span></div>
+      <div class="cmd-row" id="r2"><div class="row-left"><span class="row-num">02</span><span>delete partition override</span></div><span class="row-tag" id="t2">▶ NOW</span></div>
+      <div class="cmd-row" id="r3"><div class="row-left"><span class="row-num">03</span><span>select partition 3 (C: Drive)</span></div><span class="row-tag" id="t3">▶ NOW</span></div>
+      <div class="cmd-row" id="r4"><div class="row-left"><span class="row-num">04</span><span>shrink desired=900</span></div><span class="row-tag" id="t4">▶ NOW</span></div>
+      <div class="cmd-row" id="r5"><div class="row-left"><span class="row-num">05</span><span>create + gpt + format + exit</span></div><span class="row-tag" id="t5">▶ NOW</span></div>
+      <div class="cmd-row" id="r6"><div class="row-left"><span class="row-num">06</span><span>reagentc /enable &amp; /info</span></div><span class="row-tag" id="t6">▶ NOW</span></div>
+    </div>
+
+    <div class="spot-bar rose" id="b-err"><div class="pill rose">✕ ERROR #2</div><div class="s-text"><span class="s-rose">reagentc /enable</span> blocked — BitLocker Drive Encryption enabled</div></div>
+    <div class="spot-bar" id="b-dir"><div class="pill">▶ CHECK SIZE</div><div class="s-cmd">dir /a C:\Windows\System32\Recovery</div><div class="s-enter">Enter ↵</div></div>
+    <div class="spot-bar amber" id="b-why"><div class="pill amber">ROOT CAUSE</div><div class="s-text"><span class="s-mono">Winre.wim</span> is <span class="s-amber">1.10 GB</span> — zero free headroom inside a <span class="s-rose">1.10 GB</span> partition!</div></div>
+    <div class="spot-bar" id="b-1"><div class="pill">▶ TYPE NOW</div><div class="s-cmd">select partition 4</div><div class="s-enter">Enter ↵</div></div>
+    <div class="spot-bar" id="b-2"><div class="pill">▶ TYPE NOW</div><div class="s-cmd">delete partition override</div><div class="s-enter">Enter ↵</div></div>
+    <div class="spot-bar" id="b-3"><div class="pill">▶ TYPE NOW</div><div class="s-cmd">select partition 3</div><div class="s-enter">Enter ↵</div></div>
+    <div class="spot-bar" id="b-4"><div class="pill">▶ TYPE NOW</div><div class="s-cmd">shrink desired=900</div><div class="s-enter">Enter ↵</div></div>
+    <div class="spot-bar" id="b-5"><div class="pill">▶ RUN 3 CMDS</div><div class="s-text"><span class="s-mono">create partition primary id=...</span> → <span class="s-mono">gpt attributes</span> → <span class="s-mono">format</span> → <span class="s-mono">exit</span></div></div>
+    <div class="spot-bar" id="b-6"><div class="pill">▶ TYPE NOW</div><div class="s-cmd">reagentc /enable &nbsp;→&nbsp; reagentc /info</div><div class="s-enter">Enter ↵</div></div>
+    <div class="spot-bar emerald" id="b-ok"><div class="pill emerald">✓ ERROR #2 SOLVED</div><div class="s-text"><span class="s-green">Operation Successful</span> · <span class="s-green">Windows RE status: Enabled (Partition 4) ✓</span></div></div>
+  </div>
+
+  <script>
+    // Local 0.00s = global 277.60s | duration = 67.50s | VO 0.15 -> 66.87s
+    // Exact transcribed cues (+0.15s):
+    // 0-2.2s: Part 3 Slate | 7.2s: BitLocker error | 14.7s: dir /a C:\Windows\System32\Recovery
+    // 18.2s: Winre.wim is 1.10 GB (Root Cause)
+    // 37.3s: select partition 4 | 39.8s: delete partition override
+    // 42.5s: select partition 3 | 45.4s: shrink desired=900 (grows to 2 GB!)
+    // 54.0s: create + gpt + format + exit | 58.6s: reagentc /enable | 61.0s: Operation Successful + /info Enabled!
+    const tl = gsap.timeline({ paused: true });
+
+    const bars = ['#b-err','#b-dir','#b-why','#b-1','#b-2','#b-3','#b-4','#b-5','#b-6','#b-ok'];
+    const tags = ['#t1','#t2','#t3','#t4','#t5','#t6'];
+    gsap.set(['#cmd-panel', ...bars], { autoAlpha: 0, y: 18 });
+    gsap.set(tags, { autoAlpha: 0 });
+
+    function activateRow(t, rowSel, tagSel, prevRowSel, prevTagSel) {
+      if (prevRowSel) {
+        tl.to(prevTagSel, { autoAlpha: 0, duration: 0.10 }, t - 0.12)
+          .to(prevRowSel, { color: '#34D399', borderColor: 'rgba(16, 185, 129, 0.42)', backgroundColor: 'rgba(16, 185, 129, 0.10)', duration: 0.18 }, t - 0.05);
+      }
+      if (rowSel) {
+        tl.to(rowSel, { color: '#FAFAFA', borderColor: '#22D3EE', backgroundColor: 'rgba(34, 211, 238, 0.16)', duration: 0.18 }, t)
+          .to(tagSel, { autoAlpha: 1, duration: 0.14 }, t);
+      }
+    }
+    function swapBar(t, showSel, hideSel) {
+      if (hideSel) tl.to(hideSel, { autoAlpha: 0, y: 10, duration: 0.12, ease: 'power3.in' }, t - 0.14);
+      if (showSel) tl.fromTo(showSel, { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.22, ease: 'expo.out' }, t);
+    }
+
+    // 2.2s: Slate exits cleanly -> show BitLocker error
+    tl.fromTo('#p3-slate', { autoAlpha: 1 }, { autoAlpha: 0, filter: 'blur(10px)', duration: 0.22, ease: 'power3.in' }, 2.20)
+      .to('#p3-cam', { scale: 1.32, x: -180, y: 10, duration: 0.30, ease: 'power2.inOut' }, 4.20);
+    swapBar(6.80, '#b-err', null);
+
+    // 14.7s: Check folder with dir /a -> 18.2s: Root Cause Winre.wim 1.10 GB
+    tl.to('#p3-cam', { scale: 1.38, x: -150, y: 0, duration: 0.30, ease: 'power2.inOut' }, 14.75);
+    swapBar(14.75, '#b-dir', '#b-err');
+    swapBar(18.20, '#b-why', '#b-dir');
+
+    // 37.0s: Bring in Live Fix Checklist -> highlight EVERY command 1-by-1!
+    tl.to('#p3-cam', { scale: 1.22, x: -175, y: 10, duration: 0.28, ease: 'power2.inOut' }, 37.10)
+      .fromTo('#cmd-panel', { autoAlpha: 0, x: -20, y: 0 }, { autoAlpha: 1, x: 0, y: 0, duration: 0.26, ease: 'expo.out' }, 37.15);
+
+    activateRow(37.30, '#r1', '#t1', null, null); swapBar(37.30, '#b-1', '#b-why');
+    activateRow(39.80, '#r2', '#t2', '#r1', '#t1'); swapBar(39.80, '#b-2', '#b-1');
+    activateRow(42.50, '#r3', '#t3', '#r2', '#t2'); swapBar(42.50, '#b-3', '#b-2');
+    activateRow(45.40, '#r4', '#t4', '#r3', '#t3'); swapBar(45.40, '#b-4', '#b-3');
+    activateRow(54.00, '#r5', '#t5', '#r4', '#t4'); swapBar(54.00, '#b-5', '#b-4');
+    activateRow(58.60, '#r6', '#t6', '#r5', '#t5'); swapBar(58.60, '#b-6', '#b-5');
+
+    // 61.0s: Verified Payoff!
+    activateRow(61.00, null, null, '#r6', '#t6');
+    swapBar(61.00, '#b-ok', '#b-6');
+    tl.to('#p3-cam', { scale: 1.28, x: -190, y: 0, duration: 0.28, ease: 'power2.inOut' }, 61.00);
+
+    // Clean exit
+    tl.to(['#cmd-panel','#b-ok'], { autoAlpha: 0, duration: 0.16, ease: 'power3.in' }, 67.15)
+      .to('#p3-cam', { scale: 1, x: 0, y: 0, duration: 0.24, ease: 'power2.inOut' }, 67.15);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines['scene_08_part3_error2'] = tl;
+  </script>
+</template>

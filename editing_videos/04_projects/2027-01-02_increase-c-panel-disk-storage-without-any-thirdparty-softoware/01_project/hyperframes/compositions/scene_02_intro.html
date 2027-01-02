@@ -1,0 +1,224 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #09090B;
+      font-family: 'Inter', sans-serif;
+      color: #FAFAFA;
+    }
+    .intro-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 22% 28%, rgba(59, 130, 246, 0.26), transparent 52%),
+        radial-gradient(circle at 82% 76%, rgba(34, 211, 238, 0.16), transparent 46%),
+        linear-gradient(rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+        #09090B;
+      background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px, 100% 100%;
+    }
+    .stage {
+      position: absolute;
+      inset: 64px 92px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 28px;
+    }
+    .top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 21px;
+      font-weight: 700;
+      color: #22D3EE;
+      letter-spacing: 0.08em;
+    }
+    .brand-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 18px 8px 10px;
+      border-radius: 999px;
+      background: rgba(17, 17, 20, 0.90);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 18px;
+      font-weight: 700;
+      color: #E4E4E7;
+    }
+    .brand-chip img {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: block;
+    }
+    .heading {
+      font-size: 62px;
+      font-weight: 900;
+      letter-spacing: -0.035em;
+      color: #FAFAFA;
+      line-height: 1.08;
+    }
+    .sub-pill-row {
+      display: flex;
+      gap: 16px;
+    }
+    .aud-pill {
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: rgba(17, 17, 20, 0.92);
+      border: 1.5px solid rgba(16, 185, 129, 0.50);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 18px;
+      font-weight: 700;
+      color: #34D399;
+    }
+    .aud-pill.cyan { border-color: rgba(34, 211, 238, 0.50); color: #22D3EE; }
+    .aud-pill.blue { border-color: rgba(59, 130, 246, 0.50); color: #93C5FD; }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.10);
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #10B981, #3B82F6, #F59E0B, #F43F5E);
+      transform-origin: left center;
+    }
+    .parts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .part-card {
+      background: rgba(17, 17, 20, 0.95);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      border-radius: 22px;
+      padding: 28px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .part-card.p1 { border-color: rgba(16, 185, 129, 0.65); }
+    .part-card.p2 { border-color: rgba(245, 158, 11, 0.65); }
+    .part-card.p3 { border-color: rgba(244, 63, 94, 0.65); }
+    .part-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 18px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+    .p1 .part-num { background: rgba(16, 185, 129, 0.22); color: #34D399; }
+    .p2 .part-num { background: rgba(245, 158, 11, 0.22); color: #FBBF24; }
+    .p3 .part-num { background: rgba(244, 63, 94, 0.22); color: #FB7185; }
+    .part-name {
+      font-size: 32px;
+      font-weight: 900;
+      color: #FAFAFA;
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+    }
+    .part-desc {
+      font-size: 20px;
+      color: #D4D4D8;
+      line-height: 1.45;
+    }
+    .part-cmd {
+      margin-top: auto;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 15px;
+      color: #22D3EE;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene_02_intro" data-width="1920" data-height="1080">
+    <div class="intro-bg" data-layout-ignore="true"></div>
+    <div class="stage" id="intro-stage">
+      <div class="top-meta" id="intro-meta">
+        <div class="kicker">3-PART BEGINNER ROADMAP · PLAIN ENGLISH</div>
+        <div class="brand-chip">
+          <img src="assets/images/sazidhabib_logo.png" alt="Sazid Habib" />
+          <span data-var-text="channelHandle">@sazidhabib</span>
+        </div>
+      </div>
+
+      <h2 class="heading" id="intro-heading">Clean Process First — Real Error Fixes After</h2>
+
+      <div class="sub-pill-row" id="intro-pills">
+        <div class="aud-pill">ZERO SCARY JARGON</div>
+        <div class="aud-pill cyan">DISK MANAGEMENT + DISKPART</div>
+        <div class="aud-pill blue">WINDOWS 10 / 11</div>
+      </div>
+
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="rm-bar"></div>
+      </div>
+
+      <div class="parts-grid">
+        <div class="part-card p1" id="rm-1">
+          <div class="part-num">PART 01 · ZERO-ERROR FLOW</div>
+          <div class="part-name">Clean C: Expansion</div>
+          <div class="part-desc">Free space, unlock Extend Volume, expand C: to 322 GB &amp; rebuild 2 GB WinRE cleanly.</div>
+          <div class="part-cmd">diskpart + Extend Volume + reagentc ✓</div>
+        </div>
+        <div class="part-card p2" id="rm-2">
+          <div class="part-num">PART 02 · ERROR #1 FIX</div>
+          <div class="part-name">"Device Is In Use"</div>
+          <div class="part-desc">Hit Virtual Disk Service error on set id? Fix it in 1 word &amp; hide any extra D: drive letter.</div>
+          <div class="part-cmd">set id=... override · remove letter=D</div>
+        </div>
+        <div class="part-card p3" id="rm-3">
+          <div class="part-num">PART 03 · ERROR #2 FIX</div>
+          <div class="part-name">BitLocker / WinRE Fail</div>
+          <div class="part-desc">Why Winre.wim (1.10 GB) fills a 1.1 GB partition—and how expanding to 2 GB fixes it fast.</div>
+          <div class="part-cmd">shrink desired=900 · reagentc /enable ✓</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Duration = 23.80s | VO 0.15s -> 23.38s
+    // ~0.0-8.0s: 3 easy parts promise | ~8.2s: Part 1 | ~15.8s: Part 2 | ~18.6s: Part 3
+    const tl = gsap.timeline({ paused: true });
+
+    gsap.set('#rm-bar', { scaleX: 0 });
+    gsap.set(['#rm-1', '#rm-2', '#rm-3'], { autoAlpha: 0, y: 24, scale: 0.96 });
+
+    tl.fromTo('#intro-meta', { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.24, ease: 'expo.out' }, 0.05)
+      .fromTo('#intro-heading', { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.22, ease: 'power3.out' }, 0.16)
+      .fromTo('#intro-pills', { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.24, ease: 'expo.out' }, 0.48)
+
+      .to('#rm-1', { autoAlpha: 1, y: 0, scale: 1, duration: 0.28, ease: 'expo.out' }, 8.10)
+      .to('#rm-bar', { scaleX: 0.34, duration: 0.30, ease: 'power3.out' }, 8.10)
+
+      .to('#rm-2', { autoAlpha: 1, y: 0, scale: 1, duration: 0.28, ease: 'expo.out' }, 15.60)
+      .to('#rm-bar', { scaleX: 0.68, duration: 0.30, ease: 'power3.out' }, 15.60)
+
+      .to('#rm-3', { autoAlpha: 1, y: 0, scale: 1, duration: 0.28, ease: 'expo.out' }, 18.20)
+      .to('#rm-bar', { scaleX: 1.00, duration: 0.30, ease: 'power3.out' }, 18.20)
+
+      // Clean exit right before Part 1 Step 1
+      .to('#intro-stage', { autoAlpha: 0, filter: 'blur(8px)', duration: 0.18, ease: 'power3.in' }, 23.55);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines['scene_02_intro'] = tl;
+  </script>
+</template>

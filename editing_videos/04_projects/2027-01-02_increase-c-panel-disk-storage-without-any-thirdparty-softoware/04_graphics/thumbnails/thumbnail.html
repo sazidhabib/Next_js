@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1280, height=720" />
+  <title>Thumbnail — Extend C: Drive +97 GB Without Any Software</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1280px;
+      height: 720px;
+      overflow: hidden;
+      background: #09090B;
+      font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+      color: #FAFAFA;
+    }
+    .canvas {
+      position: relative;
+      width: 1280px;
+      height: 720px;
+      background:
+        radial-gradient(circle at 80% 34%, rgba(59, 130, 246, 0.42), transparent 52%),
+        radial-gradient(circle at 72% 76%, rgba(16, 185, 129, 0.24), transparent 46%),
+        radial-gradient(circle at 18% 82%, rgba(34, 211, 238, 0.16), transparent 44%),
+        linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px),
+        #09090B;
+      background-size: 100% 100%, 100% 100%, 100% 100%, 44px 44px, 44px 44px, 100% 100%;
+      padding: 46px 56px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .border-frame {
+      position: absolute;
+      inset: 18px;
+      border: 2px solid rgba(255,255,255,0.09);
+      border-radius: 18px;
+      pointer-events: none;
+    }
+    .top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 2;
+    }
+    .year-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 24px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #3B82F6, #2563EB);
+      font-family: 'JetBrains Mono', Consolas, monospace;
+      font-size: 24px;
+      font-weight: 800;
+      color: #FFFFFF;
+      letter-spacing: 0.04em;
+      box-shadow: 0 0 28px rgba(59, 130, 246, 0.48);
+    }
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 20px 8px 10px;
+      border-radius: 999px;
+      background: rgba(17, 17, 20, 0.90);
+      border: 1.5px solid rgba(255,255,255,0.16);
+      font-size: 24px;
+      font-weight: 800;
+      color: #FAFAFA;
+    }
+    .brand-pill img {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: block;
+    }
+    .mid {
+      display: grid;
+      grid-template-columns: 1fr 445px;
+      gap: 34px;
+      align-items: center;
+      z-index: 2;
+    }
+    .headline {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .h-line1 {
+      font-size: 92px;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 0.98;
+      color: #FAFAFA;
+    }
+    .h-line2 {
+      font-size: 96px;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1.00;
+      background: linear-gradient(90deg, #22D3EE, #60A5FA);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .h-line3 {
+      margin-top: 10px;
+      display: inline-flex;
+      width: fit-content;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 22px;
+      border-radius: 12px;
+      background: rgba(244, 63, 94, 0.22);
+      border: 2px solid rgba(244, 63, 94, 0.65);
+      font-family: 'JetBrains Mono', Consolas, monospace;
+      font-size: 28px;
+      font-weight: 800;
+      color: #FDA4AF;
+    }
+    .disk-card {
+      background: rgba(17, 17, 20, 0.95);
+      border: 2.5px solid rgba(59, 130, 246, 0.62);
+      border-radius: 26px;
+      padding: 26px 26px;
+      box-shadow: 0 0 48px rgba(59, 130, 246, 0.34);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .dc-row {
+      background: rgba(255,255,255,0.04);
+      border: 1.5px solid rgba(255,255,255,0.10);
+      border-radius: 16px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .dc-row.after {
+      border-color: rgba(16, 185, 129, 0.68);
+      background: rgba(16, 185, 129, 0.10);
+    }
+    .dc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'JetBrains Mono', Consolas, monospace;
+      font-size: 19px;
+      font-weight: 800;
+    }
+    .lbl-before { color: #FB7185; }
+    .lbl-after  { color: #34D399; }
+    .bar-bg {
+      width: 100%;
+      height: 22px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.12);
+      overflow: hidden;
+    }
+    .bar-fill-red   { width: 88%; height: 100%; background: linear-gradient(90deg, #F43F5E, #FB7185); }
+    .bar-fill-green { width: 62%; height: 100%; background: linear-gradient(90deg, #10B981, #22D3EE); }
+    .dc-meta {
+      font-family: 'JetBrains Mono', Consolas, monospace;
+      font-size: 17px;
+      color: #D4D4D8;
+      font-weight: 700;
+    }
+    .arrow-mid {
+      text-align: center;
+      font-family: 'JetBrains Mono', Consolas, monospace;
+      font-size: 26px;
+      font-weight: 900;
+      color: #34D399;
+      letter-spacing: 0.04em;
+    }
+    .bottom-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 2;
+    }
+    .ok-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 26px;
+      border-radius: 14px;
+      background: rgba(17, 17, 20, 0.94);
+      border: 2px solid rgba(16, 185, 129, 0.62);
+      font-family: 'JetBrains Mono', Consolas, monospace;
+      font-size: 25px;
+      font-weight: 800;
+      color: #FAFAFA;
+    }
+    .ok-check { color: #34D399; }
+    .part-pill {
+      font-family: 'JetBrains Mono', Consolas, monospace;
+      font-size: 21px;
+      font-weight: 700;
+      color: #22D3EE;
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="border-frame"></div>
+
+    <div class="top-row">
+      <div class="year-pill">2026 · WINDOWS 11</div>
+      <div class="brand-pill">
+        <img src="../../01_project/hyperframes/assets/images/sazidhabib_logo.png" alt="Sazid Habib" />
+        <span>Sazid Habib</span>
+      </div>
+    </div>
+
+    <div class="mid">
+      <div class="headline">
+        <div class="h-line1">EXTEND</div>
+        <div class="h-line2">C: DRIVE</div>
+        <div class="h-line3">NO THIRD-PARTY APPS!</div>
+      </div>
+
+      <div class="disk-card">
+        <div class="dc-row">
+          <div class="dc-top">
+            <span>OS (C:) BEFORE</span>
+            <span class="lbl-before">ALMOST FULL</span>
+          </div>
+          <div class="bar-bg"><div class="bar-fill-red"></div></div>
+          <div class="dc-meta">27.1 GB free of 225 GB · Greyed Out</div>
+        </div>
+
+        <div class="arrow-mid">↓ +97 GB FREE ↓</div>
+
+        <div class="dc-row after">
+          <div class="dc-top">
+            <span>OS (C:) AFTER</span>
+            <span class="lbl-after">✓ VERIFIED</span>
+          </div>
+          <div class="bar-bg"><div class="bar-fill-green"></div></div>
+          <div class="dc-meta">122 GB free of 322 GB · WinRE OK ✓</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bottom-row">
+      <div class="ok-pill"><span class="ok-check">✓</span> Fix "Extend Volume" Greyed Out + WinRE Safe</div>
+      <div class="part-pill">3-PART GUIDE</div>
+    </div>
+  </div>
+</body>
+</html>

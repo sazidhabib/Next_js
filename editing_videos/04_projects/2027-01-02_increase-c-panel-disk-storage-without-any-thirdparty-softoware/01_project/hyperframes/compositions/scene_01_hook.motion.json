@@ -1,0 +1,7 @@
+{
+  "assertions": [
+    { "kind": "appearsBy", "selector": "#hook-headline", "bySec": 0.4 },
+    { "kind": "appearsBy", "selector": "#hook-proof-after", "bySec": 0.8 },
+    { "kind": "staysInFrame", "selector": "#hook-promise" }
+  ]
+}

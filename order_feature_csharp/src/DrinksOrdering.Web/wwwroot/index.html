@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brew &amp; Pour — Drinks Ordering System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar no-print">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">☕</div>
+        <div>
+          <h1 class="brand-title">Brew &amp; Pour</h1>
+          <p class="brand-subtitle">Table Drinks Ordering</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span id="dbStatusBadge" class="status-badge" title="Database connection status">
+          <span class="status-dot"></span>
+          <span id="dbStatusText">Checking DB…</span>
+        </span>
+        <button id="openHistoryBtn" type="button" class="btn btn-ghost btn-sm">
+          Orders
+        </button>
+      </div>
+    </header>
+
+    <!-- 3-Step Tab Navigation -->
+    <nav class="step-tabs no-print" role="tablist" aria-label="Order steps">
+      <button
+        id="tabBtnTable"
+        type="button"
+        class="step-tab active"
+        role="tab"
+        aria-selected="true"
+        aria-controls="panelTable"
+        data-tab="table"
+      >
+        <span class="step-num">1</span>
+        <span class="step-label">Table</span>
+        <span id="tabTableMeta" class="step-meta">Select</span>
+      </button>
+
+      <button
+        id="tabBtnDrinks"
+        type="button"
+        class="step-tab"
+        role="tab"
+        aria-selected="false"
+        aria-controls="panelDrinks"
+        data-tab="drinks"
+        disabled
+      >
+        <span class="step-num">2</span>
+        <span class="step-label">Drinks</span>
+        <span id="tabDrinksMeta" class="step-meta">0 items</span>
+      </button>
+
+      <button
+        id="tabBtnInvoice"
+        type="button"
+        class="step-tab"
+        role="tab"
+        aria-selected="false"
+        aria-controls="panelInvoice"
+        data-tab="invoice"
+        disabled
+      >
+        <span class="step-num">3</span>
+        <span class="step-label">Invoice</span>
+        <span id="tabInvoiceMeta" class="step-meta">$0.00</span>
+      </button>
+    </nav>
+
+    <!-- Inline Alert Banner -->
+    <div id="alertBanner" class="alert-banner hidden no-print" role="alert">
+      <span id="alertMessage"></span>
+      <button id="alertCloseBtn" type="button" class="alert-close" aria-label="Dismiss">&times;</button>
+    </div>
+
+    <!-- Main Content Panels -->
+    <main class="main-content">
+      <!-- TAB 1: CHOOSE TABLE -->
+      <section id="panelTable" class="tab-panel active" role="tabpanel" aria-labelledby="tabBtnTable">
+        <div class="section-header">
+          <div>
+            <h2>Choose Your Table</h2>
+            <p class="section-desc">Tap a table number to start your drinks order.</p>
+          </div>
+          <div id="selectedTablePill" class="selected-pill hidden">
+            Table <strong id="selectedTablePillNum"></strong>
+          </div>
+        </div>
+
+        <div id="tablesGrid" class="tables-grid" aria-live="polite">
+          <!-- Populated by app.js -->
+        </div>
+
+        <div class="panel-footer no-print">
+          <button id="nextToDrinksBtn" type="button" class="btn btn-primary btn-lg" disabled>
+            Next: Choose Drinks &rarr;
+          </button>
+        </div>
+      </section>
+
+      <!-- TAB 2: CHOOSE DRINKS -->
+      <section id="panelDrinks" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnDrinks" hidden>
+        <div class="section-header">
+          <div>
+            <h2>Choose Drinks</h2>
+            <p class="section-desc">Ordering for <strong id="drinksTableLabel">Table —</strong>. Tap + to add drinks.</p>
+          </div>
+          <button id="backToTableBtn" type="button" class="btn btn-ghost btn-sm no-print">
+            &larr; Change Table
+          </button>
+        </div>
+
+        <!-- Category Filter & Search -->
+        <div class="menu-controls no-print">
+          <div id="categoryFilters" class="category-pills" role="group" aria-label="Filter by category">
+            <!-- Populated by app.js -->
+          </div>
+          <div class="search-wrap">
+            <input
+              id="drinkSearchInput"
+              type="search"
+              class="search-input"
+              placeholder="Search drinks…"
+              aria-label="Search drinks"
+            />
+          </div>
+        </div>
+
+        <!-- Drinks Grid -->
+        <div id="drinksGrid" class="drinks-grid" aria-live="polite">
+          <!-- Populated by app.js -->
+        </div>
+      </section>
+
+      <!-- TAB 3: INVOICE -->
+      <section id="panelInvoice" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnInvoice" hidden>
+        <div class="invoice-actions-top no-print">
+          <button id="backToDrinksBtn" type="button" class="btn btn-ghost btn-sm">
+            &larr; Edit Drinks
+          </button>
+          <span id="invoiceStatusTag" class="invoice-status-tag draft">Draft Preview</span>
+        </div>
+
+        <article class="invoice-card" id="invoiceCard">
+          <div class="invoice-header">
+            <div>
+              <h2 class="invoice-brand">Brew &amp; Pour Cafe</h2>
+              <p class="invoice-sub">Official Drinks Invoice</p>
+            </div>
+            <div class="invoice-meta">
+              <div class="meta-row">
+                <span class="meta-label">Invoice #</span>
+                <span id="invNumber" class="meta-value mono">PENDING</span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-label">Table</span>
+                <span id="invTable" class="meta-value mono">—</span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-label">Date</span>
+                <span id="invDate" class="meta-value mono">—</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="invoice-table-wrap">
+            <table class="invoice-table">
+              <thead>
+                <tr>
+                  <th>Drink</th>
+                  <th class="num">Price</th>
+                  <th class="num">Qty</th>
+                  <th class="num">Amount</th>
+                </tr>
+              </thead>
+              <tbody id="invoiceItemsBody">
+                <!-- Populated by app.js -->
+              </tbody>
+            </table>
+          </div>
+
+          <div class="invoice-totals">
+            <div class="total-row">
+              <span>Subtotal</span>
+              <span id="invSubtotal" class="mono">$0.00</span>
+            </div>
+            <div class="total-row">
+              <span>Tax (5%)</span>
+              <span id="invTax" class="mono">$0.00</span>
+            </div>
+            <div class="total-row grand-total">
+              <span>Total</span>
+              <span id="invTotal" class="mono">$0.00</span>
+            </div>
+          </div>
+
+          <p class="invoice-footer-note">Thank you for your order! Enjoy your drinks.</p>
+        </article>
+
+        <div class="invoice-actions-bottom no-print">
+          <button id="confirmOrderBtn" type="button" class="btn btn-primary btn-lg">
+            Confirm &amp; Save Order
+          </button>
+          <button id="printInvoiceBtn" type="button" class="btn btn-secondary btn-lg">
+            Print Invoice
+          </button>
+          <button id="newOrderBtn" type="button" class="btn btn-ghost btn-lg hidden">
+            Start New Order
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Sticky Bottom Cart Bar (visible on Drinks tab when items > 0) -->
+    <div id="stickyCartBar" class="sticky-cart-bar hidden no-print">
+      <div class="sticky-cart-info">
+        <span id="stickyItemCount" class="sticky-count">0 drinks</span>
+        <strong id="stickySubtotal" class="sticky-total mono">$0.00</strong>
+      </div>
+      <button id="goToInvoiceBtn" type="button" class="btn btn-primary">
+        View Invoice &rarr;
+      </button>
+    </div>
+  </div>
+
+  <!-- Recent Orders Drawer -->
+  <div id="historyDrawerBackdrop" class="drawer-backdrop hidden no-print" aria-hidden="true"></div>
+  <aside id="historyDrawer" class="drawer hidden no-print" aria-label="Recent Orders">
+    <div class="drawer-header">
+      <h3>Recent Orders</h3>
+      <button id="closeHistoryBtn" type="button" class="btn btn-ghost btn-sm" aria-label="Close">&times;</button>
+    </div>
+    <div id="historyList" class="drawer-body">
+      <p class="empty-note">Loading orders…</p>
+    </div>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>
